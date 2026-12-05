@@ -785,12 +785,40 @@ function sfx(kind){
 /* ---------- utils ---------- */
 function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=rand(i+1); [r[i],r[j]]=[r[j],r[i]]; } return r; }
 function bySubject(id){ return id==="all" ? BANK.slice() : BANK.filter(q=>q.s===id); }
+
+/* ---------- question factory ----------
+   BANK 是「源题库」：选项顺序固定，a 为正确项下标。
+   每局开始时把源题转换成「运行态题目」：
+     options —— 随机排列后的 4 个选项文本
+     answer  —— 正确答案在 options 中的下标（即孩子看到的 A/B/C/D）
+   之后渲染、判定、道具、反馈一律只读取运行态题目，绝不回头引用源题的 o/a，
+   这样「显示位置」与「判定索引」永远一致，也便于以后接入错题库、多题型。
+   avoidSlot 让相邻两题的正确答案不落在同一个字母，避免孩子靠位置蒙答案。
+------------------------------------------ */
+function makeQuestion(src,avoidSlot=-1){
+  const tagged=src.o.map((text,orig)=>({text,orig}));
+  let order,slot=-1;
+  for(let tries=0;tries<8;tries++){
+    order=shuffle(tagged);
+    slot=order.findIndex(x=>x.orig===src.a);
+    if(slot!==avoidSlot) break;
+  }
+  return {
+    q:src.q,          // 题干，同时作为本局去重标识
+    s:src.s,
+    tip:src.tip,
+    options:order.map(x=>x.text),
+    answer:slot       // 唯一判定依据
+  };
+}
 function makeDeck(){
-  let pool = shuffle(bySubject(S.subject));
-  const out=[];
+  let pool=shuffle(bySubject(S.subject));
+  const out=[]; let prevSlot=-1;
   while(out.length<TOTAL){
     if(!pool.length) pool=shuffle(bySubject(S.subject));
-    out.push(pool.shift());
+    const item=makeQuestion(pool.shift(),prevSlot);
+    prevSlot=item.answer;
+    out.push(item);
   }
   return out;
 }
@@ -940,7 +968,7 @@ function renderQuestion(keepCard){
   $("#bubble").innerHTML="星仔在给你加油！<br><b>仔细读题哦～</b>";
 
   const box=$("#options"); box.innerHTML="";
-  q.o.forEach((text,i)=>{
+  q.options.forEach((text,i)=>{
     const b=document.createElement("button");
     b.className="opt"; b.type="button";
     b.innerHTML='<span class="opt-key">'+ "ABCD".charAt(i) +'</span><span class="opt-text">'+text+'</span><span class="opt-mark" aria-hidden="true"></span>';
@@ -958,7 +986,7 @@ function choose(i){
   clearTimeout(fastTimer);
   S.locked=true; S.lastChosen=i;
   const q=S.deck[S.index];
-  const ok = i===q.a;
+  const ok = i===q.answer;
   const secs=(performance.now()-S.qStart)/1000;
   const fast = ok && secs<=8;
 
@@ -981,7 +1009,7 @@ function choose(i){
     b.disabled=true; b.classList.add("is-locked");
     const mark=b.querySelector(".opt-mark");
     b.classList.remove("eliminated");
-    if(k===q.a){ b.classList.add("is-correct"); mark.textContent="✓"; mark.style.color="var(--mint)"; }
+    if(k===q.answer){ b.classList.add("is-correct"); mark.textContent="✓"; mark.style.color="var(--mint)"; }
     else if(k===i){ b.classList.add("is-wrong"); mark.textContent="✗"; mark.style.color="var(--coral)"; }
     else b.classList.add("is-dim");
   });
@@ -995,7 +1023,7 @@ function choose(i){
     : pick(["差一点点～","没关系，记住它！","这题有点小陷阱","别灰心，继续冲！","学会啦，下一题更稳！"]);
   $("#fbTip").innerHTML= ok
     ? "<b>原来如此：</b>"+q.tip+(fast?" ⚡<b>闪电奖励 +30</b>":"")+(S.combo>=2?"　🔥<b>连击 x"+S.combo+"</b>":"")
-    : "<b>正确答案：</b>"+ "ABCD".charAt(q.a)+"．"+q.o[q.a]+"<br><b>原来如此：</b>"+q.tip;
+    : "<b>正确答案：</b>"+ "ABCD".charAt(q.answer)+"．"+q.options[q.answer]+"<br><b>原来如此：</b>"+q.tip;
   const nx=$("#nextBtn");
   nx.innerHTML=(S.index>=TOTAL-1||S.lives<=0 ? "看看成绩 " : "下一题 ")+'<svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg>';
 
@@ -1012,7 +1040,7 @@ function choose(i){
     $("#bubble").innerHTML=pick(["<b>别灰心～</b>学会就好！","星仔陪你<b>再试一次</b>！","记住它，下回就会啦！"]);
   }
   renderHUD(true);
-  announce((ok?"回答正确，加 "+gain+" 分。":"回答错误，正确答案是 "+q.o[q.a]+"。")+q.tip);
+  announce((ok?"回答正确，加 "+gain+" 分。":"回答错误，正确答案是 "+q.options[q.answer]+"。")+q.tip);
 }
 
 function next(){
@@ -1027,7 +1055,7 @@ function next(){
 function useHint(){
   if(S.hints<=0 || S.locked) return;
   const q=S.deck[S.index];
-  const wrong=[0,1,2,3].filter(i=>i!==q.a && !S.eliminated.includes(i));
+  const wrong=[0,1,2,3].filter(i=>i!==q.answer && !S.eliminated.includes(i));
   if(!wrong.length) return;
   const k=pick(wrong);
   S.eliminated.push(k); S.hints--;
@@ -1044,7 +1072,8 @@ function useSkip(){
   const used=new Set(S.deck.map(d=>d.q));
   let pool=BANK.filter(q=>(S.subject==="all"||q.s===S.subject)&&!used.has(q.q));
   if(!pool.length) pool=bySubject(S.subject).filter(q=>q.q!==S.deck[S.index].q);
-  S.deck[S.index]=pick(pool);
+  const prevSlot=S.index>0 ? S.deck[S.index-1].answer : -1;
+  S.deck[S.index]=makeQuestion(pick(pool),prevSlot);  // 换进来的题同样要随机排列
   sfx("tool"); renderQuestion(true);
   toast("换好啦，这题重新来～");
 }
