@@ -15,7 +15,12 @@ knowledge-bank/                ← 唯一真源（人工维护，一个知识点
   chinese/cn-gou-jian.md        人物 · 勾践
   chinese/wk-lun-yu.md          典籍 · 论语
   chinese/wk-jing-ye-si.md      作品 · 静夜思
-  …                              （当前 62 个知识点，覆盖四类语文题）
+  chinese/idioms/01-study/…        成语 · 学习态度与坚持（15）
+  chinese/idioms/02-fable/…        成语 · 成语故事与寓言（25）
+  chinese/idioms/03-scenery/…      成语 · 写景与季节自然（20）
+  chinese/idioms/04-people/…       成语 · 人物神态、动作与品质（25）
+  chinese/idioms/05-method/…       成语 · 时间、数量与做事方法（15）
+  …                              （当前 162 个知识点，覆盖四类语文题）
         │  node build-kb.mjs（解析 frontmatter + 双链 → 校验 → 反算反链/被引用）
         ▼
 knowledge.json / knowledge.bundle.js   ← 编译产物，请勿手改
@@ -28,7 +33,7 @@ knowledge.json / knowledge.bundle.js   ← 编译产物，请勿手改
 id: cn-li-bai          # 全局唯一、永不改动的稳定 ID；文件名也用 id.md
 title: 李白
 subject: chinese
-type: person           # person / work / concept / event / place / word
+type: person           # person / work / book / idiom / concept / event / place / word
 tags: [唐代, 诗人, 诗仙]
 aliases: [李太白, 青莲居士]
 ---
@@ -63,12 +68,14 @@ node build-kb.mjs
 git add knowledge-bank/ quiz-data/ knowledge.json knowledge.bundle.js quiz.json quiz.bundle.js
 ```
 
-当前规模：**62 个知识点 / 190 条正向链接 / 零断链**，四类语文题 **90/90 全部挂接**：
+当前规模：**162 个知识点 / 424 条正向链接 / 零断链 / 零孤立节点**，四类语文题 **190/190 全部挂接**：
 - `type: person` 人物 **30** 个：李白、杜甫等诗人，孔子、司马迁、范仲淹等学者/文人，勾践、蔺相如、诸葛亮等历史人物；新增柳宗元、李密、王禹偁；
 - `type: book` 典籍 **8** 部：论语、左传、韩非子、战国策、吕氏春秋、庄子、新序、古文观止；
 - `type: work` 作品 **24** 部：静夜思、春晓等诗词 5 部 + 《古文观止》20 篇文言文解析（陋室铭、爱莲说、桃花源记、五柳先生传、小石城山记、曹刿论战、烛之武退秦师、季梁谏追楚师、郑庄公戒饬守臣、齐桓下拜受胙、出师表、陈情表、捕蛇者说、种树郭橐驼传、待漏院记、滕王阁序、岳阳楼记、醉翁亭记、前赤壁赋、报任安书）。
+- `type: idiom` 成语 **100** 个：按 5 大主题分目录，每篇含释义、**2 条面向小学生的原创例句**、出处或用法小知识，用双链串起同主题成语及典籍、人物。
 
 文言文解析源文件放在 `文言文/`（20 篇归纳整理 + 整列列表 + 历史时间轴），已加入 `.gitignore` 不入库；其知识点见 `knowledge-bank/chinese/`，以 `wk-` 前缀命名，统一链到 [[wk-gu-wen-guan-zhi|古文观止]] 或对应作者。文言文题目（prose.json）共 60 题，其中 50 题由 20 篇知识点衍生（作者、名句、主旨、文体典故），每题挂接对应作品与作者 `kb`，答题后点标签即可漫游到解析。新增题目沿用「一个知识点出 2~3 题」的约定，选项正确答案位置已打散。
+成语知识点放在 `knowledge-bank/chinese/idioms/` 下 5 个主题子目录，id 统一 `cy-<拼音>` 前缀、`type: idiom`，正文固定 `## 例句` / `## 小知识` / `## 相关知识点` 三节。出处只写有确切依据的（如「掩耳盗铃」原文见《吕氏春秋·自知》的「盗钟」，「卧薪尝胆」的「卧薪」为后人增饰），无把握的书名不硬写；例句是原创示范句，不是古籍引文。成语题卡（idiom.json）共 110 题：原有 10 题 + 按成语知识点衍生的 100 题（90 个成语各 1 题、10 个寓言成语再加 1 道道理题），题型覆盖释义理解、语境选词、寓意道理、出处典故、字词理解；正确答案下标已打散（28/32/25/25）。100 个成语知识点全部被题目直接挂接，答题后点标签即可进入成语卡片。前端 `KB_TYPE_LABEL` 已补齐 `book` / `idiom` 的中文显示。
 若新增题目，务必给它挂 `kb`，并确认 `quizSources()` 会把 `kb` 传进抽题池（曾因漏传导致本地看不到标签）。
 `knowledge.bundle.js` 是 `knowledge.json` 的同步副本，供 `file://` 双击预览；线上 http(s) 优先 `fetch` JSON。
 
@@ -81,13 +88,13 @@ quiz-data/                     ← 唯一真源（人工维护，一个专题一
   poetry.json                   古代诗词（10 题）
   prose.json                    文言文（60 题，含 20 篇古文观止解析衍生题）
   people.json                   名人事迹（10 题）
-  idiom.json                    成语典故（10 题）
+  idiom.json                    成语典故（110 题，100 个成语知识点全覆盖）
         │  node build-quiz.mjs（扫描目录 → 字段校验 → 去重 → 合并）
         ▼
 quiz.json / quiz.bundle.js      ← 编译产物，请勿手改
 ```
 
-当前规模：4 个专题 / 90 题（诗词 10 + 文言文 60 + 名人 10 + 成语 10）。玩法上选「知识闯关 → 语文」即出现专题页签，
+当前规模：4 个专题 / 190 题（诗词 10 + 文言文 60 + 名人 10 + 成语 110）。玩法上选「知识闯关 → 语文」即出现专题页签，
 可单选一个专题，也可选「全部专题」混合；「全部混合」里也包含语文题。
 
 **新增专题或加题**（不用改页面代码）：

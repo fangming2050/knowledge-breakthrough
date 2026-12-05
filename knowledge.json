@@ -68,6 +68,72 @@
       }
     },
     {
+      "id": "cy-bai-zhe-bu-hui",
+      "title": "百折不回",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "百折不回",
+        "百折不挠"
+      ],
+      "body": "受尽挫折也不退缩。\n\n## 例句\n- 试验失败了好多次，他百折不回，终于把小火箭发射成功。\n- 风筝一次次栽下来，他百折不回，改了又改骨架，终于飞上了天。\n\n## 小知识\n- 也常写作「百折不挠」，「折」是受挫折，「挠」是弯曲退缩。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-shu-neng-sheng-qiao|熟能生巧]]、[[cy-ban-tu-er-fei|半途而废]]",
+      "outlinks": [
+        "cy-shu-neng-sheng-qiao",
+        "cy-ban-tu-er-fei"
+      ],
+      "linkLabels": {
+        "cy-shu-neng-sheng-qiao": "熟能生巧",
+        "cy-ban-tu-er-fei": "半途而废"
+      },
+      "backlinks": [
+        "cy-ban-tu-er-fei",
+        "cy-shu-neng-sheng-qiao"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-ban-tu-er-fei",
+      "title": "半途而废",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "半途而废"
+      ],
+      "body": "做事没完成就停止。\n\n## 例句\n- 学钢琴才两个月就放弃，未免太半途而废了。\n- 拼图只剩最后几十块，这会儿收起来就半途而废了。\n\n## 小知识\n- 《礼记·中庸》里已有「半途而废」的说法；古人还用「断织」的故事劝人别中断学业。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-bai-zhe-bu-hui|百折不回]]、[[cy-qian-chang-zhe-zhi|浅尝辄止]]",
+      "outlinks": [
+        "cy-bai-zhe-bu-hui",
+        "cy-qian-chang-zhe-zhi"
+      ],
+      "linkLabels": {
+        "cy-bai-zhe-bu-hui": "百折不回",
+        "cy-qian-chang-zhe-zhi": "浅尝辄止"
+      },
+      "backlinks": [
+        "cy-bai-zhe-bu-hui",
+        "cy-qian-chang-zhe-zhi",
+        "cy-you-shi-you-zhong"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-bao-ren-an-shu",
       "title": "报任安书",
       "subject": "chinese",
@@ -97,6 +163,104 @@
       "usedBy": {
         "questions": [
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-bei-gong-she-ying",
+      "title": "杯弓蛇影",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "杯弓蛇影"
+      ],
+      "body": "比喻因疑神疑鬼而引起恐惧。\n\n## 例句\n- 看完恐怖片，衣架上的外套都让他杯弓蛇影，不敢去关灯。\n- 他把树影疑成什么怪物，杯弓蛇影地一路小跑回了家。\n\n## 小知识\n- 《晋书·乐广传》记一人喝酒时看见杯里有「蛇」，回家就病了，后来才知道是墙上弓的影子。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-ya-miao-zhu-zhang|揠苗助长]]、[[cy-zheng-ren-mai-lv|郑人买履]]",
+      "outlinks": [
+        "cy-ya-miao-zhu-zhang",
+        "cy-zheng-ren-mai-lv"
+      ],
+      "linkLabels": {
+        "cy-ya-miao-zhu-zhang": "揠苗助长",
+        "cy-zheng-ren-mai-lv": "郑人买履"
+      },
+      "backlinks": [
+        "cy-ya-miao-zhu-zhang",
+        "cy-zheng-ren-mai-lv"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-bing-xue-cong-ming",
+      "title": "冰雪聪明",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "冰雪聪明"
+      ],
+      "body": "比喻人聪明非凡。\n\n## 例句\n- 妹妹冰雪聪明，猜灯谜总比大人还快。\n- 她冰雪聪明，只看了一遍示例就把规律找了出来。\n\n## 小知识\n- 用冰雪的晶莹剔透来比心思清明；多用来夸女孩子聪慧。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-cong-ming-ling-li|聪明伶俐]]、[[cy-tong-zhou-gong-ji|同舟共济]]",
+      "outlinks": [
+        "cy-cong-ming-ling-li",
+        "cy-tong-zhou-gong-ji"
+      ],
+      "linkLabels": {
+        "cy-cong-ming-ling-li": "聪明伶俐",
+        "cy-tong-zhou-gong-ji": "同舟共济"
+      },
+      "backlinks": [
+        "cy-cong-ming-ling-li",
+        "cy-tong-zhou-gong-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-bo-guang-lin-lin",
+      "title": "波光粼粼",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "波光粼粼"
+      ],
+      "body": "水波被阳光照射，闪耀着微光。\n\n## 例句\n- 夕阳照在河面上，波光粼粼，像撒了一把碎金子。\n- 月光照着池塘，波光粼粼，蛙声从芦苇里传出来。\n\n## 小知识\n- 「粼粼」读 lín lín，形容水波闪动；要有阳光或月光才用得上它。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-hu-guang-shan-se|湖光山色]]、[[cy-yi-bi-ru-xi|一碧如洗]]\n- 延伸阅读：[[wk-yue-yang-lou-ji|岳阳楼记]]",
+      "outlinks": [
+        "cy-hu-guang-shan-se",
+        "cy-yi-bi-ru-xi",
+        "wk-yue-yang-lou-ji"
+      ],
+      "linkLabels": {
+        "cy-hu-guang-shan-se": "湖光山色",
+        "cy-yi-bi-ru-xi": "一碧如洗",
+        "wk-yue-yang-lou-ji": "岳阳楼记"
+      },
+      "backlinks": [
+        "cy-hu-guang-shan-se",
+        "cy-yi-bi-ru-xi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -136,6 +300,72 @@
       "usedBy": {
         "questions": [
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-bu-chi-xia-wen",
+      "title": "不耻下问",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "不耻下问"
+      ],
+      "body": "不以向地位或学问不如自己的人请教为耻。\n\n## 例句\n- 爷爷不耻下问，跟着上小学的孙子学会了用平板电脑。\n- 妈妈不耻下问，向刚学完这一课的我请教分数该怎么写。\n\n## 小知识\n- 出自 [[wk-lun-yu|《论语》]] 的《公冶长》篇：「敏而好学，不耻下问」。向学问不如自己的人请教，一点也不丢人。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-ju-yi-fan-san|举一反三]]、[[cy-xun-xu-jian-jin|循序渐进]]",
+      "outlinks": [
+        "wk-lun-yu",
+        "cy-ju-yi-fan-san",
+        "cy-xun-xu-jian-jin"
+      ],
+      "linkLabels": {
+        "wk-lun-yu": "《论语》",
+        "cy-ju-yi-fan-san": "举一反三",
+        "cy-xun-xu-jian-jin": "循序渐进"
+      },
+      "backlinks": [
+        "cy-ju-yi-fan-san",
+        "cy-xun-xu-jian-jin"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-bu-yue-er-tong",
+      "title": "不约而同",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "不约而同"
+      ],
+      "body": "没有事先商量而彼此行动或想法一致。\n\n## 例句\n- 老师一提问，好几只手不约而同地举了起来。\n- 看到小同学摔倒，好几个人不约而同地跑过去扶。\n\n## 小知识\n- 「约」是商量；没商量过却做了一样的事，用它可以写出默契。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-lei-li-feng-xing|雷厉风行]]、[[cy-wu-bian-wu-ji|无边无际]]",
+      "outlinks": [
+        "cy-lei-li-feng-xing",
+        "cy-wu-bian-wu-ji"
+      ],
+      "linkLabels": {
+        "cy-lei-li-feng-xing": "雷厉风行",
+        "cy-wu-bian-wu-ji": "无边无际"
+      },
+      "backlinks": [
+        "cy-lei-li-feng-xing",
+        "cy-wu-bian-wu-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -184,6 +414,70 @@
       }
     },
     {
+      "id": "cy-cao-zhang-ying-fei",
+      "title": "草长莺飞",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "草长莺飞"
+      ],
+      "body": "江南春景，青草生长，黄莺飞舞。\n\n## 例句\n- 江南三月草长莺飞，田埂上到处是放风筝的孩子。\n- 清明前后草长莺飞，最适合去郊外认认野花。\n\n## 小知识\n- 南朝丘迟《与陈伯之书》写「暮春三月，江南草长，杂花生树，群莺乱飞」，正是这个画面；「长」这里读 zhǎng，是生长。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-chun-yi-ang-ran|春意盎然]]、[[cy-tao-hong-liu-lv|桃红柳绿]]",
+      "outlinks": [
+        "cy-chun-yi-ang-ran",
+        "cy-tao-hong-liu-lv"
+      ],
+      "linkLabels": {
+        "cy-chun-yi-ang-ran": "春意盎然",
+        "cy-tao-hong-liu-lv": "桃红柳绿"
+      },
+      "backlinks": [
+        "cy-chun-yi-ang-ran",
+        "cy-tao-hong-liu-lv"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-che-shui-ma-long",
+      "title": "车水马龙",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "车水马龙"
+      ],
+      "body": "车像流水，马像游龙，形容车马或车辆很多，非常热闹。\n\n## 例句\n- 晚高峰的校门口车水马龙，家长都在等孩子放学。\n- 庙会那条街车水马龙，交警一直在路口指挥。\n\n## 小知识\n- 《后汉书》里写「车如流水，马如游龙」，本来形容外戚家门前来往的车马多。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-man-shan-bian-ye|漫山遍野]]、[[cy-deng-huo-hui-huang|灯火辉煌]]",
+      "outlinks": [
+        "cy-man-shan-bian-ye",
+        "cy-deng-huo-hui-huang"
+      ],
+      "linkLabels": {
+        "cy-man-shan-bian-ye": "漫山遍野",
+        "cy-deng-huo-hui-huang": "灯火辉煌"
+      },
+      "backlinks": [
+        "cy-deng-huo-hui-huang",
+        "cy-man-shan-bian-ye"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-chen-qing-biao",
       "title": "陈情表",
       "subject": "chinese",
@@ -217,6 +511,70 @@
       "usedBy": {
         "questions": [
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-cheng-qun-jie-dui",
+      "title": "成群结队",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "成群结队"
+      ],
+      "body": "许多人和动物结成一群群、一队队。\n\n## 例句\n- 放学铃一响，同学们成群结队地走出校门。\n- 傍晚，麻雀成群结队地落在新栽的树上。\n\n## 小知识\n- 多写人或动物聚成一群一群；写静态的东西摆得多，不适合用它。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-shu-bu-sheng-shu|数不胜数]]、[[cy-you-shi-you-zhong|有始有终]]",
+      "outlinks": [
+        "cy-shu-bu-sheng-shu",
+        "cy-you-shi-you-zhong"
+      ],
+      "linkLabels": {
+        "cy-shu-bu-sheng-shu": "数不胜数",
+        "cy-you-shi-you-zhong": "有始有终"
+      },
+      "backlinks": [
+        "cy-shu-bu-sheng-shu",
+        "cy-you-shi-you-zhong"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-cheng-shi-shou-xin",
+      "title": "诚实守信",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "诚实守信"
+      ],
+      "body": "诚恳老实，讲究信用。\n\n## 例句\n- 答应了帮同学带书就一定会带到，他向来诚实守信。\n- 说好周六还书就周六还，他诚实守信，从不拖到下周。\n\n## 小知识\n- 「诚」是真心，「信」是守约；讲信用要落实在一件件小事上。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-shi-jin-bu-mei|拾金不昧]]、[[cy-lin-wei-bu-ju|临危不惧]]",
+      "outlinks": [
+        "cy-shi-jin-bu-mei",
+        "cy-lin-wei-bu-ju"
+      ],
+      "linkLabels": {
+        "cy-shi-jin-bu-mei": "拾金不昧",
+        "cy-lin-wei-bu-ju": "临危不惧"
+      },
+      "backlinks": [
+        "cy-lin-wei-bu-ju",
+        "cy-shi-jin-bu-mei"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -259,6 +617,72 @@
       }
     },
     {
+      "id": "cy-chui-tou-sang-qi",
+      "title": "垂头丧气",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "垂头丧气"
+      ],
+      "body": "形容失望或沮丧的神情。\n\n## 例句\n- 比赛输了，他垂头丧气地坐在台阶上，谁叫都不理。\n- 名单上没有自己的名字，他垂头丧气地把书包背带攥紧了。\n\n## 小知识\n- 「丧气」是没了精神；写低头、不说话的样子，比直接写「难过」更有画面。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-xin-xi-ruo-kuang|欣喜若狂]]、[[cy-mu-deng-kou-dai|目瞪口呆]]",
+      "outlinks": [
+        "cy-xin-xi-ruo-kuang",
+        "cy-mu-deng-kou-dai"
+      ],
+      "linkLabels": {
+        "cy-xin-xi-ruo-kuang": "欣喜若狂",
+        "cy-mu-deng-kou-dai": "目瞪口呆"
+      },
+      "backlinks": [
+        "cy-mu-deng-kou-dai",
+        "cy-xin-xi-ruo-kuang"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-chun-nuan-hua-kai",
+      "title": "春暖花开",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "春暖花开"
+      ],
+      "body": "春天气候温暖，百花盛开。\n\n## 例句\n- 春暖花开的时候，我们全班去植物园春游。\n- 春暖花开，奶奶把花盆一盆盆搬到院子里晒太阳。\n\n## 小知识\n- 写春天作文常用它点明季节；后面再具体写花、写风，画面会更清楚。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-mei-bu-sheng-shou|美不胜收]]、[[cy-chun-yi-ang-ran|春意盎然]]\n- 延伸阅读：[[wk-chun-xiao|春晓]]",
+      "outlinks": [
+        "cy-mei-bu-sheng-shou",
+        "cy-chun-yi-ang-ran",
+        "wk-chun-xiao"
+      ],
+      "linkLabels": {
+        "cy-mei-bu-sheng-shou": "美不胜收",
+        "cy-chun-yi-ang-ran": "春意盎然",
+        "wk-chun-xiao": "春晓"
+      },
+      "backlinks": [
+        "cy-chun-yi-ang-ran",
+        "cy-mei-bu-sheng-shou"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-chun-xiao",
       "title": "春晓",
       "subject": "chinese",
@@ -284,11 +708,110 @@
         "cn-yang-wan-li": "杨万里"
       },
       "backlinks": [
-        "cn-meng-hao-ran"
+        "cn-meng-hao-ran",
+        "cy-chun-nuan-hua-kai"
       ],
       "usedBy": {
         "questions": [
           "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-chun-yi-ang-ran",
+      "title": "春意盎然",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "春意盎然"
+      ],
+      "body": "春天生机勃勃，绿意浓厚。\n\n## 例句\n- 一场小雨过后，校园里春意盎然，连墙角的小草都冒了尖。\n- 操场边的玉兰全开了，走过时只觉得春意盎然。\n\n## 小知识\n- 「盎然」读 àng rán，形容气氛、趣味很浓；不只写花草，也可以写整座校园的生机。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-chun-nuan-hua-kai|春暖花开]]、[[cy-cao-zhang-ying-fei|草长莺飞]]\n- 延伸阅读：[[cn-meng-hao-ran|孟浩然]]",
+      "outlinks": [
+        "cy-chun-nuan-hua-kai",
+        "cy-cao-zhang-ying-fei",
+        "cn-meng-hao-ran"
+      ],
+      "linkLabels": {
+        "cy-chun-nuan-hua-kai": "春暖花开",
+        "cy-cao-zhang-ying-fei": "草长莺飞",
+        "cn-meng-hao-ran": "孟浩然"
+      },
+      "backlinks": [
+        "cy-cao-zhang-ying-fei",
+        "cy-chun-nuan-hua-kai"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-cong-ming-ling-li",
+      "title": "聪明伶俐",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "聪明伶俐"
+      ],
+      "body": "智力发达，反应灵敏。\n\n## 例句\n- 小侄女聪明伶俐，教一遍就会自己系鞋带了。\n- 那只聪明伶俐的小狗，听一遍口令就学会了坐下。\n\n## 小知识\n- 「伶俐」是机灵、动作快；多夸小孩子反应灵敏。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-sheng-long-huo-hu|生龙活虎]]、[[cy-bing-xue-cong-ming|冰雪聪明]]",
+      "outlinks": [
+        "cy-sheng-long-huo-hu",
+        "cy-bing-xue-cong-ming"
+      ],
+      "linkLabels": {
+        "cy-sheng-long-huo-hu": "生龙活虎",
+        "cy-bing-xue-cong-ming": "冰雪聪明"
+      },
+      "backlinks": [
+        "cy-bing-xue-cong-ming",
+        "cy-sheng-long-huo-hu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-cong-rong-bu-po",
+      "title": "从容不迫",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "从容不迫"
+      ],
+      "body": "非常镇静，不慌不忙。\n\n## 例句\n- 上台演讲时她从容不迫，一点都不慌。\n- 广播里念到她的名字，她从容不迫地站起来，理了理红领巾。\n\n## 小知识\n- 「迫」是急促；不慌不忙、按原来的节奏做，才叫从容。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-lin-wei-bu-ju|临危不惧]]、[[cy-sheng-long-huo-hu|生龙活虎]]\n- 延伸阅读：[[cy-lin-wei-bu-ju|临危不惧]]",
+      "outlinks": [
+        "cy-lin-wei-bu-ju",
+        "cy-sheng-long-huo-hu"
+      ],
+      "linkLabels": {
+        "cy-lin-wei-bu-ju": "临危不惧",
+        "cy-sheng-long-huo-hu": "生龙活虎"
+      },
+      "backlinks": [
+        "cy-lin-wei-bu-ju",
+        "cy-sheng-long-huo-hu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -334,6 +857,38 @@
       }
     },
     {
+      "id": "cy-deng-huo-hui-huang",
+      "title": "灯火辉煌",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "灯火辉煌"
+      ],
+      "body": "形容灯光明亮耀眼，景象繁华。\n\n## 例句\n- 节日的广场灯火辉煌，人群一直热闹到深夜。\n- 跨年夜的江边灯火辉煌，倒影把整条江都点亮了。\n\n## 小知识\n- 「辉煌」是光亮耀眼；写夜晚的城市、舞台、大厅最合适。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-che-shui-ma-long|车水马龙]]、[[cy-mei-bu-sheng-shou|美不胜收]]",
+      "outlinks": [
+        "cy-che-shui-ma-long",
+        "cy-mei-bu-sheng-shou"
+      ],
+      "linkLabels": {
+        "cy-che-shui-ma-long": "车水马龙",
+        "cy-mei-bu-sheng-shou": "美不胜收"
+      },
+      "backlinks": [
+        "cy-che-shui-ma-long",
+        "cy-mei-bu-sheng-shou"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-deng-guan-que-lou",
       "title": "登鹳雀楼",
       "subject": "chinese",
@@ -360,6 +915,40 @@
       "usedBy": {
         "questions": [
           "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-dong-shi-xiao-pin",
+      "title": "东施效颦",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "东施效颦"
+      ],
+      "body": "比喻盲目模仿别人，结果适得其反。\n\n## 例句\n- 明明不适合，却硬学别人的说话腔调，反倒东施效颦。\n- 看别人把刘海剪得清爽，她也照剪，脸型不合，反倒有些东施效颦。\n\n## 小知识\n- 出自 [[wk-zhuang-zi|《庄子》]] 的《天运》：西施心口疼而皱眉，邻人东施觉得好看也学着皱眉，结果更显不自然。「颦」读 pín，是皱眉。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-mai-du-huan-zhu|买椟还珠]]、[[cy-han-dan-xue-bu|邯郸学步]]",
+      "outlinks": [
+        "wk-zhuang-zi",
+        "cy-mai-du-huan-zhu",
+        "cy-han-dan-xue-bu"
+      ],
+      "linkLabels": {
+        "wk-zhuang-zi": "《庄子》",
+        "cy-mai-du-huan-zhu": "买椟还珠",
+        "cy-han-dan-xue-bu": "邯郸学步"
+      },
+      "backlinks": [
+        "cy-han-dan-xue-bu",
+        "cy-mai-du-huan-zhu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -400,6 +989,70 @@
       }
     },
     {
+      "id": "cy-dui-niu-tan-qin",
+      "title": "对牛弹琴",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "对牛弹琴"
+      ],
+      "body": "比喻对不懂道理的人讲道理。\n\n## 例句\n- 跟还没学过分数的一年级弟弟讲方程，简直是对牛弹琴。\n- 给三岁的妹妹讲行星轨道，纯属对牛弹琴，她只顾着搭积木。\n\n## 小知识\n- 汉代牟融《理惑论》记公明仪对牛弹高雅的曲子，牛只顾低头吃草；后来也用来提醒说话要看对象。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-jing-di-zhi-wa|井底之蛙]]、[[cy-wang-mei-zhi-ke|望梅止渴]]",
+      "outlinks": [
+        "cy-jing-di-zhi-wa",
+        "cy-wang-mei-zhi-ke"
+      ],
+      "linkLabels": {
+        "cy-jing-di-zhi-wa": "井底之蛙",
+        "cy-wang-mei-zhi-ke": "望梅止渴"
+      },
+      "backlinks": [
+        "cy-jing-di-zhi-wa",
+        "cy-wang-mei-zhi-ke"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-e-mao-da-xue",
+      "title": "鹅毛大雪",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "鹅毛大雪"
+      ],
+      "body": "形容雪下得很大。\n\n## 例句\n- 鹅毛大雪下了半宿，校门口堆起厚厚的雪。\n- 鹅毛大雪里，校工早早扫出一条通到教学楼的路。\n\n## 小知识\n- 用鹅毛比雪片，重点在「大」和「轻」；和 [[cy-yin-zhuang-su-guo|银装素裹]] 连用，一个写下雪，一个写雪后。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-yin-zhuang-su-guo|银装素裹]]、[[cy-wu-guang-shi-se|五光十色]]",
+      "outlinks": [
+        "cy-yin-zhuang-su-guo",
+        "cy-wu-guang-shi-se"
+      ],
+      "linkLabels": {
+        "cy-yin-zhuang-su-guo": "银装素裹",
+        "cy-wu-guang-shi-se": "五光十色"
+      },
+      "backlinks": [
+        "cy-wu-guang-shi-se",
+        "cy-yin-zhuang-su-guo"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "cn-fan-zhong-yan",
       "title": "范仲淹",
       "subject": "chinese",
@@ -431,12 +1084,14 @@
         "cn-ou-yang-xiu",
         "cn-wang-an-shi",
         "cn-wang-yu-cheng",
+        "cy-hu-guang-shan-se",
         "wk-dai-lou-yuan-ji",
         "wk-yue-yang-lou-ji",
         "wk-zui-weng-ting-ji"
       ],
       "usedBy": {
         "questions": [
+          "idiom.json",
           "prose.json"
         ],
         "words": []
@@ -466,10 +1121,12 @@
       },
       "backlinks": [
         "cn-si-ma-qian",
-        "cn-zu-ti"
+        "cn-zu-ti",
+        "cy-wo-xin-chang-dan"
       ],
       "usedBy": {
         "questions": [
+          "idiom.json",
           "people.json"
         ],
         "words": []
@@ -537,6 +1194,72 @@
       }
     },
     {
+      "id": "cy-guang-yin-si-jian",
+      "title": "光阴似箭",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "光阴似箭"
+      ],
+      "body": "时间过得像射出的箭一样快。\n\n## 例句\n- 光阴似箭，一转眼小学六年就快过去了。\n- 光阴似箭，刚学会骑车，转眼就该上中学了。\n\n## 小知识\n- 「光阴」就是时间；把时间比作射出去的箭，写它过得快。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-you-shi-you-zhong|有始有终]]、[[cy-ri-yue-ru-suo|日月如梭]]\n- 延伸阅读：[[cy-ri-yue-ru-suo|日月如梭]]",
+      "outlinks": [
+        "cy-you-shi-you-zhong",
+        "cy-ri-yue-ru-suo"
+      ],
+      "linkLabels": {
+        "cy-you-shi-you-zhong": "有始有终",
+        "cy-ri-yue-ru-suo": "日月如梭"
+      },
+      "backlinks": [
+        "cy-ri-yue-ru-suo",
+        "cy-you-shi-you-zhong"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-han-dan-xue-bu",
+      "title": "邯郸学步",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "邯郸学步"
+      ],
+      "body": "比喻模仿别人不成，反而连自己原有的本领也忘了。\n\n## 例句\n- 照搬同桌的笔记格式，连自己原来的好方法也丢了，真是邯郸学步。\n- 一味模仿网上的字帖，把自己原本工整的字也写丢了，近乎邯郸学步。\n\n## 小知识\n- 出自 [[wk-zhuang-zi|《庄子》]] 的《秋水》：寿陵少年去邯郸学走路，没学会，连原本怎么走也忘了，只好爬着回去。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-dong-shi-xiao-pin|东施效颦]]、[[cy-ya-miao-zhu-zhang|揠苗助长]]",
+      "outlinks": [
+        "wk-zhuang-zi",
+        "cy-dong-shi-xiao-pin",
+        "cy-ya-miao-zhu-zhang"
+      ],
+      "linkLabels": {
+        "wk-zhuang-zi": "《庄子》",
+        "cy-dong-shi-xiao-pin": "东施效颦",
+        "cy-ya-miao-zhu-zhang": "揠苗助长"
+      },
+      "backlinks": [
+        "cy-dong-shi-xiao-pin",
+        "cy-ya-miao-zhu-zhang"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-han-fei-zi",
       "title": "韩非子",
       "subject": "chinese",
@@ -561,9 +1284,310 @@
         "wk-lv-shi-chun-qiu": "《吕氏春秋》"
       },
       "backlinks": [
+        "cy-lan-yu-chong-shu",
+        "cy-mai-du-huan-zhu",
+        "cy-shou-zhu-dai-tu",
+        "cy-zheng-ren-mai-lv",
+        "cy-zi-xiang-mao-dun",
         "wk-lv-shi-chun-qiu",
         "wk-xin-xu",
         "wk-zhan-guo-ce"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-hong-tang-da-xiao",
+      "title": "哄堂大笑",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "哄堂大笑"
+      ],
+      "body": "形容屋子里的人同时大笑起来。\n\n## 例句\n- 他一本正经地学起公鸡打鸣，全班哄堂大笑。\n- 小品演到一半帽子掉了，台下哄堂大笑。\n\n## 小知识\n- 「哄堂」指满屋子的人同时笑；只一个人笑，不能用这个成语。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-tong-zhou-gong-ji|同舟共济]]、[[cy-shou-wu-zu-dao|手舞足蹈]]",
+      "outlinks": [
+        "cy-tong-zhou-gong-ji",
+        "cy-shou-wu-zu-dao"
+      ],
+      "linkLabels": {
+        "cy-tong-zhou-gong-ji": "同舟共济",
+        "cy-shou-wu-zu-dao": "手舞足蹈"
+      },
+      "backlinks": [
+        "cy-shou-wu-zu-dao",
+        "cy-tong-zhou-gong-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-hu-lun-tun-zao",
+      "title": "囫囵吞枣",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "囫囵吞枣"
+      ],
+      "body": "把枣整个吞下去，比喻读书等不加分析地笼统接受。\n\n## 例句\n- 这本书我只囫囵吞枣地翻了一遍，讲什么都说不清。\n- 古诗不能囫囵吞枣地背，弄懂意思才记得牢。\n\n## 小知识\n- 「囫囵」读 hú lún，意思是整个儿；枣不嚼就吞，比喻读书不加分析地全盘接受。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-qian-chang-zhe-zhi|浅尝辄止]]、[[cy-xue-wu-zhi-jing|学无止境]]",
+      "outlinks": [
+        "cy-qian-chang-zhe-zhi",
+        "cy-xue-wu-zhi-jing"
+      ],
+      "linkLabels": {
+        "cy-qian-chang-zhe-zhi": "浅尝辄止",
+        "cy-xue-wu-zhi-jing": "学无止境"
+      },
+      "backlinks": [
+        "cy-qian-chang-zhe-zhi",
+        "cy-xue-wu-zhi-jing"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-hu-jia-hu-wei",
+      "title": "狐假虎威",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "狐假虎威"
+      ],
+      "body": "比喻借别人的权势吓唬人。\n\n## 例句\n- 他不过是狐假虎威，仗着哥哥是队长才敢训人。\n- 那小子狐假虎威，仗着学生会哥哥在旁边，才敢插队。\n\n## 小知识\n- 出自 [[wk-zhan-guo-ce|《战国策》]] 的《楚策》：老虎跟着狐狸走，百兽怕的其实是老虎。「假」在这里是「借」的意思。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-ye-gong-hao-long|叶公好龙]]、[[cy-wang-yang-bu-lao|亡羊补牢]]",
+      "outlinks": [
+        "wk-zhan-guo-ce",
+        "cy-ye-gong-hao-long",
+        "cy-wang-yang-bu-lao"
+      ],
+      "linkLabels": {
+        "wk-zhan-guo-ce": "《战国策》",
+        "cy-ye-gong-hao-long": "叶公好龙",
+        "cy-wang-yang-bu-lao": "亡羊补牢"
+      },
+      "backlinks": [
+        "cy-wang-yang-bu-lao",
+        "cy-ye-gong-hao-long"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-hu-guang-shan-se",
+      "title": "湖光山色",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "湖光山色"
+      ],
+      "body": "湖泊和山岭的景色。\n\n## 例句\n- 站在亭子里远望，湖光山色尽收眼底。\n- 游船慢慢开，湖光山色一路跟着我们换了又换。\n\n## 小知识\n- [[cn-fan-zhong-yan|范仲淹]]《[[wk-yue-yang-lou-ji|岳阳楼记]]》写洞庭湖「春和景明，波澜不惊」，就是湖光山色的好例子。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-shan-ming-shui-xiu|山明水秀]]、[[cy-bo-guang-lin-lin|波光粼粼]]",
+      "outlinks": [
+        "cn-fan-zhong-yan",
+        "wk-yue-yang-lou-ji",
+        "cy-shan-ming-shui-xiu",
+        "cy-bo-guang-lin-lin"
+      ],
+      "linkLabels": {
+        "cn-fan-zhong-yan": "范仲淹",
+        "wk-yue-yang-lou-ji": "岳阳楼记",
+        "cy-shan-ming-shui-xiu": "山明水秀",
+        "cy-bo-guang-lin-lin": "波光粼粼"
+      },
+      "backlinks": [
+        "cy-bo-guang-lin-lin",
+        "cy-shan-ming-shui-xiu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-hua-long-dian-jing",
+      "title": "画龙点睛",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "画龙点睛"
+      ],
+      "body": "比喻在关键处加上一两句，使内容更加生动传神。\n\n## 例句\n- 标题一改，整篇作文顿时有了精神，真是画龙点睛。\n- 结尾那句「原来他一直在等一句道歉」，成了全文画龙点睛的一笔。\n\n## 小知识\n- 唐代《历代名画记》记画家张僧繇画龙不点眼睛，一点上，龙就乘云飞走了；比喻关键处一笔让全篇生动。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-wang-mei-zhi-ke|望梅止渴]]、[[cy-ke-zhou-qiu-jian|刻舟求剑]]",
+      "outlinks": [
+        "cy-wang-mei-zhi-ke",
+        "cy-ke-zhou-qiu-jian"
+      ],
+      "linkLabels": {
+        "cy-wang-mei-zhi-ke": "望梅止渴",
+        "cy-ke-zhou-qiu-jian": "刻舟求剑"
+      },
+      "backlinks": [
+        "cy-ke-zhou-qiu-jian",
+        "cy-wang-mei-zhi-ke"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-hua-she-tian-zu",
+      "title": "画蛇添足",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "画蛇添足"
+      ],
+      "body": "做了多余的事，反而不恰当。\n\n## 例句\n- 作文结尾已经很有力量，再补一段解释就成了画蛇添足。\n- 蛋糕上的奶油花已经够好看了，再插满彩旗反倒画蛇添足。\n\n## 小知识\n- 出自 [[wk-zhan-guo-ce|《战国策》]] 的《齐策》：画完蛇的人给蛇添上脚，反而输了那壶酒。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-zi-xiang-mao-dun|自相矛盾]]、[[cy-shou-zhu-dai-tu|守株待兔]]",
+      "outlinks": [
+        "wk-zhan-guo-ce",
+        "cy-zi-xiang-mao-dun",
+        "cy-shou-zhu-dai-tu"
+      ],
+      "linkLabels": {
+        "wk-zhan-guo-ce": "《战国策》",
+        "cy-zi-xiang-mao-dun": "自相矛盾",
+        "cy-shou-zhu-dai-tu": "守株待兔"
+      },
+      "backlinks": [
+        "cy-shou-zhu-dai-tu",
+        "cy-zi-xiang-mao-dun"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-huan-sheng-lei-dong",
+      "title": "欢声雷动",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "欢声雷动"
+      ],
+      "body": "欢乐的笑声和掌声像打雷一样响。\n\n## 例句\n- 校队进球的一瞬间，看台上欢声雷动。\n- 宣布放假的一刻，整栋教学楼欢声雷动。\n\n## 小知识\n- 把欢呼声比作雷声，重点在「很多人一起、声音很响」。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-huo-ling-huo-xian|活灵活现]]、[[cy-xin-xi-ruo-kuang|欣喜若狂]]",
+      "outlinks": [
+        "cy-huo-ling-huo-xian",
+        "cy-xin-xi-ruo-kuang"
+      ],
+      "linkLabels": {
+        "cy-huo-ling-huo-xian": "活灵活现",
+        "cy-xin-xi-ruo-kuang": "欣喜若狂"
+      },
+      "backlinks": [
+        "cy-huo-ling-huo-xian",
+        "cy-xin-xi-ruo-kuang"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-hui-han-ru-yu",
+      "title": "挥汗如雨",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "挥汗如雨"
+      ],
+      "body": "流汗很多，像下雨一样。\n\n## 例句\n- 拔河比赛结束，同学们挥汗如雨，却笑得特别开心。\n- 搬完新书，几个男生挥汗如雨，一人灌下两瓶水。\n\n## 小知识\n- 《战国策》里原有「挥汗成雨」，本来形容临淄街上人多；现在多用来形容出汗很多。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-jiao-yang-si-huo|骄阳似火]]、[[cy-tian-lang-qi-qing|天朗气清]]",
+      "outlinks": [
+        "cy-jiao-yang-si-huo",
+        "cy-tian-lang-qi-qing"
+      ],
+      "linkLabels": {
+        "cy-jiao-yang-si-huo": "骄阳似火",
+        "cy-tian-lang-qi-qing": "天朗气清"
+      },
+      "backlinks": [
+        "cy-jiao-yang-si-huo",
+        "cy-tian-lang-qi-qing"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-huo-ling-huo-xian",
+      "title": "活灵活现",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "活灵活现"
+      ],
+      "body": "形容神态逼真，就像活的一样。\n\n## 例句\n- 他把孙悟空讲得活灵活现，同学们听得入了神。\n- 她把班主任的口头禅学得活灵活现，连语气都一模一样。\n\n## 小知识\n- 和「栩栩如生」相近，但它更常用来夸「讲、演、模仿」得逼真。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-xu-xu-ru-sheng|栩栩如生]]、[[cy-huan-sheng-lei-dong|欢声雷动]]\n- 延伸阅读：[[cy-xu-xu-ru-sheng|栩栩如生]]",
+      "outlinks": [
+        "cy-xu-xu-ru-sheng",
+        "cy-huan-sheng-lei-dong"
+      ],
+      "linkLabels": {
+        "cy-xu-xu-ru-sheng": "栩栩如生",
+        "cy-huan-sheng-lei-dong": "欢声雷动"
+      },
+      "backlinks": [
+        "cy-huan-sheng-lei-dong",
+        "cy-xu-xu-ru-sheng"
       ],
       "usedBy": {
         "questions": [
@@ -614,6 +1638,136 @@
       }
     },
     {
+      "id": "cy-jiao-yang-si-huo",
+      "title": "骄阳似火",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "骄阳似火"
+      ],
+      "body": "强烈的阳光像火一样。\n\n## 例句\n- 骄阳似火的午后，连知了都懒得叫了。\n- 骄阳似火，操场上的塑胶跑道都烫脚。\n\n## 小知识\n- 「骄阳」指猛烈的太阳；写夏天热，可以用它先写天，再写人和动植物的反应。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-tao-hong-liu-lv|桃红柳绿]]、[[cy-hui-han-ru-yu|挥汗如雨]]",
+      "outlinks": [
+        "cy-tao-hong-liu-lv",
+        "cy-hui-han-ru-yu"
+      ],
+      "linkLabels": {
+        "cy-tao-hong-liu-lv": "桃红柳绿",
+        "cy-hui-han-ru-yu": "挥汗如雨"
+      },
+      "backlinks": [
+        "cy-hui-han-ru-yu",
+        "cy-tao-hong-liu-lv"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-jin-jin-you-wei",
+      "title": "津津有味",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "津津有味"
+      ],
+      "body": "形容有滋味或兴趣浓厚。\n\n## 例句\n- 他津津有味地读完了整本《昆虫记》，连吃饭都忘了。\n- 一家人津津有味地听爷爷讲他小时候下河摸鱼的事。\n\n## 小知识\n- 「津津」原指汁液渗出的样子，引申为兴趣浓；看书、听课、吃东西都能用。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-tian-zhen-wu-xie|天真无邪]]、[[cy-yue-yue-yu-shi|跃跃欲试]]",
+      "outlinks": [
+        "cy-tian-zhen-wu-xie",
+        "cy-yue-yue-yu-shi"
+      ],
+      "linkLabels": {
+        "cy-tian-zhen-wu-xie": "天真无邪",
+        "cy-yue-yue-yu-shi": "跃跃欲试"
+      },
+      "backlinks": [
+        "cy-tian-zhen-wu-xie",
+        "cy-yue-yue-yu-shi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-jing-wei-tian-hai",
+      "title": "精卫填海",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "精卫填海"
+      ],
+      "body": "比喻意志坚定，不畏艰难。\n\n## 例句\n- 每天背十个单词，像精卫填海一样，一学期攒下了一千多个。\n- 把整本生词表一天啃五个，精卫填海似的，两个月竟全过了一遍。\n\n## 小知识\n- 《山海经·北山经》记炎帝的小女儿女娃溺于东海，化为精卫鸟，天天衔木石去填海。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-wang-yang-bu-lao|亡羊补牢]]、[[cy-yu-gong-yi-shan|愚公移山]]",
+      "outlinks": [
+        "cy-wang-yang-bu-lao",
+        "cy-yu-gong-yi-shan"
+      ],
+      "linkLabels": {
+        "cy-wang-yang-bu-lao": "亡羊补牢",
+        "cy-yu-gong-yi-shan": "愚公移山"
+      },
+      "backlinks": [
+        "cy-wang-yang-bu-lao",
+        "cy-yu-gong-yi-shan"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-jing-di-zhi-wa",
+      "title": "井底之蛙",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "井底之蛙"
+      ],
+      "body": "比喻见识短浅的人。\n\n## 例句\n- 多出去走走看看，才不会做只知道自家小院子的井底之蛙。\n- 读了几本讲不同国家的书，我才发觉从前的自己有点像井底之蛙。\n\n## 小知识\n- 出自 [[wk-zhuang-zi|《庄子》]] 的《秋水》：「井蛙不可以语于海者，拘于虚也」，说井里的青蛙没见过大海。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-shou-zhu-dai-tu|守株待兔]]、[[cy-dui-niu-tan-qin|对牛弹琴]]",
+      "outlinks": [
+        "wk-zhuang-zi",
+        "cy-shou-zhu-dai-tu",
+        "cy-dui-niu-tan-qin"
+      ],
+      "linkLabels": {
+        "wk-zhuang-zi": "《庄子》",
+        "cy-shou-zhu-dai-tu": "守株待兔",
+        "cy-dui-niu-tan-qin": "对牛弹琴"
+      },
+      "backlinks": [
+        "cy-dui-niu-tan-qin",
+        "cy-shou-zhu-dai-tu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-jing-ye-si",
       "title": "静夜思",
       "subject": "chinese",
@@ -647,6 +1801,74 @@
       }
     },
     {
+      "id": "cy-ju-yi-fan-san",
+      "title": "举一反三",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "举一反三"
+      ],
+      "body": "从一件事类推而知道许多同类事物。\n\n## 例句\n- 老师讲了一道例题，小林就能举一反三，做出后面几道变式题。\n- 学会了一种折纸的基本折法，他举一反三，自己折出了小船和小鹤。\n\n## 小知识\n- 出自 [[wk-lun-yu|《论语》]] 的《述而》篇「举一隅不以三隅反」：给你一个角，要能推想出另外三个角。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-wen-gu-zhi-xin|温故知新]]、[[cy-bu-chi-xia-wen|不耻下问]]",
+      "outlinks": [
+        "wk-lun-yu",
+        "cy-wen-gu-zhi-xin",
+        "cy-bu-chi-xia-wen"
+      ],
+      "linkLabels": {
+        "wk-lun-yu": "《论语》",
+        "cy-wen-gu-zhi-xin": "温故知新",
+        "cy-bu-chi-xia-wen": "不耻下问"
+      },
+      "backlinks": [
+        "cy-bu-chi-xia-wen",
+        "cy-wen-gu-zhi-xin"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-ke-zhou-qiu-jian",
+      "title": "刻舟求剑",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "刻舟求剑"
+      ],
+      "body": "比喻拘泥成法，不知变通。\n\n## 例句\n- 情况早变了还照着老办法做，无异于刻舟求剑。\n- 还按三年前的路线找那家小店，可整条街早拆了，真是刻舟求剑。\n\n## 小知识\n- 出自 [[wk-lv-shi-chun-qiu|《吕氏春秋》]] 的《察今》：剑落水后在船帮刻记号，船靠岸再按记号下水，当然找不到。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-hua-long-dian-jing|画龙点睛]]、[[cy-yan-er-dao-ling|掩耳盗铃]]",
+      "outlinks": [
+        "wk-lv-shi-chun-qiu",
+        "cy-hua-long-dian-jing",
+        "cy-yan-er-dao-ling"
+      ],
+      "linkLabels": {
+        "wk-lv-shi-chun-qiu": "《吕氏春秋》",
+        "cy-hua-long-dian-jing": "画龙点睛",
+        "cy-yan-er-dao-ling": "掩耳盗铃"
+      },
+      "backlinks": [
+        "cy-hua-long-dian-jing",
+        "cy-yan-er-dao-ling"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "cn-kong-zi",
       "title": "孔子",
       "subject": "chinese",
@@ -674,6 +1896,7 @@
       "backlinks": [
         "cn-fan-zhong-yan",
         "cn-kuang-heng",
+        "cy-wen-gu-zhi-xin",
         "wk-bao-ren-an-shu",
         "wk-bu-she-zhe-shuo",
         "wk-ji-liang-jian-zhui-chu-shi",
@@ -718,6 +1941,72 @@
       "usedBy": {
         "questions": [
           "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-lan-yu-chong-shu",
+      "title": "滥竽充数",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "滥竽充数"
+      ],
+      "body": "比喻没有真才实学的人混在行家里面充数。\n\n## 例句\n- 合唱排练时人人都要单独试唱，滥竽充数可混不过去了。\n- 分组朗诵时人人都要单独过关，想滥竽充数可不行了。\n\n## 小知识\n- 出自 [[wk-han-fei-zi|《韩非子》]] 的《内储说上》：齐宣王爱听合奏，南郭先生不会吹竽也混在里面；新君要独奏，他只好逃走。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-yan-er-dao-ling|掩耳盗铃]]、[[cy-mai-du-huan-zhu|买椟还珠]]",
+      "outlinks": [
+        "wk-han-fei-zi",
+        "cy-yan-er-dao-ling",
+        "cy-mai-du-huan-zhu"
+      ],
+      "linkLabels": {
+        "wk-han-fei-zi": "《韩非子》",
+        "cy-yan-er-dao-ling": "掩耳盗铃",
+        "cy-mai-du-huan-zhu": "买椟还珠"
+      },
+      "backlinks": [
+        "cy-mai-du-huan-zhu",
+        "cy-yan-er-dao-ling"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-lei-li-feng-xing",
+      "title": "雷厉风行",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "雷厉风行"
+      ],
+      "body": "形容行动迅猛，办事果断。\n\n## 例句\n- 新班长雷厉风行，一天就把值日表排好了。\n- 班主任雷厉风行，通知发出十分钟队伍就排好了。\n\n## 小知识\n- 像雷一样猛、像风一样快；多夸人办事果断、不拖沓。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-quan-li-yi-fu|全力以赴]]、[[cy-bu-yue-er-tong|不约而同]]",
+      "outlinks": [
+        "cy-quan-li-yi-fu",
+        "cy-bu-yue-er-tong"
+      ],
+      "linkLabels": {
+        "cy-quan-li-yi-fu": "全力以赴",
+        "cy-bu-yue-er-tong": "不约而同"
+      },
+      "backlinks": [
+        "cy-bu-yue-er-tong",
+        "cy-quan-li-yi-fu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -899,6 +2188,104 @@
       }
     },
     {
+      "id": "cy-lian-lian-bu-she",
+      "title": "恋恋不舍",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "恋恋不舍"
+      ],
+      "body": "形容舍不得离开。\n\n## 例句\n- 夏令营结束那天，大家恋恋不舍地互相留地址。\n- 闭馆铃响了，他恋恋不舍地把没看完的那页折了个角。\n\n## 小知识\n- 「恋恋」是留恋；多写分别时的心情。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-yue-yue-yu-shi|跃跃欲试]]、[[cy-pian-pian-qi-wu|翩翩起舞]]",
+      "outlinks": [
+        "cy-yue-yue-yu-shi",
+        "cy-pian-pian-qi-wu"
+      ],
+      "linkLabels": {
+        "cy-yue-yue-yu-shi": "跃跃欲试",
+        "cy-pian-pian-qi-wu": "翩翩起舞"
+      },
+      "backlinks": [
+        "cy-pian-pian-qi-wu",
+        "cy-yue-yue-yu-shi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-liang-quan-qi-mei",
+      "title": "两全其美",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "两全其美"
+      ],
+      "body": "顾全双方，使两方面都得到好处。\n\n## 例句\n- 把读书会改在周末上午，学习和休息两全其美。\n- 把值日调到午休前，打扫和休息两全其美。\n\n## 小知识\n- 和「一举两得」相近，但它强调「双方都照顾到」，不让任何一边吃亏。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-yi-ju-liang-de|一举两得]]、[[cy-yi-fan-feng-shun|一帆风顺]]\n- 延伸阅读：[[cy-yi-ju-liang-de|一举两得]]",
+      "outlinks": [
+        "cy-yi-ju-liang-de",
+        "cy-yi-fan-feng-shun"
+      ],
+      "linkLabels": {
+        "cy-yi-ju-liang-de": "一举两得",
+        "cy-yi-fan-feng-shun": "一帆风顺"
+      },
+      "backlinks": [
+        "cy-yi-fan-feng-shun",
+        "cy-yi-ju-liang-de"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-lin-wei-bu-ju",
+      "title": "临危不惧",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "临危不惧"
+      ],
+      "body": "遇到危险毫不害怕。\n\n## 例句\n- 火警演练里，班长临危不惧，带着大家有序下楼。\n- 隔壁班的水管爆了，值日生临危不惧，第一时间关掉总阀。\n\n## 小知识\n- 《史记》里 [[cn-lin-xiang-ru|蔺相如]] 在秦廷上护住和氏璧，也是临危不惧的例子。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-cheng-shi-shou-xin|诚实守信]]、[[cy-cong-rong-bu-po|从容不迫]]",
+      "outlinks": [
+        "cn-lin-xiang-ru",
+        "cy-cheng-shi-shou-xin",
+        "cy-cong-rong-bu-po"
+      ],
+      "linkLabels": {
+        "cn-lin-xiang-ru": "蔺相如",
+        "cy-cheng-shi-shou-xin": "诚实守信",
+        "cy-cong-rong-bu-po": "从容不迫"
+      },
+      "backlinks": [
+        "cy-cheng-shi-shou-xin",
+        "cy-cong-rong-bu-po"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "cn-lin-xiang-ru",
       "title": "蔺相如",
       "subject": "chinese",
@@ -923,10 +2310,12 @@
       },
       "backlinks": [
         "cn-lian-po",
-        "cn-si-ma-qian"
+        "cn-si-ma-qian",
+        "cy-lin-wei-bu-ju"
       ],
       "usedBy": {
         "questions": [
+          "idiom.json",
           "people.json"
         ],
         "words": []
@@ -1073,6 +2462,8 @@
         "wk-zhan-guo-ce": "《战国策》"
       },
       "backlinks": [
+        "cy-ke-zhou-qiu-jian",
+        "cy-yan-er-dao-ling",
         "wk-han-fei-zi",
         "wk-zhan-guo-ce"
       ],
@@ -1111,6 +2502,9 @@
       "backlinks": [
         "cn-kong-zi",
         "cn-zhou-dun-yi",
+        "cy-bu-chi-xia-wen",
+        "cy-ju-yi-fan-san",
+        "cy-wen-gu-zhi-xin",
         "wk-chen-qing-biao",
         "wk-ji-liang-jian-zhui-chu-shi",
         "wk-qi-huan-xia-bai-shou-zuo",
@@ -1118,7 +2512,173 @@
       ],
       "usedBy": {
         "questions": [
+          "idiom.json",
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-mai-du-huan-zhu",
+      "title": "买椟还珠",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "买椟还珠"
+      ],
+      "body": "比喻取舍不当，次要的东西比主要的还要好。\n\n## 例句\n- 只挑包装漂亮的礼盒、把里面真正有用的书丢在一边，就有点买椟还珠了。\n- 只为了赠品卡片买一大盒饼干，饼干却全送了人，弟弟笑我买椟还珠。\n\n## 小知识\n- 出自 [[wk-han-fei-zi|《韩非子》]] 的《外储说左上》：郑国人买下装珍珠的漂亮盒子，却把珍珠还给了卖家。「椟」读 dú，是木盒。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-lan-yu-chong-shu|滥竽充数]]、[[cy-dong-shi-xiao-pin|东施效颦]]",
+      "outlinks": [
+        "wk-han-fei-zi",
+        "cy-lan-yu-chong-shu",
+        "cy-dong-shi-xiao-pin"
+      ],
+      "linkLabels": {
+        "wk-han-fei-zi": "《韩非子》",
+        "cy-lan-yu-chong-shu": "滥竽充数",
+        "cy-dong-shi-xiao-pin": "东施效颦"
+      },
+      "backlinks": [
+        "cy-dong-shi-xiao-pin",
+        "cy-lan-yu-chong-shu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-man-shan-bian-ye",
+      "title": "漫山遍野",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "漫山遍野"
+      ],
+      "body": "遍布山野，形容数量很多。\n\n## 例句\n- 秋天漫山遍野都是金黄的银杏叶。\n- 春天一来，漫山遍野的映山红把山坡染成一片红。\n\n## 小知识\n- 「漫」是满、遍；强调范围大、数量多，写花、写雪、写人群都可以。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-yi-bi-ru-xi|一碧如洗]]、[[cy-che-shui-ma-long|车水马龙]]",
+      "outlinks": [
+        "cy-yi-bi-ru-xi",
+        "cy-che-shui-ma-long"
+      ],
+      "linkLabels": {
+        "cy-yi-bi-ru-xi": "一碧如洗",
+        "cy-che-shui-ma-long": "车水马龙"
+      },
+      "backlinks": [
+        "cy-che-shui-ma-long",
+        "cy-yi-bi-ru-xi",
+        "cy-shu-bu-sheng-shu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-mang-ren-mo-xiang",
+      "title": "盲人摸象",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "盲人摸象"
+      ],
+      "body": "比喻看问题以偏概全。\n\n## 例句\n- 只听了一方的说法就下结论，跟盲人摸象差不多。\n- 只看了一页评论就断言这本书不好，未免盲人摸象。\n\n## 小知识\n- 来自佛经「众盲摸象」的比喻：摸到象腿的说像柱子，摸到象耳的说像扇子，各说各的，都是以偏概全。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-yu-gong-yi-shan|愚公移山]]、[[cy-wen-ji-qi-wu|闻鸡起舞]]",
+      "outlinks": [
+        "cy-yu-gong-yi-shan",
+        "cy-wen-ji-qi-wu"
+      ],
+      "linkLabels": {
+        "cy-yu-gong-yi-shan": "愚公移山",
+        "cy-wen-ji-qi-wu": "闻鸡起舞"
+      },
+      "backlinks": [
+        "cy-wen-ji-qi-wu",
+        "cy-yu-gong-yi-shan"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-mei-kai-yan-xiao",
+      "title": "眉开眼笑",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "眉开眼笑"
+      ],
+      "body": "眉头舒展，眼含笑意，形容高兴的样子。\n\n## 例句\n- 奶奶看见满分的卷子，眉开眼笑地夸了半天。\n- 听说外婆要来住几天，妹妹眉开眼笑地跑去铺床。\n\n## 小知识\n- 用眉毛和眼睛写笑，属于神态描写；和 [[cy-shou-wu-zu-dao|手舞足蹈]] 一起用，一个写脸，一个写动作。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-mu-deng-kou-dai|目瞪口呆]]、[[cy-nu-qi-chong-chong|怒气冲冲]]",
+      "outlinks": [
+        "cy-shou-wu-zu-dao",
+        "cy-mu-deng-kou-dai",
+        "cy-nu-qi-chong-chong"
+      ],
+      "linkLabels": {
+        "cy-shou-wu-zu-dao": "手舞足蹈",
+        "cy-mu-deng-kou-dai": "目瞪口呆",
+        "cy-nu-qi-chong-chong": "怒气冲冲"
+      },
+      "backlinks": [
+        "cy-mu-deng-kou-dai",
+        "cy-nu-qi-chong-chong"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-mei-bu-sheng-shou",
+      "title": "美不胜收",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "美不胜收"
+      ],
+      "body": "美好的东西太多，一时看不过来。\n\n## 例句\n- 灯会上的花灯一盏比一盏精巧，真是美不胜收。\n- 剪纸、泥塑、花灯一路摆过去，看得人美不胜收。\n\n## 小知识\n- 「胜」读 shèng，是「尽、完」；好东西太多，眼睛看不过来，不是「美得赢不了」。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-deng-huo-hui-huang|灯火辉煌]]、[[cy-chun-nuan-hua-kai|春暖花开]]",
+      "outlinks": [
+        "cy-deng-huo-hui-huang",
+        "cy-chun-nuan-hua-kai"
+      ],
+      "linkLabels": {
+        "cy-deng-huo-hui-huang": "灯火辉煌",
+        "cy-chun-nuan-hua-kai": "春暖花开"
+      },
+      "backlinks": [
+        "cy-chun-nuan-hua-kai",
+        "cy-deng-huo-hui-huang"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -1153,6 +2713,7 @@
         "cn-li-bai",
         "cn-tao-yuan-ming",
         "cn-wang-wei",
+        "cy-chun-yi-ang-ran",
         "wk-chun-xiao"
       ],
       "usedBy": {
@@ -1195,6 +2756,70 @@
       }
     },
     {
+      "id": "cy-mu-deng-kou-dai",
+      "title": "目瞪口呆",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "目瞪口呆"
+      ],
+      "body": "形容因吃惊或害怕而发愣的样子。\n\n## 例句\n- 魔术师从空帽子里变出一只鸽子，大家看得目瞪口呆。\n- 他三秒就复原了魔方，全班目瞪口呆，半天没人出声。\n\n## 小知识\n- 「瞪」是睁大眼睛，「呆」是发愣；多写吃惊或害怕的一瞬间。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-chui-tou-sang-qi|垂头丧气]]、[[cy-mei-kai-yan-xiao|眉开眼笑]]",
+      "outlinks": [
+        "cy-chui-tou-sang-qi",
+        "cy-mei-kai-yan-xiao"
+      ],
+      "linkLabels": {
+        "cy-chui-tou-sang-qi": "垂头丧气",
+        "cy-mei-kai-yan-xiao": "眉开眼笑"
+      },
+      "backlinks": [
+        "cy-chui-tou-sang-qi",
+        "cy-mei-kai-yan-xiao"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-nu-qi-chong-chong",
+      "title": "怒气冲冲",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "怒气冲冲"
+      ],
+      "body": "形容非常生气的样子。\n\n## 例句\n- 他怒气冲冲地走进来，原来是有人把他的画弄脏了。\n- 他怒气冲冲地翻出被踩脏的画纸，又慢慢把它抹平了。\n\n## 小知识\n- 「冲冲」形容情绪很急；写生气时可以先写动作，再补原因，读起来更清楚。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-mei-kai-yan-xiao|眉开眼笑]]、[[cy-zhu-ren-wei-le|助人为乐]]",
+      "outlinks": [
+        "cy-mei-kai-yan-xiao",
+        "cy-zhu-ren-wei-le"
+      ],
+      "linkLabels": {
+        "cy-mei-kai-yan-xiao": "眉开眼笑",
+        "cy-zhu-ren-wei-le": "助人为乐"
+      },
+      "backlinks": [
+        "cy-mei-kai-yan-xiao",
+        "cy-zhu-ren-wei-le"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "cn-ou-yang-xiu",
       "title": "欧阳修",
       "subject": "chinese",
@@ -1223,13 +2848,47 @@
         "cn-fan-zhong-yan",
         "cn-liu-zong-yuan",
         "cn-wang-yu-cheng",
+        "cy-shu-neng-sheng-qiao",
         "wk-dai-lou-yuan-ji",
         "wk-yue-yang-lou-ji",
         "wk-zui-weng-ting-ji"
       ],
       "usedBy": {
         "questions": [
+          "idiom.json",
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-pian-pian-qi-wu",
+      "title": "翩翩起舞",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "翩翩起舞"
+      ],
+      "body": "形容轻快地跳舞。\n\n## 例句\n- 她在舞台中央翩翩起舞，裙摆像一朵慢慢张开的花。\n- 落叶被风卷着，在台阶前翩翩起舞，像一群小蝴蝶。\n\n## 小知识\n- 「翩翩」形容轻快飘逸；多写跳舞，也可以写蝴蝶、落叶飞动的样子。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-lian-lian-bu-she|恋恋不舍]]、[[cy-xu-xu-ru-sheng|栩栩如生]]",
+      "outlinks": [
+        "cy-lian-lian-bu-she",
+        "cy-xu-xu-ru-sheng"
+      ],
+      "linkLabels": {
+        "cy-lian-lian-bu-she": "恋恋不舍",
+        "cy-xu-xu-ru-sheng": "栩栩如生"
+      },
+      "backlinks": [
+        "cy-lian-lian-bu-she",
+        "cy-xu-xu-ru-sheng"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -1276,6 +2935,38 @@
       }
     },
     {
+      "id": "cy-qian-fang-bai-ji",
+      "title": "千方百计",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "千方百计"
+      ],
+      "body": "想尽一切办法。\n\n## 例句\n- 为了找回走丢的小猫，全家千方百计，终于在车棚里找到了它。\n- 为了让板报按时完成，大家千方百计，连旧挂历都用上了。\n\n## 小知识\n- 「方」是办法，「计」是计策；「千」「百」是虚指，表示想尽一切办法。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-yi-lao-yong-yi|一劳永逸]]、[[cy-quan-li-yi-fu|全力以赴]]",
+      "outlinks": [
+        "cy-yi-lao-yong-yi",
+        "cy-quan-li-yi-fu"
+      ],
+      "linkLabels": {
+        "cy-yi-lao-yong-yi": "一劳永逸",
+        "cy-quan-li-yi-fu": "全力以赴"
+      },
+      "backlinks": [
+        "cy-quan-li-yi-fu",
+        "cy-yi-lao-yong-yi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-qian-chi-bi-fu",
       "title": "前赤壁赋",
       "subject": "chinese",
@@ -1309,6 +3000,468 @@
       "usedBy": {
         "questions": [
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-qian-chang-zhe-zhi",
+      "title": "浅尝辄止",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "浅尝辄止"
+      ],
+      "body": "略微尝试一下就停止，不深入钻研。\n\n## 例句\n- 读科普书只翻两页就浅尝辄止，很难弄懂背后的原理。\n- 学游泳只在浅水区扑腾两下就浅尝辄止，永远学不会换气。\n\n## 小知识\n- 「辄」读 zhé，意思是「就」；稍稍尝一下就停，正好和「深入钻研」相反。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-ban-tu-er-fei|半途而废]]、[[cy-hu-lun-tun-zao|囫囵吞枣]]",
+      "outlinks": [
+        "cy-ban-tu-er-fei",
+        "cy-hu-lun-tun-zao"
+      ],
+      "linkLabels": {
+        "cy-ban-tu-er-fei": "半途而废",
+        "cy-hu-lun-tun-zao": "囫囵吞枣"
+      },
+      "backlinks": [
+        "cy-ban-tu-er-fei",
+        "cy-hu-lun-tun-zao"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-qiu-gao-qi-shuang",
+      "title": "秋高气爽",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "秋高气爽"
+      ],
+      "body": "秋天天气晴朗，空气凉爽。\n\n## 例句\n- 秋高气爽，学校组织我们去爬山。\n- 秋高气爽的周末，爸爸带我去看收割后的稻田。\n\n## 小知识\n- 秋天空气干燥、天空显得更高更蓝，所以叫「气爽」。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-tian-lang-qi-qing|天朗气清]]、[[cy-yin-zhuang-su-guo|银装素裹]]\n- 延伸阅读：[[wk-teng-wang-ge-xu|滕王阁序]]、[[cn-wang-bo|王勃]]",
+      "outlinks": [
+        "cy-tian-lang-qi-qing",
+        "cy-yin-zhuang-su-guo",
+        "wk-teng-wang-ge-xu",
+        "cn-wang-bo"
+      ],
+      "linkLabels": {
+        "cy-tian-lang-qi-qing": "天朗气清",
+        "cy-yin-zhuang-su-guo": "银装素裹",
+        "wk-teng-wang-ge-xu": "滕王阁序",
+        "cn-wang-bo": "王勃"
+      },
+      "backlinks": [
+        "cy-tian-lang-qi-qing",
+        "cy-yin-zhuang-su-guo"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-quan-li-yi-fu",
+      "title": "全力以赴",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "全力以赴"
+      ],
+      "body": "把全部力量都投入进去。\n\n## 例句\n- 决赛那天，全班全力以赴，连啦啦队都喊哑了嗓子。\n- 接力最后一棒她全力以赴，硬是追回了半个身位。\n\n## 小知识\n- 「赴」是投入、前往；把全部力量都放进去，不留余力。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-qian-fang-bai-ji|千方百计]]、[[cy-lei-li-feng-xing|雷厉风行]]",
+      "outlinks": [
+        "cy-qian-fang-bai-ji",
+        "cy-lei-li-feng-xing"
+      ],
+      "linkLabels": {
+        "cy-qian-fang-bai-ji": "千方百计",
+        "cy-lei-li-feng-xing": "雷厉风行"
+      },
+      "backlinks": [
+        "cy-lei-li-feng-xing",
+        "cy-qian-fang-bai-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-ri-ji-yue-lei",
+      "title": "日积月累",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "日积月累"
+      ],
+      "body": "长时间地一点一滴地积累。\n\n## 例句\n- 每天记三个新词，日积月累，一学期下来就记住好几百个。\n- 爷爷每天只写两行字，日积月累，练出了一手好毛笔字。\n\n## 小知识\n- 它和「水滴石穿」都讲积累，但更强调时间一天天攒起来的量。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-xun-xu-jian-jin|循序渐进]]、[[cy-shui-di-shi-chuan|水滴石穿]]\n- 延伸阅读：[[cy-shui-di-shi-chuan|水滴石穿]]",
+      "outlinks": [
+        "cy-xun-xu-jian-jin",
+        "cy-shui-di-shi-chuan"
+      ],
+      "linkLabels": {
+        "cy-xun-xu-jian-jin": "循序渐进",
+        "cy-shui-di-shi-chuan": "水滴石穿"
+      },
+      "backlinks": [
+        "cy-shui-di-shi-chuan",
+        "cy-xun-xu-jian-jin"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-ri-yue-ru-suo",
+      "title": "日月如梭",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "日月如梭"
+      ],
+      "body": "太阳和月亮像穿梭一样来去，形容时间飞逝。\n\n## 例句\n- 日月如梭，去年种的小树苗已经比我还高。\n- 日月如梭，去年贴的身高线已经落到肩膀下面了。\n\n## 小知识\n- 「梭」是织布时来回穿的梭子；太阳月亮来回交替，像梭子一样快。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-guang-yin-si-jian|光阴似箭]]、[[cy-yi-ju-liang-de|一举两得]]\n- 延伸阅读：[[cy-guang-yin-si-jian|光阴似箭]]",
+      "outlinks": [
+        "cy-guang-yin-si-jian",
+        "cy-yi-ju-liang-de"
+      ],
+      "linkLabels": {
+        "cy-guang-yin-si-jian": "光阴似箭",
+        "cy-yi-ju-liang-de": "一举两得"
+      },
+      "backlinks": [
+        "cy-guang-yin-si-jian",
+        "cy-yi-ju-liang-de"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-shan-ming-shui-xiu",
+      "title": "山明水秀",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "山明水秀",
+        "山清水秀"
+      ],
+      "body": "山光明媚，水色秀丽，形容风景优美。\n\n## 例句\n- 外婆住的那个小山村山明水秀，暑假我总想去。\n- 那条溪水绕着青山转，山明水秀，让人舍不得走。\n\n## 小知识\n- 也常说「山清水秀」；「明」写山色明亮，「秀」写水色清丽。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-wu-cai-bin-fen|五彩缤纷]]、[[cy-hu-guang-shan-se|湖光山色]]\n- 延伸阅读：[[wk-zui-weng-ting-ji|醉翁亭记]]",
+      "outlinks": [
+        "cy-wu-cai-bin-fen",
+        "cy-hu-guang-shan-se",
+        "wk-zui-weng-ting-ji"
+      ],
+      "linkLabels": {
+        "cy-wu-cai-bin-fen": "五彩缤纷",
+        "cy-hu-guang-shan-se": "湖光山色",
+        "wk-zui-weng-ting-ji": "醉翁亭记"
+      },
+      "backlinks": [
+        "cy-hu-guang-shan-se",
+        "cy-wu-cai-bin-fen"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-sheng-long-huo-hu",
+      "title": "生龙活虎",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "生龙活虎"
+      ],
+      "body": "形容活泼矫健，富有生气。\n\n## 例句\n- 一下课，操场上全是生龙活虎的同学。\n- 休息了十分钟，孩子们又生龙活虎地跑回球场。\n\n## 小知识\n- 多写人活泼有劲，尤其是运动、玩耍时的样子。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-cong-rong-bu-po|从容不迫]]、[[cy-cong-ming-ling-li|聪明伶俐]]",
+      "outlinks": [
+        "cy-cong-rong-bu-po",
+        "cy-cong-ming-ling-li"
+      ],
+      "linkLabels": {
+        "cy-cong-rong-bu-po": "从容不迫",
+        "cy-cong-ming-ling-li": "聪明伶俐"
+      },
+      "backlinks": [
+        "cy-cong-ming-ling-li",
+        "cy-cong-rong-bu-po"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-shi-jin-bu-mei",
+      "title": "拾金不昧",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "拾金不昧"
+      ],
+      "body": "捡到钱财不据为己有，归还失主。\n\n## 例句\n- 他在操场捡到钱包交给老师，这种拾金不昧值得表扬。\n- 捡到手机原地等到失主回来，老师表扬他拾金不昧。\n\n## 小知识\n- 「昧」读 mèi，是隐藏、据为己有；捡到东西不藏起来，才叫「不昧」。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-zhu-ren-wei-le|助人为乐]]、[[cy-cheng-shi-shou-xin|诚实守信]]",
+      "outlinks": [
+        "cy-zhu-ren-wei-le",
+        "cy-cheng-shi-shou-xin"
+      ],
+      "linkLabels": {
+        "cy-zhu-ren-wei-le": "助人为乐",
+        "cy-cheng-shi-shou-xin": "诚实守信"
+      },
+      "backlinks": [
+        "cy-cheng-shi-shou-xin",
+        "cy-zhu-ren-wei-le"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-shi-ban-gong-bei",
+      "title": "事半功倍",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "事半功倍"
+      ],
+      "body": "费力小，收效大。\n\n## 例句\n- 先列提纲再写作文，往往事半功倍。\n- 先把错题归类再复习，比从头翻书事半功倍。\n\n## 小知识\n- 《孟子·公孙丑上》说「故事半古之人，功必倍之」；花一半力气，得加倍成效。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-yi-fan-feng-shun|一帆风顺]]、[[cy-yi-lao-yong-yi|一劳永逸]]",
+      "outlinks": [
+        "cy-yi-fan-feng-shun",
+        "cy-yi-lao-yong-yi"
+      ],
+      "linkLabels": {
+        "cy-yi-fan-feng-shun": "一帆风顺",
+        "cy-yi-lao-yong-yi": "一劳永逸"
+      },
+      "backlinks": [
+        "cy-yi-fan-feng-shun",
+        "cy-yi-lao-yong-yi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-shou-wu-zu-dao",
+      "title": "手舞足蹈",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "手舞足蹈"
+      ],
+      "body": "双手舞动，双脚跳起，形容高兴到极点。\n\n## 例句\n- 听说要去研学旅行，弟弟高兴得手舞足蹈。\n- 听见自己进了决赛，他手舞足蹈，差点把椅子带翻。\n\n## 小知识\n- 「蹈」是跳动；常和「高兴得」「乐得」连用，写动作比直接写「很开心」更生动。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-hong-tang-da-xiao|哄堂大笑]]、[[cy-xiao-xin-yi-yi|小心翼翼]]",
+      "outlinks": [
+        "cy-hong-tang-da-xiao",
+        "cy-xiao-xin-yi-yi"
+      ],
+      "linkLabels": {
+        "cy-hong-tang-da-xiao": "哄堂大笑",
+        "cy-xiao-xin-yi-yi": "小心翼翼"
+      },
+      "backlinks": [
+        "cy-hong-tang-da-xiao",
+        "cy-mei-kai-yan-xiao",
+        "cy-xiao-xin-yi-yi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-shou-zhu-dai-tu",
+      "title": "守株待兔",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "守株待兔"
+      ],
+      "body": "比喻死守经验，不知变通，或企图不劳而获。\n\n## 例句\n- 不复习只想碰运气考高分，跟守株待兔没什么两样。\n- 上回蒙对了一道题，就天天盼着再蒙对，这不是守株待兔吗？\n\n## 小知识\n- 出自 [[wk-han-fei-zi|《韩非子》]] 的《五蠹》：宋国农夫偶然捡到撞死的兔子，便放下农具天天守着树桩。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-hua-she-tian-zu|画蛇添足]]、[[cy-jing-di-zhi-wa|井底之蛙]]",
+      "outlinks": [
+        "wk-han-fei-zi",
+        "cy-hua-she-tian-zu",
+        "cy-jing-di-zhi-wa"
+      ],
+      "linkLabels": {
+        "wk-han-fei-zi": "《韩非子》",
+        "cy-hua-she-tian-zu": "画蛇添足",
+        "cy-jing-di-zhi-wa": "井底之蛙"
+      },
+      "backlinks": [
+        "cy-hua-she-tian-zu",
+        "cy-jing-di-zhi-wa"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-shu-neng-sheng-qiao",
+      "title": "熟能生巧",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "熟能生巧"
+      ],
+      "body": "熟练了就能产生巧妙的技能。\n\n## 例句\n- 口算题做了几百道，熟能生巧，现在他一眼就能报出答案。\n- 包饺子包到第十个，她熟能生巧，捏出的褶子越来越齐整。\n\n## 小知识\n- [[cn-ou-yang-xiu|欧阳修]]《归田录》里的卖油翁能把油从钱孔倒进去，只说一句「无他，但手熟尔」。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-shui-di-shi-chuan|水滴石穿]]、[[cy-bai-zhe-bu-hui|百折不回]]",
+      "outlinks": [
+        "cn-ou-yang-xiu",
+        "cy-shui-di-shi-chuan",
+        "cy-bai-zhe-bu-hui"
+      ],
+      "linkLabels": {
+        "cn-ou-yang-xiu": "欧阳修",
+        "cy-shui-di-shi-chuan": "水滴石穿",
+        "cy-bai-zhe-bu-hui": "百折不回"
+      },
+      "backlinks": [
+        "cy-bai-zhe-bu-hui",
+        "cy-shui-di-shi-chuan"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-shu-bu-sheng-shu",
+      "title": "数不胜数",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "数不胜数"
+      ],
+      "body": "数也数不过来，形容数量极多。\n\n## 例句\n- 夜空里的星星数不胜数，怎么数都数不清。\n- 科技馆里的展品数不胜数，一整天也看不完。\n\n## 小知识\n- 「胜」读 shèng，是「尽」；数都数不完，形容数量极多。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-wu-bian-wu-ji|无边无际]]、[[cy-cheng-qun-jie-dui|成群结队]]\n- 延伸阅读：[[cy-man-shan-bian-ye|漫山遍野]]",
+      "outlinks": [
+        "cy-wu-bian-wu-ji",
+        "cy-cheng-qun-jie-dui",
+        "cy-man-shan-bian-ye"
+      ],
+      "linkLabels": {
+        "cy-wu-bian-wu-ji": "无边无际",
+        "cy-cheng-qun-jie-dui": "成群结队",
+        "cy-man-shan-bian-ye": "漫山遍野"
+      },
+      "backlinks": [
+        "cy-cheng-qun-jie-dui",
+        "cy-wu-bian-wu-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-shui-di-shi-chuan",
+      "title": "水滴石穿",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "水滴石穿"
+      ],
+      "body": "水滴不断滴落能滴穿石头，比喻坚持不懈、集少成多。\n\n## 例句\n- 练字看着进步慢，可水滴石穿，坚持一学期，字明显端正了。\n- 背单词一天三个不算多，水滴石穿，一年也是一千多个。\n\n## 小知识\n- 古人有「绳锯木断，水滴石穿」的说法：绳子也能锯断木头，水珠也能滴穿石头。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-ri-ji-yue-lei|日积月累]]、[[cy-shu-neng-sheng-qiao|熟能生巧]]\n- 延伸阅读：[[cy-ri-ji-yue-lei|日积月累]]",
+      "outlinks": [
+        "cy-ri-ji-yue-lei",
+        "cy-shu-neng-sheng-qiao"
+      ],
+      "linkLabels": {
+        "cy-ri-ji-yue-lei": "日积月累",
+        "cy-shu-neng-sheng-qiao": "熟能生巧"
+      },
+      "backlinks": [
+        "cy-ri-ji-yue-lei",
+        "cy-shu-neng-sheng-qiao"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -1388,12 +3541,46 @@
         "cn-tao-yuan-ming",
         "cn-wang-an-shi",
         "cn-yang-wan-li",
+        "cy-xiong-you-cheng-zhu",
         "wk-qian-chi-bi-fu"
       ],
       "usedBy": {
         "questions": [
+          "idiom.json",
           "poetry.json",
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-tao-hong-liu-lv",
+      "title": "桃红柳绿",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "桃红柳绿"
+      ],
+      "body": "桃花红，柳枝绿，形容春天景色美好。\n\n## 例句\n- 湖边桃红柳绿，倒映在水里像一幅画。\n- 照片里桃红柳绿，一看就是三月的西湖。\n\n## 小知识\n- 用两种颜色对着写，是写景最常用的办法：红配绿，一眼就能想出春天。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-cao-zhang-ying-fei|草长莺飞]]、[[cy-jiao-yang-si-huo|骄阳似火]]",
+      "outlinks": [
+        "cy-cao-zhang-ying-fei",
+        "cy-jiao-yang-si-huo"
+      ],
+      "linkLabels": {
+        "cy-cao-zhang-ying-fei": "草长莺飞",
+        "cy-jiao-yang-si-huo": "骄阳似火"
+      },
+      "backlinks": [
+        "cy-cao-zhang-ying-fei",
+        "cy-jiao-yang-si-huo"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -1504,11 +3691,174 @@
         "wk-gu-wen-guan-zhi": "《古文观止》"
       },
       "backlinks": [
+        "cy-qiu-gao-qi-shuang",
         "wk-yue-yang-lou-ji"
       ],
       "usedBy": {
         "questions": [
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-tian-dao-chou-qin",
+      "title": "天道酬勤",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "天道酬勤"
+      ],
+      "body": "上天会酬谢勤奋的人。\n\n## 例句\n- 他每天早起背古诗，最终在比赛中夺冠，真所谓天道酬勤。\n- 她把错题本补了三遍，天道酬勤，期末数学进步了一大截。\n\n## 小知识\n- 这是勉励人勤奋的话，意思与《周易》「天行健，君子以自强不息」相近，并不是古籍里的原句。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-xue-wu-zhi-jing|学无止境]]、[[cy-zhuan-xin-zhi-zhi|专心致志]]",
+      "outlinks": [
+        "cy-xue-wu-zhi-jing",
+        "cy-zhuan-xin-zhi-zhi"
+      ],
+      "linkLabels": {
+        "cy-xue-wu-zhi-jing": "学无止境",
+        "cy-zhuan-xin-zhi-zhi": "专心致志"
+      },
+      "backlinks": [
+        "cy-xue-wu-zhi-jing",
+        "cy-zhuan-xin-zhi-zhi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-tian-lang-qi-qing",
+      "title": "天朗气清",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "天朗气清"
+      ],
+      "body": "天气晴朗，空气清新。\n\n## 例句\n- 天朗气清，正好去操场放风筝。\n- 天朗气清，连远处教学楼的钟都看得格外清楚。\n\n## 小知识\n- 晋代王羲之《兰亭集序》里写「天朗气清，惠风和畅」，是写暮春好天气的名句。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-hui-han-ru-yu|挥汗如雨]]、[[cy-qiu-gao-qi-shuang|秋高气爽]]",
+      "outlinks": [
+        "cy-hui-han-ru-yu",
+        "cy-qiu-gao-qi-shuang"
+      ],
+      "linkLabels": {
+        "cy-hui-han-ru-yu": "挥汗如雨",
+        "cy-qiu-gao-qi-shuang": "秋高气爽"
+      },
+      "backlinks": [
+        "cy-hui-han-ru-yu",
+        "cy-qiu-gao-qi-shuang"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-tian-zhen-wu-xie",
+      "title": "天真无邪",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "天真无邪"
+      ],
+      "body": "心地纯洁，没有不正当的想法。\n\n## 例句\n- 小妹妹天真无邪地追问，月亮为什么会跟着我们走。\n- 弟弟天真无邪地把最后一颗糖分给布娃娃，说它也想吃。\n\n## 小知识\n- 「邪」读 xié，指不正当的念头；多用来写小孩子纯净可爱。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-xiao-xin-yi-yi|小心翼翼]]、[[cy-jin-jin-you-wei|津津有味]]",
+      "outlinks": [
+        "cy-xiao-xin-yi-yi",
+        "cy-jin-jin-you-wei"
+      ],
+      "linkLabels": {
+        "cy-xiao-xin-yi-yi": "小心翼翼",
+        "cy-jin-jin-you-wei": "津津有味"
+      },
+      "backlinks": [
+        "cy-jin-jin-you-wei",
+        "cy-xiao-xin-yi-yi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-tong-zhou-gong-ji",
+      "title": "同舟共济",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "同舟共济"
+      ],
+      "body": "比喻在困难时同心协力，共同渡过难关。\n\n## 例句\n- 班级临时接到办黑板报的任务，大家同舟共济，一个下午就赶了出来。\n- 暴雨把路冲断了，村民同舟共济，一起把临时便道修好。\n\n## 小知识\n- 《孙子·九地》说吴人越人同船渡河，遇到大风也会像左右手一样互相救助；「济」是渡河。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-bing-xue-cong-ming|冰雪聪明]]、[[cy-hong-tang-da-xiao|哄堂大笑]]",
+      "outlinks": [
+        "cy-bing-xue-cong-ming",
+        "cy-hong-tang-da-xiao"
+      ],
+      "linkLabels": {
+        "cy-bing-xue-cong-ming": "冰雪聪明",
+        "cy-hong-tang-da-xiao": "哄堂大笑"
+      },
+      "backlinks": [
+        "cy-bing-xue-cong-ming",
+        "cy-hong-tang-da-xiao"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-wang-yang-bu-lao",
+      "title": "亡羊补牢",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "亡羊补牢"
+      ],
+      "body": "出了问题以后想办法补救，可以防止继续受损失。\n\n## 例句\n- 发现错题本漏抄了两页，赶紧补上，亡羊补牢还不晚。\n- 发现水壶漏水就立刻换了新的，亡羊补牢，书包总算没湿。\n\n## 小知识\n- 出自 [[wk-zhan-guo-ce|《战国策》]] 的《楚策》：「亡羊而补牢，未为迟也」。「牢」指羊圈，不是监狱。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-hu-jia-hu-wei|狐假虎威]]、[[cy-jing-wei-tian-hai|精卫填海]]",
+      "outlinks": [
+        "wk-zhan-guo-ce",
+        "cy-hu-jia-hu-wei",
+        "cy-jing-wei-tian-hai"
+      ],
+      "linkLabels": {
+        "wk-zhan-guo-ce": "《战国策》",
+        "cy-hu-jia-hu-wei": "狐假虎威",
+        "cy-jing-wei-tian-hai": "精卫填海"
+      },
+      "backlinks": [
+        "cy-hu-jia-hu-wei",
+        "cy-jing-wei-tian-hai"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -1571,6 +3921,7 @@
       },
       "backlinks": [
         "cn-wang-zhi-huan",
+        "cy-qiu-gao-qi-shuang",
         "wk-teng-wang-ge-xu"
       ],
       "usedBy": {
@@ -1722,6 +4073,238 @@
       }
     },
     {
+      "id": "cy-wang-mei-zhi-ke",
+      "title": "望梅止渴",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "望梅止渴"
+      ],
+      "body": "比喻用空想来安慰自己。\n\n## 例句\n- 离终点还有两公里，教练说「前面就有冰镇西瓜」，我们望梅止渴，脚步快了些。\n- 离饭点还有一小时，翻着美食画册望梅止渴，肚子反而更饿了。\n\n## 小知识\n- 南朝《世说新语》记曹操行军找不到水，便说前面有梅林，士兵想到酸梅就暂时不觉得渴。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-dui-niu-tan-qin|对牛弹琴]]、[[cy-hua-long-dian-jing|画龙点睛]]",
+      "outlinks": [
+        "cy-dui-niu-tan-qin",
+        "cy-hua-long-dian-jing"
+      ],
+      "linkLabels": {
+        "cy-dui-niu-tan-qin": "对牛弹琴",
+        "cy-hua-long-dian-jing": "画龙点睛"
+      },
+      "backlinks": [
+        "cy-dui-niu-tan-qin",
+        "cy-hua-long-dian-jing"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-wen-gu-zhi-xin",
+      "title": "温故知新",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "温故知新"
+      ],
+      "body": "复习旧知识，获得新体会。\n\n## 例句\n- 考前把上学期的错题重做一遍，竟有温故知新的收获。\n- 把一年级的日记翻出来重读，她忽然明白了老师当年那句批语，这大概就是温故知新。\n\n## 小知识\n- 出自 [[wk-lun-yu|《论语》]] 的《为政》篇：「温故而知新，可以为师矣」，是 [[cn-kong-zi|孔子]] 谈学习的话。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-zi-zi-bu-juan|孜孜不倦]]、[[cy-ju-yi-fan-san|举一反三]]",
+      "outlinks": [
+        "wk-lun-yu",
+        "cn-kong-zi",
+        "cy-zi-zi-bu-juan",
+        "cy-ju-yi-fan-san"
+      ],
+      "linkLabels": {
+        "wk-lun-yu": "《论语》",
+        "cn-kong-zi": "孔子",
+        "cy-zi-zi-bu-juan": "孜孜不倦",
+        "cy-ju-yi-fan-san": "举一反三"
+      },
+      "backlinks": [
+        "cy-ju-yi-fan-san",
+        "cy-zi-zi-bu-juan"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-wen-ji-qi-wu",
+      "title": "闻鸡起舞",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "闻鸡起舞"
+      ],
+      "body": "比喻及时奋发。\n\n## 例句\n- 为了准备运动会，他闻鸡起舞，天刚亮就出门跑步。\n- 备考那阵他闻鸡起舞，每天六点起来朗读英语。\n\n## 小知识\n- 《晋书·祖逖传》记 [[cn-zu-ti|祖逖]] 半夜听见鸡叫就叫醒同伴练剑，后来用来比喻及时奋发。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-mang-ren-mo-xiang|盲人摸象]]、[[cy-wo-xin-chang-dan|卧薪尝胆]]",
+      "outlinks": [
+        "cn-zu-ti",
+        "cy-mang-ren-mo-xiang",
+        "cy-wo-xin-chang-dan"
+      ],
+      "linkLabels": {
+        "cn-zu-ti": "祖逖",
+        "cy-mang-ren-mo-xiang": "盲人摸象",
+        "cy-wo-xin-chang-dan": "卧薪尝胆"
+      },
+      "backlinks": [
+        "cy-mang-ren-mo-xiang",
+        "cy-wo-xin-chang-dan"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-wo-xin-chang-dan",
+      "title": "卧薪尝胆",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "卧薪尝胆"
+      ],
+      "body": "形容人刻苦自励，发奋图强。\n\n## 例句\n- 上次比赛失利后，球队卧薪尝胆，苦练一年终于拿了冠军。\n- 输掉决赛后全队卧薪尝胆，第二年终于把奖杯拿了回来。\n\n## 小知识\n- 《史记》记 [[cn-gou-jian|越王勾践]] 战败后把苦胆挂在座位旁，坐卧饮食都要尝一尝；「卧薪」是后人添进去的，合起来形容刻苦自励。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-wen-ji-qi-wu|闻鸡起舞]]、[[cy-xiong-you-cheng-zhu|胸有成竹]]",
+      "outlinks": [
+        "cn-gou-jian",
+        "cy-wen-ji-qi-wu",
+        "cy-xiong-you-cheng-zhu"
+      ],
+      "linkLabels": {
+        "cn-gou-jian": "越王勾践",
+        "cy-wen-ji-qi-wu": "闻鸡起舞",
+        "cy-xiong-you-cheng-zhu": "胸有成竹"
+      },
+      "backlinks": [
+        "cy-wen-ji-qi-wu",
+        "cy-xiong-you-cheng-zhu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-wu-bian-wu-ji",
+      "title": "无边无际",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "无边无际"
+      ],
+      "body": "形容范围极为广阔，看不到边际。\n\n## 例句\n- 站在海边望去，无边无际的蓝一直连到天边。\n- 火车窗外是无边无际的油菜花田，一直铺到山脚下。\n\n## 小知识\n- 「际」是边界；写大海、草原、天空这类看不到边的事物最合适。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-bu-yue-er-tong|不约而同]]、[[cy-shu-bu-sheng-shu|数不胜数]]",
+      "outlinks": [
+        "cy-bu-yue-er-tong",
+        "cy-shu-bu-sheng-shu"
+      ],
+      "linkLabels": {
+        "cy-bu-yue-er-tong": "不约而同",
+        "cy-shu-bu-sheng-shu": "数不胜数"
+      },
+      "backlinks": [
+        "cy-bu-yue-er-tong",
+        "cy-shu-bu-sheng-shu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-wu-cai-bin-fen",
+      "title": "五彩缤纷",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "五彩缤纷"
+      ],
+      "body": "颜色繁多，非常好看。\n\n## 例句\n- 春天一到，花坛里五彩缤纷，引来不少蝴蝶。\n- 运动会上五彩缤纷的班旗，把看台染成一片彩色的海。\n\n## 小知识\n- 「缤纷」是繁多而杂乱的样子；多写颜色本身，不强调反光。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-wu-guang-shi-se|五光十色]]、[[cy-shan-ming-shui-xiu|山明水秀]]\n- 延伸阅读：[[cy-wu-guang-shi-se|五光十色]]",
+      "outlinks": [
+        "cy-wu-guang-shi-se",
+        "cy-shan-ming-shui-xiu"
+      ],
+      "linkLabels": {
+        "cy-wu-guang-shi-se": "五光十色",
+        "cy-shan-ming-shui-xiu": "山明水秀"
+      },
+      "backlinks": [
+        "cy-shan-ming-shui-xiu",
+        "cy-wu-guang-shi-se"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-wu-guang-shi-se",
+      "title": "五光十色",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "五光十色"
+      ],
+      "body": "形容色彩鲜艳，式样繁多。\n\n## 例句\n- 晚会上五光十色的灯笼把操场照得像白天。\n- 贝壳在灯下五光十色，同学们围着一盒看个不停。\n\n## 小知识\n- 侧重「光泽、色彩都多」，常用来写灯光、宝石、贝壳；写花色多用「五彩缤纷」。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-e-mao-da-xue|鹅毛大雪]]、[[cy-wu-cai-bin-fen|五彩缤纷]]\n- 延伸阅读：[[cy-wu-cai-bin-fen|五彩缤纷]]",
+      "outlinks": [
+        "cy-e-mao-da-xue",
+        "cy-wu-cai-bin-fen"
+      ],
+      "linkLabels": {
+        "cy-e-mao-da-xue": "鹅毛大雪",
+        "cy-wu-cai-bin-fen": "五彩缤纷"
+      },
+      "backlinks": [
+        "cy-e-mao-da-xue",
+        "cy-wu-cai-bin-fen"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-wu-liu-xian-sheng-zhuan",
       "title": "五柳先生传",
       "subject": "chinese",
@@ -1794,6 +4377,70 @@
       }
     },
     {
+      "id": "cy-xiao-xin-yi-yi",
+      "title": "小心翼翼",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "小心翼翼"
+      ],
+      "body": "形容举动十分谨慎，丝毫不敢疏忽。\n\n## 例句\n- 她小心翼翼地端着显微镜，生怕碰坏了镜头。\n- 她小心翼翼地揭开标本盒，怕碰碎了里头的蝴蝶翅膀。\n\n## 小知识\n- 「翼翼」是恭敬谨慎的样子，不是「翅膀」；《诗经·大雅》里就用它形容举止恭敬。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-shou-wu-zu-dao|手舞足蹈]]、[[cy-tian-zhen-wu-xie|天真无邪]]",
+      "outlinks": [
+        "cy-shou-wu-zu-dao",
+        "cy-tian-zhen-wu-xie"
+      ],
+      "linkLabels": {
+        "cy-shou-wu-zu-dao": "手舞足蹈",
+        "cy-tian-zhen-wu-xie": "天真无邪"
+      },
+      "backlinks": [
+        "cy-shou-wu-zu-dao",
+        "cy-tian-zhen-wu-xie"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-xin-xi-ruo-kuang",
+      "title": "欣喜若狂",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "欣喜若狂"
+      ],
+      "body": "高兴得像发狂一样，形容非常高兴。\n\n## 例句\n- 听到春游的消息，全班欣喜若狂，教室里一下子炸开了锅。\n- 失而复得的自行车找到时，他欣喜若狂，连声道谢。\n\n## 小知识\n- 「若狂」是像发了狂；比「很高兴」强烈得多，用在真正的大喜事上。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-huan-sheng-lei-dong|欢声雷动]]、[[cy-chui-tou-sang-qi|垂头丧气]]",
+      "outlinks": [
+        "cy-huan-sheng-lei-dong",
+        "cy-chui-tou-sang-qi"
+      ],
+      "linkLabels": {
+        "cy-huan-sheng-lei-dong": "欢声雷动",
+        "cy-chui-tou-sang-qi": "垂头丧气"
+      },
+      "backlinks": [
+        "cy-chui-tou-sang-qi",
+        "cy-huan-sheng-lei-dong"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-xin-xu",
       "title": "新序",
       "subject": "chinese",
@@ -1817,7 +4464,206 @@
         "wk-han-fei-zi": "《韩非子》"
       },
       "backlinks": [
+        "cy-ye-gong-hao-long",
         "wk-zhan-guo-ce"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-xiong-you-cheng-zhu",
+      "title": "胸有成竹",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "胸有成竹"
+      ],
+      "body": "做事之前已经有通盘的考虑和打算。\n\n## 例句\n- 复习了整整一周，走进考场时她胸有成竹。\n- 实验步骤在心里过了三遍，他胸有成竹地走上讲台。\n\n## 小知识\n- [[cn-su-shi|苏轼]]《文与可画筼筜谷偃竹记》说画竹要「先得成竹于胸中」，心里先有完整的竹子，下笔才不慌。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-wo-xin-chang-dan|卧薪尝胆]]、[[cy-zi-xiang-mao-dun|自相矛盾]]",
+      "outlinks": [
+        "cn-su-shi",
+        "cy-wo-xin-chang-dan",
+        "cy-zi-xiang-mao-dun"
+      ],
+      "linkLabels": {
+        "cn-su-shi": "苏轼",
+        "cy-wo-xin-chang-dan": "卧薪尝胆",
+        "cy-zi-xiang-mao-dun": "自相矛盾"
+      },
+      "backlinks": [
+        "cy-wo-xin-chang-dan",
+        "cy-zi-xiang-mao-dun"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-xu-xu-ru-sheng",
+      "title": "栩栩如生",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "栩栩如生"
+      ],
+      "body": "形容艺术形象非常逼真，像活的一样。\n\n## 例句\n- 美术课上捏的小猫栩栩如生，连胡须都看得清。\n- 墙上那幅壁画里的马栩栩如生，仿佛下一秒就要跑出来。\n\n## 小知识\n- 「栩栩」读 xǔ xǔ，是生动活泼的样子；多用来夸画作、雕塑、描写写得像活的一样。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-pian-pian-qi-wu|翩翩起舞]]、[[cy-huo-ling-huo-xian|活灵活现]]\n- 延伸阅读：[[cy-huo-ling-huo-xian|活灵活现]]",
+      "outlinks": [
+        "cy-pian-pian-qi-wu",
+        "cy-huo-ling-huo-xian"
+      ],
+      "linkLabels": {
+        "cy-pian-pian-qi-wu": "翩翩起舞",
+        "cy-huo-ling-huo-xian": "活灵活现"
+      },
+      "backlinks": [
+        "cy-huo-ling-huo-xian",
+        "cy-pian-pian-qi-wu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-xue-wu-zhi-jing",
+      "title": "学无止境",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "学无止境"
+      ],
+      "body": "学习没有尽头。\n\n## 例句\n- 拿到奖状后老师说，学无止境，还有更多有趣的知识等着我们。\n- 连下了十年棋的外公都说学无止境，每盘都有新东西可学。\n\n## 小知识\n- 「境」是边界；学会一样本领，往往又会发现新的问题，所以学习没有尽头。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-hu-lun-tun-zao|囫囵吞枣]]、[[cy-tian-dao-chou-qin|天道酬勤]]",
+      "outlinks": [
+        "cy-hu-lun-tun-zao",
+        "cy-tian-dao-chou-qin"
+      ],
+      "linkLabels": {
+        "cy-hu-lun-tun-zao": "囫囵吞枣",
+        "cy-tian-dao-chou-qin": "天道酬勤"
+      },
+      "backlinks": [
+        "cy-hu-lun-tun-zao",
+        "cy-tian-dao-chou-qin"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-xun-xu-jian-jin",
+      "title": "循序渐进",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "循序渐进"
+      ],
+      "body": "按一定的步骤或次序逐渐推进。\n\n## 例句\n- 学跳绳要循序渐进，先练单摇，再练双摇。\n- 复习按单元一课一课来，循序渐进，比临时翻书有效得多。\n\n## 小知识\n- 「循」是顺着，「序」是次序；宋代朱熹讲读书方法时特别强调按次序慢慢来。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-bu-chi-xia-wen|不耻下问]]、[[cy-ri-ji-yue-lei|日积月累]]",
+      "outlinks": [
+        "cy-bu-chi-xia-wen",
+        "cy-ri-ji-yue-lei"
+      ],
+      "linkLabels": {
+        "cy-bu-chi-xia-wen": "不耻下问",
+        "cy-ri-ji-yue-lei": "日积月累"
+      },
+      "backlinks": [
+        "cy-bu-chi-xia-wen",
+        "cy-ri-ji-yue-lei"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-ya-miao-zhu-zhang",
+      "title": "揠苗助长",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "揠苗助长",
+        "拔苗助长"
+      ],
+      "body": "比喻违反事物发展的规律，急于求成，反而坏事。\n\n## 例句\n- 一天逼着背五十个单词，未免揠苗助长。\n- 为了早开花天天施肥，结果叶子烧黄了，真是揠苗助长。\n\n## 小知识\n- 出自《孟子·公孙丑上》：宋国人把禾苗一棵棵拔高帮它长，苗却都枯了。「揠」读 yà，是拔。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-han-dan-xue-bu|邯郸学步]]、[[cy-bei-gong-she-ying|杯弓蛇影]]",
+      "outlinks": [
+        "cy-han-dan-xue-bu",
+        "cy-bei-gong-she-ying"
+      ],
+      "linkLabels": {
+        "cy-han-dan-xue-bu": "邯郸学步",
+        "cy-bei-gong-she-ying": "杯弓蛇影"
+      },
+      "backlinks": [
+        "cy-bei-gong-she-ying",
+        "cy-han-dan-xue-bu"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-yan-er-dao-ling",
+      "title": "掩耳盗铃",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "掩耳盗铃",
+        "掩耳盗钟"
+      ],
+      "body": "比喻自己欺骗自己，明明掩盖不住却偏要掩盖。\n\n## 例句\n- 没写完作业却把练习册塞进书包底下，不过是掩耳盗铃。\n- 把没及格的卷子藏进书堆最底下，不过是掩耳盗铃，家长会上照样要讲。\n\n## 小知识\n- 出自 [[wk-lv-shi-chun-qiu|《吕氏春秋》]] 的《自知》，原文写的是「盗钟」：怕别人听见钟声而捂住自己耳朵，后来说成「盗铃」。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-ke-zhou-qiu-jian|刻舟求剑]]、[[cy-lan-yu-chong-shu|滥竽充数]]",
+      "outlinks": [
+        "wk-lv-shi-chun-qiu",
+        "cy-ke-zhou-qiu-jian",
+        "cy-lan-yu-chong-shu"
+      ],
+      "linkLabels": {
+        "wk-lv-shi-chun-qiu": "《吕氏春秋》",
+        "cy-ke-zhou-qiu-jian": "刻舟求剑",
+        "cy-lan-yu-chong-shu": "滥竽充数"
+      },
+      "backlinks": [
+        "cy-ke-zhou-qiu-jian",
+        "cy-lan-yu-chong-shu"
       ],
       "usedBy": {
         "questions": [
@@ -1861,6 +4707,266 @@
       }
     },
     {
+      "id": "cy-ye-gong-hao-long",
+      "title": "叶公好龙",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "叶公好龙"
+      ],
+      "body": "比喻口头上说爱好某事物，实际上并不真爱好。\n\n## 例句\n- 他天天说要养狗，真抱来一只小狗却躲得远远的，有点叶公好龙。\n- 他口口声声说想参加辩论赛，真报了名又往后躲，多少有点叶公好龙。\n\n## 小知识\n- 出自 [[wk-xin-xu|《新序》]] 的《杂事》：叶公满屋子画龙，真龙来了却吓得转身就跑。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-zheng-ren-mai-lv|郑人买履]]、[[cy-hu-jia-hu-wei|狐假虎威]]",
+      "outlinks": [
+        "wk-xin-xu",
+        "cy-zheng-ren-mai-lv",
+        "cy-hu-jia-hu-wei"
+      ],
+      "linkLabels": {
+        "wk-xin-xu": "《新序》",
+        "cy-zheng-ren-mai-lv": "郑人买履",
+        "cy-hu-jia-hu-wei": "狐假虎威"
+      },
+      "backlinks": [
+        "cy-hu-jia-hu-wei",
+        "cy-zheng-ren-mai-lv"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-yi-bi-ru-xi",
+      "title": "一碧如洗",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "一碧如洗"
+      ],
+      "body": "形容天空或湖水非常清澈蔚蓝。\n\n## 例句\n- 雨后的天空一碧如洗，连一丝云都找不到。\n- 台风过后天空一碧如洗，飞机尾线都看得清清楚楚。\n\n## 小知识\n- 「如洗」是说像洗过一样干净；多写天空，也可以写清澈的湖水。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-bo-guang-lin-lin|波光粼粼]]、[[cy-man-shan-bian-ye|漫山遍野]]",
+      "outlinks": [
+        "cy-bo-guang-lin-lin",
+        "cy-man-shan-bian-ye"
+      ],
+      "linkLabels": {
+        "cy-bo-guang-lin-lin": "波光粼粼",
+        "cy-man-shan-bian-ye": "漫山遍野"
+      },
+      "backlinks": [
+        "cy-bo-guang-lin-lin",
+        "cy-man-shan-bian-ye"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-yi-fan-feng-shun",
+      "title": "一帆风顺",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "一帆风顺"
+      ],
+      "body": "比喻非常顺利，没有任何阻碍。\n\n## 例句\n- 别指望所有事都一帆风顺，遇到难题慢慢解决就好。\n- 第一次做航模并不一帆风顺，机翼返工了三回。\n\n## 小知识\n- 原指船挂满帆顺风走；现在多用来祝人顺利，也常用「不会总是一帆风顺」。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-liang-quan-qi-mei|两全其美]]、[[cy-shi-ban-gong-bei|事半功倍]]",
+      "outlinks": [
+        "cy-liang-quan-qi-mei",
+        "cy-shi-ban-gong-bei"
+      ],
+      "linkLabels": {
+        "cy-liang-quan-qi-mei": "两全其美",
+        "cy-shi-ban-gong-bei": "事半功倍"
+      },
+      "backlinks": [
+        "cy-liang-quan-qi-mei",
+        "cy-shi-ban-gong-bei"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-yi-ju-liang-de",
+      "title": "一举两得",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "一举两得"
+      ],
+      "body": "做一件事得到两方面的好处。\n\n## 例句\n- 步行上学既锻炼身体又不堵车，可谓一举两得。\n- 帮邻居照看花盆，顺便写植物观察日记，一举两得。\n\n## 小知识\n- 重点在「一件事、两处收获」，写之前先想清楚到底得到了哪两样。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-ri-yue-ru-suo|日月如梭]]、[[cy-liang-quan-qi-mei|两全其美]]",
+      "outlinks": [
+        "cy-ri-yue-ru-suo",
+        "cy-liang-quan-qi-mei"
+      ],
+      "linkLabels": {
+        "cy-ri-yue-ru-suo": "日月如梭",
+        "cy-liang-quan-qi-mei": "两全其美"
+      },
+      "backlinks": [
+        "cy-liang-quan-qi-mei",
+        "cy-ri-yue-ru-suo"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-yi-lao-yong-yi",
+      "title": "一劳永逸",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "一劳永逸"
+      ],
+      "body": "辛苦一次，把事情办好，以后就不再费事了。\n\n## 例句\n- 给自行车换了实心胎，再也不用天天补气，真是一劳永逸。\n- 给书包缝上姓名牌，一劳永逸，再没和同学拿错过。\n\n## 小知识\n- 「逸」读 yì，是安逸；辛苦一次，往后都省事。不过很多事需要维护，用它前先想想是否真的「永逸」。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-shi-ban-gong-bei|事半功倍]]、[[cy-qian-fang-bai-ji|千方百计]]",
+      "outlinks": [
+        "cy-shi-ban-gong-bei",
+        "cy-qian-fang-bai-ji"
+      ],
+      "linkLabels": {
+        "cy-shi-ban-gong-bei": "事半功倍",
+        "cy-qian-fang-bai-ji": "千方百计"
+      },
+      "backlinks": [
+        "cy-qian-fang-bai-ji",
+        "cy-shi-ban-gong-bei"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-yin-zhuang-su-guo",
+      "title": "银装素裹",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "写景自然"
+      ],
+      "aliases": [
+        "银装素裹"
+      ],
+      "body": "雪后一片洁白的景象。\n\n## 例句\n- 一夜大雪，早晨推门一看，整个村庄银装素裹。\n- 雪停了，松树银装素裹，像一排站得笔直的白伞。\n\n## 小知识\n- 「素」是白色，「裹」是包起来；把雪比作给大地穿上一身白衣，写雪景很形象。\n\n## 相关知识点\n- 同属「写景与季节自然」：[[cy-qiu-gao-qi-shuang|秋高气爽]]、[[cy-e-mao-da-xue|鹅毛大雪]]",
+      "outlinks": [
+        "cy-qiu-gao-qi-shuang",
+        "cy-e-mao-da-xue"
+      ],
+      "linkLabels": {
+        "cy-qiu-gao-qi-shuang": "秋高气爽",
+        "cy-e-mao-da-xue": "鹅毛大雪"
+      },
+      "backlinks": [
+        "cy-e-mao-da-xue",
+        "cy-qiu-gao-qi-shuang"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-you-shi-you-zhong",
+      "title": "有始有终",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "做事方法"
+      ],
+      "aliases": [
+        "有始有终"
+      ],
+      "body": "有开头也有结尾，指做事能坚持到底。\n\n## 例句\n- 做手工哪怕做到很晚，她也有始有终，把最后一粒珠子粘好。\n- 种下的豆子天天浇水，她有始有终，一直记到结荚。\n\n## 小知识\n- 有开头也有收尾；和 [[cy-ban-tu-er-fei|半途而废]] 正好相反。\n\n## 相关知识点\n- 同属「时间、数量与做事方法」：[[cy-cheng-qun-jie-dui|成群结队]]、[[cy-guang-yin-si-jian|光阴似箭]]",
+      "outlinks": [
+        "cy-ban-tu-er-fei",
+        "cy-cheng-qun-jie-dui",
+        "cy-guang-yin-si-jian"
+      ],
+      "linkLabels": {
+        "cy-ban-tu-er-fei": "半途而废",
+        "cy-cheng-qun-jie-dui": "成群结队",
+        "cy-guang-yin-si-jian": "光阴似箭"
+      },
+      "backlinks": [
+        "cy-cheng-qun-jie-dui",
+        "cy-guang-yin-si-jian"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-yu-gong-yi-shan",
+      "title": "愚公移山",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "愚公移山"
+      ],
+      "body": "比喻坚持不懈地改造自然或战胜困难。\n\n## 例句\n- 全家一筐一筐地把门口的土坡搬走，颇有愚公移山的劲头。\n- 清理校园后山那堆碎石，大家愚公移山，一筐一筐搬了整两周。\n\n## 小知识\n- 出自《列子·汤问》：愚公要挖走门前两座大山，说子子孙孙挖下去总能挖平。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-jing-wei-tian-hai|精卫填海]]、[[cy-mang-ren-mo-xiang|盲人摸象]]",
+      "outlinks": [
+        "cy-jing-wei-tian-hai",
+        "cy-mang-ren-mo-xiang"
+      ],
+      "linkLabels": {
+        "cy-jing-wei-tian-hai": "精卫填海",
+        "cy-mang-ren-mo-xiang": "盲人摸象"
+      },
+      "backlinks": [
+        "cy-jing-wei-tian-hai",
+        "cy-mang-ren-mo-xiang"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-yue-yang-lou-ji",
       "title": "岳阳楼记",
       "subject": "chinese",
@@ -1892,6 +4998,8 @@
         "wk-gu-wen-guan-zhi": "《古文观止》"
       },
       "backlinks": [
+        "cy-bo-guang-lin-lin",
+        "cy-hu-guang-shan-se",
         "wk-dai-lou-yuan-ji",
         "wk-gu-wen-guan-zhi",
         "wk-qian-chi-bi-fu",
@@ -1900,7 +5008,40 @@
       ],
       "usedBy": {
         "questions": [
+          "idiom.json",
           "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-yue-yue-yu-shi",
+      "title": "跃跃欲试",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "跃跃欲试"
+      ],
+      "body": "形容心里急切地想试试。\n\n## 例句\n- 看到别人跳绳，他也跃跃欲试，伸手去拿绳子。\n- 新球架刚装好，几个男生已经跃跃欲试地搓手了。\n\n## 小知识\n- 「跃跃」是急着要动的样子；写的是「还没开始、心里已经想试」的那一刻。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-jin-jin-you-wei|津津有味]]、[[cy-lian-lian-bu-she|恋恋不舍]]",
+      "outlinks": [
+        "cy-jin-jin-you-wei",
+        "cy-lian-lian-bu-she"
+      ],
+      "linkLabels": {
+        "cy-jin-jin-you-wei": "津津有味",
+        "cy-lian-lian-bu-she": "恋恋不舍"
+      },
+      "backlinks": [
+        "cy-jin-jin-you-wei",
+        "cy-lian-lian-bu-she"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -1931,6 +5072,9 @@
         "wk-lv-shi-chun-qiu": "《吕氏春秋》"
       },
       "backlinks": [
+        "cy-hu-jia-hu-wei",
+        "cy-hua-she-tian-zu",
+        "cy-wang-yang-bu-lao",
         "wk-han-fei-zi",
         "wk-lv-shi-chun-qiu",
         "wk-xin-xu",
@@ -1976,6 +5120,40 @@
       "usedBy": {
         "questions": [
           "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-zheng-ren-mai-lv",
+      "title": "郑人买履",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "郑人买履"
+      ],
+      "body": "比喻只信教条，不顾实际。\n\n## 例句\n- 明明可以试穿，却只认鞋码表挑鞋，简直是郑人买履。\n- 量好的尺寸早过时了还不肯试一试，这不是郑人买履吗？\n\n## 小知识\n- 出自 [[wk-han-fei-zi|《韩非子》]] 的《外储说左上》：郑国人宁可相信量好的尺码，也不信自己的脚。「履」读 lǚ，是鞋。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-bei-gong-she-ying|杯弓蛇影]]、[[cy-ye-gong-hao-long|叶公好龙]]",
+      "outlinks": [
+        "wk-han-fei-zi",
+        "cy-bei-gong-she-ying",
+        "cy-ye-gong-hao-long"
+      ],
+      "linkLabels": {
+        "wk-han-fei-zi": "《韩非子》",
+        "cy-bei-gong-she-ying": "杯弓蛇影",
+        "cy-ye-gong-hao-long": "叶公好龙"
+      },
+      "backlinks": [
+        "cy-bei-gong-she-ying",
+        "cy-ye-gong-hao-long"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
         ],
         "words": []
       }
@@ -2170,6 +5348,70 @@
       }
     },
     {
+      "id": "cy-zhu-ren-wei-le",
+      "title": "助人为乐",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "人物品质"
+      ],
+      "aliases": [
+        "助人为乐"
+      ],
+      "body": "帮助别人就是快乐的事。\n\n## 例句\n- 同桌助人为乐，天天帮腿伤的同学打饭。\n- 下雨天她助人为乐，把伞借给了没带伞的低年级同学。\n\n## 小知识\n- 「为乐」是把帮助别人当作快乐；注意主语是经常这样做的人。\n\n## 相关知识点\n- 同属「人物神态、动作与品质」：[[cy-nu-qi-chong-chong|怒气冲冲]]、[[cy-shi-jin-bu-mei|拾金不昧]]",
+      "outlinks": [
+        "cy-nu-qi-chong-chong",
+        "cy-shi-jin-bu-mei"
+      ],
+      "linkLabels": {
+        "cy-nu-qi-chong-chong": "怒气冲冲",
+        "cy-shi-jin-bu-mei": "拾金不昧"
+      },
+      "backlinks": [
+        "cy-nu-qi-chong-chong",
+        "cy-shi-jin-bu-mei"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-zhuan-xin-zhi-zhi",
+      "title": "专心致志",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "专心致志"
+      ],
+      "body": "用心专一，注意力不分散。\n\n## 例句\n- 写作业时他专心致志，连妈妈叫他吃水果都没听见。\n- 下棋最怕分心，只有专心致志才能想清后面几步。\n\n## 小知识\n- 出自《孟子·告子上》：奕秋教两个人下棋，一人专心致志，一人总想着射天鹅，结果学得差很多。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-tian-dao-chou-qin|天道酬勤]]、[[cy-zi-zi-bu-juan|孜孜不倦]]",
+      "outlinks": [
+        "cy-tian-dao-chou-qin",
+        "cy-zi-zi-bu-juan"
+      ],
+      "linkLabels": {
+        "cy-tian-dao-chou-qin": "天道酬勤",
+        "cy-zi-zi-bu-juan": "孜孜不倦"
+      },
+      "backlinks": [
+        "cy-tian-dao-chou-qin",
+        "cy-zi-zi-bu-juan"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-zhuang-zi",
       "title": "庄子",
       "subject": "chinese",
@@ -2194,9 +5436,78 @@
         "cn-tao-yuan-ming": "陶渊明"
       },
       "backlinks": [
+        "cy-dong-shi-xiao-pin",
+        "cy-han-dan-xue-bu",
+        "cy-jing-di-zhi-wa",
         "wk-lun-yu",
         "wk-tao-hua-yuan-ji",
         "wk-zhong-shu-guo-tuo-tuo-zhuan"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-zi-zi-bu-juan",
+      "title": "孜孜不倦",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "学习态度"
+      ],
+      "aliases": [
+        "孜孜不倦"
+      ],
+      "body": "勤奋努力，不知疲倦。\n\n## 例句\n- 李老师孜孜不倦地批改作业，常常忙到天黑。\n- 为了弄懂恐龙灭绝的原因，他孜孜不倦地查了一整个假期的资料。\n\n## 小知识\n- 「孜孜」读 zī zī，是勤勉、不懈怠的样子；多用来夸别人长期用功。\n\n## 相关知识点\n- 同属「学习态度与坚持」：[[cy-zhuan-xin-zhi-zhi|专心致志]]、[[cy-wen-gu-zhi-xin|温故知新]]",
+      "outlinks": [
+        "cy-zhuan-xin-zhi-zhi",
+        "cy-wen-gu-zhi-xin"
+      ],
+      "linkLabels": {
+        "cy-zhuan-xin-zhi-zhi": "专心致志",
+        "cy-wen-gu-zhi-xin": "温故知新"
+      },
+      "backlinks": [
+        "cy-wen-gu-zhi-xin",
+        "cy-zhuan-xin-zhi-zhi"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cy-zi-xiang-mao-dun",
+      "title": "自相矛盾",
+      "subject": "chinese",
+      "type": "idiom",
+      "tags": [
+        "成语",
+        "寓言故事"
+      ],
+      "aliases": [
+        "自相矛盾"
+      ],
+      "body": "比喻自己说话或做事前后抵触。\n\n## 例句\n- 他刚说最怕辣，转头又说最爱麻辣火锅，这不是自相矛盾吗？\n- 海报上写着「全场最低价」，旁边又写「别家更便宜我们补差价」，看的人直说自相矛盾。\n\n## 小知识\n- 出自 [[wk-han-fei-zi|《韩非子》]] 的《难一》篇：楚国人既夸自己的盾什么都刺不穿，又夸自己的矛什么都能刺穿。\n\n## 相关知识点\n- 同属「成语故事与寓言」：[[cy-xiong-you-cheng-zhu|胸有成竹]]、[[cy-hua-she-tian-zu|画蛇添足]]",
+      "outlinks": [
+        "wk-han-fei-zi",
+        "cy-xiong-you-cheng-zhu",
+        "cy-hua-she-tian-zu"
+      ],
+      "linkLabels": {
+        "wk-han-fei-zi": "《韩非子》",
+        "cy-xiong-you-cheng-zhu": "胸有成竹",
+        "cy-hua-she-tian-zu": "画蛇添足"
+      },
+      "backlinks": [
+        "cy-hua-she-tian-zu",
+        "cy-xiong-you-cheng-zhu"
       ],
       "usedBy": {
         "questions": [
@@ -2231,10 +5542,12 @@
       },
       "backlinks": [
         "cn-gou-jian",
-        "cn-kuang-heng"
+        "cn-kuang-heng",
+        "cy-wen-ji-qi-wu"
       ],
       "usedBy": {
         "questions": [
+          "idiom.json",
           "people.json"
         ],
         "words": []
@@ -2268,6 +5581,7 @@
         "wk-gu-wen-guan-zhi": "《古文观止》"
       },
       "backlinks": [
+        "cy-shan-ming-shui-xiu",
         "wk-gu-wen-guan-zhi",
         "wk-qian-chi-bi-fu",
         "wk-yue-yang-lou-ji"
@@ -2322,65 +5636,165 @@
   "indexById": {
     "wk-ai-lian-shuo": 0,
     "cn-bai-ju-yi": 1,
-    "wk-bao-ren-an-shu": 2,
-    "wk-bu-she-zhe-shuo": 3,
-    "wk-cao-gui-lun-zhan": 4,
-    "wk-chen-qing-biao": 5,
-    "wk-chu-shi-biao": 6,
-    "wk-chun-xiao": 7,
-    "wk-dai-lou-yuan-ji": 8,
-    "wk-deng-guan-que-lou": 9,
-    "cn-du-fu": 10,
-    "cn-fan-zhong-yan": 11,
-    "cn-gou-jian": 12,
-    "wk-gu-wen-guan-zhi": 13,
-    "wk-han-fei-zi": 14,
-    "wk-ji-liang-jian-zhui-chu-shi": 15,
-    "wk-jing-ye-si": 16,
-    "cn-kong-zi": 17,
-    "cn-kuang-heng": 18,
-    "cn-li-bai": 19,
-    "cn-li-bing": 20,
-    "cn-li-mi": 21,
-    "cn-li-dao-yuan": 22,
-    "cn-lian-po": 23,
-    "cn-lin-xiang-ru": 24,
-    "cn-liu-yu-xi": 25,
-    "cn-liu-zong-yuan": 26,
-    "wk-lou-shi-ming": 27,
-    "wk-lv-shi-chun-qiu": 28,
-    "wk-lun-yu": 29,
-    "cn-meng-hao-ran": 30,
-    "cn-meng-jiao": 31,
-    "cn-ou-yang-xiu": 32,
-    "wk-qi-huan-xia-bai-shou-zuo": 33,
-    "wk-qian-chi-bi-fu": 34,
-    "cn-si-ma-qian": 35,
-    "cn-su-shi": 36,
-    "wk-tao-hua-yuan-ji": 37,
-    "cn-tao-yuan-ming": 38,
-    "wk-teng-wang-ge-xu": 39,
-    "cn-wang-an-shi": 40,
-    "cn-wang-bo": 41,
-    "cn-wang-wei": 42,
-    "cn-wang-yu-cheng": 43,
-    "cn-wang-zhi-huan": 44,
-    "wk-wang-lu-shan-pu-bu": 45,
-    "wk-wu-liu-xian-sheng-zhuan": 46,
-    "wk-xiao-shi-cheng-shan-ji": 47,
-    "wk-xin-xu": 48,
-    "cn-yang-wan-li": 49,
-    "wk-yue-yang-lou-ji": 50,
-    "wk-zhan-guo-ce": 51,
-    "cn-zhao-kuo": 52,
-    "wk-zheng-zhuang-gong-jie-chi-shou-chen": 53,
-    "wk-zhong-shu-guo-tuo-tuo-zhuan": 54,
-    "cn-zhou-dun-yi": 55,
-    "cn-zhu-ge-liang": 56,
-    "wk-zhu-zhi-wu-tui-qin-shi": 57,
-    "wk-zhuang-zi": 58,
-    "cn-zu-ti": 59,
-    "wk-zui-weng-ting-ji": 60,
-    "wk-zuo-zhuan": 61
+    "cy-bai-zhe-bu-hui": 2,
+    "cy-ban-tu-er-fei": 3,
+    "wk-bao-ren-an-shu": 4,
+    "cy-bei-gong-she-ying": 5,
+    "cy-bing-xue-cong-ming": 6,
+    "cy-bo-guang-lin-lin": 7,
+    "wk-bu-she-zhe-shuo": 8,
+    "cy-bu-chi-xia-wen": 9,
+    "cy-bu-yue-er-tong": 10,
+    "wk-cao-gui-lun-zhan": 11,
+    "cy-cao-zhang-ying-fei": 12,
+    "cy-che-shui-ma-long": 13,
+    "wk-chen-qing-biao": 14,
+    "cy-cheng-qun-jie-dui": 15,
+    "cy-cheng-shi-shou-xin": 16,
+    "wk-chu-shi-biao": 17,
+    "cy-chui-tou-sang-qi": 18,
+    "cy-chun-nuan-hua-kai": 19,
+    "wk-chun-xiao": 20,
+    "cy-chun-yi-ang-ran": 21,
+    "cy-cong-ming-ling-li": 22,
+    "cy-cong-rong-bu-po": 23,
+    "wk-dai-lou-yuan-ji": 24,
+    "cy-deng-huo-hui-huang": 25,
+    "wk-deng-guan-que-lou": 26,
+    "cy-dong-shi-xiao-pin": 27,
+    "cn-du-fu": 28,
+    "cy-dui-niu-tan-qin": 29,
+    "cy-e-mao-da-xue": 30,
+    "cn-fan-zhong-yan": 31,
+    "cn-gou-jian": 32,
+    "wk-gu-wen-guan-zhi": 33,
+    "cy-guang-yin-si-jian": 34,
+    "cy-han-dan-xue-bu": 35,
+    "wk-han-fei-zi": 36,
+    "cy-hong-tang-da-xiao": 37,
+    "cy-hu-lun-tun-zao": 38,
+    "cy-hu-jia-hu-wei": 39,
+    "cy-hu-guang-shan-se": 40,
+    "cy-hua-long-dian-jing": 41,
+    "cy-hua-she-tian-zu": 42,
+    "cy-huan-sheng-lei-dong": 43,
+    "cy-hui-han-ru-yu": 44,
+    "cy-huo-ling-huo-xian": 45,
+    "wk-ji-liang-jian-zhui-chu-shi": 46,
+    "cy-jiao-yang-si-huo": 47,
+    "cy-jin-jin-you-wei": 48,
+    "cy-jing-wei-tian-hai": 49,
+    "cy-jing-di-zhi-wa": 50,
+    "wk-jing-ye-si": 51,
+    "cy-ju-yi-fan-san": 52,
+    "cy-ke-zhou-qiu-jian": 53,
+    "cn-kong-zi": 54,
+    "cn-kuang-heng": 55,
+    "cy-lan-yu-chong-shu": 56,
+    "cy-lei-li-feng-xing": 57,
+    "cn-li-bai": 58,
+    "cn-li-bing": 59,
+    "cn-li-mi": 60,
+    "cn-li-dao-yuan": 61,
+    "cn-lian-po": 62,
+    "cy-lian-lian-bu-she": 63,
+    "cy-liang-quan-qi-mei": 64,
+    "cy-lin-wei-bu-ju": 65,
+    "cn-lin-xiang-ru": 66,
+    "cn-liu-yu-xi": 67,
+    "cn-liu-zong-yuan": 68,
+    "wk-lou-shi-ming": 69,
+    "wk-lv-shi-chun-qiu": 70,
+    "wk-lun-yu": 71,
+    "cy-mai-du-huan-zhu": 72,
+    "cy-man-shan-bian-ye": 73,
+    "cy-mang-ren-mo-xiang": 74,
+    "cy-mei-kai-yan-xiao": 75,
+    "cy-mei-bu-sheng-shou": 76,
+    "cn-meng-hao-ran": 77,
+    "cn-meng-jiao": 78,
+    "cy-mu-deng-kou-dai": 79,
+    "cy-nu-qi-chong-chong": 80,
+    "cn-ou-yang-xiu": 81,
+    "cy-pian-pian-qi-wu": 82,
+    "wk-qi-huan-xia-bai-shou-zuo": 83,
+    "cy-qian-fang-bai-ji": 84,
+    "wk-qian-chi-bi-fu": 85,
+    "cy-qian-chang-zhe-zhi": 86,
+    "cy-qiu-gao-qi-shuang": 87,
+    "cy-quan-li-yi-fu": 88,
+    "cy-ri-ji-yue-lei": 89,
+    "cy-ri-yue-ru-suo": 90,
+    "cy-shan-ming-shui-xiu": 91,
+    "cy-sheng-long-huo-hu": 92,
+    "cy-shi-jin-bu-mei": 93,
+    "cy-shi-ban-gong-bei": 94,
+    "cy-shou-wu-zu-dao": 95,
+    "cy-shou-zhu-dai-tu": 96,
+    "cy-shu-neng-sheng-qiao": 97,
+    "cy-shu-bu-sheng-shu": 98,
+    "cy-shui-di-shi-chuan": 99,
+    "cn-si-ma-qian": 100,
+    "cn-su-shi": 101,
+    "cy-tao-hong-liu-lv": 102,
+    "wk-tao-hua-yuan-ji": 103,
+    "cn-tao-yuan-ming": 104,
+    "wk-teng-wang-ge-xu": 105,
+    "cy-tian-dao-chou-qin": 106,
+    "cy-tian-lang-qi-qing": 107,
+    "cy-tian-zhen-wu-xie": 108,
+    "cy-tong-zhou-gong-ji": 109,
+    "cy-wang-yang-bu-lao": 110,
+    "cn-wang-an-shi": 111,
+    "cn-wang-bo": 112,
+    "cn-wang-wei": 113,
+    "cn-wang-yu-cheng": 114,
+    "cn-wang-zhi-huan": 115,
+    "wk-wang-lu-shan-pu-bu": 116,
+    "cy-wang-mei-zhi-ke": 117,
+    "cy-wen-gu-zhi-xin": 118,
+    "cy-wen-ji-qi-wu": 119,
+    "cy-wo-xin-chang-dan": 120,
+    "cy-wu-bian-wu-ji": 121,
+    "cy-wu-cai-bin-fen": 122,
+    "cy-wu-guang-shi-se": 123,
+    "wk-wu-liu-xian-sheng-zhuan": 124,
+    "wk-xiao-shi-cheng-shan-ji": 125,
+    "cy-xiao-xin-yi-yi": 126,
+    "cy-xin-xi-ruo-kuang": 127,
+    "wk-xin-xu": 128,
+    "cy-xiong-you-cheng-zhu": 129,
+    "cy-xu-xu-ru-sheng": 130,
+    "cy-xue-wu-zhi-jing": 131,
+    "cy-xun-xu-jian-jin": 132,
+    "cy-ya-miao-zhu-zhang": 133,
+    "cy-yan-er-dao-ling": 134,
+    "cn-yang-wan-li": 135,
+    "cy-ye-gong-hao-long": 136,
+    "cy-yi-bi-ru-xi": 137,
+    "cy-yi-fan-feng-shun": 138,
+    "cy-yi-ju-liang-de": 139,
+    "cy-yi-lao-yong-yi": 140,
+    "cy-yin-zhuang-su-guo": 141,
+    "cy-you-shi-you-zhong": 142,
+    "cy-yu-gong-yi-shan": 143,
+    "wk-yue-yang-lou-ji": 144,
+    "cy-yue-yue-yu-shi": 145,
+    "wk-zhan-guo-ce": 146,
+    "cn-zhao-kuo": 147,
+    "cy-zheng-ren-mai-lv": 148,
+    "wk-zheng-zhuang-gong-jie-chi-shou-chen": 149,
+    "wk-zhong-shu-guo-tuo-tuo-zhuan": 150,
+    "cn-zhou-dun-yi": 151,
+    "cn-zhu-ge-liang": 152,
+    "wk-zhu-zhi-wu-tui-qin-shi": 153,
+    "cy-zhu-ren-wei-le": 154,
+    "cy-zhuan-xin-zhi-zhi": 155,
+    "wk-zhuang-zi": 156,
+    "cy-zi-zi-bu-juan": 157,
+    "cy-zi-xiang-mao-dun": 158,
+    "cn-zu-ti": 159,
+    "wk-zui-weng-ting-ji": 160,
+    "wk-zuo-zhuan": 161
   }
 }
