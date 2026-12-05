@@ -4,8 +4,9 @@
  * 数据分层
  * --------
  *   words-data/                 唯一真源（人工维护，按教材分册，一册一个文件）
- *     pep-primary-g3-s1.json   命名：{edition}-{stage}-g{grade}-s{term}.json
- *     pep-junior-g7-s1.json     未来加初中：丢文件即可，无需改代码
+ *     pep-primary-g3-s1.json   命名：{edition}-{stage}-g{grade}[-s{term}].json
+ *     pep-junior-g7-s1.json     已收录：初中 7~9 年级 5 册（丢文件即可，无需改代码）
+ *     pep-junior-g9.json        -s 可省略 = 全册（term=0）
  *     pep-senior-g10-s1.json   未来加高中：同上
  *     _themes.json             趣味主题词（下划线开头 = 辅助文件，不当作教材册）
  *     _overrides.json           可选：人工修正个别词条，按 word 匹配覆盖
@@ -36,7 +37,9 @@ const STAGE_DEFS = [
   { id: "theme",   label: "趣味主题", order: 9, color: "#FFC53D" }
 ];
 const CN_NUM = ["零","一","二","三","四","五","六","七","八","九","十","十一","十二"];
-const BOOK_RE = /^([a-z]+)-([a-z]+)-g(\d+)-s(\d+)\.json$/;
+/* 册文件名：{edition}-{stage}-g{grade}[-s{term}].json
+   -s{term} 可省略 = 全册（如 pep-junior-g9.json 九年级全册），此时 term=0 */
+const BOOK_RE = /^([a-z]+)-([a-z]+)-g(\d+)(?:-s(\d+))?\.json$/;
 /* 词典里的词性 / 标记前缀：na. = 无固定词性，abbr. = 缩写 */
 const POS_RE = /^((?:n|v|vt|vi|adj|adv|prep|pron|num|art|conj|int|aux|abbr|na|pref|suff)\.)\s*/i;
 
@@ -48,8 +51,11 @@ function gradeName(stage, grade) {
   return CN_NUM[grade] || String(grade);
 }
 function shortLabel(stage, grade, term) {
-  return gradeName(stage, grade) + (term === 1 ? "上" : term === 2 ? "下" : "");
+  return gradeName(stage, grade) + (term === 1 ? "上" : term === 2 ? "下" : term === 0 ? "年级" : "");
 }
+/* 短语 / 习惯用语判定：含空格或句读标点，如 "Good morning!"、"What about ...?"。
+   词卡主显示区需要据此缩小字号，未来也可配置「只背单词不背短语」。 */
+const isPhrase = en => /[\s!?,.;:'"]|\.\.\./.test(String(en).trim());
 function slug(s) {
   return s.toLowerCase().replace(/\.\.\./g, "_").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "w";
 }
@@ -74,12 +80,23 @@ function cleanZh(raw) {
       .replace(/[（(][^）)]*[）)]/g, "")     // (=pen-friend) /（法语）/（俚）
       .trim();
     if (!t) continue;
-    const cn = t.match(/[\u4e00-\u9fa5][\u4e00-\u9fa5·、\s]*/);
+    const cn = t.match(/[\u4e00-\u9fa5][\u4e00-\u9fa5·、…\s]*/);
     if (!cn) continue;                     // 纯英文/符号，换下一个义项
-    t = cn[0].split(/[，,、]/)[0].replace(/^[·•\s]+|[；;，,。.\s]+$/g, "").trim();
+    t = cn[0].split(/[，,、]/)[0].replace(/^[·•\s]+|[；;，,。.…·\s]+$/g, "").trim();
     if (t && !/^(的变体|变体|同上|见上)$/.test(t)) { meaning = t; break; }
   }
   if (!meaning) meaning = (segs[0] || gloss).replace(POS_RE, "").slice(0, 14) || gloss.slice(0, 14);
+  /* 通用保险：极少数词典条目只写「“even if”的变体」这类说明，清洗后会残留英文/引号。
+     再剥一次引文与拉丁字符取中文；实在取不到就返回空，由调用方跳过该词条，
+     绝不把乱码当成四选一选项交给孩子。 */
+  if (/[A-Za-z“”‘’]/.test(meaning)) {
+    const stripped = gloss
+      .replace(/[“”‘'][^“”‘']*[“”‘']/g, "")
+      .replace(/[A-Za-z]+/g, " ")
+      .replace(/的变体|同上|见上/g, "");
+    const c2 = stripped.match(/[\u4e00-\u9fa5][\u4e00-\u9fa5·、…\s]*/);
+    meaning = c2 ? c2[0].replace(/[…·\s]+$/g, "").trim() : "";
+  }
   if ([...meaning].length > 14) meaning = [...meaning].slice(0, 14).join("") + "…";
   return { pos, meaning, gloss };
 }
@@ -108,7 +125,7 @@ for (const file of bookFiles) {
   const [, ed, st, gr, tm] = m;
   const stage = d.stage || st;
   const grade = Number(d.grade ?? gr);
-  const term = Number(d.term ?? tm);
+  const term = Number(d.term ?? tm ?? 0);          // 省略 -s{term} 的全册记为 0
   const units = Array.isArray(d.units) ? d.units : [];
   if (!units.length) {
     console.error(`✗ ${file} 缺少 units 数组`);
@@ -148,13 +165,20 @@ for (const book of books) {
       const en = String(raw.en || "").trim();
       const zh = String(raw.zh || "").trim();
       if (!en || !zh) return;
-      const { pos, meaning, gloss } = cleanZh(zh);
+      const { pos, meaning: autoMeaning, gloss } = cleanZh(zh);
+      /* 人工修正表优先级最高，且要早于「无法清洗就跳过」的判断，
+         否则词典只写变体说明的词条（如 made of）会被丢掉、修正表无处可改。 */
+      const early = overrideOf(en);
+      const meaning = (typeof early.meaning === "string" && early.meaning.trim())
+        ? early.meaning.trim() : autoMeaning;
+      if (!meaning) return;                // 词典只有变体说明且无人工修正，跳过
       const level = book.stage === "senior" ? 3
         : book.stage === "junior" ? 2
         : book.grade >= 5 ? 2 : 1;
       rows.push({
         id: book.id + ":" + slug(en),
         word: en,
+        isPhrase: isPhrase(en),
         phonetic: String(raw.phonetic || "").trim(),
         pos, meaning, gloss,
         example: "", exampleCn: "",
@@ -186,6 +210,7 @@ if (existsSync(themePath)) {
     rows.push({
       id: String(w.id || slug(word)),
       word, meaning,
+      isPhrase: isPhrase(word),
       phonetic: String(w.phonetic || "").trim(),
       pos: String(w.pos || "").trim(),
       gloss: String(w.gloss || "").trim() || meaning,
@@ -258,6 +283,7 @@ const meta = {
   sources: bookFiles,
   fields: {
     word: "英文单词 / 短语（必填）",
+    isPhrase: "true = 短语或习惯用语（含空格/标点），词卡会缩小字号；预留给「只背单词」配置",
     meaning: "四选一选项用的简短中文释义（由词典释义首义项清洗而来）",
     gloss: "完整词典释义，答题后揭示",
     phonetic: "音标，可留空", pos: "词性，如 n. / v.",
@@ -266,7 +292,7 @@ const meta = {
     level: "难度 1~3（按学级/年级推导），预留给分级功能",
     book: "所属教材册 id，主题词为空",
     stage: "学级 primary / junior / senior / theme",
-    grade: "年级（小学 3~6、初中 7~9、高中 10~12）", term: "册 1=上 2=下",
+    grade: "年级（小学 3~6、初中 7~9、高中 10~12）", term: "册 1=上 2=下 0=全册（文件名可省略 -s）",
     edition: "教材版本，如 PEP", unit: "单元 id", unitTitle: "单元标题",
     source: "原始数据来源", alsoIn: "同一单词还出现在哪些册"
   }

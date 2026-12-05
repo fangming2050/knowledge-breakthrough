@@ -1,4 +1,41 @@
 {
-  "note": "可选的人工修正表：按英文单词（不区分大小写）匹配，覆盖自动清洗出来的字段。用于词典释义本身是「变体说明」等少数不适合做题的情况。改完运行 node build-words.mjs。",
-  "just a minute": { "meaning": "等一下" }
+  "note": "可选的人工修正表：按英文单词（不区分大小写）精确匹配，覆盖自动清洗出来的 meaning 等字段。用于两类情况：① 词典释义按首义项取到了生僻义（good→好处）；② 原数据本身错位或只写变体说明。改完运行 node build-words.mjs。",
+
+  "just a minute": { "meaning": "等一下" },
+  "made of": { "meaning": "由…制成" },
+  "even though": { "meaning": "即使；尽管" },
+
+  "good": { "meaning": "好的" },
+  "hello": { "meaning": "你好" },
+  "do": { "meaning": "做" },
+  "have": { "meaning": "有" },
+  "well": { "meaning": "好" },
+  "in": { "meaning": "在…里" },
+  "on": { "meaning": "在…上" },
+  "get": { "meaning": "得到" },
+  "make": { "meaning": "制作" },
+  "class": { "meaning": "班级" },
+  "round": { "meaning": "圆的" },
+  "hold": { "meaning": "握住" },
+  "play": { "meaning": "玩" },
+  "old": { "meaning": "旧的" },
+  "long": { "meaning": "长的" },
+  "small": { "meaning": "小的" },
+  "fine": { "meaning": "好的" },
+  "nice": { "meaning": "美好的" },
+  "name": { "meaning": "名字" },
+  "yes": { "meaning": "是的" },
+  "one": { "meaning": "一" },
+  "last": { "meaning": "最后的" },
+  "sorry": { "meaning": "抱歉的" },
+  "under": { "meaning": "在…下面" },
+
+  "How are you?": { "meaning": "你好吗" },
+  "excuse me": { "meaning": "打扰一下" },
+  "What about ...?": { "meaning": "…怎么样" },
+  "come on": { "meaning": "加油；快点" },
+  "talk to ...": { "meaning": "和…交谈" },
+  "ask ... for ...": { "meaning": "向…要" },
+  "across from": { "meaning": "在…对面" },
+  "in front of": { "meaning": "在…前面" }
 }
