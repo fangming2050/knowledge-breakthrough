@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF6E5">
+<title>星仔答题大冒险 · 知识探险队</title>
+<!--
+  DESIGN CONTEXT (impeccable)
+  Audience : 小学高年级 ~ 初中生（约 8-15 岁），在电脑浏览器中独立作答
+  Use case : 通过答题闯关获得分数、即时反馈与成就激励，在轻松氛围里练习知识
+  Tone     : 玩具般俏皮 / 手绘贴纸 / 鼓励式、低压力、明快活泼
+  Direction: 「贴纸手账 × 复古游乐园票根」—— 粗墨棕描边 + 实心偏移阴影，
+             刻意避开通用 AI 审美（紫蓝渐变、发光、emoji、模糊阴影白卡）
+  A11y     : WCAG AA 对比度、键盘全可达、focus-visible、prefers-reduced-motion
+  Runtime  : 零外部依赖，全部图形为内联 SVG / CSS，音效由 Web Audio 合成
+-->
+<style>
+:root{
+  /* ---- Surface & ink (warm tinted, never pure black/white) ---- */
+  --paper:#FFF6E5;
+  --paper-2:#FFEBCB;
+  --card:#FFFCF5;
+  --ink:#3A2A22;
+  --ink-2:#795A45;
+  --ink-3:#B79A83;
+  --dot:#EBD3AC;
+
+  /* ---- Playful palette ---- */
+  --coral:#F05436;
+  --coral-soft:#FFDBD0;
+  --coral-deep:#A32E18;
+  --sun:#FFC53D;
+  --sun-soft:#FFEBAE;
+  --sky:#2E96C4;
+  --sky-soft:#CDE9F7;
+  --mint:#279A64;
+  --mint-soft:#CDEFD9;
+  --grape:#7B5BC4;
+
+  /* ---- Structure ---- */
+  --line:3px solid var(--ink);
+  --sh:7px 7px 0 var(--ink);
+  --sh-sm:4px 4px 0 var(--ink);
+  --sh-press:2px 2px 0 var(--ink);
+  --r-lg:28px 34px 26px 32px / 32px 26px 34px 28px;
+  --r-md:18px 22px 17px 21px / 21px 17px 22px 18px;
+  --r-sm:12px 15px 11px 14px / 14px 11px 15px 12px;
+  --r-pill:999px;
+
+  /* ---- Motion ---- */
+  --e-out:cubic-bezier(.16,1,.3,1);
+  --e-quart:cubic-bezier(.25,1,.5,1);
+  --e-in:cubic-bezier(.7,0,.84,0);
+  --d1:120ms; --d2:260ms; --d3:420ms;
+
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-num:"DIN Alternate","Arial Rounded MT Bold",ui-rounded,"PingFang SC",system-ui,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100dvh; color:var(--ink); font-family:var(--font);
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--dot) 1.4px,transparent 1.4px);
+  background-size:24px 24px;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:auto -12vw -30vh auto; width:62vw; height:62vw;
+  border-radius:50%; background:#FFE7BC; opacity:.55; z-index:-1; pointer-events:none;
+}
+body::after{
+  content:""; position:fixed; inset:-28vh auto auto -18vw; width:46vw; height:46vw;
+  border-radius:50%; background:#FFE0D2; opacity:.5; z-index:-1; pointer-events:none;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--sky); outline-offset:4px; border-radius:6px;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.icon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon--solid{fill:currentColor;stroke:none}
+
+/* ================= Shared shell ================= */
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px clamp(16px,3vw,40px);max-width:1240px;margin:0 auto;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:.5px}
+.brand-mark{
+  width:38px;height:38px;display:grid;place-items:center;background:var(--sun);
+  border:var(--line);border-radius:12px 14px 11px 13px/13px 11px 14px 12px;
+  box-shadow:var(--sh-sm);color:var(--coral);transform:rotate(-7deg);font-size:22px;
+}
+.brand small{display:block;font-size:10px;font-weight:700;color:var(--ink-2);letter-spacing:2px;margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.chip-best{
+  display:flex;align-items:center;gap:7px;background:var(--card);border:2.5px solid var(--ink);
+  border-radius:var(--r-pill);padding:7px 14px;font-size:13px;font-weight:800;box-shadow:var(--sh-sm);
+}
+.chip-best b{font-family:var(--font-num);font-size:17px;color:var(--coral)}
+.icon-btn{
+  width:42px;height:42px;display:grid;place-items:center;background:var(--card);
+  border:2.5px solid var(--ink);border-radius:50%;box-shadow:var(--sh-sm);font-size:19px;
+  transition:transform var(--d1) var(--e-quart),box-shadow var(--d1) var(--e-quart);
+}
+.icon-btn:hover{transform:translateY(-2px)}
+.icon-btn:active{transform:translate(2px,2px);box-shadow:var(--sh-press)}
+
+/* ================= View switching ================= */
+.view{display:none}
+body[data-view="home"] .view-home,
+body[data-view="play"] .view-play,
+body[data-view="result"] .view-result{display:block;animation:viewIn var(--d3) var(--e-out) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ================= Buttons ================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:var(--line);border-radius:var(--r-md);padding:14px 26px;
+  font-weight:900;font-size:18px;letter-spacing:.5px;
+  box-shadow:var(--sh);background:var(--card);color:var(--ink);
+  transition:transform var(--d1) var(--e-quart),box-shadow var(--d1) var(--e-quart),background-color var(--d1);
+  user-select:none;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:var(--sh-press)}
+.btn--sun{background:var(--sun);font-size:21px;padding:18px 38px}
+.btn--coral{background:var(--coral);color:#fff}
+.btn--sky{background:var(--sky);color:#fff}
+.btn--mint{background:var(--mint);color:#fff}
+.btn--sm{font-size:15px;padding:10px 18px;box-shadow:var(--sh-sm);border-width:2.5px}
+.btn--sm:hover{box-shadow:6px 6px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--sh-sm)}
+
+/* ================= Home ================= */
+.home-grid{
+  display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(24px,4vw,64px);align-items:center;
+  min-height:calc(100dvh - 92px);padding-bottom:40px;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2.5px dashed var(--ink-3);
+  border-radius:var(--r-pill);padding:7px 16px;font-size:13px;font-weight:800;color:var(--ink-2);
+  transform:rotate(-2deg);
+}
+.hero-title{
+  font-size:clamp(46px,5.6vw,80px);line-height:1.06;font-weight:900;letter-spacing:-2px;margin:20px 0 12px;
+  color:var(--coral);
+  text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink),
+              0 -2px 0 var(--ink),0 2px 0 var(--ink),-2px 0 0 var(--ink),2px 0 0 var(--ink),
+              7px 8px 0 var(--sun);
+}
+.hero-title em{font-style:normal;color:var(--sky);display:block}
+.hero-sub{font-size:17px;line-height:1.8;color:var(--ink-2);font-weight:600;max-width:46ch;margin:0 0 24px}
+.hero-sub strong{color:var(--ink);background:var(--sun-soft);padding:0 5px;border-radius:5px}
+
+.rules{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.rule{
+  display:flex;align-items:center;gap:9px;background:var(--card);border:2.5px solid var(--ink);
+  border-radius:var(--r-sm);padding:9px 13px;font-size:13px;font-weight:800;box-shadow:var(--sh-sm);
+}
+.rule i{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;font-style:normal;font-size:15px;border:2px solid var(--ink)}
+.rule:nth-child(1) i{background:var(--sun-soft)}
+.rule:nth-child(2) i{background:var(--mint-soft)}
+.rule:nth-child(3) i{background:var(--sky-soft)}
+
+.pick-label{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--ink-2);margin:0 0 10px}
+.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:28px;max-width:440px}
+.subject{
+  border:2.5px solid var(--ink);border-radius:var(--r-pill);padding:10px 8px;background:var(--card);
+  font-weight:800;font-size:14px;box-shadow:var(--sh-sm);text-align:center;
+  transition:transform var(--d1) var(--e-quart),box-shadow var(--d1),background var(--d1);
+}
+.subject:hover{transform:translateY(-2px)}
+.subject[aria-pressed="true"]{background:var(--ink);color:var(--card);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--coral)}
+.subject .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;border:1.5px solid var(--ink);vertical-align:1px}
+.subject[aria-pressed="true"] .dot{border-color:var(--card)}
+.home-foot{margin-top:20px;font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.9}
+kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-family:var(--font-num);font-size:12px;font-weight:800}
+
+/* Home illustration */
+.hero-art{position:relative;min-height:480px;display:grid;place-items:center}
+.art-blob{
+  position:absolute;width:min(88%,440px);aspect-ratio:1;border-radius:48% 52% 44% 56%/55% 45% 55% 45%;
+  background:var(--sun-soft);border:3px dashed var(--ink-3);transform:rotate(-8deg);
+}
+.art-blob::after{content:"";position:absolute;inset:22px;border-radius:inherit;border:2px dashed #E8C89A}
+.mascot{position:relative;width:min(76%,360px);z-index:2;cursor:pointer;filter:drop-shadow(8px 10px 0 rgba(58,42,34,.16))}
+.mascot svg{width:100%;height:auto;display:block;transform-origin:50% 85%}
+.mascot[data-mood="happy"] svg{animation:hop .5s var(--e-quart)}
+.mascot[data-mood="sad"] svg{animation:sway .6s ease-in-out}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-16px) rotate(-4deg)}70%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes sway{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.face{display:none}
+.mascot[data-mood="idle"] .face-idle,
+.mascot[data-mood="think"] .face-think,
+.mascot[data-mood="happy"] .face-happy,
+.mascot[data-mood="sad"] .face-sad,
+.mascot[data-mood="cheer"] .face-cheer{display:block}
+.eye-blink{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+.sticker{position:absolute;border:2.5px solid var(--ink);box-shadow:var(--sh-sm);display:grid;place-items:center;font-weight:900;z-index:3}
+.sticker--star{width:62px;height:62px;background:var(--coral);color:var(--sun);border-radius:18px 20px 16px 22px/20px 16px 22px 18px;top:6%;left:4%;transform:rotate(-14deg);font-size:30px;animation:floaty 4s ease-in-out infinite}
+.sticker--bulb{width:56px;height:56px;background:var(--sky-soft);border-radius:50%;top:14%;right:2%;transform:rotate(10deg);font-size:26px;animation:floaty 5s ease-in-out infinite .6s}
+.sticker--abc{background:var(--mint-soft);border-radius:var(--r-sm);padding:8px 13px;font-size:18px;bottom:16%;left:-2%;transform:rotate(-8deg);font-family:var(--font-num);animation:floaty 4.4s ease-in-out infinite 1.1s}
+.sticker--123{background:var(--grape);color:#fff;border-radius:var(--r-sm);padding:8px 13px;font-size:18px;bottom:7%;right:4%;transform:rotate(9deg);font-family:var(--font-num);animation:floaty 4.8s ease-in-out infinite .3s}
+.sticker--pencil{width:50px;height:50px;background:var(--sun);border-radius:14px;top:46%;right:-3%;transform:rotate(18deg);font-size:23px;animation:floaty 5.4s ease-in-out infinite .9s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.speech{
+  position:absolute;top:2%;right:6%;background:var(--card);border:2.5px solid var(--ink);
+  border-radius:var(--r-md);box-shadow:var(--sh-sm);padding:11px 16px;font-weight:800;font-size:14px;
+  transform:rotate(5deg);z-index:4;max-width:170px;line-height:1.5;
+}
+.speech::after{content:"";position:absolute;bottom:-13px;left:26px;width:16px;height:16px;background:var(--card);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+
+/* ================= Play: HUD ================= */
+.play-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 60px}
+.hud{
+  display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);flex-wrap:wrap;
+  background:var(--card);border:var(--line);border-radius:var(--r-md);
+  box-shadow:var(--sh);padding:14px 20px;margin-bottom:26px;
+}
+.hud-progress{display:flex;align-items:center;gap:6px;flex:1;min-width:220px}
+.node{
+  width:22px;height:22px;border-radius:50%;border:2.5px solid var(--ink);background:var(--card);
+  display:grid;place-items:center;font-size:11px;font-weight:900;font-family:var(--font-num);flex:none;
+  transition:transform var(--d2) var(--e-quart),background var(--d2);
+}
+.node.done{background:var(--mint);color:#fff}
+.node.wrong{background:var(--coral);color:#fff}
+.node.now{background:var(--sun);transform:scale(1.32);box-shadow:0 0 0 4px var(--sun-soft)}
+.node-line{width:clamp(6px,1vw,14px);height:0;border-top:2.5px dashed var(--ink-3);flex:1}
+.hud-label{font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--ink-2);margin-right:4px;white-space:nowrap}
+.stamp{
+  background:var(--coral-soft);border:2.5px dashed var(--coral-deep);border-radius:10px;
+  padding:5px 13px;transform:rotate(-4deg);text-align:center;min-width:106px;
+}
+.stamp span{display:block;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--coral-deep)}
+.stamp b{font-family:var(--font-num);font-size:27px;line-height:1;color:var(--coral-deep)}
+.stamp.pop{animation:stampPop .4s var(--e-quart)}
+@keyframes stampPop{0%{transform:rotate(-4deg) scale(1)}45%{transform:rotate(-9deg) scale(1.24)}100%{transform:rotate(-4deg) scale(1)}}
+.lives{display:flex;gap:4px;font-size:23px;color:var(--coral)}
+.lives .life{transition:transform var(--d2) var(--e-quart),opacity var(--d2);display:inline-block}
+.lives .life.lost{opacity:.25;transform:scale(.7) rotate(-18deg);color:var(--ink-3)}
+.lives.hit{animation:hitShake .4s ease-in-out}
+@keyframes hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.combo{
+  display:none;align-items:center;gap:5px;background:var(--ink);color:var(--sun);
+  border-radius:var(--r-pill);padding:6px 12px;font-weight:900;font-size:15px;font-family:var(--font-num);
+}
+.combo.on{display:inline-flex;animation:comboPop .4s var(--e-quart)}
+@keyframes comboPop{0%{transform:scale(.5) rotate(-12deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+
+/* ================= Play: layout ================= */
+.play-grid{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:start}
+.side{display:flex;flex-direction:column;gap:16px;align-items:center}
+.side .mascot{width:100%;max-width:180px}
+.bubble{
+  background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r-md);
+  box-shadow:var(--sh-sm);padding:12px 14px;font-size:13px;font-weight:800;line-height:1.6;
+  text-align:center;position:relative;width:100%;
+}
+.bubble::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:var(--card);border-left:2.5px solid var(--ink);border-top:2.5px solid var(--ink)}
+.bubble b{color:var(--coral)}
+.tools{width:100%;background:var(--paper-2);border:2.5px dashed var(--ink-3);border-radius:var(--r-md);padding:12px}
+.tools-title{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--ink-2);margin:0 0 9px;text-align:center}
+.tool{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r-sm);
+  box-shadow:var(--sh-sm);padding:9px 11px;margin-bottom:8px;font-size:13px;font-weight:800;
+  transition:transform var(--d1) var(--e-quart),box-shadow var(--d1);
+}
+.tool:last-child{margin-bottom:0}
+.tool:hover:not(:disabled){transform:translateY(-2px)}
+.tool:active:not(:disabled){transform:translate(2px,2px);box-shadow:var(--sh-press)}
+.tool:disabled{opacity:.42;cursor:not-allowed}
+.tool em{font-style:normal;font-size:11px;color:var(--ink-2);font-family:var(--font-num)}
+.keys{font-size:11.5px;color:var(--ink-2);font-weight:600;text-align:center;line-height:1.9}
+
+/* Question card */
+.quiz-card{
+  background:var(--card);border:var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--sh);padding:clamp(22px,3.2vw,38px);position:relative;overflow:hidden;
+}
+.quiz-card::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,var(--sun) 0 22px,var(--coral) 22px 44px,var(--sky) 44px 66px,var(--mint) 66px 88px);border-bottom:3px solid var(--ink)}
+.tape{
+  position:absolute;top:-15px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:112px;height:30px;
+  background:repeating-linear-gradient(45deg,#F8E2AC 0 6px,#EFD095 6px 12px);
+  border-left:2px dashed #D6B57E;border-right:2px dashed #D6B57E;
+  box-shadow:0 2px 0 rgba(58,42,34,.14);
+  opacity:.96;z-index:2;
+}
+.q-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:var(--r-pill);
+  padding:5px 13px;font-size:12.5px;font-weight:900;box-shadow:var(--sh-sm);
+}
+.tag--subject{background:var(--sky-soft)}
+.tag--num{background:var(--sun-soft);font-family:var(--font-num);font-size:14px}
+.tag--fast{background:var(--mint-soft);color:var(--mint);font-size:12px;transition:background var(--d2),color var(--d2)}
+.tag--fast.chill{background:var(--sky-soft);color:var(--ink-2)}
+.q-text{font-size:clamp(21px,2.3vw,29px);line-height:1.65;font-weight:800;margin:0 0 28px;letter-spacing:.3px;min-height:2.9em}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{
+  display:flex;align-items:center;gap:14px;text-align:left;min-height:74px;
+  background:var(--card);border:3px solid var(--ink);border-radius:var(--r-md);
+  box-shadow:var(--sh-sm);padding:13px 16px;font-size:17px;font-weight:700;line-height:1.45;
+  transition:transform var(--d1) var(--e-quart),box-shadow var(--d1),background var(--d2);
+}
+.opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:var(--sun-soft)}
+.opt:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.opt-key{
+  width:38px;height:38px;flex:none;display:grid;place-items:center;border:2.5px solid var(--ink);
+  border-radius:11px 13px 10px 12px/12px 10px 13px 11px;background:var(--paper-2);
+  font-family:var(--font-num);font-weight:900;font-size:19px;
+}
+.opt:nth-child(1) .opt-key{background:var(--coral-soft)}
+.opt:nth-child(2) .opt-key{background:var(--sky-soft)}
+.opt:nth-child(3) .opt-key{background:var(--sun-soft)}
+.opt:nth-child(4) .opt-key{background:var(--mint-soft)}
+.opt.is-locked{opacity:1}
+.opt.is-correct{background:var(--mint-soft);border-color:var(--mint);box-shadow:4px 4px 0 var(--mint);transform:translate(-1px,-1px)}
+.opt.is-correct .opt-key{background:var(--mint);color:#fff;border-color:var(--ink)}
+.opt.is-wrong{background:var(--coral-soft);border-color:var(--coral);box-shadow:4px 4px 0 var(--coral);animation:wrongShake .38s ease-in-out}
+.opt.is-wrong .opt-key{background:var(--coral);color:#fff;border-color:var(--ink)}
+.opt.is-dim{opacity:.5;background:var(--paper)}
+.opt.eliminated{opacity:.35;background:var(--paper);text-decoration:line-through;transform:none;box-shadow:2px 2px 0 var(--ink-3);border-color:var(--ink-3)}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.opt-mark{margin-left:auto;font-size:23px;flex:none;line-height:1}
+
+/* Feedback */
+.feedback{
+  display:flex;align-items:center;gap:16px;margin-top:22px;padding:16px 18px;
+  border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--sh-sm);
+  animation:fbIn var(--d2) var(--e-out) both;
+}
+.feedback[hidden]{display:none}
+@keyframes fbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.feedback.ok{background:var(--mint-soft)}
+.feedback.no{background:var(--coral-soft)}
+.fb-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;font-size:26px;font-weight:900}
+.feedback.ok .fb-icon{background:var(--mint);color:#fff}
+.feedback.no .fb-icon{background:var(--coral);color:#fff}
+.fb-body{flex:1;min-width:0}
+.fb-title{font-size:19px;font-weight:900;margin:0 0 4px}
+.fb-tip{font-size:13.5px;line-height:1.6;font-weight:600;color:var(--ink-2);margin:0}
+.fb-tip b{color:var(--ink)}
+.fb-next{flex:none}
+
+/* ================= Result / certificate ================= */
+.result-wrap{max-width:800px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 70px}
+.cert{
+  position:relative;background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);
+  box-shadow:10px 10px 0 var(--ink);padding:clamp(26px,4vw,46px);text-align:center;overflow:hidden;
+}
+.cert::before{content:"";position:absolute;inset:12px;border:2.5px dashed var(--ink-3);border-radius:20px;pointer-events:none}
+.cert-inner{position:relative;z-index:1}
+.cert-kicker{display:inline-block;background:var(--sun);border:2.5px solid var(--ink);border-radius:var(--r-pill);padding:6px 18px;font-size:12.5px;font-weight:900;letter-spacing:2px;box-shadow:var(--sh-sm);transform:rotate(-2deg)}
+.cert h2{font-size:clamp(30px,4vw,46px);font-weight:900;margin:20px 0 6px;letter-spacing:-1px}
+.cert-sub{color:var(--ink-2);font-weight:700;margin:0 0 22px;font-size:15px}
+.stars{display:flex;justify-content:center;gap:10px;margin:0 0 18px;font-size:clamp(44px,6vw,64px);color:var(--sun)}
+.stars .s{display:inline-block;filter:drop-shadow(3px 3px 0 var(--ink));animation:starPop .5s var(--e-quart) both}
+.stars .s:nth-child(2){animation-delay:.13s}
+.stars .s:nth-child(3){animation-delay:.26s}
+.stars .s.off{color:#E6D7BE;filter:none}
+@keyframes starPop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
+.big-score{font-family:var(--font-num);font-size:clamp(64px,10vw,104px);font-weight:900;line-height:1;color:var(--coral);text-shadow:4px 4px 0 var(--sun)}
+.big-score-label{font-size:12px;font-weight:900;letter-spacing:3px;color:var(--ink-2);margin:4px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 24px}
+.stat{background:var(--paper-2);border:2.5px solid var(--ink);border-radius:var(--r-sm);padding:12px 6px;box-shadow:var(--sh-sm)}
+.stat b{display:block;font-family:var(--font-num);font-size:clamp(21px,2.6vw,29px);font-weight:900;line-height:1.2}
+.stat span{font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:1px}
+.badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 24px}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;background:var(--sun-soft);border:2.5px solid var(--ink);
+  border-radius:var(--r-pill);padding:8px 14px;font-size:13px;font-weight:900;box-shadow:var(--sh-sm);
+  animation:fbIn var(--d3) var(--e-out) both;
+}
+.badge i{font-style:normal;font-size:16px}
+.badge:nth-child(2){animation-delay:.08s}.badge:nth-child(3){animation-delay:.16s}.badge:nth-child(4){animation-delay:.24s}.badge:nth-child(5){animation-delay:.32s}
+.best-line{font-size:13px;font-weight:800;color:var(--ink-2);margin:0 0 24px}
+.best-line b{color:var(--coral)}
+.new-record{display:inline-block;background:var(--coral);color:#fff;border:2.5px solid var(--ink);border-radius:var(--r-pill);padding:3px 12px;margin-left:8px;transform:rotate(-4deg);box-shadow:var(--sh-sm);font-size:12px}
+.result-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.seal{
+  position:absolute;right:6%;bottom:6%;width:104px;height:104px;border:4px double var(--coral);
+  color:var(--coral);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;
+  line-height:1.35;transform:rotate(-16deg);opacity:.8;z-index:2;text-align:center;
+}
+
+/* ================= FX ================= */
+#fx-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.particle{position:fixed;width:12px;height:12px;left:0;top:0;will-change:transform,opacity;animation:burst var(--pd,900ms) var(--e-out) forwards}
+@keyframes burst{0%{transform:translate(0,0) rotate(0) scale(.5);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1);opacity:0}}
+.floaty-score{position:fixed;transform:translate(-50%,0);font-family:var(--font-num);font-size:38px;font-weight:900;color:var(--coral);text-shadow:2px 2px 0 var(--ink),4px 4px 0 var(--sun);white-space:nowrap;animation:floatUp 1s var(--e-out) forwards}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}22%{opacity:1;transform:translate(-50%,-16px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-96px) scale(1)}}
+.confetti{position:fixed;top:-12vh;width:11px;height:18px;opacity:.95;animation:fall var(--cd,3s) linear forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(120vh) rotate(760deg)}}
+.toast{
+  position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:80;
+  background:var(--ink);color:var(--card);border:3px solid var(--ink);border-radius:var(--r-pill);
+  padding:11px 22px;font-weight:800;font-size:14px;box-shadow:var(--sh-sm);
+  animation:toastIn var(--d2) var(--e-out) both;
+}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+.q-enter{animation:qIn var(--d3) var(--e-out) both}
+@keyframes qIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ================= Responsive ================= */
+@media (max-width:960px){
+  .home-grid{grid-template-columns:1fr;padding-top:24px}
+  .hero-art{min-height:340px;order:-1}
+  .art-blob{width:min(70%,340px)}
+  .mascot{width:min(58%,260px)}
+  .play-grid{grid-template-columns:1fr}
+  .side{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .side .mascot{width:120px;max-width:120px}
+  .bubble{width:auto;flex:1;min-width:180px}
+  .tools{width:auto;flex:1;min-width:220px}
+  .keys{width:100%}
+}
+@media (max-width:620px){
+  .options{grid-template-columns:1fr}
+  .subjects{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .opt{min-height:62px;font-size:16px}
+  .hud{gap:10px}
+  .hud-progress{order:3;width:100%;flex-basis:100%;min-width:0}
+  .feedback{flex-wrap:wrap}
+  .fb-next{width:100%}
+  .speech{display:none}
+  .seal{width:76px;height:76px;font-size:11px;right:3%;bottom:3%}
+  .topbar{padding:14px 16px}
+  .brand{font-size:16px}
+  .chip-best{font-size:11px;padding:6px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .particle,.confetti{display:none}
+}
+</style>
+</head>
+<body data-view="home">
+
+<!-- ===== SVG icon library ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.02 6.65.96-4.8 4.68 1.13 6.62L12 17.55l-5.93 3.13 1.13-6.62-4.8-4.68 6.65-.96z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8C20.5 15 12 20.5 12 20.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h5.5L9.5 21.5 19 10.5h-5.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M9.5 21h5M8 14.5a6.5 6.5 0 1 1 8 0c-.7.6-1 1.4-1 2.5H9c0-1.1-.3-1.9-1-2.5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.4 2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10v5a5 5 0 0 1-10 0zM7 5H4v2a3.5 3.5 0 0 0 3.5 3.5M17 5h3v2a3.5 3.5 0 0 1-3.5 3.5M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.5M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4.5-1 10-10-3.5-3.5-10 10zM14 6.5l3.5 3.5M16.5 4l3.5 3.5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.5 6.5h3c4 0 5 11 9 11h4M16.5 14.5l3 3-3 3M3.5 17.5h3c1.6 0 2.7-1.7 3.6-3.7M15 8.2c.7-1.1 1.5-1.7 2.5-1.7h4M16.5 3.5l3 3-3 3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark"><svg class="icon icon--solid" style="width:22px;height:22px"><use href="#i-star"/></svg></div>
+    <div>星仔答题大冒险<small>KNOWLEDGE QUEST CLUB</small></div>
+  </div>
+  <div class="topbar-right">
+    <div class="chip-best"><svg class="icon" style="color:var(--coral)"><use href="#i-trophy"/></svg>最高分 <b id="bestTop">0</b></div>
+    <button class="icon-btn" id="muteBtn" aria-label="关闭音效" title="开关音效"><svg class="icon" id="muteIcon"><use href="#i-volume"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== HOME ==================== -->
+  <section class="view view-home" aria-labelledby="homeTitle">
+    <div class="wrap home-grid">
+      <div class="home-copy">
+        <div class="eyebrow"><svg class="icon icon--solid" style="color:var(--coral)"><use href="#i-star"/></svg> 知识探险队 · 第 1 季</div>
+        <h1 class="hero-title" id="homeTitle">答题<em>大冒险！</em></h1>
+        <p class="hero-sub">和星仔一起闯过 <strong>10 道关卡</strong>，答对收星星、连击拿加分，还能用道具救场。答错也不怕，星仔会把小知识悄悄讲给你听～</p>
+        <div class="rules">
+          <div class="rule"><i><svg class="icon icon--solid"><use href="#i-star"/></svg></i>答对得 100 分</div>
+          <div class="rule"><i><svg class="icon icon--solid"><use href="#i-bolt"/></svg></i>连击越打越高</div>
+          <div class="rule"><i><svg class="icon icon--solid"><use href="#i-heart"/></svg></i>3 颗爱心护体</div>
+        </div>
+        <p class="pick-label">今天想挑战哪一科？</p>
+        <div class="subjects" id="subjects" role="group" aria-label="选择题目的科目"></div>
+        <button class="btn btn--sun" id="startBtn">出发！开始闯关 <svg class="icon" style="width:22px;height:22px"><use href="#i-arrow"/></svg></button>
+        <p class="home-foot">小提示：答题时按 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 或 <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 选答案，<kbd>Enter</kbd> 进入下一题。<br>点击右边的星仔，它会跟你说句悄悄话。</p>
+      </div>
+      <div class="hero-art">
+        <div class="art-blob" aria-hidden="true"></div>
+        <div class="speech" id="heroSpeech">嗨！我是星仔，<br>一起出发吧～</div>
+        <div class="sticker sticker--star" aria-hidden="true"><svg class="icon icon--solid" style="width:32px;height:32px"><use href="#i-star"/></svg></div>
+        <div class="sticker sticker--bulb" aria-hidden="true"><svg class="icon" style="width:28px;height:28px"><use href="#i-bulb"/></svg></div>
+        <div class="sticker sticker--abc" aria-hidden="true">ABC</div>
+        <div class="sticker sticker--123" aria-hidden="true">1 2 3</div>
+        <div class="sticker sticker--pencil" aria-hidden="true"><svg class="icon" style="width:26px;height:26px"><use href="#i-pencil"/></svg></div>
+        <!-- Mascot -->
+        <div class="mascot" data-mood="idle" id="mascotHome" role="img" aria-label="吉祥物星仔，一只圆滚滚的小狐狸">
+          <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- tail -->
+              <path d="M176 176c30-2 46-24 40-46-4-15-18-22-30-16 8 4 12 12 9 20-4 11-17 18-30 20z" fill="#FFC53D"/>
+              <!-- ears -->
+              <path d="M62 78L54 26l40 30z" fill="#F05436"/>
+              <path d="M178 78l8-52-40 30z" fill="#F05436"/>
+              <path d="M68 66l-3-24 19 15z" fill="#FFDBD0" stroke-width="3"/>
+              <path d="M172 66l3-24-19 15z" fill="#FFDBD0" stroke-width="3"/>
+              <!-- body / head -->
+              <ellipse cx="120" cy="128" rx="80" ry="74" fill="#F05436"/>
+              <!-- face patch -->
+              <path d="M52 128c0-40 30-68 68-68s68 28 68 68c0 34-30 60-68 60s-68-26-68-60z" fill="#FFFCF5"/>
+              <!-- belly star -->
+              <path d="M120 150l7.5 15 16.5 2.4-12 11.6 2.9 16.5L120 187.7l-14.9 7.8 2.9-16.5-12-11.6 16.5-2.4z" fill="#FFC53D" stroke-width="3.5"/>
+              <!-- blush -->
+              <ellipse cx="76" cy="140" rx="12" ry="7" fill="#FFB3A0" stroke="none"/>
+              <ellipse cx="164" cy="140" rx="12" ry="7" fill="#FFB3A0" stroke="none"/>
+              <!-- arms -->
+              <path d="M48 158c-12 2-18 12-16 22" fill="none"/>
+              <path d="M192 158c12 2 18 12 16 22" fill="none"/>
+            </g>
+            <!-- faces -->
+            <g class="face face-idle">
+              <g class="eye-blink" fill="#3A2A22"><ellipse cx="95" cy="118" rx="6.5" ry="8.5"/><ellipse cx="145" cy="118" rx="6.5" ry="8.5"/></g>
+              <path d="M111 139q9 9 18 0" fill="none" stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+            <g class="face face-think">
+              <g fill="#3A2A22"><ellipse cx="95" cy="118" rx="6.5" ry="8.5"/><ellipse cx="145" cy="118" rx="6.5" ry="8.5"/></g>
+              <path d="M109 141h20" fill="none" stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="176" cy="66" r="7" fill="#FFFCF5" stroke="#3A2A22" stroke-width="3"/>
+              <circle cx="192" cy="50" r="4" fill="#FFFCF5" stroke="#3A2A22" stroke-width="2.5"/>
+            </g>
+            <g class="face face-happy">
+              <path d="M86 120q9-12 18 0M136 120q9-12 18 0" fill="none" stroke="#3A2A22" stroke-width="5" stroke-linecap="round"/>
+              <path d="M106 136q14 18 28 0z" fill="#F05436" stroke="#3A2A22" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M74 92l-8-8M166 92l8-8" stroke="#3A2A22" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="face face-sad">
+              <path d="M87 126q8 8 17 0M136 126q8 8 17 0" fill="none" stroke="#3A2A22" stroke-width="5" stroke-linecap="round"/>
+              <path d="M110 148q10-10 20 0" fill="none" stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M150 130q6 10 0 14" fill="none" stroke="#2E96C4" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g class="face face-cheer">
+              <path d="M86 120q9-12 18 0M136 120q9-12 18 0" fill="none" stroke="#3A2A22" stroke-width="5" stroke-linecap="round"/>
+              <path d="M104 134q16 22 32 0z" fill="#F05436" stroke="#3A2A22" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M62 96l-12-10M178 96l12-10" stroke="#FFC53D" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PLAY ==================== -->
+  <section class="view view-play" aria-labelledby="qText">
+    <div class="play-wrap">
+      <div class="hud" aria-label="游戏状态">
+        <div class="hud-progress" id="progress" aria-label="关卡进度"></div>
+        <div class="stamp" id="stamp"><span>SCORE</span><b id="scoreVal">0</b></div>
+        <div class="combo" id="combo"><svg class="icon icon--solid" style="color:var(--sun)"><use href="#i-bolt"/></svg><span id="comboVal">x2</span></div>
+        <div class="lives" id="lives" aria-label="剩余爱心"></div>
+      </div>
+
+      <div class="play-grid">
+        <aside class="side">
+          <div class="mascot" data-mood="think" id="mascotPlay" role="img" aria-label="吉祥物星仔">
+            <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M176 176c30-2 46-24 40-46-4-15-18-22-30-16 8 4 12 12 9 20-4 11-17 18-30 20z" fill="#FFC53D"/>
+                <path d="M62 78L54 26l40 30z" fill="#F05436"/><path d="M178 78l8-52-40 30z" fill="#F05436"/>
+                <path d="M68 66l-3-24 19 15z" fill="#FFDBD0" stroke-width="3"/><path d="M172 66l3-24-19 15z" fill="#FFDBD0" stroke-width="3"/>
+                <ellipse cx="120" cy="128" rx="80" ry="74" fill="#F05436"/>
+                <path d="M52 128c0-40 30-68 68-68s68 28 68 68c0 34-30 60-68 60s-68-26-68-60z" fill="#FFFCF5"/>
+                <path d="M120 150l7.5 15 16.5 2.4-12 11.6 2.9 16.5L120 187.7l-14.9 7.8 2.9-16.5-12-11.6 16.5-2.4z" fill="#FFC53D" stroke-width="3.5"/>
+                <ellipse cx="76" cy="140" rx="12" ry="7" fill="#FFB3A0" stroke="none"/><ellipse cx="164" cy="140" rx="12" ry="7" fill="#FFB3A0" stroke="none"/>
+                <path d="M48 158c-12 2-18 12-16 22" fill="none"/><path d="M192 158c12 2 18 12 16 22" fill="none"/>
+              </g>
+              <g class="face face-idle"><g class="eye-blink" fill="#3A2A22"><ellipse cx="95" cy="118" rx="6.5" ry="8.5"/><ellipse cx="145" cy="118" rx="6.5" ry="8.5"/></g><path d="M111 139q9 9 18 0" fill="none" stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round"/></g>
+              <g class="face face-think"><g fill="#3A2A22"><ellipse cx="95" cy="118" rx="6.5" ry="8.5"/><ellipse cx="145" cy="118" rx="6.5" ry="8.5"/></g><path d="M109 141h20" fill="none" stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round"/><circle cx="176" cy="66" r="7" fill="#FFFCF5" stroke="#3A2A22" stroke-width="3"/><circle cx="192" cy="50" r="4" fill="#FFFCF5" stroke="#3A2A22" stroke-width="2.5"/></g>
+              <g class="face face-happy"><path d="M86 120q9-12 18 0M136 120q9-12 18 0" fill="none" stroke="#3A2A22" stroke-width="5" stroke-linecap="round"/><path d="M106 136q14 18 28 0z" fill="#F05436" stroke="#3A2A22" stroke-width="4" stroke-linejoin="round"/><path d="M74 92l-8-8M166 92l8-8" stroke="#3A2A22" stroke-width="4" stroke-linecap="round"/></g>
+              <g class="face face-sad"><path d="M87 126q8 8 17 0M136 126q8 8 17 0" fill="none" stroke="#3A2A22" stroke-width="5" stroke-linecap="round"/><path d="M110 148q10-10 20 0" fill="none" stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round"/><path d="M150 130q6 10 0 14" fill="none" stroke="#2E96C4" stroke-width="4" stroke-linecap="round"/></g>
+              <g class="face face-cheer"><path d="M86 120q9-12 18 0M136 120q9-12 18 0" fill="none" stroke="#3A2A22" stroke-width="5" stroke-linecap="round"/><path d="M104 134q16 22 32 0z" fill="#F05436" stroke="#3A2A22" stroke-width="4" stroke-linejoin="round"/></g>
+            </svg>
+          </div>
+          <div class="bubble" id="bubble">星仔在给你加油！<br><b>仔细读题哦～</b></div>
+          <div class="tools">
+            <p class="tools-title">探险道具</p>
+            <button class="tool" id="hintBtn"><span><svg class="icon" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><use href="#i-eye"/></svg>去掉一个错误答案</span><em id="hintLeft">×2</em></button>
+            <button class="tool" id="skipBtn"><span><svg class="icon" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><use href="#i-shuffle"/></svg>换一道题</span><em id="skipLeft">×1</em></button>
+          </div>
+          <p class="keys"><kbd>1</kbd>~<kbd>4</kbd> 选答案 · <kbd>H</kbd> 提示<br><kbd>S</kbd> 换题 · <kbd>Enter</kbd> 下一题</p>
+        </aside>
+
+        <div class="quiz-card" id="quizCard" tabindex="-1">
+          <div class="tape" aria-hidden="true"></div>
+          <div class="q-meta">
+            <span class="tag tag--subject" id="qSubject">语文</span>
+            <span class="tag tag--num" id="qNum">第 1 / 10 关</span>
+            <span class="tag tag--fast" id="qFast"><svg class="icon icon--solid" style="width:13px;height:13px"><use href="#i-bolt"/></svg>8 秒内作答 +30</span>
+          </div>
+          <h2 class="q-text" id="qText">题目加载中…</h2>
+          <div class="options" id="options" role="group" aria-label="答案选项"></div>
+          <div class="feedback" id="feedback" hidden aria-live="polite">
+            <div class="fb-icon" id="fbIcon">✓</div>
+            <div class="fb-body"><p class="fb-title" id="fbTitle"></p><p class="fb-tip" id="fbTip"></p></div>
+            <button class="btn btn--sm btn--mint fb-next" id="nextBtn">下一题 <svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESULT ==================== -->
+  <section class="view view-result" aria-labelledby="resultTitle">
+    <div class="result-wrap">
+      <div class="cert">
+        <div class="seal" aria-hidden="true">探险<br>认证<br>★ ★ ★</div>
+        <div class="cert-inner">
+          <div class="cert-kicker">KNOWLEDGE QUEST · 探险证书</div>
+          <h2 id="resultTitle">闯关完成！</h2>
+          <p class="cert-sub" id="resultSub">星仔给你盖了个大大的奖章～</p>
+          <div class="stars" id="stars" aria-label="星级评价"></div>
+          <div class="big-score" id="finalScore">0</div>
+          <div class="big-score-label">本局总分 · TOTAL SCORE</div>
+          <div class="stats">
+            <div class="stat"><b id="statCorrect">0</b><span>答对题数</span></div>
+            <div class="stat"><b id="statCombo">0</b><span>最高连击</span></div>
+            <div class="stat"><b id="statTime">0s</b><span>闯关用时</span></div>
+            <div class="stat"><b id="statRate">0%</b><span>正确率</span></div>
+          </div>
+          <div class="badges" id="badges" aria-label="获得的徽章"></div>
+          <p class="best-line">历史最高分 <b id="bestFinal">0</b> 分<span id="recordTag"></span></p>
+          <div class="result-actions">
+            <button class="btn btn--sun" id="againBtn">再玩一次 <svg class="icon" style="width:21px;height:21px"><use href="#i-arrow"/></svg></button>
+            <button class="btn" id="homeBtn">换个科目</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="fx-layer" aria-hidden="true"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   QUESTION BANK — 适合小学高年级 ~ 初中，题干与解析均经过核校
+   ============================================================ */
+const BANK = [
+  // 语文
+  {s:"语文",q:"「床前明月光」的下一句是什么？",o:["疑是地上霜","举头望明月","低头思故乡","月落乌啼霜满天"],a:0,tip:"出自李白的《静夜思》：床前明月光，疑是地上霜。举头望明月，低头思故乡。"},
+  {s:"语文",q:"「春眠不觉晓，处处闻啼鸟」的作者是谁？",o:["李白","杜甫","孟浩然","白居易"],a:2,tip:"这是唐代诗人孟浩然的《春晓》，写的是春天早晨醒来时的情景。"},
+  {s:"语文",q:"成语「守株待兔」属于哪一类故事？",o:["神话传说","寓言故事","历史战役","民间歌谣"],a:1,tip:"出自《韩非子·五蠹》：农夫偶然捡到撞死在树桩上的兔子，便放下农具天天等，比喻死守经验、不知变通。"},
+  {s:"语文",q:"「三人行，必有我师焉」出自哪本书？",o:["《论语》","《西游记》","《史记》","《诗经》"],a:0,tip:"出自《论语·述而》，是孔子的话：几个人一起走路，其中一定有可以当我老师的人。"},
+  {s:"语文",q:"下列哪个词和「高兴」的意思最接近？",o:["悲伤","欢喜","愤怒","惊慌"],a:1,tip:"「欢喜」和「高兴」都表示心情愉快，是近义词；其余三个都是不同的情绪。"},
+  {s:"语文",q:"「画蛇添足」告诉我们什么道理？",o:["做事要越快越好","多花时间总没错","做了多余的事反而把事情弄糟","画画要先打草稿"],a:2,tip:"故事里的人给蛇添上脚，反而失去了酒。比喻多此一举，不但没好处，还会坏事。"},
+  // 数学
+  {s:"数学",q:"1 + 2 + 3 + … + 10 的结果是多少？",o:["45","50","55","60"],a:2,tip:"首尾配对：(1+10)+(2+9)+(3+8)+(4+7)+(5+6) = 11 × 5 = 55。"},
+  {s:"数学",q:"一个正方形边长 5 厘米，它的周长是多少？",o:["10 厘米","20 厘米","25 厘米","25 平方厘米"],a:1,tip:"周长 = 边长 × 4 = 20 厘米。25 平方厘米是它的面积，注意别把周长和面积弄混啦。"},
+  {s:"数学",q:"下列哪个数是质数？",o:["15","17","21","27"],a:1,tip:"质数只有 1 和它本身两个因数。15=3×5、21=3×7、27=3×9，只有 17 拆不开。"},
+  {s:"数学",q:"一件 100 元的商品打八折，要付多少钱？",o:["20 元","80 元","88 元","120 元"],a:1,tip:"打八折就是按原价的 80% 出售：100 × 0.8 = 80 元。"},
+  {s:"数学",q:"三角形的三个内角加起来是多少度？",o:["90°","180°","270°","360°"],a:1,tip:"任意三角形的内角和都是 180°，四边形才是 360°。"},
+  {s:"数学",q:"0.5 小时等于多少分钟？",o:["15 分钟","30 分钟","50 分钟","60 分钟"],a:1,tip:"1 小时 = 60 分钟，0.5 × 60 = 30 分钟。"},
+  {s:"数学",q:"分数 3/4 化成小数是多少？",o:["0.34","0.5","0.75","1.33"],a:2,tip:"3 ÷ 4 = 0.75，也就是 75%。"},
+  // 科学
+  {s:"科学",q:"人体面积最大的器官是哪一个？",o:["心脏","皮肤","肝脏","大脑"],a:1,tip:"皮肤覆盖全身，成人展开约 1.5～2 平方米，是人体最大的器官，还能帮我们抵御病菌、调节体温。"},
+  {s:"科学",q:"植物进行光合作用，主要吸收哪种气体？",o:["氧气","氮气","二氧化碳","水蒸气"],a:2,tip:"叶片里的叶绿体利用光能，把二氧化碳和水合成养分，并释放出氧气。"},
+  {s:"科学",q:"声音在下面哪种环境里传播得最快？",o:["真空","空气","水","钢铁"],a:3,tip:"声音必须靠介质传播，真空里听不到声音；一般是固体 > 液体 > 气体，所以钢铁中最快。"},
+  {s:"科学",q:"在标准大气压下，水的沸点是多少？",o:["0 ℃","50 ℃","100 ℃","200 ℃"],a:2,tip:"标准大气压下水 100 ℃ 沸腾、0 ℃ 结冰。到了高原气压低，沸点也会跟着降低。"},
+  {s:"科学",q:"地球自转一周大约需要多长时间？",o:["12 小时","24 小时","一个月","一年"],a:1,tip:"自转约 24 小时一圈，带来昼夜交替；绕太阳公转一圈才是一年。"},
+  {s:"科学",q:"下面哪种动物是哺乳动物？",o:["鲨鱼","鲸鱼","企鹅","鳄鱼"],a:1,tip:"鲸虽然住在水里，却用肺呼吸、胎生并哺育幼崽，是哺乳动物；企鹅是鸟，鳄鱼是爬行动物。"},
+  {s:"科学",q:"彩虹的形成主要和什么有关？",o:["阳光被空中的小水滴折射和反射","云层互相摩擦","地球磁场变化","空气突然变冷"],a:0,tip:"阳光穿过雨后悬浮的小水滴时发生折射与反射，白色的光被分成七种颜色，就成了彩虹。"},
+  // 历史国学
+  {s:"历史国学",q:"中国历史上第一个统一的中央集权王朝是？",o:["夏朝","商朝","秦朝","汉朝"],a:2,tip:"公元前 221 年，秦王嬴政统一六国建立秦朝，自称「始皇帝」，还统一了文字、货币和度量衡。"},
+  {s:"历史国学",q:"四大发明中，能帮助航海辨别方向的是？",o:["造纸术","印刷术","指南针","火药"],a:2,tip:"指南针利用磁针指示南北，后来成为远洋航海不可缺少的工具。"},
+  {s:"历史国学",q:"《西游记》里会七十二变的是谁？",o:["唐僧","孙悟空","猪八戒","沙僧"],a:1,tip:"孙悟空拜菩提祖师学得七十二般变化，还有筋斗云和火眼金睛。"},
+  {s:"历史国学",q:"把早期长城大规模连接修筑起来的皇帝是？",o:["秦始皇","汉武帝","唐太宗","康熙"],a:0,tip:"秦统一后，秦始皇派蒙恬连接并增修战国时秦、赵、燕的旧长城，用来抵御北方游牧民族。我们今天看到的长城大多是明代砖石长城。"},
+  {s:"历史国学",q:"端午节吃粽子、赛龙舟，相传是为了纪念谁？",o:["屈原","李白","诸葛亮","岳飞"],a:0,tip:"相传战国时楚国诗人屈原投汨罗江，百姓划船寻找、投粽子入水，后来演变成端午习俗。"},
+  {s:"历史国学",q:"古代「丝绸之路」的东方起点是哪座城市？",o:["长安","洛阳","北京","杭州"],a:0,tip:"西汉张骞出使西域后，商路以长安（今陕西西安）为起点，经河西走廊通往中亚和欧洲。"},
+  // 地理常识
+  {s:"地理常识",q:"世界上面积最大的海洋是哪一个？",o:["大西洋","印度洋","北冰洋","太平洋"],a:3,tip:"太平洋面积约 1.65 亿平方公里，比地球上所有陆地加起来还大。"},
+  {s:"地理常识",q:"长江最终注入哪个海？",o:["渤海","黄海","东海","南海"],a:2,tip:"长江全长约 6300 公里，自西向东在上海附近注入东海，是我国第一长河。"},
+  {s:"地理常识",q:"一年里白天最短、黑夜最长的是哪个节气？",o:["春分","夏至","秋分","冬至"],a:3,tip:"冬至这天太阳直射南回归线，北半球白昼最短；过了冬至，白天就一天天变长啦。"},
+  {s:"地理常识",q:"被称为「春城」的是我国哪座城市？",o:["哈尔滨","昆明","广州","成都"],a:1,tip:"云南昆明海拔较高、纬度偏低，冬无严寒夏无酷暑，四季如春，所以叫「春城」。"},
+  {s:"地理常识",q:"在一般地图上，海洋通常用哪种颜色表示？",o:["绿色","黄色","蓝色","棕色"],a:2,tip:"地图上常用蓝色表示水域，颜色越深往往代表越深；绿色多为平原，棕黄色多为高原山地。"},
+  {s:"地理常识",q:"遇到火灾需要逃生时，下面哪种做法是正确的？",o:["乘电梯快速下楼","用湿毛巾捂住口鼻、弯腰低姿撤离","躲进衣柜里等待","把门窗全部打开"],a:1,tip:"烟雾向上聚集且有毒，弯腰低姿、用湿毛巾捂口鼻能减少吸入；火灾时千万不要乘电梯。"},
+  {s:"语文",q:"「飞流直下三千尺」主要用了哪种修辞手法？",o:["比喻","拟人","夸张","排比"],a:2,tip:"出自李白《望庐山瀑布》，「三千尺」是夸张的说法，极写瀑布之长，并非真的量过。"},
+  {s:"语文",q:"「亡羊补牢」里的「牢」指的是什么？",o:["监狱","羊圈","牢房","牢固"],a:1,tip:"出自《战国策》：羊跑丢了赶紧修补羊圈，还不算晚。比喻出了问题及时补救，可以防止再受损失。"},
+  {s:"语文",q:"「日出江花红胜火，春来江水绿如蓝」写的是哪个季节？",o:["春","夏","秋","冬"],a:0,tip:"出自白居易《忆江南》，下一句就点明了「春来」，写的是江南春晨江边的艳丽景色。"},
+  {s:"语文",q:"《论语》主要记录的是谁的言行？",o:["孔子及其弟子","老子","孟子","庄子"],a:0,tip:"《论语》由孔子的弟子及再传弟子记录整理，以语录体记下孔子与弟子的言行，是儒家经典。"},
+  {s:"数学",q:"一个圆的半径是 3 厘米，它的直径是多少？",o:["3 厘米","6 厘米","9 厘米","12 厘米"],a:1,tip:"直径 = 半径 × 2 = 6 厘米。半径是从圆心到边，直径要穿过圆心连起两边。"},
+  {s:"数学",q:"把 0.25 化成最简分数是多少？",o:["1/2","1/4","2/5","1/25"],a:1,tip:"0.25 = 25/100，分子分母同除以 25 得 1/4。"},
+  {s:"数学",q:"下面哪个图形恰好只有一条对称轴？",o:["正方形","圆","等腰三角形","长方形"],a:2,tip:"等腰三角形只有 1 条（顶角到底边中点）；长方形 2 条、正方形 4 条、圆有无数条。"},
+  {s:"数学",q:"5³（5 的 3 次方）等于多少？",o:["15","25","125","53"],a:2,tip:"5³ = 5 × 5 × 5 = 125，不是 5 × 3。"},
+  {s:"科学",q:"下面哪种现象属于物理变化？",o:["铁钉生锈","木头燃烧","冰块融化成水","食物变质"],a:2,tip:"冰融化只是状态从固态变成液态，没有生成新物质；其余三项都产生了新物质，属于化学变化。"},
+  {s:"科学",q:"人的正常体温大约是多少？",o:["25 ℃","30 ℃","37 ℃","42 ℃"],a:2,tip:"健康人腋下体温一般约 36～37 ℃，超过 37.3 ℃ 通常算发热。"},
+  {s:"科学",q:"月亮自己会发光吗？",o:["会，它是一颗恒星","不会，它反射太阳的光","只有月圆时才发光","会，靠地球反光"],a:1,tip:"月球本身不发光，我们看到的月光是它反射的太阳光，所以月相才会随位置变化。"},
+  {s:"科学",q:"下列哪种能源属于可再生能源？",o:["煤","石油","太阳能","天然气"],a:2,tip:"太阳能、风能、水能可以不断得到补充；煤、石油、天然气用一点少一点，是不可再生能源。"},
+  {s:"历史国学",q:"「文房四宝」指的是哪四样？",o:["琴棋书画","笔墨纸砚","梅兰竹菊","诗书礼乐"],a:1,tip:"旧时书房里必备的四种文具：笔、墨、纸、砚。湖笔、徽墨、宣纸、端砚都很有名。"},
+  {s:"历史国学",q:"《史记》的作者是谁？",o:["司马光","司马迁","班固","罗贯中"],a:1,tip:"西汉司马迁历时多年写成《史记》，是我国第一部纪传体通史；司马光编的是《资治通鉴》。"},
+  {s:"历史国学",q:"古代科举殿试的第一名叫什么？",o:["秀才","举人","进士","状元"],a:3,tip:"殿试由皇帝主持，录取者统称进士，其中一甲第一名就是「状元」。"},
+  {s:"历史国学",q:"「己所不欲，勿施于人」是谁说的？",o:["孔子","老子","墨子","韩非子"],a:0,tip:"出自《论语》，是孔子对「恕」的解释：自己不愿意承受的事，也不要强加给别人。"},
+  {s:"历史国学",q:"唐朝的都城是哪里？",o:["长安","洛阳","开封","北京"],a:0,tip:"唐都城为长安（今陕西西安），是当时世界上规模最大、最繁华的都城之一。"},
+  {s:"地理常识",q:"世界上最高的山峰是哪一座？",o:["乔戈里峰","珠穆朗玛峰","富士山","乞力马扎罗山"],a:1,tip:"珠穆朗玛峰位于喜马拉雅山脉、中国与尼泊尔边界，最新测定雪面高程约 8848.86 米。"},
+  {s:"地理常识",q:"太阳系中体积最大的行星是？",o:["地球","土星","木星","火星"],a:2,tip:"木星是太阳系八大行星里个头最大的，体积约是地球的 1300 多倍，表面还有著名的大红斑。"},
+  {s:"地理常识",q:"我国最长的河流是哪一条？",o:["黄河","长江","珠江","黑龙江"],a:1,tip:"长江全长约 6300 公里，是我国第一长河、世界第三长河；黄河约 5464 公里，是第二长河。"},
+  {s:"地理常识",q:"晴朗的夜晚在野外迷路，可以靠什么辨认北方？",o:["北极星","月亮","流星","金星"],a:0,tip:"北极星几乎正对地轴北端，位置基本不动；先找到北斗七星，沿斗口两星连线延长约 5 倍就能找到它。"}
+];
+
+const SUBJECTS = [
+  {id:"all",label:"全部混合",color:"var(--coral)"},
+  {id:"语文",label:"语文",color:"var(--coral)"},
+  {id:"数学",label:"数学",color:"var(--sky)"},
+  {id:"科学",label:"科学",color:"var(--mint)"},
+  {id:"历史国学",label:"历史国学",color:"var(--grape)"},
+  {id:"地理常识",label:"地理常识",color:"var(--sun)"}
+];
+
+const TOTAL = 10;
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const rand = n => Math.floor(Math.random()*n);
+const pick = arr => arr[rand(arr.length)];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let fastTimer = null;
+
+const S = {
+  subject:"all", deck:[], index:0, score:0, combo:0, maxCombo:0,
+  lives:3, correct:0, answered:0, fastCount:0, hints:2, skips:1,
+  locked:false, eliminated:[], qStart:0, gameStart:0, muted:false,
+  nodeStates:[], lastChosen:-1
+};
+
+/* ---------- storage (safe on file://) ---------- */
+function readBest(){ try{ return Number(localStorage.getItem("star-quiz-best"))||0; }catch(e){ return 0; } }
+function writeBest(v){ try{ localStorage.setItem("star-quiz-best",String(v)); }catch(e){} }
+function readMute(){ try{ return localStorage.getItem("star-quiz-muted")==="1"; }catch(e){ return false; } }
+function writeMute(v){ try{ localStorage.setItem("star-quiz-muted",v?"1":"0"); }catch(e){} }
+
+/* ---------- audio: tiny synthesized 8-bit-ish cues ---------- */
+let AC = null;
+function ac(){
+  if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+  if(AC.state==="suspended") AC.resume();
+  return AC;
+}
+function tone(freq,dur,type="sine",vol=.07,delay=0){
+  if(S.muted) return;
+  const c=ac(); if(!c) return;
+  const t=c.currentTime+delay;
+  const o=c.createOscillator(),g=c.createGain();
+  o.type=type; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.linearRampToValueAtTime(vol,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t+dur+.03);
+}
+function sfx(kind){
+  if(kind==="click") tone(520,.07,"square",.045);
+  else if(kind==="correct"){
+    tone(659,.12,"triangle",.08,0); tone(880,.14,"triangle",.075,.085); tone(1175,.20,"triangle",.065,.17);
+    if(S.combo>=3) tone(1568,.14,"square",.035,.27);
+  }
+  else if(kind==="wrong"){ tone(250,.18,"sine",.075,0); tone(185,.26,"sine",.06,.11); }
+  else if(kind==="tool"){ tone(700,.08,"sine",.05); tone(940,.09,"sine",.04,.06); }
+  else if(kind==="finish"){
+    [523,659,784,1047].forEach((f,i)=>tone(f,.28,"triangle",.07,i*.13));
+  }
+}
+
+/* ---------- utils ---------- */
+function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=rand(i+1); [r[i],r[j]]=[r[j],r[i]]; } return r; }
+function bySubject(id){ return id==="all" ? BANK.slice() : BANK.filter(q=>q.s===id); }
+function makeDeck(){
+  let pool = shuffle(bySubject(S.subject));
+  const out=[];
+  while(out.length<TOTAL){
+    if(!pool.length) pool=shuffle(bySubject(S.subject));
+    out.push(pool.shift());
+  }
+  return out;
+}
+function announce(msg){ $("#live").textContent=""; setTimeout(()=>{ $("#live").textContent=msg; },30); }
+function toast(msg){
+  const old=$(".toast"); if(old) old.remove();
+  const el=document.createElement("div"); el.className="toast"; el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1900);
+}
+function setMood(m){ $("#mascotPlay").dataset.mood=m; $("#mascotHome").dataset.mood=m; }
+function replay(el,cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* ---------- FX ---------- */
+const FX = $("#fx-layer");
+function burst(x,y,n=18){
+  if(reduceMotion) return;
+  const colors=["#F05436","#FFC53D","#2E96C4","#279A64","#7B5BC4"];
+  for(let i=0;i<n;i++){
+    const p=document.createElement("i"); p.className="particle";
+    const ang=(Math.PI*2*i)/n + Math.random()*.5, dist=70+Math.random()*130;
+    p.style.left=x+"px"; p.style.top=y+"px";
+    p.style.background=colors[rand(colors.length)];
+    p.style.setProperty("--dx",Math.cos(ang)*dist+"px");
+    p.style.setProperty("--dy",Math.sin(ang)*dist+"px");
+    p.style.setProperty("--rot",(rand(720)-360)+"deg");
+    p.style.setProperty("--pd",(700+rand(500))+"ms");
+    if(i%3===0){ p.style.borderRadius="50%"; }
+    else if(i%3===1){ p.style.width="8px"; p.style.height="16px"; p.style.borderRadius="2px"; }
+    FX.appendChild(p);
+    p.addEventListener("animationend",()=>p.remove(),{once:true});
+  }
+}
+function floatScore(text,x,y){
+  const el=document.createElement("div"); el.className="floaty-score";
+  el.textContent=text; el.style.left=x+"px"; el.style.top=y+"px";
+  FX.appendChild(el); el.addEventListener("animationend",()=>el.remove(),{once:true});
+}
+function confettiRain(){
+  if(reduceMotion) return;
+  const colors=["#F05436","#FFC53D","#2E96C4","#279A64","#7B5BC4"];
+  for(let i=0;i<70;i++){
+    const c=document.createElement("i"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[rand(colors.length)];
+    c.style.setProperty("--cd",(2.4+Math.random()*2.2)+"s");
+    c.style.animationDelay=(Math.random()*.9)+"s";
+    if(i%2) c.style.borderRadius="50%";
+    FX.appendChild(c);
+    c.addEventListener("animationend",()=>c.remove(),{once:true});
+  }
+}
+
+/* ---------- views ---------- */
+function showView(v){
+  document.body.dataset.view=v;
+  window.scrollTo({top:0,behavior:reduceMotion?"auto":"smooth"});
+  const focusMap={home:"#startBtn",play:"#quizCard",result:"#againBtn"};
+  const el=$(focusMap[v]); if(el) setTimeout(()=>el.focus({preventScroll:true}),60);
+}
+
+/* ---------- home ---------- */
+function renderSubjects(){
+  const box=$("#subjects"); box.innerHTML="";
+  SUBJECTS.forEach(s=>{
+    const b=document.createElement("button");
+    b.className="subject"; b.type="button"; b.dataset.id=s.id;
+    b.setAttribute("aria-pressed",String(s.id===S.subject));
+    b.innerHTML='<span class="dot" style="background:'+s.color+'"></span>'+s.label;
+    b.addEventListener("click",()=>{
+      S.subject=s.id; renderSubjects(); sfx("click");
+    });
+    box.appendChild(b);
+  });
+}
+const ENCOURAGE=[
+  "偷偷告诉你：先读完四个选项再选，更稳哦～",
+  "遇到不会的题，用「去掉一个错误答案」道具呀！",
+  "连击越高，加分越多，稳住别急～",
+  "答错也没关系，星仔会讲给你听的！",
+  "8 秒内答完还有闪电加分，但想清楚更重要～",
+  "你已经比昨天的自己更厉害啦！"
+];
+function poke(){
+  $("#heroSpeech").innerHTML=pick(ENCOURAGE);
+  const m=$("#mascotHome"); m.dataset.mood="happy";
+  replay(m,"q-enter"); sfx("click");
+  setTimeout(()=>{ if(document.body.dataset.view==="home") m.dataset.mood="idle"; },900);
+}
+
+/* ---------- HUD ---------- */
+function renderHUD(animate){
+  // progress nodes
+  const p=$("#progress"); p.innerHTML="";
+  for(let i=0;i<TOTAL;i++){
+    if(i>0){ const l=document.createElement("span"); l.className="node-line"; p.appendChild(l); }
+    const n=document.createElement("span"); n.className="node";
+    const st=S.nodeStates[i];
+    if(st==="ok"){ n.classList.add("done"); n.innerHTML='<svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg>'; }
+    else if(st==="no"){ n.classList.add("wrong"); n.innerHTML='<svg class="icon" style="width:12px;height:12px"><use href="#i-cross"/></svg>'; }
+    else n.textContent=String(i+1);
+    if(i===S.index && !st) n.classList.add("now");
+    p.appendChild(n);
+  }
+  $("#scoreVal").textContent=S.score.toLocaleString("en-US");
+  if(animate){ const st=$("#stamp"); st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop"); }
+
+  const cmb=$("#combo");
+  if(S.combo>=2){ cmb.classList.add("on"); $("#comboVal").textContent="x"+S.combo; }
+  else cmb.classList.remove("on");
+
+  const lv=$("#lives"); lv.innerHTML="";
+  for(let i=0;i<3;i++){
+    const h=document.createElement("span"); h.className="life"+(i>=S.lives?" lost":"");
+    h.innerHTML='<svg class="icon icon--solid" style="width:23px;height:23px"><use href="#i-heart"/></svg>';
+    lv.appendChild(h);
+  }
+  $("#hintLeft").textContent="×"+S.hints; $("#skipLeft").textContent="×"+S.skips;
+  $("#hintBtn").disabled=S.hints<=0 || S.locked; $("#skipBtn").disabled=S.skips<=0 || S.locked;
+  $("#bestTop").textContent=readBest().toLocaleString("en-US");
+}
+
+/* ---------- question ---------- */
+function renderQuestion(keepCard){
+  const q=S.deck[S.index];
+  S.locked=false; S.lastChosen=-1; S.eliminated=[];
+  S.qStart=performance.now();
+
+  $("#qSubject").textContent=q.s;
+  $("#qNum").textContent="第 "+(S.index+1)+" / "+TOTAL+" 关";
+  $("#qText").textContent=q.q;
+  $("#feedback").hidden=true;
+
+  // 8-second "lightning bonus" window — after it passes, switch to a low-pressure encouraging note
+  const ft=$("#qFast");
+  clearTimeout(fastTimer);
+  ft.className="tag tag--fast";
+  ft.innerHTML='<svg class="icon icon--solid" style="width:13px;height:13px"><use href="#i-bolt"/></svg>8 秒内作答 +30';
+  fastTimer=setTimeout(()=>{
+    if(!S.locked && document.body.dataset.view==="play"){
+      ft.classList.add("chill");
+      ft.textContent="慢慢想，稳一点更重要～";
+    }
+  },8000);
+
+  setMood("think");
+  $("#bubble").innerHTML="星仔在给你加油！<br><b>仔细读题哦～</b>";
+
+  const box=$("#options"); box.innerHTML="";
+  q.o.forEach((text,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.type="button";
+    b.innerHTML='<span class="opt-key">'+ "ABCD".charAt(i) +'</span><span class="opt-text">'+text+'</span><span class="opt-mark" aria-hidden="true"></span>';
+    b.addEventListener("click",()=>choose(i));
+    box.appendChild(b);
+  });
+
+  renderHUD(false);
+  if(!keepCard) replay($("#quizCard"),"q-enter");
+  announce("第 "+(S.index+1)+" 题，"+q.s+"：" + q.q);
+}
+
+function choose(i){
+  if(S.locked || S.eliminated.includes(i)) return;
+  clearTimeout(fastTimer);
+  S.locked=true; S.lastChosen=i;
+  const q=S.deck[S.index];
+  const ok = i===q.a;
+  const secs=(performance.now()-S.qStart)/1000;
+  const fast = ok && secs<=8;
+
+  let gain=0;
+  if(ok){
+    S.combo++; S.maxCombo=Math.max(S.maxCombo,S.combo);
+    S.correct++;
+    gain=100+Math.min((S.combo-1)*20,100)+(fast?30:0);
+    S.score+=gain;
+    if(fast) S.fastCount++;
+    S.nodeStates[S.index]="ok";
+  }else{
+    S.combo=0; S.lives--;
+    S.nodeStates[S.index]="no";
+  }
+  S.answered++;
+
+  // option states
+  $$("#options .opt").forEach((b,k)=>{
+    b.disabled=true; b.classList.add("is-locked");
+    const mark=b.querySelector(".opt-mark");
+    b.classList.remove("eliminated");
+    if(k===q.a){ b.classList.add("is-correct"); mark.textContent="✓"; mark.style.color="var(--mint)"; }
+    else if(k===i){ b.classList.add("is-wrong"); mark.textContent="✗"; mark.style.color="var(--coral)"; }
+    else b.classList.add("is-dim");
+  });
+
+  // feedback
+  const fb=$("#feedback");
+  fb.hidden=false; fb.className="feedback "+(ok?"ok":"no");
+  $("#fbIcon").textContent=ok?"✓":"✗";
+  $("#fbTitle").textContent= ok
+    ? pick(["太棒啦，答对了！","漂亮，这题拿下！","稳稳得分！","厉害，完全是学霸！","没错，就是它！"])
+    : pick(["差一点点～","没关系，记住它！","这题有点小陷阱","别灰心，继续冲！","学会啦，下一题更稳！"]);
+  $("#fbTip").innerHTML= ok
+    ? "<b>原来如此：</b>"+q.tip+(fast?" ⚡<b>闪电奖励 +30</b>":"")+(S.combo>=2?"　🔥<b>连击 x"+S.combo+"</b>":"")
+    : "<b>正确答案：</b>"+ "ABCD".charAt(q.a)+"．"+q.o[q.a]+"<br><b>原来如此：</b>"+q.tip;
+  const nx=$("#nextBtn");
+  nx.innerHTML=(S.index>=TOTAL-1||S.lives<=0 ? "看看成绩 " : "下一题 ")+'<svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg>';
+
+  // juice
+  const card=$("#quizCard").getBoundingClientRect();
+  if(ok){
+    sfx("correct"); setMood("happy");
+    burst(card.left+card.width*.5,card.top+card.height*.35,24);
+    floatScore("+"+gain,card.left+card.width*.5,card.top+140);
+    $("#bubble").innerHTML=pick(["哇！<b>答对啦～</b>","<b>好厉害！</b>继续冲！","星仔给你鼓掌！","这题<b>稳稳拿下</b>！"]);
+  }else{
+    sfx("wrong"); setMood("sad");
+    const lv=$("#lives"); lv.classList.remove("hit"); void lv.offsetWidth; lv.classList.add("hit");
+    $("#bubble").innerHTML=pick(["<b>别灰心～</b>学会就好！","星仔陪你<b>再试一次</b>！","记住它，下回就会啦！"]);
+  }
+  renderHUD(true);
+  announce((ok?"回答正确，加 "+gain+" 分。":"回答错误，正确答案是 "+q.o[q.a]+"。")+q.tip);
+}
+
+function next(){
+  if(!S.locked) return;
+  sfx("click");
+  if(S.lives<=0 || S.index>=TOTAL-1){ finish(); return; }
+  S.index++;
+  renderQuestion(false);
+}
+
+/* ---------- tools ---------- */
+function useHint(){
+  if(S.hints<=0 || S.locked) return;
+  const q=S.deck[S.index];
+  const wrong=[0,1,2,3].filter(i=>i!==q.a && !S.eliminated.includes(i));
+  if(!wrong.length) return;
+  const k=pick(wrong);
+  S.eliminated.push(k); S.hints--;
+  const b=$$("#options .opt")[k];
+  b.classList.add("eliminated"); b.disabled=true;
+  b.querySelector(".opt-mark").textContent="✕";
+  sfx("tool"); renderHUD(false);
+  toast("帮你划掉一个错误答案啦～");
+  $("#bubble").innerHTML="用掉一个提示～<br><b>剩下三个里选！</b>";
+}
+function useSkip(){
+  if(S.skips<=0 || S.locked) return;
+  S.skips--;
+  const used=new Set(S.deck.map(d=>d.q));
+  let pool=BANK.filter(q=>(S.subject==="all"||q.s===S.subject)&&!used.has(q.q));
+  if(!pool.length) pool=bySubject(S.subject).filter(q=>q.q!==S.deck[S.index].q);
+  S.deck[S.index]=pick(pool);
+  sfx("tool"); renderQuestion(true);
+  toast("换好啦，这题重新来～");
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  clearTimeout(fastTimer);
+  const secs=Math.max(1,Math.round((performance.now()-S.gameStart)/1000));
+  const rate=S.answered?Math.round(S.correct/S.answered*100):0;
+  let stars= rate>=90?3 : rate>=70?2 : 1;
+  if(S.lives<=0) stars=Math.min(stars,2);
+
+  const prevBest=readBest();
+  const isRecord=S.score>prevBest;
+  if(isRecord) writeBest(S.score);
+
+  const badges=[];
+  if(S.correct===S.answered && S.answered>=TOTAL) badges.push(["i-trophy","满分学霸"]);
+  if(S.maxCombo>=5) badges.push(["i-bolt","连击达人"]);
+  if(S.fastCount>=4) badges.push(["i-clock","闪电快手"]);
+  if(S.lives===3) badges.push(["i-heart","毫发无伤"]);
+  badges.push(["i-flag","勇敢探险家"]);
+
+  $("#resultTitle").textContent= stars===3?"完美通关！":stars===2?"闯关成功！":"闯关完成！";
+  $("#resultSub").textContent= stars===3?"星仔惊呆了，这成绩太漂亮啦～":stars===2?"很棒！再练一练就能拿三星啦～":"每一次尝试都在变强，星仔给你盖章！";
+  $("#stars").innerHTML=[0,1,2].map(i=>'<span class="s'+(i<stars?"":" off")+'"><svg class="icon icon--solid" style="width:1em;height:1em"><use href="#i-star"/></svg></span>').join("");
+  $("#finalScore").textContent=S.score.toLocaleString("en-US");
+  $("#statCorrect").textContent=S.correct+"/"+S.answered;
+  $("#statCombo").textContent="x"+S.maxCombo;
+  $("#statTime").textContent=secs+"s";
+  $("#statRate").textContent=rate+"%";
+  $("#bestFinal").textContent=readBest().toLocaleString("en-US");
+  $("#recordTag").innerHTML=isRecord?'<span class="new-record">新纪录！</span>':"";
+  $("#badges").innerHTML=badges.map(([ic,label])=>'<span class="badge"><i><svg class="icon" style="width:17px;height:17px"><use href="#'+ic+'"/></svg></i>'+label+"</span>").join("");
+
+  setMood("cheer"); sfx("finish");
+  showView("result");
+  setTimeout(confettiRain,180);
+  announce("闯关结束，总分 "+S.score+" 分，答对 "+S.correct+" 题，获得 "+stars+" 颗星。");
+}
+
+/* ---------- game control ---------- */
+function startGame(){
+  ac(); // unlock audio on user gesture
+  S.deck=makeDeck(); S.index=0; S.score=0; S.combo=0; S.maxCombo=0;
+  S.lives=3; S.correct=0; S.answered=0; S.fastCount=0; S.hints=2; S.skips=1;
+  S.nodeStates=[]; S.locked=false; S.gameStart=performance.now();
+  sfx("click");
+  showView("play");
+  renderQuestion(false);
+}
+function goHome(){
+  sfx("click"); setMood("idle"); $("#heroSpeech").innerHTML="嗨！我是星仔，<br>一起出发吧～";
+  showView("home");
+}
+
+/* ---------- mute ---------- */
+function applyMute(){
+  $("#muteIcon").querySelector("use").setAttribute("href",S.muted?"#i-mute":"#i-volume");
+  $("#muteBtn").setAttribute("aria-label",S.muted?"开启音效":"关闭音效");
+}
+function toggleMute(){
+  S.muted=!S.muted; writeMute(S.muted); applyMute();
+  if(!S.muted){ sfx("click"); toast("音效已开启"); } else toast("音效已静音");
+}
+
+/* ---------- events ---------- */
+$("#startBtn").addEventListener("click",startGame);
+$("#nextBtn").addEventListener("click",next);
+$("#hintBtn").addEventListener("click",useHint);
+$("#skipBtn").addEventListener("click",useSkip);
+$("#againBtn").addEventListener("click",startGame);
+$("#homeBtn").addEventListener("click",goHome);
+$("#muteBtn").addEventListener("click",toggleMute);
+$("#mascotHome").addEventListener("click",poke);
+$("#mascotPlay").addEventListener("click",()=>{
+  $("#bubble").innerHTML=pick(ENCOURAGE);
+  sfx("click"); replay($("#mascotPlay"),"q-enter");
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  const v=document.body.dataset.view;
+  const k=e.key.toLowerCase();
+  if(v==="home"){
+    if(k==="enter" && !(document.activeElement instanceof HTMLButtonElement)){ e.preventDefault(); startGame(); }
+    return;
+  }
+  if(v==="play"){
+    if(!S.locked && (k==="1"||k==="2"||k==="3"||k==="4")){ e.preventDefault(); choose(Number(k)-1); return; }
+    if(!S.locked && ["a","b","c","d"].includes(k)){ e.preventDefault(); choose("abcd".indexOf(k)); return; }
+    if(!S.locked && k==="h"){ e.preventDefault(); useHint(); return; }
+    if(!S.locked && k==="s"){ e.preventDefault(); useSkip(); return; }
+    if(S.locked && (k==="enter"||k===" ")){ e.preventDefault(); next(); return; }
+  }
+  if(v==="result" && k==="enter" && !(document.activeElement instanceof HTMLButtonElement)){ e.preventDefault(); startGame(); }
+});
+
+/* ---------- boot ---------- */
+S.muted=readMute();
+renderSubjects();
+applyMute();
+renderHUD(false);
+</script>
+</body>
+</html>
