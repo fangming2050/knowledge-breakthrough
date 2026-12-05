@@ -2,6 +2,42 @@
   "version": 1,
   "nodes": [
     {
+      "id": "wk-ai-lian-shuo",
+      "title": "爱莲说",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "北宋",
+        "说",
+        "托物言志",
+        "周敦颐"
+      ],
+      "aliases": [
+        "愛蓮說"
+      ],
+      "body": "《爱莲说》是北宋理学家周敦颐写的短文，全文 119 字。他把菊比作隐士、牡丹比作富贵人、莲比作君子，借莲花表明自己「出淤泥而不染」的做人志向。文章虽短，却是历代课本的必读名篇（注意：它没有被选入《古文观止》）。\n\n## 读文要点\n- 「出淤泥而不染，濯清涟而不妖」是千古名句：莲花从淤泥里长出却不被沾染，比喻君子身处污浊环境仍保持高洁。\n- 「菊，花之隐逸者也；牡丹，花之富贵者也；莲，花之君子者也」——三种花对应三种人生态度。\n- 「说」是借讲事物来发表议论、表明志向的文体。\n\n## 相关知识点\n- 作者 [[cn-zhou-dun-yi|周敦颐]]，北宋理学家。\n- 文中「晋陶渊明独爱菊」，陶渊明见 [[cn-tao-yuan-ming|陶渊明]]。\n- 与 [[wk-lou-shi-ming|《陋室铭》]] 同为托物言志的短文。",
+      "outlinks": [
+        "cn-zhou-dun-yi",
+        "cn-tao-yuan-ming",
+        "wk-lou-shi-ming"
+      ],
+      "linkLabels": {
+        "cn-zhou-dun-yi": "周敦颐",
+        "cn-tao-yuan-ming": "陶渊明",
+        "wk-lou-shi-ming": "《陋室铭》"
+      },
+      "backlinks": [
+        "wk-gu-wen-guan-zhi",
+        "wk-lou-shi-ming"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "cn-bai-ju-yi",
       "title": "白居易",
       "subject": "chinese",
@@ -25,6 +61,189 @@
       "backlinks": [
         "cn-du-fu",
         "cn-liu-yu-xi"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-bao-ren-an-shu",
+      "title": "报任安书",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "西汉",
+        "书信",
+        "司马迁",
+        "发愤著书"
+      ],
+      "aliases": [
+        "报任少卿书",
+        "報任安書"
+      ],
+      "body": "《报任安书》是西汉司马迁写给友人任安的一封回信，是中国古代最著名的书信之一。任安责怪他不肯「推贤进士」，司马迁在信中剖白自己因替李陵辩护而遭受宫刑的屈辱，以及忍辱活着、发愤完成《史记》的决心。全文感情沉痛奔放，是研究司马迁和《史记》最重要的文献。\n\n## 读文要点\n- 名句：「人固有一死，或重于泰山，或轻于鸿毛」——人都会死，但死的价值不同。\n- 「究天人之际，通古今之变，成一家之言」——这是司马迁写《史记》的志向。\n- 列举周文王、孔子、屈原、左丘明、孙膑等古人「发愤著书」的例子，说明自己忍辱著书的理由。\n- 「死日然后是非乃定」——是非功过，等死后自有公论。\n\n## 相关知识点\n- 作者 [[cn-si-ma-qian|司马迁]]，西汉史学家，《史记》是我国第一部纪传体通史。\n- 文中列举古人发愤著书的例子：[[cn-kong-zi|孔子]] 困厄而作《春秋》、屈原放逐乃赋《离骚》、左丘失明而有《国语》，说明自己忍辱著书的理由。\n- 信中「藏之名山，传之其人」的著书理想，是中国古代学术传承的经典表达。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷五。",
+      "outlinks": [
+        "cn-si-ma-qian",
+        "cn-kong-zi",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-si-ma-qian": "司马迁",
+        "cn-kong-zi": "孔子",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-bu-she-zhe-shuo",
+      "title": "捕蛇者说",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "说",
+        "柳宗元",
+        "讽喻"
+      ],
+      "aliases": [
+        "捕蛇者說"
+      ],
+      "body": "《捕蛇者说》是唐代柳宗元被贬永州期间写的散文。永州有一种毒蛇，捕来可以抵税。捕蛇人蒋氏祖孙三代靠捕蛇为生，祖父、父亲都死于此。作者问他愿不愿意改用交税代替捕蛇，蒋氏却哭着说：交税的乡邻们早已家破人亡，捕蛇虽险，还能活命。柳宗元由此感叹「苛政猛于虎」。\n\n## 读文要点\n- 核心名句：「孰知赋敛之毒有甚是蛇者乎！」——谁能想到搜刮赋税的毒害，比毒蛇还厉害！\n- 用蒋氏一家的遭遇和乡邻的惨状作对比，揭露重税比毒蛇更可怕。\n- 「说」是借一件事发表议论的文体，本文是夹叙夹议的讽喻名篇。\n\n## 相关知识点\n- 作者 [[cn-liu-zong-yuan|柳宗元]]，唐宋八大家之一，被贬永州时写下多篇名作。\n- 「苛政猛于虎」的典故出自《礼记·檀弓》，孔子见 [[cn-kong-zi|孔子]]。\n- 同为柳宗元寓言式散文的还有 [[wk-zhong-shu-guo-tuo-tuo-zhuan|《种树郭橐驼传》]]，都借故事批评时政。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷九。",
+      "outlinks": [
+        "cn-liu-zong-yuan",
+        "cn-kong-zi",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-liu-zong-yuan": "柳宗元",
+        "cn-kong-zi": "孔子",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan": "《种树郭橐驼传》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "cn-liu-zong-yuan",
+        "wk-xiao-shi-cheng-shan-ji",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-cao-gui-lun-zhan",
+      "title": "曹刿论战",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "春秋",
+        "历史散文",
+        "左传",
+        "战争"
+      ],
+      "aliases": [
+        "曹劌論戰"
+      ],
+      "body": "《曹刿论战》选自《左传·庄公十年》，讲公元前 684 年齐国攻打鲁国，平民曹刿主动求见鲁庄公，帮助鲁国以弱胜强的故事。文章重点不在打仗场面，而在战前的「三问」和战后的解释，说明打仗要靠政治清明和正确谋略。\n\n## 读文要点\n- 曹刿问鲁庄公凭什么作战，直到听他说「小大之狱，虽不能察，必以情」才认可——取信于民是取胜根本。\n- 「一鼓作气，再而衰，三而竭」——第一次击鼓士气最旺，第二次衰减，第三次耗尽。成语「一鼓作气」出于此。\n- 齐军败退后曹刿不急着追，先下车看车辙、登车望旗，确认不是埋伏才追击。\n\n## 相关知识点\n- 出自 [[wk-zuo-zhuan|《左传》]]，是我国第一部编年体史书。\n- 故事里的齐桓公即后来春秋第一霸主，见 [[wk-qi-huan-xia-bai-shou-zuo|《齐桓下拜受胙》]]。\n- 同出《左传》的还有 [[wk-zhu-zhi-wu-tui-qin-shi|《烛之武退秦师》]]、[[wk-ji-liang-jian-zhui-chu-shi|《季梁谏追楚师》]]。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷一。",
+      "outlinks": [
+        "wk-zuo-zhuan",
+        "wk-qi-huan-xia-bai-shou-zuo",
+        "wk-zhu-zhi-wu-tui-qin-shi",
+        "wk-ji-liang-jian-zhui-chu-shi",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "wk-zuo-zhuan": "《左传》",
+        "wk-qi-huan-xia-bai-shou-zuo": "《齐桓下拜受胙》",
+        "wk-zhu-zhi-wu-tui-qin-shi": "《烛之武退秦师》",
+        "wk-ji-liang-jian-zhui-chu-shi": "《季梁谏追楚师》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-gu-wen-guan-zhi",
+        "wk-ji-liang-jian-zhui-chu-shi",
+        "wk-qi-huan-xia-bai-shou-zuo",
+        "wk-zheng-zhuang-gong-jie-chi-shou-chen",
+        "wk-zhu-zhi-wu-tui-qin-shi"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-chen-qing-biao",
+      "title": "陈情表",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "西晋",
+        "表",
+        "李密",
+        "孝"
+      ],
+      "aliases": [
+        "陳情表"
+      ],
+      "body": "《陈情表》是西晋李密写给晋武帝司马炎的奏章。朝廷多次征召他进京做官，他却因祖母刘氏年过九旬、重病在床，无人奉养，写表婉转推辞。文章先诉说自己幼年孤苦的身世，再陈祖母养育之恩，最后提出「乌鸟私情，愿乞终养」。晋武帝读后深受感动，准许他先侍奉祖母。\n\n## 读文要点\n- 「臣无祖母，无以至今日；祖母无臣，无以终余年」——祖孙相依为命，句句真情。\n- 成语「茕茕孑立，形影相吊」「日薄西山，气息奄奄」「乌鸟私情」都出自本文。\n- 既表达孝心，又不触怒皇帝，措辞极为委婉得体——这是《陈情表》最见功力之处。\n\n## 相关知识点\n- 作者 [[cn-li-mi|李密]]，西晋散文家。\n- 与 [[wk-chu-shi-biao|《出师表》]] 并称，一尽孝、一尽忠，都是「表」的名篇。\n- 传统「孝」文化的重要文本，与《论语》中的孝道相通，见 [[wk-lun-yu|《论语》]]。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷七。",
+      "outlinks": [
+        "cn-li-mi",
+        "wk-chu-shi-biao",
+        "wk-lun-yu",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-li-mi": "李密",
+        "wk-chu-shi-biao": "《出师表》",
+        "wk-lun-yu": "《论语》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "cn-li-mi",
+        "wk-chu-shi-biao"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-chu-shi-biao",
+      "title": "出师表",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "三国",
+        "表",
+        "诸葛亮",
+        "忠诚"
+      ],
+      "aliases": [
+        "前出师表",
+        "出師表"
+      ],
+      "body": "《出师表》又叫《前出师表》，是三国蜀汉丞相诸葛亮在公元 227 年北伐曹魏前，写给后主刘禅的奏章。文中分析蜀汉「危急存亡」的形势，劝后主广开言路、赏罚分明、「亲贤臣，远小人」，并表明自己「北定中原、兴复汉室」的决心。全文情辞恳切，是「表」这一文体的千古名篇。\n\n## 读文要点\n- 「先帝创业未半而中道崩殂」——开篇追念刘备，情深意切。\n- 「亲贤臣，远小人，此先汉所以兴隆也」——总结历史经验，恳切劝谏。\n- 「鞠躬尽瘁，死而后已」的精神贯穿全文（此语出自诸葛亮《后出师表》，常被连称）。\n- 「表」是臣子写给皇帝的奏章，用来陈述事情、表明心迹。\n\n## 相关知识点\n- 作者 [[cn-zhu-ge-liang|诸葛亮]]，蜀汉丞相，智慧与忠诚的化身。\n- 与 [[wk-chen-qing-biao|《陈情表》]] 并称，一尽忠、一尽孝，都是「表」的名篇。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷六。",
+      "outlinks": [
+        "cn-zhu-ge-liang",
+        "wk-chen-qing-biao",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-zhu-ge-liang": "诸葛亮",
+        "wk-chen-qing-biao": "《陈情表》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "cn-li-mi",
+        "wk-chen-qing-biao"
       ],
       "usedBy": {
         "questions": [],
@@ -63,6 +282,44 @@
         "questions": [
           "poetry.json"
         ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-dai-lou-yuan-ji",
+      "title": "待漏院记",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "北宋",
+        "政论文",
+        "王禹偁",
+        "勤政"
+      ],
+      "aliases": [
+        "待漏院記"
+      ],
+      "body": "《待漏院记》是北宋王禹偁写的政论文。「待漏」指宰相等早朝时，在宫门外等候漏壶报时的休息处。作者设想宰相在天不亮等候上朝时的所思所想，对比贤相、奸相、庸相三种人：贤相忧国忧民，奸相公报私仇，庸相无功也无过、只求保住俸禄。文章刻在官署墙上，用来规劝执政大臣。\n\n## 读文要点\n- 「一国之政，万人之命，悬于宰相」——宰相责任重大，必须勤政。\n- 开篇以天道运行设喻：天不说话而万物生长，是因为有四时五行在运行，君臣也要效法天道。\n- 三种宰相的对比是全文核心，尤其点出「庸相」——不贪不懒却什么都不做，同样不可取。\n\n## 相关知识点\n- 作者 [[cn-wang-yu-cheng|王禹偁]]，北宋谏官、文学家，为官刚直。\n- 关心国事、直言进谏的精神影响了后来的 [[cn-fan-zhong-yan|范仲淹]]、[[cn-ou-yang-xiu|欧阳修]]。\n- 与 [[wk-yue-yang-lou-ji|《岳阳楼记》]]「先天下之忧而忧」的士大夫情怀相通。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷九。",
+      "outlinks": [
+        "cn-wang-yu-cheng",
+        "cn-fan-zhong-yan",
+        "cn-ou-yang-xiu",
+        "wk-yue-yang-lou-ji",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-wang-yu-cheng": "王禹偁",
+        "cn-fan-zhong-yan": "范仲淹",
+        "cn-ou-yang-xiu": "欧阳修",
+        "wk-yue-yang-lou-ji": "《岳阳楼记》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "cn-wang-yu-cheng",
+        "wk-yue-yang-lou-ji"
+      ],
+      "usedBy": {
+        "questions": [],
         "words": []
       }
     },
@@ -160,8 +417,13 @@
       },
       "backlinks": [
         "cn-kong-zi",
+        "cn-liu-zong-yuan",
         "cn-ou-yang-xiu",
-        "cn-wang-an-shi"
+        "cn-wang-an-shi",
+        "cn-wang-yu-cheng",
+        "wk-dai-lou-yuan-ji",
+        "wk-yue-yang-lou-ji",
+        "wk-zui-weng-ting-ji"
       ],
       "usedBy": {
         "questions": [
@@ -204,6 +466,65 @@
       }
     },
     {
+      "id": "wk-gu-wen-guan-zhi",
+      "title": "古文观止",
+      "subject": "chinese",
+      "type": "book",
+      "tags": [
+        "清代",
+        "散文选本",
+        "古文入门"
+      ],
+      "aliases": [
+        "古文觀止"
+      ],
+      "body": "《古文观止》是清代吴楚材、吴调侯叔侄编选的历代散文选本，收录先秦到明代的优秀古文 222 篇，是三百多年来最流行的古文入门书。书名意思是「古文中的精华都选在这里了」。\n\n## 读文要点\n- 它按时代和作者编排，从《左传》《战国策》到唐宋八大家，读一遍就能大致摸清古文的发展脉络。\n- 本网站整理的 20 篇名文中，除[[wk-ai-lian-shuo|《爱莲说》]]外，都选自这本书。\n\n## 相关知识点\n- 开篇多篇出自编年史 [[wk-zuo-zhuan|《左传》]]，如[[wk-cao-gui-lun-zhan|《曹刿论战》]]、[[wk-zhu-zhi-wu-tui-qin-shi|《烛之武退秦师》]]。\n- 唐宋文部分收有[[wk-lou-shi-ming|《陋室铭》]]、[[wk-yue-yang-lou-ji|《岳阳楼记》]]、[[wk-zui-weng-ting-ji|《醉翁亭记》]]、[[wk-qian-chi-bi-fu|《前赤壁赋》]]等名篇。",
+      "outlinks": [
+        "wk-ai-lian-shuo",
+        "wk-zuo-zhuan",
+        "wk-cao-gui-lun-zhan",
+        "wk-zhu-zhi-wu-tui-qin-shi",
+        "wk-lou-shi-ming",
+        "wk-yue-yang-lou-ji",
+        "wk-zui-weng-ting-ji",
+        "wk-qian-chi-bi-fu"
+      ],
+      "linkLabels": {
+        "wk-ai-lian-shuo": "《爱莲说》",
+        "wk-zuo-zhuan": "《左传》",
+        "wk-cao-gui-lun-zhan": "《曹刿论战》",
+        "wk-zhu-zhi-wu-tui-qin-shi": "《烛之武退秦师》",
+        "wk-lou-shi-ming": "《陋室铭》",
+        "wk-yue-yang-lou-ji": "《岳阳楼记》",
+        "wk-zui-weng-ting-ji": "《醉翁亭记》",
+        "wk-qian-chi-bi-fu": "《前赤壁赋》"
+      },
+      "backlinks": [
+        "wk-bao-ren-an-shu",
+        "wk-bu-she-zhe-shuo",
+        "wk-cao-gui-lun-zhan",
+        "wk-chen-qing-biao",
+        "wk-chu-shi-biao",
+        "wk-dai-lou-yuan-ji",
+        "wk-ji-liang-jian-zhui-chu-shi",
+        "wk-lou-shi-ming",
+        "wk-qi-huan-xia-bai-shou-zuo",
+        "wk-qian-chi-bi-fu",
+        "wk-teng-wang-ge-xu",
+        "wk-wu-liu-xian-sheng-zhuan",
+        "wk-xiao-shi-cheng-shan-ji",
+        "wk-yue-yang-lou-ji",
+        "wk-zheng-zhuang-gong-jie-chi-shou-chen",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan",
+        "wk-zhu-zhi-wu-tui-qin-shi",
+        "wk-zui-weng-ting-ji"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
       "id": "wk-han-fei-zi",
       "title": "韩非子",
       "subject": "chinese",
@@ -236,6 +557,45 @@
         "questions": [
           "idiom.json"
         ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-ji-liang-jian-zhui-chu-shi",
+      "title": "季梁谏追楚师",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "春秋",
+        "历史散文",
+        "左传",
+        "谏诤"
+      ],
+      "aliases": [
+        "季梁諫追楚師"
+      ],
+      "body": "《季梁谏追楚师》选自《左传·桓公六年》。公元前 706 年楚国假装示弱来麻痹随国，随侯想追击楚军，贤臣季梁劝阻他说：楚国强大是天意，我们只有修明政治、亲近忠臣才有胜算。随侯听从劝告，楚国果然不敢来攻。\n\n## 读文要点\n- 楚国大夫斗伯比献「示弱骄敌」之计：故意让军容乱糟糟，助长随国少师的骄傲。\n- 季梁一眼识破，提出「民，神之主也」——百姓才是神的主人，祭祀再丰厚不如把国家治理好。这是春秋时期「重民」思想的名句中之名句。\n- 「小国无信，不可以师」等议论，体现《左传》善于通过对话说理。\n\n## 相关知识点\n- 出自 [[wk-zuo-zhuan|《左传》]]，与 [[wk-cao-gui-lun-zhan|《曹刿论战》]]、[[wk-zhu-zhi-wu-tui-qin-shi|《烛之武退秦师》]] 同属《左传》谏议、谋略名篇。\n- 「重民」思想与 [[wk-lun-yu|《论语》]] 中孔子重视百姓的主张相通，孔子见 [[cn-kong-zi|孔子]]。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷一。",
+      "outlinks": [
+        "wk-zuo-zhuan",
+        "wk-cao-gui-lun-zhan",
+        "wk-zhu-zhi-wu-tui-qin-shi",
+        "wk-lun-yu",
+        "cn-kong-zi",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "wk-zuo-zhuan": "《左传》",
+        "wk-cao-gui-lun-zhan": "《曹刿论战》",
+        "wk-zhu-zhi-wu-tui-qin-shi": "《烛之武退秦师》",
+        "wk-lun-yu": "《论语》",
+        "cn-kong-zi": "孔子",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-cao-gui-lun-zhan"
+      ],
+      "usedBy": {
+        "questions": [],
         "words": []
       }
     },
@@ -300,7 +660,11 @@
       "backlinks": [
         "cn-fan-zhong-yan",
         "cn-kuang-heng",
-        "wk-lun-yu"
+        "wk-bao-ren-an-shu",
+        "wk-bu-she-zhe-shuo",
+        "wk-ji-liang-jian-zhui-chu-shi",
+        "wk-lun-yu",
+        "wk-qi-huan-xia-bai-shou-zuo"
       ],
       "usedBy": {
         "questions": [
@@ -416,6 +780,36 @@
         "questions": [
           "people.json"
         ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-li-mi",
+      "title": "李密",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "西晋",
+        "散文家",
+        "孝"
+      ],
+      "aliases": [
+        "李令伯"
+      ],
+      "body": "李密（224—287），字令伯，西晋散文家。他本是蜀汉旧臣，蜀亡后晋武帝司马炎多次征召他进京做官，他却因祖母刘氏年老多病、无人奉养，写《陈情表》婉转推辞。文章情真意切，晋武帝读后也为之感动。\n\n## 课本里读到\n- [[wk-chen-qing-biao|《陈情表》]]：「臣无祖母，无以至今日；祖母无臣，无以终余年」，写尽祖孙相依为命的深情。成语「茕茕孑立」「形影相吊」「乌鸟私情」都出自此文。\n\n## 相关知识点\n- 《陈情表》与 [[wk-chu-shi-biao|《出师表》]] 并称，一为尽忠、一为尽孝，都是「表」这类奏章的名篇。\n- 他侍奉祖母的事，是传统「孝」文化的代表故事。",
+      "outlinks": [
+        "wk-chen-qing-biao",
+        "wk-chu-shi-biao"
+      ],
+      "linkLabels": {
+        "wk-chen-qing-biao": "《陈情表》",
+        "wk-chu-shi-biao": "《出师表》"
+      },
+      "backlinks": [
+        "wk-chen-qing-biao"
+      ],
+      "usedBy": {
+        "questions": [],
         "words": []
       }
     },
@@ -546,7 +940,89 @@
         "cn-zhou-dun-yi": "周敦颐"
       },
       "backlinks": [
-        "cn-zhou-dun-yi"
+        "cn-liu-zong-yuan",
+        "cn-zhou-dun-yi",
+        "wk-lou-shi-ming",
+        "wk-xiao-shi-cheng-shan-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-liu-zong-yuan",
+      "title": "柳宗元",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "唐宋八大家",
+        "文学家"
+      ],
+      "aliases": [
+        "柳河东",
+        "柳柳州"
+      ],
+      "body": "柳宗元（773—819），字子厚，唐代文学家、思想家，唐宋八大家之一。他参加「永贞革新」失败后，被贬到偏远的永州做闲官，后来又贬到柳州，一生坎坷。苦闷中他寄情山水、关心百姓，写下许多名篇。\n\n## 课本里读到\n- [[wk-xiao-shi-cheng-shan-ji|《小石城山记》]]：「永州八记」的最后一篇，借一座被埋没的美山，感叹自己有才却不被重用。\n- [[wk-bu-she-zhe-shuo|《捕蛇者说》]]：借捕蛇人的故事，发出「苛政猛于虎」「赋敛之毒，有甚是蛇」的感叹。\n- [[wk-zhong-shu-guo-tuo-tuo-zhuan|《种树郭橐驼传》]]：借种树讲治民的道理——「顺木之天，以致其性」。\n\n## 相关知识点\n- 他与 [[cn-liu-yu-xi|刘禹锡]] 一同参加永贞革新，一同被贬，二人并称「刘柳」，友谊深厚。\n- 他与 [[cn-fan-zhong-yan|范仲淹]]、[[cn-ou-yang-xiu|欧阳修]] 等同列唐宋八大家。",
+      "outlinks": [
+        "wk-xiao-shi-cheng-shan-ji",
+        "wk-bu-she-zhe-shuo",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan",
+        "cn-liu-yu-xi",
+        "cn-fan-zhong-yan",
+        "cn-ou-yang-xiu"
+      ],
+      "linkLabels": {
+        "wk-xiao-shi-cheng-shan-ji": "《小石城山记》",
+        "wk-bu-she-zhe-shuo": "《捕蛇者说》",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan": "《种树郭橐驼传》",
+        "cn-liu-yu-xi": "刘禹锡",
+        "cn-fan-zhong-yan": "范仲淹",
+        "cn-ou-yang-xiu": "欧阳修"
+      },
+      "backlinks": [
+        "wk-bu-she-zhe-shuo",
+        "wk-xiao-shi-cheng-shan-ji",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-lou-shi-ming",
+      "title": "陋室铭",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "铭文",
+        "托物言志",
+        "刘禹锡"
+      ],
+      "aliases": [
+        "陋室銘"
+      ],
+      "body": "《陋室铭》是唐代刘禹锡写的短篇铭文，全文只有 81 个字。文章借一间简陋的屋子，说明「屋子简陋不要紧，住的人品德高尚就不陋」的道理。相传是刘禹锡被贬到和州（今安徽马鞍山和县）时所作。\n\n## 读文要点\n- 「山不在高，有仙则名；水不在深，有龙则灵」——用山水起兴，引出「斯是陋室，惟吾德馨」。\n- 「苔痕上阶绿，草色入帘青」写环境清幽；「谈笑有鸿儒，往来无白丁」写交往高雅。\n- 结尾引孔子「何陋之有」，呼应开头，说明陋室不陋。\n- 「铭」是刻在器物或石碑上、用来警醒自己或称述功德的韵文，多用骈句。\n\n## 相关知识点\n- 作者 [[cn-liu-yu-xi|刘禹锡]]，唐代文学家，人称「诗豪」，一生多次被贬却始终乐观。\n- 文中用诸葛亮草庐、扬雄亭子自比，诸葛亮见 [[cn-zhu-ge-liang|诸葛亮]]。\n- 与 [[wk-ai-lian-shuo|《爱莲说》]] 同为托物言志的短文，都借一物表明志向。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷七。",
+      "outlinks": [
+        "cn-liu-yu-xi",
+        "cn-zhu-ge-liang",
+        "wk-ai-lian-shuo",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-liu-yu-xi": "刘禹锡",
+        "cn-zhu-ge-liang": "诸葛亮",
+        "wk-ai-lian-shuo": "《爱莲说》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-ai-lian-shuo",
+        "wk-gu-wen-guan-zhi"
       ],
       "usedBy": {
         "questions": [
@@ -617,6 +1093,9 @@
       "backlinks": [
         "cn-kong-zi",
         "cn-zhou-dun-yi",
+        "wk-chen-qing-biao",
+        "wk-ji-liang-jian-zhui-chu-shi",
+        "wk-qi-huan-xia-bai-shou-zuo",
         "wk-zhuang-zi"
       ],
       "usedBy": {
@@ -723,12 +1202,92 @@
         "cn-fan-zhong-yan": "范仲淹"
       },
       "backlinks": [
-        "cn-fan-zhong-yan"
+        "cn-fan-zhong-yan",
+        "cn-liu-zong-yuan",
+        "cn-wang-yu-cheng",
+        "wk-dai-lou-yuan-ji",
+        "wk-yue-yang-lou-ji",
+        "wk-zui-weng-ting-ji"
       ],
       "usedBy": {
         "questions": [
           "prose.json"
         ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-qi-huan-xia-bai-shou-zuo",
+      "title": "齐桓下拜受胙",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "春秋",
+        "历史散文",
+        "左传",
+        "齐桓公",
+        "尊王"
+      ],
+      "aliases": [
+        "齊桓下拜受胙"
+      ],
+      "body": "《齐桓下拜受胙》选自《左传·僖公九年》。公元前 651 年，齐桓公在葵丘大会诸侯。周襄王派宰孔赐给他祭祀用的肉（胙 zuò）——按周礼祭肉只分同姓姬姓诸侯，齐国是姜姓，本没资格受赐。齐桓公坚持下阶跪拜、登堂受肉，用行动表明自己称霸仍尊奉周天子。\n\n## 读文要点\n- 「胙」是祭祀用过的肉，天子赐胙是极高的礼遇。\n- 齐桓公「下拜」这一动作，是政治姿态：霸主再强，也要守君臣之礼。这就是「尊王攘夷」中的「尊王」。\n- 葵丘之盟是齐桓公霸业的顶峰，诸侯在此「言归于好」。\n\n## 相关知识点\n- 出自 [[wk-zuo-zhuan|《左传》]]。\n- 主人公齐桓公是春秋第一位霸主，在 [[wk-cao-gui-lun-zhan|《曹刿论战》]] 中他是攻鲁的齐国国君。\n- 「尊王」的礼法观念与 [[wk-lun-yu|《论语》]] 中孔子推崇的周礼相通，孔子见 [[cn-kong-zi|孔子]]。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷一。",
+      "outlinks": [
+        "wk-zuo-zhuan",
+        "wk-cao-gui-lun-zhan",
+        "wk-lun-yu",
+        "cn-kong-zi",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "wk-zuo-zhuan": "《左传》",
+        "wk-cao-gui-lun-zhan": "《曹刿论战》",
+        "wk-lun-yu": "《论语》",
+        "cn-kong-zi": "孔子",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-cao-gui-lun-zhan",
+        "wk-zheng-zhuang-gong-jie-chi-shou-chen"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-qian-chi-bi-fu",
+      "title": "前赤壁赋",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "北宋",
+        "赋",
+        "苏轼",
+        "旷达"
+      ],
+      "aliases": [
+        "赤壁赋",
+        "前赤壁賦"
+      ],
+      "body": "《前赤壁赋》是北宋苏轼的名篇。公元 1082 年，苏轼因「乌台诗案」被贬黄州（今湖北黄冈）。这年七月十六日夜，他和朋友乘船到赤壁下的江上赏月。清风明月中他放声歌唱，朋友吹箫相和，箫声悲凉。主客问答之间，苏轼从「哀吾生之须臾」的感伤，转向「物与我皆无尽」的旷达，最后转悲为喜。\n\n## 读文要点\n- 「寄蜉蝣于天地，渺沧海之一粟」——像蜉蝣一样短暂寄生于天地，像沧海中的一粒米那样渺小。\n- 「逝者如斯，而未尝往也；盈虚者如彼，而卒莫消长也」——从变与不变的角度看，天地万物既可羡慕又不必羡慕。\n- 「惟江上之清风，与山间之明月……取之无禁，用之不竭」——大自然的美是人人可享的财富。\n- 「赋」是介于散文和诗之间的文体，本文用散文笔法写成，叫「文赋」。\n\n## 相关知识点\n- 作者 [[cn-su-shi|苏轼]]，号东坡居士，唐宋八大家之一，与父苏洵、弟苏辙合称「三苏」。\n- 文中提到的周瑜（周郎）、曹操都是三国人物；黄州赤壁并非赤壁之战真正战场（在今湖北赤壁市）。\n- 与被贬中的 [[wk-yue-yang-lou-ji|《岳阳楼记》]]、[[wk-zui-weng-ting-ji|《醉翁亭记》]] 同是逆境中的名篇。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷十一。",
+      "outlinks": [
+        "cn-su-shi",
+        "wk-yue-yang-lou-ji",
+        "wk-zui-weng-ting-ji",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-su-shi": "苏轼",
+        "wk-yue-yang-lou-ji": "《岳阳楼记》",
+        "wk-zui-weng-ting-ji": "《醉翁亭记》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-gu-wen-guan-zhi"
+      ],
+      "usedBy": {
+        "questions": [],
         "words": []
       }
     },
@@ -767,7 +1326,8 @@
         "cn-lian-po",
         "cn-lin-xiang-ru",
         "cn-zhao-kuo",
-        "cn-zu-ti"
+        "cn-zu-ti",
+        "wk-bao-ren-an-shu"
       ],
       "usedBy": {
         "questions": [
@@ -804,7 +1364,8 @@
         "cn-ou-yang-xiu",
         "cn-tao-yuan-ming",
         "cn-wang-an-shi",
-        "cn-yang-wan-li"
+        "cn-yang-wan-li",
+        "wk-qian-chi-bi-fu"
       ],
       "usedBy": {
         "questions": [
@@ -839,7 +1400,8 @@
         "wk-zhuang-zi": "《庄子》"
       },
       "backlinks": [
-        "cn-tao-yuan-ming"
+        "cn-tao-yuan-ming",
+        "wk-wu-liu-xian-sheng-zhuan"
       ],
       "usedBy": {
         "questions": [
@@ -879,13 +1441,49 @@
       "backlinks": [
         "cn-su-shi",
         "cn-wang-wei",
+        "wk-ai-lian-shuo",
         "wk-tao-hua-yuan-ji",
+        "wk-wu-liu-xian-sheng-zhuan",
         "wk-zhuang-zi"
       ],
       "usedBy": {
         "questions": [
           "prose.json"
         ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-teng-wang-ge-xu",
+      "title": "滕王阁序",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "骈文",
+        "王勃",
+        "初唐四杰"
+      ],
+      "aliases": [
+        "秋日登洪府滕王阁饯别序",
+        "滕王閣序"
+      ],
+      "body": "《滕王阁序》全名《秋日登洪府滕王阁饯别序》，是唐代王勃的名篇。公元 675 年重阳节，王勃路过洪州（今江西南昌），恰逢都督阎公在新建的滕王阁大宴宾客。年轻的王勃即席挥毫，写成这篇千古名文，满座皆惊。文章写滕王阁的壮丽景色，也抒发自己怀才不遇却仍积极向上的胸怀。\n\n## 读文要点\n- 千古名句：「落霞与孤鹜齐飞，秋水共长天一色」——晚霞和野鸭一起飞翔，秋水与天空连成一片。\n- 「海内存知己，天涯若比邻」的豪迈、「老当益壮，宁移白首之心；穷且益坚，不坠青云之志」的骨气，都出自这篇。\n- 「骈（pián）文」讲究对偶、辞藻和声律，句子两两成对，本文是骈文的巅峰之作。\n\n## 相关知识点\n- 作者 [[cn-wang-bo|王勃]]，「初唐四杰」之首，本文是他生命末期的绝唱。\n- 滕王阁与黄鹤楼、岳阳楼并称「江南三大名楼」；岳阳楼见 [[wk-yue-yang-lou-ji|《岳阳楼记》]]。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷七。",
+      "outlinks": [
+        "cn-wang-bo",
+        "wk-yue-yang-lou-ji",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-wang-bo": "王勃",
+        "wk-yue-yang-lou-ji": "《岳阳楼记》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-yue-yang-lou-ji"
+      ],
+      "usedBy": {
+        "questions": [],
         "words": []
       }
     },
@@ -946,7 +1544,8 @@
         "cn-li-bai": "李白"
       },
       "backlinks": [
-        "cn-wang-zhi-huan"
+        "cn-wang-zhi-huan",
+        "wk-teng-wang-ge-xu"
       ],
       "usedBy": {
         "questions": [
@@ -990,6 +1589,39 @@
         "questions": [
           "poetry.json"
         ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-wang-yu-cheng",
+      "title": "王禹偁",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "北宋",
+        "文学家",
+        "谏官"
+      ],
+      "aliases": [
+        "王元之",
+        "王黄州"
+      ],
+      "body": "王禹偁（954—1001），字元之，北宋文学家、谏官。他为官刚直，敢于直言进谏，一生多次被贬。他提倡文章要明白朴实、关心现实，是北宋诗文革新的先驱。\n\n## 课本里读到\n- [[wk-dai-lou-yuan-ji|《待漏院记》]]：写在官署墙壁上的政论文，对比贤相、奸相、庸相三种宰相，劝执政大臣勤政爱民。\n\n## 相关知识点\n- 他生活在北宋初年，其关心国事的文章精神影响了后来的 [[cn-fan-zhong-yan|范仲淹]]、[[cn-ou-yang-xiu|欧阳修]] 等人。",
+      "outlinks": [
+        "wk-dai-lou-yuan-ji",
+        "cn-fan-zhong-yan",
+        "cn-ou-yang-xiu"
+      ],
+      "linkLabels": {
+        "wk-dai-lou-yuan-ji": "《待漏院记》",
+        "cn-fan-zhong-yan": "范仲淹",
+        "cn-ou-yang-xiu": "欧阳修"
+      },
+      "backlinks": [
+        "wk-dai-lou-yuan-ji"
+      ],
+      "usedBy": {
+        "questions": [],
         "words": []
       }
     },
@@ -1061,6 +1693,74 @@
       }
     },
     {
+      "id": "wk-wu-liu-xian-sheng-zhuan",
+      "title": "五柳先生传",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "东晋",
+        "自传",
+        "陶渊明"
+      ],
+      "aliases": [
+        "五柳先生傳"
+      ],
+      "body": "《五柳先生传》是东晋诗人陶渊明的自传体散文。他虚构了一位「不知道哪里人、也不清楚姓什么」的五柳先生，其实就是写自己：爱读书、爱喝酒，家里穷得四壁空空，却安然自乐。文中「好读书，不求甚解」成了千古流传的名句。\n\n## 读文要点\n- 「好读书，不求甚解；每有会意，便欣然忘食」——读书重在领会精神，不死抠字眼（不是指读书马虎）。\n- 「不戚戚于贫贱，不汲汲于富贵」——不为贫贱忧愁，不急着追求富贵。\n- 宅边有五柳树，因以为号——「五柳先生」由此得名。\n\n## 相关知识点\n- 作者 [[cn-tao-yuan-ming|陶渊明]]，自号五柳先生，田园诗派创始人。\n- 与 [[wk-tao-hua-yuan-ji|《桃花源记》]] 同为陶渊明代表作，一个写理想世界，一个写自我形象。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷七。",
+      "outlinks": [
+        "cn-tao-yuan-ming",
+        "wk-tao-hua-yuan-ji",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-tao-yuan-ming": "陶渊明",
+        "wk-tao-hua-yuan-ji": "《桃花源记》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-xiao-shi-cheng-shan-ji",
+      "title": "小石城山记",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "山水游记",
+        "柳宗元",
+        "永州八记"
+      ],
+      "aliases": [
+        "小石城山記"
+      ],
+      "body": "《小石城山记》是唐代柳宗元「永州八记」的最后一篇。文章写永州城西一座全是石头的小山，形状像天然城堡，却没有泥土、长在偏僻之地。柳宗元借这座被埋没的美山，感叹自己有才能却被贬到偏远地方、不被重用。\n\n## 读文要点\n- 作者被贬永州做闲官，在苦闷中游山玩水，写下八篇游记，本篇是最后一篇。\n- 文中借「或曰」（有人说）提出两种解释，作者却说「我不相信」——表面议论山水，实际抒发心中的愤懑。\n- 山水游记常是「借景抒情」，写景是表，写心是里。\n\n## 相关知识点\n- 作者 [[cn-liu-zong-yuan|柳宗元]]，唐宋八大家之一，因参加永贞革新失败被贬。\n- 他的另两篇名作 [[wk-bu-she-zhe-shuo|《捕蛇者说》]]、[[wk-zhong-shu-guo-tuo-tuo-zhuan|《种树郭橐驼传》]] 同样写于被贬期间。\n- 与 [[cn-liu-yu-xi|刘禹锡]] 同为永贞革新参与者，并称「刘柳」。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷九。",
+      "outlinks": [
+        "cn-liu-zong-yuan",
+        "wk-bu-she-zhe-shuo",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan",
+        "cn-liu-yu-xi",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-liu-zong-yuan": "柳宗元",
+        "wk-bu-she-zhe-shuo": "《捕蛇者说》",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan": "《种树郭橐驼传》",
+        "cn-liu-yu-xi": "刘禹锡",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "cn-liu-zong-yuan",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
       "id": "wk-xin-xu",
       "title": "新序",
       "subject": "chinese",
@@ -1123,6 +1823,51 @@
       "usedBy": {
         "questions": [
           "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-yue-yang-lou-ji",
+      "title": "岳阳楼记",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "北宋",
+        "记",
+        "范仲淹",
+        "忧国忧民"
+      ],
+      "aliases": [
+        "岳陽樓記"
+      ],
+      "body": "《岳阳楼记》是北宋范仲淹的名篇。好友滕子京被贬到巴陵郡（今湖南岳阳），重修岳阳楼，请范仲淹写文章记述。范仲淹当时被贬在邓州，并未亲临岳阳楼，只凭一幅《洞庭晚秋图》和想象写成。文章描绘洞庭湖阴晴两种景色和登楼人的悲喜心情，最后升华出千古名句。\n\n## 读文要点\n- 中心名句：「先天下之忧而忧，后天下之乐而乐」——在天下人忧愁之前先忧愁，在天下人快乐之后才快乐。\n- 「不以物喜，不以己悲」——不因外物好坏和自己的得失而或喜或悲，是古仁人的胸怀。\n- 写景（阴景悲、晴景喜）是为议论服务，层层推进，最后点明志向。\n\n## 相关知识点\n- 作者 [[cn-fan-zhong-yan|范仲淹]]，北宋政治家、文学家，谥号「文正」。\n- 与 [[wk-zui-weng-ting-ji|《醉翁亭记》]] 同写于被贬期间：范仲淹「先忧后乐」，欧阳修「与民同乐」，见 [[cn-ou-yang-xiu|欧阳修]]。\n- 与 [[wk-dai-lou-yuan-ji|《待漏院记》]] 同是士大夫忧国忧民情怀的代表。\n- 岳阳楼与黄鹤楼、滕王阁并称「江南三大名楼」，滕王阁见 [[wk-teng-wang-ge-xu|《滕王阁序》]]。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷九。",
+      "outlinks": [
+        "cn-fan-zhong-yan",
+        "wk-zui-weng-ting-ji",
+        "cn-ou-yang-xiu",
+        "wk-dai-lou-yuan-ji",
+        "wk-teng-wang-ge-xu",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-fan-zhong-yan": "范仲淹",
+        "wk-zui-weng-ting-ji": "《醉翁亭记》",
+        "cn-ou-yang-xiu": "欧阳修",
+        "wk-dai-lou-yuan-ji": "《待漏院记》",
+        "wk-teng-wang-ge-xu": "《滕王阁序》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-dai-lou-yuan-ji",
+        "wk-gu-wen-guan-zhi",
+        "wk-qian-chi-bi-fu",
+        "wk-teng-wang-ge-xu",
+        "wk-zui-weng-ting-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
         ],
         "words": []
       }
@@ -1203,6 +1948,80 @@
       }
     },
     {
+      "id": "wk-zheng-zhuang-gong-jie-chi-shou-chen",
+      "title": "郑庄公戒饬守臣",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "春秋",
+        "历史散文",
+        "左传",
+        "郑庄公"
+      ],
+      "aliases": [
+        "鄭莊公戒飭守臣"
+      ],
+      "body": "《郑庄公戒饬守臣》选自《左传·隐公十一年》。公元前 712 年，郑庄公联合齐、鲁两国攻下许国，许庄公逃走。郑庄公没有灭掉许国，而是派大夫百里、公孙获分别守许国东西两边，并叮嘱他们要体恤许国百姓。《左传》借「君子」之口称赞他做事「有礼」。\n\n## 读文要点\n- 「戒饬（jiè chì）」就是告诫、叮嘱；「守臣」指留守的大臣。\n- 郑庄公说「寡人有弟，不能和协」——指共叔段之乱，反思自己家庭失和，成了名篇中自我批评的段落。\n- 君子评语「度德而处之，量力而行之，相时而动，无累后人」——衡量德行、量力而行、看准时机、不连累子孙，是《左传》评价人物的名句。\n\n## 相关知识点\n- 出自 [[wk-zuo-zhuan|《左传》]]。\n- 主人公郑庄公是春秋初年的「小霸」，与 [[wk-qi-huan-xia-bai-shou-zuo|《齐桓下拜受胙》]] 中的齐桓公同是春秋霸主话题。\n- 同出《左传》的还有 [[wk-cao-gui-lun-zhan|《曹刿论战》]]、[[wk-zhu-zhi-wu-tui-qin-shi|《烛之武退秦师》]]。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷一。",
+      "outlinks": [
+        "wk-zuo-zhuan",
+        "wk-qi-huan-xia-bai-shou-zuo",
+        "wk-cao-gui-lun-zhan",
+        "wk-zhu-zhi-wu-tui-qin-shi",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "wk-zuo-zhuan": "《左传》",
+        "wk-qi-huan-xia-bai-shou-zuo": "《齐桓下拜受胙》",
+        "wk-cao-gui-lun-zhan": "《曹刿论战》",
+        "wk-zhu-zhi-wu-tui-qin-shi": "《烛之武退秦师》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-zhong-shu-guo-tuo-tuo-zhuan",
+      "title": "种树郭橐驼传",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "传记",
+        "柳宗元",
+        "寓言"
+      ],
+      "aliases": [
+        "種樹郭橐駝傳"
+      ],
+      "body": "《种树郭橐驼传》是唐代柳宗元的寓言式传记。长安有位驼背的种树能手郭橐驼，种的树棵棵成活、果实早而且多。别人问他秘诀，他说自己只是「顺木之天，以致其性」——顺着树木的天性，栽好之后就放手不管。作者借种树的道理批评官吏政令太多、骚扰百姓。\n\n## 读文要点\n- 郭橐驼的成功秘诀：栽树时细心，栽好后放手——「其莳也若子，其置也若弃」。\n- 反面例子：有些人早上看看、晚上摸摸，甚至掐枝验根，反而把树弄死了。\n- 点睛之笔：「吾问养树，得养人术」——问的是种树，学到的却是治理百姓的方法。\n\n## 相关知识点\n- 作者 [[cn-liu-zong-yuan|柳宗元]]，唐宋八大家之一。\n- 与 [[wk-bu-she-zhe-shuo|《捕蛇者说》]] 一样借故事批评苛政；与 [[wk-xiao-shi-cheng-shan-ji|《小石城山记》]] 同为被贬时期的作品。\n- 「顺其自然」的思想与 [[wk-zhuang-zi|《庄子》]] 相通。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷九。",
+      "outlinks": [
+        "cn-liu-zong-yuan",
+        "wk-bu-she-zhe-shuo",
+        "wk-xiao-shi-cheng-shan-ji",
+        "wk-zhuang-zi",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-liu-zong-yuan": "柳宗元",
+        "wk-bu-she-zhe-shuo": "《捕蛇者说》",
+        "wk-xiao-shi-cheng-shan-ji": "《小石城山记》",
+        "wk-zhuang-zi": "《庄子》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "cn-liu-zong-yuan",
+        "wk-bu-she-zhe-shuo",
+        "wk-xiao-shi-cheng-shan-ji"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
       "id": "cn-zhou-dun-yi",
       "title": "周敦颐",
       "subject": "chinese",
@@ -1227,6 +2046,7 @@
       },
       "backlinks": [
         "cn-liu-yu-xi",
+        "wk-ai-lian-shuo",
         "wk-lun-yu"
       ],
       "usedBy": {
@@ -1262,12 +2082,50 @@
         "cn-kuang-heng": "匡衡"
       },
       "backlinks": [
-        "cn-zhao-kuo"
+        "cn-zhao-kuo",
+        "wk-chu-shi-biao",
+        "wk-lou-shi-ming"
       ],
       "usedBy": {
         "questions": [
           "people.json"
         ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-zhu-zhi-wu-tui-qin-shi",
+      "title": "烛之武退秦师",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "春秋",
+        "历史散文",
+        "左传",
+        "外交辞令"
+      ],
+      "aliases": [
+        "燭之武退秦師"
+      ],
+      "body": "《烛之武退秦师》选自《左传·僖公三十年》。公元前 630 年，晋国联合秦国围攻郑国，郑国危在旦夕。老臣烛之武夜里用绳子吊出城，只去见秦穆公一席话，就说服秦国撤兵并反过来帮郑国守城，郑国不费一兵一卒化解了亡国之危。\n\n## 读文要点\n- 烛之武先示弱：「郑国要亡了，对您秦国没好处」，再抓住秦晋之间的矛盾，说灭郑只会让晋国更强、对秦不利。\n- 他条理清晰：亡郑不利秦 → 存郑有益秦 → 晋国言而无信、扩张无度，句句替秦国着想。\n- 晋文公见秦军撤走，也说到「不仁、不知、不武」，带队回国——一场战争靠口才化解。\n\n## 相关知识点\n- 出自 [[wk-zuo-zhuan|《左传》]]，先秦历史散文的代表。\n- 与 [[wk-cao-gui-lun-zhan|《曹刿论战》]] 同是《左传》名篇，一个靠谋略取胜，一个靠言辞退敌。\n- 文中提到的晋侯就是晋文公，重耳流亡的故事也与春秋霸业相关。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷一。",
+      "outlinks": [
+        "wk-zuo-zhuan",
+        "wk-cao-gui-lun-zhan",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "wk-zuo-zhuan": "《左传》",
+        "wk-cao-gui-lun-zhan": "《曹刿论战》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-cao-gui-lun-zhan",
+        "wk-gu-wen-guan-zhi",
+        "wk-ji-liang-jian-zhui-chu-shi",
+        "wk-zheng-zhuang-gong-jie-chi-shou-chen"
+      ],
+      "usedBy": {
+        "questions": [],
         "words": []
       }
     },
@@ -1297,7 +2155,8 @@
       },
       "backlinks": [
         "wk-lun-yu",
-        "wk-tao-hua-yuan-ji"
+        "wk-tao-hua-yuan-ji",
+        "wk-zhong-shu-guo-tuo-tuo-zhuan"
       ],
       "usedBy": {
         "questions": [
@@ -1342,6 +2201,45 @@
       }
     },
     {
+      "id": "wk-zui-weng-ting-ji",
+      "title": "醉翁亭记",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "北宋",
+        "记",
+        "欧阳修",
+        "与民同乐"
+      ],
+      "aliases": [
+        "醉翁亭記"
+      ],
+      "body": "《醉翁亭记》是北宋欧阳修被贬滁州（今安徽滁州）时写的散文。滁州西南琅琊山上，和尚智仙修了一座亭子，欧阳修常和宾客、百姓来此游玩。他年纪最大、酒量最小，一喝就醉，便自号「醉翁」，亭子也得名「醉翁亭」。文章描写山间朝暮四时之景，最后点出「与民同乐」的胸怀。\n\n## 读文要点\n- 千古名句：「醉翁之意不在酒，在乎山水之间也」——本意不在喝酒，而在欣赏山水（后用来指本意不在表面这件事）。\n- 「山水之乐，得之心而寓之酒也」——真正的快乐在心里，借酒寄托而已。\n- 结尾「人知从太守游而乐，而不知太守之乐其乐也」——太守的快乐，是因百姓快乐而快乐。\n\n## 相关知识点\n- 作者 [[cn-ou-yang-xiu|欧阳修]]，号醉翁、六一居士，唐宋八大家之一。\n- 他因支持 [[cn-fan-zhong-yan|范仲淹]] 的庆历新政被贬；范仲淹的名篇见 [[wk-yue-yang-lou-ji|《岳阳楼记》]]。\n- 同样是被贬后的名篇，范仲淹写「先忧后乐」，欧阳修写「与民同乐」。\n- 选自 [[wk-gu-wen-guan-zhi|《古文观止》]] 卷十。",
+      "outlinks": [
+        "cn-ou-yang-xiu",
+        "cn-fan-zhong-yan",
+        "wk-yue-yang-lou-ji",
+        "wk-gu-wen-guan-zhi"
+      ],
+      "linkLabels": {
+        "cn-ou-yang-xiu": "欧阳修",
+        "cn-fan-zhong-yan": "范仲淹",
+        "wk-yue-yang-lou-ji": "《岳阳楼记》",
+        "wk-gu-wen-guan-zhi": "《古文观止》"
+      },
+      "backlinks": [
+        "wk-gu-wen-guan-zhi",
+        "wk-qian-chi-bi-fu",
+        "wk-yue-yang-lou-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "wk-zuo-zhuan",
       "title": "左传",
       "subject": "chinese",
@@ -1365,7 +2263,13 @@
         "cn-li-dao-yuan": "郦道元"
       },
       "backlinks": [
-        "cn-li-dao-yuan"
+        "cn-li-dao-yuan",
+        "wk-cao-gui-lun-zhan",
+        "wk-gu-wen-guan-zhi",
+        "wk-ji-liang-jian-zhui-chu-shi",
+        "wk-qi-huan-xia-bai-shou-zuo",
+        "wk-zheng-zhuang-gong-jie-chi-shou-chen",
+        "wk-zhu-zhi-wu-tui-qin-shi"
       ],
       "usedBy": {
         "questions": [
@@ -1376,44 +2280,67 @@
     }
   ],
   "indexById": {
-    "cn-bai-ju-yi": 0,
-    "wk-chun-xiao": 1,
-    "wk-deng-guan-que-lou": 2,
-    "cn-du-fu": 3,
-    "cn-fan-zhong-yan": 4,
-    "cn-gou-jian": 5,
-    "wk-han-fei-zi": 6,
-    "wk-jing-ye-si": 7,
-    "cn-kong-zi": 8,
-    "cn-kuang-heng": 9,
-    "cn-li-bai": 10,
-    "cn-li-bing": 11,
-    "cn-li-dao-yuan": 12,
-    "cn-lian-po": 13,
-    "cn-lin-xiang-ru": 14,
-    "cn-liu-yu-xi": 15,
-    "wk-lv-shi-chun-qiu": 16,
-    "wk-lun-yu": 17,
-    "cn-meng-hao-ran": 18,
-    "cn-meng-jiao": 19,
-    "cn-ou-yang-xiu": 20,
-    "cn-si-ma-qian": 21,
-    "cn-su-shi": 22,
-    "wk-tao-hua-yuan-ji": 23,
-    "cn-tao-yuan-ming": 24,
-    "cn-wang-an-shi": 25,
-    "cn-wang-bo": 26,
-    "cn-wang-wei": 27,
-    "cn-wang-zhi-huan": 28,
-    "wk-wang-lu-shan-pu-bu": 29,
-    "wk-xin-xu": 30,
-    "cn-yang-wan-li": 31,
-    "wk-zhan-guo-ce": 32,
-    "cn-zhao-kuo": 33,
-    "cn-zhou-dun-yi": 34,
-    "cn-zhu-ge-liang": 35,
-    "wk-zhuang-zi": 36,
-    "cn-zu-ti": 37,
-    "wk-zuo-zhuan": 38
+    "wk-ai-lian-shuo": 0,
+    "cn-bai-ju-yi": 1,
+    "wk-bao-ren-an-shu": 2,
+    "wk-bu-she-zhe-shuo": 3,
+    "wk-cao-gui-lun-zhan": 4,
+    "wk-chen-qing-biao": 5,
+    "wk-chu-shi-biao": 6,
+    "wk-chun-xiao": 7,
+    "wk-dai-lou-yuan-ji": 8,
+    "wk-deng-guan-que-lou": 9,
+    "cn-du-fu": 10,
+    "cn-fan-zhong-yan": 11,
+    "cn-gou-jian": 12,
+    "wk-gu-wen-guan-zhi": 13,
+    "wk-han-fei-zi": 14,
+    "wk-ji-liang-jian-zhui-chu-shi": 15,
+    "wk-jing-ye-si": 16,
+    "cn-kong-zi": 17,
+    "cn-kuang-heng": 18,
+    "cn-li-bai": 19,
+    "cn-li-bing": 20,
+    "cn-li-mi": 21,
+    "cn-li-dao-yuan": 22,
+    "cn-lian-po": 23,
+    "cn-lin-xiang-ru": 24,
+    "cn-liu-yu-xi": 25,
+    "cn-liu-zong-yuan": 26,
+    "wk-lou-shi-ming": 27,
+    "wk-lv-shi-chun-qiu": 28,
+    "wk-lun-yu": 29,
+    "cn-meng-hao-ran": 30,
+    "cn-meng-jiao": 31,
+    "cn-ou-yang-xiu": 32,
+    "wk-qi-huan-xia-bai-shou-zuo": 33,
+    "wk-qian-chi-bi-fu": 34,
+    "cn-si-ma-qian": 35,
+    "cn-su-shi": 36,
+    "wk-tao-hua-yuan-ji": 37,
+    "cn-tao-yuan-ming": 38,
+    "wk-teng-wang-ge-xu": 39,
+    "cn-wang-an-shi": 40,
+    "cn-wang-bo": 41,
+    "cn-wang-wei": 42,
+    "cn-wang-yu-cheng": 43,
+    "cn-wang-zhi-huan": 44,
+    "wk-wang-lu-shan-pu-bu": 45,
+    "wk-wu-liu-xian-sheng-zhuan": 46,
+    "wk-xiao-shi-cheng-shan-ji": 47,
+    "wk-xin-xu": 48,
+    "cn-yang-wan-li": 49,
+    "wk-yue-yang-lou-ji": 50,
+    "wk-zhan-guo-ce": 51,
+    "cn-zhao-kuo": 52,
+    "wk-zheng-zhuang-gong-jie-chi-shou-chen": 53,
+    "wk-zhong-shu-guo-tuo-tuo-zhuan": 54,
+    "cn-zhou-dun-yi": 55,
+    "cn-zhu-ge-liang": 56,
+    "wk-zhu-zhi-wu-tui-qin-shi": 57,
+    "wk-zhuang-zi": 58,
+    "cn-zu-ti": 59,
+    "wk-zui-weng-ting-ji": 60,
+    "wk-zuo-zhuan": 61
   }
 }
