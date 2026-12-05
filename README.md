@@ -15,7 +15,7 @@ knowledge-bank/                ← 唯一真源（人工维护，一个知识点
   chinese/cn-gou-jian.md        人物 · 勾践
   chinese/wk-lun-yu.md          典籍 · 论语
   chinese/wk-jing-ye-si.md      作品 · 静夜思
-  …                              （当前 39 个知识点，覆盖四类语文题）
+  …                              （当前 62 个知识点，覆盖四类语文题）
         │  node build-kb.mjs（解析 frontmatter + 双链 → 校验 → 反算反链/被引用）
         ▼
 knowledge.json / knowledge.bundle.js   ← 编译产物，请勿手改
@@ -63,12 +63,12 @@ node build-kb.mjs
 git add knowledge-bank/ quiz-data/ knowledge.json knowledge.bundle.js quiz.json quiz.bundle.js
 ```
 
-当前规模：**62 个知识点 / 190 条正向链接 / 零断链**，四类语文题 **40/40 全部挂接**：
+当前规模：**62 个知识点 / 190 条正向链接 / 零断链**，四类语文题 **90/90 全部挂接**：
 - `type: person` 人物 **30** 个：李白、杜甫等诗人，孔子、司马迁、范仲淹等学者/文人，勾践、蔺相如、诸葛亮等历史人物；新增柳宗元、李密、王禹偁；
 - `type: book` 典籍 **8** 部：论语、左传、韩非子、战国策、吕氏春秋、庄子、新序、古文观止；
 - `type: work` 作品 **24** 部：静夜思、春晓等诗词 5 部 + 《古文观止》20 篇文言文解析（陋室铭、爱莲说、桃花源记、五柳先生传、小石城山记、曹刿论战、烛之武退秦师、季梁谏追楚师、郑庄公戒饬守臣、齐桓下拜受胙、出师表、陈情表、捕蛇者说、种树郭橐驼传、待漏院记、滕王阁序、岳阳楼记、醉翁亭记、前赤壁赋、报任安书）。
 
-文言文解析源文件放在 `文言文/`（20 篇归纳整理 + 整列列表 + 历史时间轴），已加入 `.gitignore` 不入库；其知识点见 `knowledge-bank/chinese/`，以 `wk-` 前缀命名，统一链到 [[wk-gu-wen-guan-zhi|古文观止]] 或对应作者。文言文题目（prose.json）已补挂作品 `kb`，答题后点标签即可漫游到解析。
+文言文解析源文件放在 `文言文/`（20 篇归纳整理 + 整列列表 + 历史时间轴），已加入 `.gitignore` 不入库；其知识点见 `knowledge-bank/chinese/`，以 `wk-` 前缀命名，统一链到 [[wk-gu-wen-guan-zhi|古文观止]] 或对应作者。文言文题目（prose.json）共 60 题，其中 50 题由 20 篇知识点衍生（作者、名句、主旨、文体典故），每题挂接对应作品与作者 `kb`，答题后点标签即可漫游到解析。新增题目沿用「一个知识点出 2~3 题」的约定，选项正确答案位置已打散。
 若新增题目，务必给它挂 `kb`，并确认 `quizSources()` 会把 `kb` 传进抽题池（曾因漏传导致本地看不到标签）。
 `knowledge.bundle.js` 是 `knowledge.json` 的同步副本，供 `file://` 双击预览；线上 http(s) 优先 `fetch` JSON。
 
@@ -79,7 +79,7 @@ git add knowledge-bank/ quiz-data/ knowledge.json knowledge.bundle.js quiz.json 
 ```
 quiz-data/                     ← 唯一真源（人工维护，一个专题一个文件）
   poetry.json                   古代诗词（10 题）
-  prose.json                    文言文（10 题）
+  prose.json                    文言文（60 题，含 20 篇古文观止解析衍生题）
   people.json                   名人事迹（10 题）
   idiom.json                    成语典故（10 题）
         │  node build-quiz.mjs（扫描目录 → 字段校验 → 去重 → 合并）
@@ -87,7 +87,7 @@ quiz-data/                     ← 唯一真源（人工维护，一个专题一
 quiz.json / quiz.bundle.js      ← 编译产物，请勿手改
 ```
 
-当前规模：4 个专题 / 40 题。玩法上选「知识闯关 → 语文」即出现专题页签，
+当前规模：4 个专题 / 90 题（诗词 10 + 文言文 60 + 名人 10 + 成语 10）。玩法上选「知识闯关 → 语文」即出现专题页签，
 可单选一个专题，也可选「全部专题」混合；「全部混合」里也包含语文题。
 
 **新增专题或加题**（不用改页面代码）：
