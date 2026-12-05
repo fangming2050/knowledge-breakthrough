@@ -257,37 +257,41 @@ git add words-data/ words.json words.bundle.js
 | `words.bundle.js` | 同一份数据的 JS 副本，供 `file://` 双击使用 |
 | `build-words.mjs` | 编译脚本（幂等，可反复运行） |
 | `src/lib/*.ts` | **数据层 TypeScript 源码**：normalize / 洗牌 / 判题 / 计分等纯逻辑，不碰 DOM |
-| `src/browser-entry.ts` | 浏览器入口，把数据层挂到 `window.KB_LIB` |
-| `js/kb-lib.js` | 数据层编译产物（esbuild 打成 IIFE 单文件，`file://` 可直接加载） |
+| `src/components/*.tsx` | React 组件：吉祥物、选项、词卡、反馈浮层、知识点弹窗等 |
+| `src/state/reducer.ts` | 一局游戏的状态机（纯函数，所有计分与连击规则只在这里） |
+| `src/hooks/*.ts` | 音效（Web Audio）、英文朗读、粒子特效 |
+| `src/styles/` | `tokens.css` 设计令牌 + 按区块拆分的样式 |
 | `tests/*.test.ts` | Vitest 单元测试 + 真实数据集成测试 |
 | `.gitignore` | 忽略 `.DS_Store`、本地验证临时页与 Node 产物 |
 
 ## 数据层（TypeScript）与开发命令
 
-游戏的「纯计算」部分（数据校验、选项洗牌、判题下标、计分、星级徽章）已抽成
-TypeScript 模块放在 `src/lib/`，有 99 个 Vitest 用例覆盖，`index.html` 只保留
-与 DOM 强相关的流程代码，通过 `window.KB_LIB` 调用数据层。
+游戏的「纯计算」部分（数据校验、选项洗牌、判题下标、计分、星级徽章）抽成
+TypeScript 模块放在 `src/lib/`，有 99 个 Vitest 用例覆盖。UI 层是 React，
+通过正常的 `import` 直接调用数据层，不再经过 `window` 挂载。
 
 需要 Node **24+**（见 `.nvmrc`）。
 
 ```bash
 nvm use                       # 切到 Node 24
 npm install
+npm run dev                   # 开发服务器（热更新）
 npm run check                 # 类型检查 + 全部单测
-npm run build:lib             # 编译数据层 → js/kb-lib.js（改完 src/ 后必须跑）
-npm run build                 # 数据构建 + 数据层构建，一次全出
+npm run build                 # 数据构建 + 打包到 dist/
 ```
 
 | 命令 | 作用 |
 |---|---|
 | `npm run typecheck` | `tsc --noEmit`，严格模式（含 `noUncheckedIndexedAccess`） |
 | `npm test` | Vitest 跑全部用例，含读取真实 `quiz.json` / `knowledge.json` 的集成测试 |
-| `npm run build:lib` | esbuild 把 `src/browser-entry.ts` 打包成 `js/kb-lib.js` |
 | `npm run build:data` | 依次跑 words / quiz / kb 三个构建脚本 |
+| `npm run build` | 数据构建 + `vite build`，产物在 `dist/` |
+| `npm run preview` | 预览 `dist/` 构建产物 |
+| `npm run deploy` | 构建并推送到 `gh-pages` 分支 |
 
-**为什么打包成 IIFE 而不是 ESM**：`<script type="module">` 在 `file://` 下会被
-CORS 拦截，双击预览立刻报错。esbuild 用 `--format=iife` 打成普通脚本后，
-`file://` 与 `https://` 两条通道都能用，零外部依赖的设计保持不变。
+**为什么产物能在 `file://` 下双击打开**：`<script type="module">` 在 `file://`
+下会被 CORS 拦截，双击预览立刻报错。构建后把脚本标签改回普通 `defer` 脚本，
+产物本身是不拆包的单文件 IIFE，`file://` 与 `https://` 两条通道都能用。
 
 数据层里带了一条**防回归测试**：`tests/make-question.test.ts` 断言
 「洗牌后 `options[answer]` 必须等于源题正确项」，`tests/data-integrity.test.ts`
@@ -309,23 +313,19 @@ CORS 拦截，双击预览立刻报错。esbuild 用 `--format=iife` 打成普�
 
 键盘：`1-4` / `A-D` 选答案，`H` 提示，`S` 换题，`R` 听发音，`Enter` 下一题。
 
-## 两套前端与 GitHub Pages 部署
+## 技术栈与 GitHub Pages 部署
 
-仓库里同时存在两套前端，共用同一份数据层（`src/lib/`）与同一批编译产物：
-
-| 版本 | 入口 | 说明 |
-|---|---|---|
-| 原版 | `index.html` | 单文件、内联样式与脚本，零构建依赖 |
-| React 版 | `index.react.html` → `dist/` | Vite + React + Tailwind，组件化 |
+前端是 **Vite + React 19 + Tailwind CSS 4**，样式令牌集中在 `src/styles/tokens.css`，
+组件在 `src/components/`，状态机在 `src/state/reducer.ts`。
 
 ### 部署方式：`gh-pages` 分支
 
 GitHub Pages 走「分支部署」模式，从某个分支的**根目录**读 `index.html`。
-React 版的产物放在独立的 `gh-pages` 分支，`master` 保持源码原样——
+构建产物放在独立的 `gh-pages` 分支，`master` 保持源码原样——
 这样线上不会把 `src/`、`tests/`、`knowledge-bank/` 这些源码一起暴露出去。
 
 ```
-master          源码（原版 index.html + React 源码 + 数据源）
+master          源码（React 源码 + 数据源）
   │
   ├─ npm run deploy    构建 + 推送产物
   ▼
@@ -351,9 +351,6 @@ npm run build:data     # 若改过 knowledge-bank / quiz-data / words-data
 npm run deploy         # 构建并推送 gh-pages
 ```
 
-**回滚到原版**：把 Pages 的 Branch 改回 `master / (root)` 即可。
-原版 `index.html` 一直留在 master 里，从未被删除。
-
 ### 部署脚本做了什么
 
 `deploy.mjs` 在推送前会逐项校验产物，任一项不通过就拒绝发布：
@@ -374,12 +371,12 @@ node deploy.mjs --dry-run    # 只构建 + 校验，不推送
 node deploy.mjs --no-build   # 复用已有 dist/，跳过构建
 ```
 
-### React 版单独预览
+### 本地预览
 
 ```bash
 npm run dev            # 开发服务器（热更新）
-npm run build:react    # 只构建，产物在 dist/
-npm run preview:react  # 预览构建产物
+npm run build          # 构建到 dist/
+npm run preview        # 预览构建产物
 ```
 
 `dist/index.html` 是自包含的，直接双击也能玩（相对路径 + 无 module 脚本）。

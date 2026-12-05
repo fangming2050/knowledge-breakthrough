@@ -122,11 +122,8 @@ try {
     run("git", ["remote", "add", "origin", remoteUrl], { cwd: work });
   }
 
-  // 复制产物（只复制 dist 里属于站点的文件）
-  cpSync(DIST, work, {
-    recursive: true,
-    filter: (src) => !src.endsWith("index.react.html"),
-  });
+  // 复制产物：dist 里就是完整的站点
+  cpSync(DIST, work, { recursive: true });
 
   writeFileSync(
     join(work, ".nojekyll"),
@@ -161,12 +158,12 @@ try {
 console.log(`
 \u001b[32m部署完成\u001b[0m
 
-后续步骤（只需做一次）：
-  GitHub → Settings → Pages → Build and deployment
+若 Pages 已指向 ${BRANCH} 分支，1~2 分钟后线上即生效：
+  https://fangming2050.github.io/knowledge-breakthrough/
+
+首次切换需在 GitHub 设置一次：
+  Settings → Pages → Build and deployment
     Source: Deploy from a branch
     Branch: ${BRANCH} / (root)
     Save
-
-回滚到原版：
-  把 Branch 改回 master / (root) 即可，原版 index.html 仍在 master 里。
 `);
