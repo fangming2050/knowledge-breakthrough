@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFF6E5">
 <title>星仔答题大冒险 · 知识探险队</title>
+<!-- words.json 的同步副本，让 file:// 双击预览也能加载完整词库（fetch 在 file:// 下会被 CORS 拦） -->
+<script src="words.bundle.js"></script>
 <!--
   DESIGN CONTEXT (impeccable)
   Audience : 小学高年级 ~ 初中生（约 8-15 岁），在电脑浏览器中独立作答
@@ -167,8 +169,17 @@ body[data-view="result"] .view-result{display:block;animation:viewIn var(--d3) v
 .rule:nth-child(2) i{background:var(--mint-soft)}
 .rule:nth-child(3) i{background:var(--sky-soft)}
 
+/* Mode switch — 知识闯关 / 英语词卡 */
+.mode-switch{display:inline-flex;gap:6px;padding:5px;margin:0 0 12px;border:2.5px solid var(--ink);border-radius:var(--r-pill);background:var(--paper-2);box-shadow:var(--sh-sm)}
+.mode{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink-2);padding:9px 17px;font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;transition:background var(--d1),color var(--d1),transform var(--d1)}
+.mode:hover:not(:disabled){background:var(--card)}
+.mode[aria-selected="true"]{background:var(--ink);color:var(--card);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--coral)}
+.mode:disabled{opacity:.45;cursor:wait}
+.mode-hint{margin:0 0 18px;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.6}
 .pick-label{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--ink-2);margin:0 0 10px}
 .subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:28px;max-width:440px}
+/* 词卡模式：全部单词独占一行，剩下 6 个主题正好排成整齐的 3x2 */
+#subjects[data-mode="words"] .subject[data-id="all"]{grid-column:1/-1}
 .subject{
   border:2.5px solid var(--ink);border-radius:var(--r-pill);padding:10px 8px;background:var(--card);
   font-weight:800;font-size:14px;box-shadow:var(--sh-sm);text-align:center;
@@ -305,6 +316,28 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
 .tag--fast{background:var(--mint-soft);color:var(--mint);font-size:12px;transition:background var(--d2),color var(--d2)}
 .tag--fast.chill{background:var(--sky-soft);color:var(--ink-2)}
 .q-text{font-size:clamp(21px,2.3vw,29px);line-height:1.65;font-weight:800;margin:0 0 28px;letter-spacing:.3px;min-height:2.9em}
+.quiz-card.is-word .q-text{font-size:19px;min-height:0;margin-bottom:16px;color:var(--ink-2)}
+
+/* Word card — 英语词卡模式：答题前只给单词/音标，答题后揭示释义与例句 */
+.word-card{border:3px solid var(--ink);border-radius:var(--r-md);background:var(--sky-soft);box-shadow:var(--sh-sm);padding:18px 22px;margin:0 0 22px}
+.word-card[hidden]{display:none}
+.word-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.word-main{font-family:var(--font-num);font-size:clamp(34px,4.2vw,56px);font-weight:900;line-height:1.15;letter-spacing:1px;word-break:break-word}
+.word-main.is-cn{font-family:var(--font);font-size:clamp(28px,3.4vw,44px)}
+.word-phonetic{font-size:16px;font-weight:800;color:var(--ink-2)}
+.word-pos{font-size:12.5px;font-weight:900;border:2px solid var(--ink);border-radius:var(--r-pill);padding:3px 10px;background:var(--sun-soft)}
+.word-speak{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:2.5px solid var(--ink);border-radius:var(--r-pill);background:var(--card);box-shadow:var(--sh-sm);padding:8px 14px;font:inherit;font-size:13px;font-weight:900;color:var(--ink);cursor:pointer;transition:transform var(--d1),box-shadow var(--d1)}
+.word-speak:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.word-speak:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.word-speak.speaking{background:var(--sun-soft)}
+/* 看中文选英文时，答题前不能剧透发音 */
+.word-card[data-qmode="cn2en"]:not(.revealed) .word-speak{display:none}
+.word-reveal{display:none;margin-top:14px;padding-top:13px;border-top:2.5px dashed var(--ink-3)}
+.word-card.revealed .word-reveal{display:block;animation:revealIn var(--d3) var(--e-out)}
+@keyframes revealIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.word-card.revealed .word-reveal{animation:none}}
+.word-meaning{font-size:19px;font-weight:900;line-height:1.6;margin:0 0 6px}
+.word-example{font-size:15px;font-weight:700;line-height:1.7;margin:0;color:var(--ink-2)}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{
   display:flex;align-items:center;gap:14px;text-align:left;min-height:74px;
@@ -465,6 +498,8 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4.5-1 10-10-3.5-3.5-10 10zM14 6.5l3.5 3.5M16.5 4l3.5 3.5"/></symbol>
     <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3.5 6.5h3c4 0 5 11 9 11h4M16.5 14.5l3 3-3 3M3.5 17.5h3c1.6 0 2.7-1.7 3.6-3.7M15 8.2c.7-1.1 1.5-1.7 2.5-1.7h4M16.5 3.5l3 3-3 3"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3.5 4.5h6a2.5 2.5 0 0 1 2.5 2.5V20a2.5 2.5 0 0 0-2.5-2.5h-6zM20.5 4.5h-6A2.5 2.5 0 0 0 12 7v13a2.5 2.5 0 0 1 2.5-2.5h6z"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="5.5" width="12" height="14.5" rx="2"/><path d="M8 5.5V3.5h10.5A2.5 2.5 0 0 1 21 6v12.5"/><path d="M6.8 11h4.4M9 8.6v4.8"/></symbol>
   </defs>
 </svg>
 
@@ -492,10 +527,15 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
           <div class="rule"><i><svg class="icon icon--solid"><use href="#i-bolt"/></svg></i>连击越打越高</div>
           <div class="rule"><i><svg class="icon icon--solid"><use href="#i-heart"/></svg></i>3 颗爱心护体</div>
         </div>
-        <p class="pick-label">今天想挑战哪一科？</p>
+        <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="选择游戏模式">
+          <button class="mode" type="button" role="tab" data-mode="quiz" aria-selected="true"><svg class="icon" style="width:17px;height:17px"><use href="#i-book"/></svg>知识闯关</button>
+          <button class="mode" type="button" role="tab" data-mode="words" aria-selected="false"><svg class="icon" style="width:17px;height:17px"><use href="#i-cards"/></svg>英语词卡</button>
+        </div>
+        <p class="mode-hint" id="modeHint">五大学科混着来，答对收星星～</p>
+        <p class="pick-label" id="pickLabel">今天想挑战哪一科？</p>
         <div class="subjects" id="subjects" role="group" aria-label="选择题目的科目"></div>
         <button class="btn btn--sun" id="startBtn">出发！开始闯关 <svg class="icon" style="width:22px;height:22px"><use href="#i-arrow"/></svg></button>
-        <p class="home-foot">小提示：答题时按 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 或 <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 选答案，<kbd>Enter</kbd> 进入下一题。<br>点击右边的星仔，它会跟你说句悄悄话。</p>
+        <p class="home-foot">小提示：答题时按 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 或 <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 选答案，<kbd>Enter</kbd> 进入下一题。<br>英语词卡模式按 <kbd>R</kbd> 听发音；点击右边的星仔，它会跟你说句悄悄话。</p>
       </div>
       <div class="hero-art">
         <div class="art-blob" aria-hidden="true"></div>
@@ -607,6 +647,18 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
             <span class="tag tag--subject" id="qSubject">语文</span>
             <span class="tag tag--num" id="qNum">第 1 / 10 关</span>
             <span class="tag tag--fast" id="qFast"><svg class="icon icon--solid" style="width:13px;height:13px"><use href="#i-bolt"/></svg>8 秒内作答 +30</span>
+          </div>
+          <div class="word-card" id="wordCard" hidden>
+            <div class="word-top">
+              <span class="word-main" id="wordMain"></span>
+              <span class="word-phonetic" id="wordPhonetic"></span>
+              <span class="word-pos" id="wordPos"></span>
+              <button class="word-speak" id="wordSpeak" type="button"><svg class="icon" style="width:16px;height:16px"><use href="#i-volume"/></svg>听发音</button>
+            </div>
+            <div class="word-reveal" id="wordReveal">
+              <p class="word-meaning" id="wordMeaning"></p>
+              <p class="word-example" id="wordExample"></p>
+            </div>
           </div>
           <h2 class="q-text" id="qText">题目加载中…</h2>
           <div class="options" id="options" role="group" aria-label="答案选项"></div>
@@ -730,6 +782,12 @@ const SUBJECTS = [
 ];
 
 const TOTAL = 10;
+/* 词卡题型：en2cn=看英文选中文 / cn2en=看中文选英文 / mix=每题随机 —— 只改这一处即可切换 */
+const WORD_QMODE = "en2cn";
+const MODES = [
+  {id:"quiz",  hint:"五大学科混着来，答对收星星～",       speech:"嗨！我是星仔，<br>一起出发吧～"},
+  {id:"words", hint:"单词卡 + 真人发音，答完还会翻开例句～", speech:"一起背单词吧！<br><b>点小喇叭能听发音～</b>"}
+];
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
 const rand = n => Math.floor(Math.random()*n);
@@ -738,10 +796,11 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 let fastTimer = null;
 
 const S = {
-  subject:"all", deck:[], index:0, score:0, combo:0, maxCombo:0,
+  mode:"quiz", subject:"all", deck:[], index:0, score:0, combo:0, maxCombo:0,
   lives:3, correct:0, answered:0, fastCount:0, hints:2, skips:1,
   locked:false, eliminated:[], qStart:0, gameStart:0, muted:false,
-  nodeStates:[], lastChosen:-1
+  nodeStates:[], lastChosen:-1,
+  wordsReady:false, wordData:null, wordSource:""
 };
 
 /* ---------- storage (safe on file://) ---------- */
@@ -786,8 +845,117 @@ function sfx(kind){
 function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=rand(i+1); [r[i],r[j]]=[r[j],r[i]]; } return r; }
 function bySubject(id){ return id==="all" ? BANK.slice() : BANK.filter(q=>q.s===id); }
 
+/* ============================================================
+   WORD BANK — 唯一数据源是 words.json
+   ------------------------------------------------------------
+   加载优先级：
+     1. window.WORD_BUNDLE（由 build-words.mjs 生成，同步，file:// 可用）
+     2. http(s) 下再 fetch("./words.json") 覆盖 → 线上改 JSON 立即生效
+     3. 两者都拿不到 → 停用「英语词卡」入口，不塞隐藏数据
+   normalizeWords 做 schema 校验 + 去重；来自 JSON 的文本渲染时一律经
+   esc() 转义，避免词库内容被当成 HTML 执行。
+   ============================================================ */
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+}
+function normalizeWords(raw){
+  if(!raw || typeof raw!=="object" || !Array.isArray(raw.words)) throw new Error("缺少 words 数组");
+  const seen=new Set();
+  const words=raw.words
+    .filter(w=>w && typeof w==="object" && typeof w.word==="string" && w.word.trim() && typeof w.meaning==="string" && w.meaning.trim())
+    .map(w=>{
+      const word=w.word.trim(), meaning=w.meaning.trim();
+      return {
+        id:(typeof w.id==="string"&&w.id.trim()?w.id.trim():word.toLowerCase().replace(/\s+/g,"_")),
+        word, meaning,
+        phonetic:typeof w.phonetic==="string"?w.phonetic.trim():"",
+        pos:typeof w.pos==="string"?w.pos.trim():"",
+        example:typeof w.example==="string"?w.example.trim():"",
+        exampleCn:typeof w.exampleCn==="string"?w.exampleCn.trim():"",
+        topic:typeof w.topic==="string"?w.topic.trim():"",
+        level:Number.isFinite(Number(w.level))?Number(w.level):1
+      };
+    })
+    .filter(w=>{ const k=w.word.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
+  if(words.length<4) throw new Error("有效单词不足 4 个，无法组成四选一");
+  let topics=[];
+  if(Array.isArray(raw.topics)){
+    topics=raw.topics
+      .filter(t=>t && typeof t==="object" && typeof t.id==="string" && typeof t.label==="string")
+      .map(t=>({id:t.id.trim(),label:t.label.trim(),color:typeof t.color==="string"?t.color:"#2E96C4"}));
+  }
+  if(!topics.length){
+    const palette=["#F05436","#FFC53D","#2E96C4","#279A64","#7B5BC4","#FFDBD0"];
+    topics=[...new Set(words.map(w=>w.topic).filter(Boolean))].map((id,i)=>({id,label:id,color:palette[i%palette.length]}));
+  }
+  return {topics,words};
+}
+async function initWords(){
+  let data=null, source="";
+  try{ if(window.WORD_BUNDLE) data=normalizeWords(window.WORD_BUNDLE); }catch(e){ console.warn("[词库] 内嵌副本无效：",e.message); }
+  if(data) source="words.bundle.js";
+  // file:// 下 fetch 会被 CORS 拦截，直接跳过以避免控制台噪音
+  if(location.protocol!=="file:"){
+    try{
+      const res=await fetch("./words.json",{cache:"no-store"});
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      data=normalizeWords(await res.json()); source="words.json";
+    }catch(e){ console.warn("[词库] words.json 加载失败，改用内嵌副本：",e.message); }
+  }
+  if(!data){ console.warn("[词库] 没有可用词库，英语词卡入口已停用"); return; }
+  S.wordData=data; S.wordSource=source; S.wordsReady=true;
+  console.info("[词库] 来源 "+source+"，"+data.words.length+" 个单词 / "+data.topics.length+" 个主题");
+}
+
+/* 词卡题同样是「源题」：o[0] 恒为正确项，交给 makeQuestion 洗牌。
+   干扰项优先取同主题的其他词，再用全库补足，按文本去重，
+   保证 4 个选项互不重复且恰好只有 1 个正确项。 */
+function wordSources(){
+  const data=S.wordData;
+  if(!data) return [];
+  const all=data.words;
+  const inTopic=all.filter(w=>S.subject==="all"||w.topic===S.subject);
+  let pool=inTopic.length>=4 ? inTopic.slice() : all.slice();
+  // 单主题词数不足一局时，用其他主题补足，避免同一局出现重复单词
+  if(pool.length<TOTAL){
+    const extra=shuffle(all.filter(w=>!pool.some(x=>x.id===w.id)));
+    while(pool.length<TOTAL && extra.length) pool.push(extra.shift());
+  }
+  const labelOf=id=>(data.topics.find(t=>t.id===id)||{}).label||"英语词卡";
+  const out=[];
+  pool.forEach(w=>{
+    const mode=WORD_QMODE==="mix" ? (rand(2)?"en2cn":"cn2en") : WORD_QMODE;
+    const field=mode==="en2cn"?"meaning":"word";
+    const correct=w[field];
+    const candidates=[
+      ...shuffle(pool.filter(x=>x.id!==w.id)).map(x=>x[field]),
+      ...shuffle(all.filter(x=>x.id!==w.id)).map(x=>x[field])
+    ];
+    const seen=new Set([String(correct).toLowerCase()]);
+    const wrong=[];
+    for(const t of candidates){
+      const k=String(t).toLowerCase();
+      if(!seen.has(k)){ seen.add(k); wrong.push(t); }
+      if(wrong.length===3) break;
+    }
+    if(wrong.length<3) return;   // 凑不齐 4 个选项就跳过，绝不出残题
+    const tip="<b>"+esc(w.word)+"</b> "+esc(w.phonetic)+" "+esc(w.pos)+" "+esc(w.meaning)+
+      (w.example?"<br>例句："+esc(w.example)+(w.exampleCn?"（"+esc(w.exampleCn)+"）":""):"");
+    out.push({
+      key:"word:"+w.id,
+      q:mode==="en2cn"?"这个单词是什么意思？":"下面哪个单词是它？",
+      s:"词卡·"+labelOf(w.topic),
+      o:[correct,...wrong], a:0, tip,
+      word:w, type:"word", qmode:mode
+    });
+  });
+  return out;
+}
+function sourcePool(){ return S.mode==="words" ? wordSources() : bySubject(S.subject); }
+
 /* ---------- question factory ----------
-   BANK 是「源题库」：选项顺序固定，a 为正确项下标。
+   「源题」有两个来源：BANK（学科题）与 wordSources()（英语词卡），
+   两者结构一致：选项顺序固定，a 为正确项下标。
    每局开始时把源题转换成「运行态题目」：
      options —— 随机排列后的 4 个选项文本
      answer  —— 正确答案在 options 中的下标（即孩子看到的 A/B/C/D）
@@ -804,18 +972,22 @@ function makeQuestion(src,avoidSlot=-1){
     if(slot!==avoidSlot) break;
   }
   return {
-    q:src.q,          // 题干，同时作为本局去重标识
+    q:src.q,
     s:src.s,
     tip:src.tip,
+    key:src.key||src.q,            // 本局去重标识（词卡用 word:id，避免换到同一个词）
+    type:src.type||"text",
+    word:src.word||null, qmode:src.qmode||"",
     options:order.map(x=>x.text),
-    answer:slot       // 唯一判定依据
+    answer:slot                    // 唯一判定依据
   };
 }
 function makeDeck(){
-  let pool=shuffle(bySubject(S.subject));
+  let pool=shuffle(sourcePool());
+  if(!pool.length) return [];
   const out=[]; let prevSlot=-1;
   while(out.length<TOTAL){
-    if(!pool.length) pool=shuffle(bySubject(S.subject));
+    if(!pool.length) pool=shuffle(sourcePool());
     const item=makeQuestion(pool.shift(),prevSlot);
     prevSlot=item.answer;
     out.push(item);
@@ -881,18 +1053,55 @@ function showView(v){
 }
 
 /* ---------- home ---------- */
+function currentSubjects(){
+  if(S.mode!=="words") return SUBJECTS;
+  const list=[{id:"all",label:"全部单词",color:"#F05436"}];
+  if(S.wordData) S.wordData.topics.forEach(t=>list.push({id:t.id,label:t.label,color:t.color}));
+  return list;
+}
+function renderModes(){
+  $$("#modeSwitch .mode").forEach(b=>{
+    const on=b.dataset.mode===S.mode;
+    b.setAttribute("aria-selected",String(on));
+    b.disabled=b.dataset.mode==="words" && !S.wordsReady;
+    b.title=b.disabled?"词库加载中…":"";
+  });
+  $("#modeHint").textContent=(S.mode==="words" && !S.wordsReady)
+    ? "词库没找到：请检查 words.json，或运行 node build-words.mjs 生成副本。"
+    : (MODES.find(x=>x.id===S.mode)||MODES[0]).hint;
+}
 function renderSubjects(){
-  const box=$("#subjects"); box.innerHTML="";
-  SUBJECTS.forEach(s=>{
+  const box=$("#subjects"); box.innerHTML=""; box.dataset.mode=S.mode;
+  currentSubjects().forEach(s=>{
     const b=document.createElement("button");
     b.className="subject"; b.type="button"; b.dataset.id=s.id;
     b.setAttribute("aria-pressed",String(s.id===S.subject));
-    b.innerHTML='<span class="dot" style="background:'+s.color+'"></span>'+s.label;
-    b.addEventListener("click",()=>{
-      S.subject=s.id; renderSubjects(); sfx("click");
-    });
+    const dot=document.createElement("span"); dot.className="dot"; dot.style.background=s.color;
+    b.appendChild(dot); b.appendChild(document.createTextNode(s.label));
+    b.addEventListener("click",()=>{ S.subject=s.id; renderSubjects(); sfx("click"); });
     box.appendChild(b);
   });
+  $("#pickLabel").textContent=S.mode==="words"?"想背哪一组单词？":"今天想挑战哪一科？";
+}
+function switchMode(id){
+  if(id===S.mode || (id==="words" && !S.wordsReady)) return;
+  S.mode=id; S.subject="all";
+  renderModes(); renderSubjects(); sfx("click");
+  $("#heroSpeech").innerHTML=(MODES.find(x=>x.id===id)||MODES[0]).speech;
+}
+/* 词卡发音：Web Speech API，浏览器原生、零依赖、不耗流量 */
+function speakWord(){
+  const btn=$("#wordSpeak"), word=btn.dataset.word;
+  if(!word) return;
+  if(S.muted){ toast("音效已静音，先打开右上角的小喇叭～"); return; }
+  if(!("speechSynthesis" in window)){ toast("这个浏览器不支持朗读，换 Chrome 试试～"); return; }
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(word);
+    u.lang="en-US"; u.rate=.85;
+    speechSynthesis.speak(u);
+    btn.classList.remove("speaking"); void btn.offsetWidth; btn.classList.add("speaking");
+  }catch(e){ toast("朗读失败啦，换个浏览器试试～"); }
 }
 const ENCOURAGE=[
   "偷偷告诉你：先读完四个选项再选，更稳哦～",
@@ -942,6 +1151,30 @@ function renderHUD(animate){
 }
 
 /* ---------- question ---------- */
+/* 词卡：答题前只露出单词/音标（或中文），答题后由 choose() 翻开释义与例句 */
+function renderWordCard(q){
+  const card=$("#wordCard");
+  const isWord=q.type==="word" && !!q.word;
+  card.hidden=!isWord;
+  card.classList.remove("revealed");
+  $("#quizCard").classList.toggle("is-word",isWord);
+  if(!isWord) return;
+  const w=q.word, en2cn=q.qmode!=="cn2en";
+  card.dataset.qmode=q.qmode;
+  $("#wordMain").textContent=en2cn?w.word:w.meaning;
+  $("#wordMain").classList.toggle("is-cn",!en2cn);
+  $("#wordPhonetic").textContent=en2cn?w.phonetic:"";
+  $("#wordPhonetic").hidden=!en2cn;
+  $("#wordPos").textContent=w.pos||"";
+  $("#wordPos").hidden=!w.pos;
+  $("#wordMeaning").textContent=[w.word,w.phonetic,w.pos,w.meaning].filter(Boolean).join("  ");
+  $("#wordExample").textContent=w.example ? w.example+(w.exampleCn?"  —— "+w.exampleCn:"") : "";
+  const sp=$("#wordSpeak");
+  sp.dataset.word=w.word;
+  sp.setAttribute("aria-label",en2cn?"朗读单词 "+w.word:"听一听 "+w.word+" 的发音");
+  sp.classList.remove("speaking");
+}
+
 function renderQuestion(keepCard){
   const q=S.deck[S.index];
   S.locked=false; S.lastChosen=-1; S.eliminated=[];
@@ -951,6 +1184,7 @@ function renderQuestion(keepCard){
   $("#qNum").textContent="第 "+(S.index+1)+" / "+TOTAL+" 关";
   $("#qText").textContent=q.q;
   $("#feedback").hidden=true;
+  renderWordCard(q);
 
   // 8-second "lightning bonus" window — after it passes, switch to a low-pressure encouraging note
   const ft=$("#qFast");
@@ -965,13 +1199,15 @@ function renderQuestion(keepCard){
   },8000);
 
   setMood("think");
-  $("#bubble").innerHTML="星仔在给你加油！<br><b>仔细读题哦～</b>";
+  $("#bubble").innerHTML=q.type==="word"
+    ? "听一听，再选一选～<br><b>选完就翻开词卡！</b>"
+    : "星仔在给你加油！<br><b>仔细读题哦～</b>";
 
   const box=$("#options"); box.innerHTML="";
   q.options.forEach((text,i)=>{
     const b=document.createElement("button");
     b.className="opt"; b.type="button";
-    b.innerHTML='<span class="opt-key">'+ "ABCD".charAt(i) +'</span><span class="opt-text">'+text+'</span><span class="opt-mark" aria-hidden="true"></span>';
+    b.innerHTML='<span class="opt-key">'+ "ABCD".charAt(i) +'</span><span class="opt-text">'+esc(text)+'</span><span class="opt-mark" aria-hidden="true"></span>';
     b.addEventListener("click",()=>choose(i));
     box.appendChild(b);
   });
@@ -1021,18 +1257,22 @@ function choose(i){
   $("#fbTitle").textContent= ok
     ? pick(["太棒啦，答对了！","漂亮，这题拿下！","稳稳得分！","厉害，完全是学霸！","没错，就是它！"])
     : pick(["差一点点～","没关系，记住它！","这题有点小陷阱","别灰心，继续冲！","学会啦，下一题更稳！"]);
+  // q.tip 是可信的 HTML 片段；词卡 tip 里来自 JSON 的文本已在 wordSources() 中 esc 过
   $("#fbTip").innerHTML= ok
     ? "<b>原来如此：</b>"+q.tip+(fast?" ⚡<b>闪电奖励 +30</b>":"")+(S.combo>=2?"　🔥<b>连击 x"+S.combo+"</b>":"")
-    : "<b>正确答案：</b>"+ "ABCD".charAt(q.answer)+"．"+q.options[q.answer]+"<br><b>原来如此：</b>"+q.tip;
+    : "<b>正确答案：</b>"+ "ABCD".charAt(q.answer)+"．"+esc(q.options[q.answer])+"<br><b>原来如此：</b>"+q.tip;
+  if(q.type==="word") $("#wordCard").classList.add("revealed");
   const nx=$("#nextBtn");
   nx.innerHTML=(S.index>=TOTAL-1||S.lives<=0 ? "看看成绩 " : "下一题 ")+'<svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg>';
 
-  // juice
+  // juice —— 词卡模式把庆祝特效下移，避免盖住刚翻开的释义与例句
   const card=$("#quizCard").getBoundingClientRect();
+  const isWord=q.type==="word";
+  const fxY=card.top+card.height*(isWord?.55:.35);
   if(ok){
     sfx("correct"); setMood("happy");
-    burst(card.left+card.width*.5,card.top+card.height*.35,24);
-    floatScore("+"+gain,card.left+card.width*.5,card.top+140);
+    burst(card.left+card.width*.5,fxY,24);
+    floatScore("+"+gain,card.left+card.width*.5,isWord?fxY+6:card.top+140);
     $("#bubble").innerHTML=pick(["哇！<b>答对啦～</b>","<b>好厉害！</b>继续冲！","星仔给你鼓掌！","这题<b>稳稳拿下</b>！"]);
   }else{
     sfx("wrong"); setMood("sad");
@@ -1040,7 +1280,7 @@ function choose(i){
     $("#bubble").innerHTML=pick(["<b>别灰心～</b>学会就好！","星仔陪你<b>再试一次</b>！","记住它，下回就会啦！"]);
   }
   renderHUD(true);
-  announce((ok?"回答正确，加 "+gain+" 分。":"回答错误，正确答案是 "+q.options[q.answer]+"。")+q.tip);
+  announce((ok?"回答正确，加 "+gain+" 分。":"回答错误，正确答案是 "+q.options[q.answer]+"。")+(q.type==="word" ? q.word.word+" "+q.word.meaning : q.tip));
 }
 
 function next(){
@@ -1068,10 +1308,12 @@ function useHint(){
 }
 function useSkip(){
   if(S.skips<=0 || S.locked) return;
+  const used=new Set(S.deck.map(d=>d.key||d.q));
+  const cur=S.deck[S.index];
+  let pool=sourcePool().filter(q=>!used.has(q.key||q.q));
+  if(!pool.length) pool=sourcePool().filter(q=>(q.key||q.q)!==(cur.key||cur.q));
+  if(!pool.length){ toast("没有更多可换的题啦～"); return; }
   S.skips--;
-  const used=new Set(S.deck.map(d=>d.q));
-  let pool=BANK.filter(q=>(S.subject==="all"||q.s===S.subject)&&!used.has(q.q));
-  if(!pool.length) pool=bySubject(S.subject).filter(q=>q.q!==S.deck[S.index].q);
   const prevSlot=S.index>0 ? S.deck[S.index-1].answer : -1;
   S.deck[S.index]=makeQuestion(pick(pool),prevSlot);  // 换进来的题同样要随机排列
   sfx("tool"); renderQuestion(true);
@@ -1117,8 +1359,11 @@ function finish(){
 
 /* ---------- game control ---------- */
 function startGame(){
+  if(S.mode==="words" && !S.wordsReady){ toast("词库还没准备好，请检查 words.json～"); return; }
+  const deck=makeDeck();
+  if(!deck.length){ toast("这一组的题目还不够，换一组试试～"); return; }
   ac(); // unlock audio on user gesture
-  S.deck=makeDeck(); S.index=0; S.score=0; S.combo=0; S.maxCombo=0;
+  S.deck=deck; S.index=0; S.score=0; S.combo=0; S.maxCombo=0;
   S.lives=3; S.correct=0; S.answered=0; S.fastCount=0; S.hints=2; S.skips=1;
   S.nodeStates=[]; S.locked=false; S.gameStart=performance.now();
   sfx("click");
@@ -1126,7 +1371,8 @@ function startGame(){
   renderQuestion(false);
 }
 function goHome(){
-  sfx("click"); setMood("idle"); $("#heroSpeech").innerHTML="嗨！我是星仔，<br>一起出发吧～";
+  sfx("click"); setMood("idle");
+  $("#heroSpeech").innerHTML=(MODES.find(x=>x.id===S.mode)||MODES[0]).speech;
   showView("home");
 }
 
@@ -1148,6 +1394,8 @@ $("#skipBtn").addEventListener("click",useSkip);
 $("#againBtn").addEventListener("click",startGame);
 $("#homeBtn").addEventListener("click",goHome);
 $("#muteBtn").addEventListener("click",toggleMute);
+$$("#modeSwitch .mode").forEach(b=>b.addEventListener("click",()=>switchMode(b.dataset.mode)));
+$("#wordSpeak").addEventListener("click",speakWord);
 $("#mascotHome").addEventListener("click",poke);
 $("#mascotPlay").addEventListener("click",()=>{
   $("#bubble").innerHTML=pick(ENCOURAGE);
@@ -1163,6 +1411,8 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if(v==="play"){
+    const wc=$("#wordCard");
+    if(k==="r" && !wc.hidden && (wc.dataset.qmode!=="cn2en" || wc.classList.contains("revealed"))){ e.preventDefault(); speakWord(); return; }
     if(!S.locked && (k==="1"||k==="2"||k==="3"||k==="4")){ e.preventDefault(); choose(Number(k)-1); return; }
     if(!S.locked && ["a","b","c","d"].includes(k)){ e.preventDefault(); choose("abcd".indexOf(k)); return; }
     if(!S.locked && k==="h"){ e.preventDefault(); useHint(); return; }
@@ -1173,10 +1423,14 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ---------- boot ---------- */
-S.muted=readMute();
-renderSubjects();
-applyMute();
-renderHUD(false);
+(async function boot(){
+  S.muted=readMute();
+  applyMute();
+  await initWords();          // http(s) 抓 words.json；file:// 用内嵌副本
+  renderModes();
+  renderSubjects();
+  renderHUD(false);
+})();
 </script>
 </body>
 </html>
