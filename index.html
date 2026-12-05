@@ -15,7 +15,8 @@
   Direction: 「贴纸手账 × 复古游乐园票根」—— 粗墨棕描边 + 实心偏移阴影，
              刻意避开通用 AI 审美（紫蓝渐变、发光、emoji、模糊阴影白卡）
   A11y     : WCAG AA 对比度、键盘全可达、focus-visible、prefers-reduced-motion
-  Runtime  : 零外部依赖，全部图形为内联 SVG / CSS，音效由 Web Audio 合成
+  Runtime  : 零外部依赖，图形为内联 SVG / CSS，音效由 Web Audio 合成，
+             单词朗读走浏览器原生 Web Speech API（指定英文 voice）
 -->
 <style>
 :root{
@@ -1101,6 +1102,7 @@ function confettiRain(){
 
 /* ---------- views ---------- */
 function showView(v){
+  if(v!=="play") stopSpeech();   // 离开答题页时停掉朗读，别让上个词的声音串过来
   document.body.dataset.view=v;
   window.scrollTo({top:0,behavior:reduceMotion?"auto":"smooth"});
   const focusMap={home:"#startBtn",play:"#quizCard",result:"#againBtn"};
@@ -1186,18 +1188,72 @@ function switchMode(id){
   renderModes(); renderStages(); renderSubjects(); sfx("click");
   $("#heroSpeech").innerHTML=(MODES.find(x=>x.id===id)||MODES[0]).speech;
 }
-/* 词卡发音：Web Speech API，浏览器原生、零依赖、不耗流量 */
+/* ---------- 词卡发音：浏览器原生 Web Speech API ----------
+   只写 u.lang="en-US" 是不够的：中文系统里浏览器常挑「默认语音」（可能是中文
+   TTS 引擎）来念英文，会逐字母拼读、怪腔怪调。这里显式选一个英文 voice 交给
+   utterance；词库里的 ... / sb. / sth. 也要先转成能读的英文，否则会被念成
+   "dot dot dot"、"S B"。全部走系统/浏览器自带语音，零依赖、不耗流量。 */
+let EN_VOICE = null, EN_VOICE_WARNED = false, SPEAK_SEQ = 0;
+
+function enVoiceScore(v){
+  const name=(v.name||"").toLowerCase();
+  const lang=(v.lang||"").toLowerCase().replace("_","-");
+  if(!/^en(-|$)/.test(lang)) return -1;                 // 非英文语音直接排除
+  let s = 25;
+  if(lang==="en-us") s += 45;                            // 人教版教材按美音
+  else if(lang==="en-gb") s += 20;
+  if(v.localService) s += 15;                           // 本地语音离线可用、延迟低
+  if(/natural|premium|enhanced|neural|siri|google|microsoft|samantha|alex|daniel|karen|aria|zira|allison|ava|susan/.test(name)) s += 40;
+  if(/compact|eloquence|novelty|bad news|good news|bahh|albert|zarvox|trinoids|whisper|cellos|deranged|bubbles/.test(name)) s -= 80;
+  return s;
+}
+function refreshEnVoice(){
+  if(!("speechSynthesis" in window)) return null;
+  let list=[];
+  try{ list=(speechSynthesis.getVoices()||[]).filter(v=>enVoiceScore(v)>=0); }catch(e){}
+  if(!list.length){ EN_VOICE=null; return null; }
+  EN_VOICE=list.reduce((best,v)=>enVoiceScore(v)>enVoiceScore(best)?v:best,list[0]);
+  return EN_VOICE;
+}
+function spokenText(raw){
+  let s=String(raw||"").trim();
+  s=s.replace(/\bsb\./gi,"somebody").replace(/\bsth\./gi,"something");
+  s=s.replace(/\.{2,}|…/g," ");                          // What about ...? → What about?
+  s=s.replace(/[“”"~*#|\/\\_]/g," ");                   // 去掉会被念出来的符号，保留 ' (don't)
+  s=s.replace(/\s+/g," ").replace(/\s+([,.!?;:])/g,"$1").trim();
+  return s || String(raw||"").trim();
+}
+function stopSpeech(){
+  SPEAK_SEQ++;
+  try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+  const b=$("#wordSpeak"); if(b) b.classList.remove("speaking");
+}
 function speakWord(){
-  const btn=$("#wordSpeak"), word=btn.dataset.word;
-  if(!word) return;
+  const btn=$("#wordSpeak"), raw=btn.dataset.word;
+  if(!raw) return;
   if(S.muted){ toast("音效已静音，先打开右上角的小喇叭～"); return; }
-  if(!("speechSynthesis" in window)){ toast("这个浏览器不支持朗读，换 Chrome 试试～"); return; }
+  if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined"){
+    toast("这个浏览器不支持朗读，换 Chrome 试试～"); return;
+  }
+  const voice=EN_VOICE || refreshEnVoice();
+  if(!voice && !EN_VOICE_WARNED){
+    EN_VOICE_WARNED=true;
+    toast("没找到英语语音，换 Chrome 或在系统设置里装一个英语声音～");
+  }
   try{
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(word);
-    u.lang="en-US"; u.rate=.85;
-    speechSynthesis.speak(u);
-    btn.classList.remove("speaking"); void btn.offsetWidth; btn.classList.add("speaking");
+    speechSynthesis.cancel();                           // 清掉上一段，避免叠读
+    if(speechSynthesis.paused) speechSynthesis.resume(); // Chrome 偶发 paused 卡住
+    const u=new SpeechSynthesisUtterance(spokenText(raw));
+    if(voice){ u.voice=voice; u.lang=voice.lang||"en-US"; } else u.lang="en-US";
+    u.rate=.9; u.pitch=1; u.volume=1;
+    const seq=++SPEAK_SEQ;
+    u.onstart=()=>{ if(seq===SPEAK_SEQ) btn.classList.add("speaking"); };
+    u.onend=u.onerror=()=>{ if(seq===SPEAK_SEQ) btn.classList.remove("speaking"); };
+    // Chrome 已知竞态：cancel() 后同一帧 speak() 有时静音，挪到下一帧
+    setTimeout(()=>{
+      if(seq!==SPEAK_SEQ) return;
+      try{ speechSynthesis.speak(u); }catch(e){ btn.classList.remove("speaking"); }
+    },60);
   }catch(e){ toast("朗读失败啦，换个浏览器试试～"); }
 }
 const ENCOURAGE=[
@@ -1250,6 +1306,7 @@ function renderHUD(animate){
 /* ---------- question ---------- */
 /* 词卡：答题前只露出单词/音标（或中文），答题后由 choose() 翻开释义与例句 */
 function renderWordCard(q){
+  stopSpeech();                  // 换题立刻停掉上一题的朗读
   const card=$("#wordCard");
   const isWord=q.type==="word" && !!q.word;
   card.hidden=!isWord;
@@ -1537,6 +1594,14 @@ document.addEventListener("keydown",e=>{
 (async function boot(){
   S.muted=readMute();
   applyMute();
+  // 语音列表是异步加载的：先取一次，等 voiceschanged 后再挑一次英文 voice
+  if("speechSynthesis" in window){
+    refreshEnVoice();
+    try{
+      if(typeof speechSynthesis.addEventListener==="function") speechSynthesis.addEventListener("voiceschanged",refreshEnVoice);
+      else speechSynthesis.onvoiceschanged=refreshEnVoice;
+    }catch(e){}
+  }
   await initWords();          // http(s) 抓 words.json；file:// 用内嵌副本
   renderModes();
   renderStages();

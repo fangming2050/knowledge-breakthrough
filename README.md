@@ -138,4 +138,6 @@ git add words-data/ words.json words.bundle.js
 3 颗爱心、提示 ×2、换题 ×1，结算给星级与徽章。
 词卡答题前只露单词 / 音标 / 词性，答完翻开释义与出处，点小喇叭可听原生发音。
 
+小喇叭走浏览器原生 `SpeechSynthesis`（Web Speech API），零依赖、不耗流量。启动时从 `getVoices()` 里**显式挑一个英文语音**（优先美音、自然音色，排除中文与搞怪语音），并监听 `voiceschanged` 等语音列表异步加载完成——只写 `lang="en-US"` 而不指定 `voice` 时，中文系统的浏览器常拿默认中文引擎念英文，会逐字母拼读、怪腔怪调。若系统一个英文语音都没有，会提示换 Chrome 或到系统设置里安装英文朗读声音（macOS 选 Samantha / Alex，Windows 选 Microsoft Aria / Zira）。朗读前还会把词条里的 `...`、`sb.`、`sth.` 转成能读的英文，避免被念成 "dot dot dot" / "S B"。
+
 键盘：`1-4` / `A-D` 选答案，`H` 提示，`S` 换题，`R` 听发音，`Enter` 下一题。
