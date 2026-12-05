@@ -256,7 +256,43 @@ git add words-data/ words.json words.bundle.js
 | `words.json` | 网站所需格式的编译产物，线上 `fetch` 它 |
 | `words.bundle.js` | 同一份数据的 JS 副本，供 `file://` 双击使用 |
 | `build-words.mjs` | 编译脚本（幂等，可反复运行） |
-| `.gitignore` | 忽略 `.DS_Store` 与本地验证临时页 |
+| `src/lib/*.ts` | **数据层 TypeScript 源码**：normalize / 洗牌 / 判题 / 计分等纯逻辑，不碰 DOM |
+| `src/browser-entry.ts` | 浏览器入口，把数据层挂到 `window.KB_LIB` |
+| `js/kb-lib.js` | 数据层编译产物（esbuild 打成 IIFE 单文件，`file://` 可直接加载） |
+| `tests/*.test.ts` | Vitest 单元测试 + 真实数据集成测试 |
+| `.gitignore` | 忽略 `.DS_Store`、本地验证临时页与 Node 产物 |
+
+## 数据层（TypeScript）与开发命令
+
+游戏的「纯计算」部分（数据校验、选项洗牌、判题下标、计分、星级徽章）已抽成
+TypeScript 模块放在 `src/lib/`，有 99 个 Vitest 用例覆盖，`index.html` 只保留
+与 DOM 强相关的流程代码，通过 `window.KB_LIB` 调用数据层。
+
+需要 Node **24+**（见 `.nvmrc`）。
+
+```bash
+nvm use                       # 切到 Node 24
+npm install
+npm run check                 # 类型检查 + 全部单测
+npm run build:lib             # 编译数据层 → js/kb-lib.js（改完 src/ 后必须跑）
+npm run build                 # 数据构建 + 数据层构建，一次全出
+```
+
+| 命令 | 作用 |
+|---|---|
+| `npm run typecheck` | `tsc --noEmit`，严格模式（含 `noUncheckedIndexedAccess`） |
+| `npm test` | Vitest 跑全部用例，含读取真实 `quiz.json` / `knowledge.json` 的集成测试 |
+| `npm run build:lib` | esbuild 把 `src/browser-entry.ts` 打包成 `js/kb-lib.js` |
+| `npm run build:data` | 依次跑 words / quiz / kb 三个构建脚本 |
+
+**为什么打包成 IIFE 而不是 ESM**：`<script type="module">` 在 `file://` 下会被
+CORS 拦截，双击预览立刻报错。esbuild 用 `--format=iife` 打成普通脚本后，
+`file://` 与 `https://` 两条通道都能用，零外部依赖的设计保持不变。
+
+数据层里带了一条**防回归测试**：`tests/make-question.test.ts` 断言
+「洗牌后 `options[answer]` 必须等于源题正确项」，`tests/data-integrity.test.ts`
+还会用真实题库、知识库逐题核对答案语义——之前成语题卡 50 道题答案错位
+（把「临危不惧」判成「怒气冲冲」）就是靠这类断言才能拦住。
 
 ## 玩法
 

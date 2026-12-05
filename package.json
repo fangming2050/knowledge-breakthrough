@@ -1,0 +1,28 @@
+{
+  "name": "knowledge-breakthrough",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "星仔答题大冒险 —— 面向小学高年级至初中生的答题闯关网页",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build:words": "node build-words.mjs",
+    "build:quiz": "node build-quiz.mjs",
+    "build:kb": "node build-kb.mjs",
+    "build:data": "npm run build:words && npm run build:quiz && npm run build:kb",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:lib": "esbuild src/browser-entry.ts --bundle --format=iife --target=es2020 --minify=false --outfile=js/kb-lib.js --banner:js=\"/* 由 src/lib/*.ts 编译打包生成，请勿手改；运行 npm run build:lib 重建 */\"",
+    "build": "npm run build:data && npm run build:lib",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

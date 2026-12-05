@@ -7,3 +7,16 @@
 
 # 与本网站无关的个人古文笔记目录
 /文言文/
+
+# Node / TypeScript 工具链产物
+/node_modules/
+/.vitest/
+*.tsbuildinfo
+
+# 注意：js/kb-lib.js 是网站运行时依赖（GitHub Pages 直接读它），必须入库。
+# 它由 npm run build:lib 从 src/ 生成，改完 src 记得重新构建再提交。
+/_regress.html
+/_regress2.html
+
+# 本地工作区数据（CodeBuddy 会话记忆），不入库
+/.workbuddy/

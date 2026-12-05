@@ -9,6 +9,9 @@
 <script src="words.bundle.js"></script>
 <script src="quiz.bundle.js"></script>
 <script src="knowledge.bundle.js"></script>
+<!-- TypeScript 数据层（npm run build:lib 生成 IIFE 单文件）。
+     用普通 script 而非 type=module：module 在 file:// 下会被 CORS 拦截，双击预览就打不开了 -->
+<script src="js/kb-lib.js"></script>
 <!--
   DESIGN CONTEXT (impeccable)
   Audience : 小学高年级 ~ 初中生（约 8-15 岁），在电脑浏览器中独立作答
@@ -791,6 +794,20 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
 "use strict";
 
 /* ============================================================
+   数据层（src/lib/*.ts → js/lib/*.js）
+   ------------------------------------------------------------
+   normalize / 洗牌 / 判题 / 计分等纯逻辑都在 TypeScript 里实现，
+   并有 Vitest 覆盖（npm test）。本文件只保留「与 DOM 强相关」的
+   游戏流程代码，两边通过 window.KB_LIB 连接。
+   ============================================================ */
+const L = window.KB_LIB;
+if(!L) throw new Error("数据层脚本 js/kb-lib.js 未加载：请用 http 预览，或确认已运行 npm run build:lib");
+const { esc, shuffle, normalizeWords, normalizeQuiz, normalizeKb, quizSources: libQuizSources,
+        wordSources: libWordSources, makeQuestion: libMakeQuestion, makeDeck: libMakeDeck,
+        pickReplacement, scoreForAnswer, starsFor, badgesFor, accuracy, isFast,
+        findKbNode, INITIAL_LIVES, INITIAL_HINTS, INITIAL_SKIPS, COMBO_DISPLAY_MIN } = L;
+
+/* ============================================================
    QUESTION BANK — 适合小学高年级 ~ 初中，题干与解析均经过核校
    ============================================================ */
 const BANK = [
@@ -917,22 +934,10 @@ function sfx(kind){
 }
 
 /* ---------- utils ---------- */
-function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=rand(i+1); [r[i],r[j]]=[r[j],r[i]]; } return r; }
 function bySubject(id){ return id==="all" ? BANK.slice() : BANK.filter(q=>q.s===id); }
-/* 语文题来自分类题库，转成与 BANK 同构的源题；o[0] 恒为正确项 */
+/* 语文题来自分类题库：转为源题的逻辑在数据层（src/lib/sources.ts） */
 function quizSources(){
-  const d=S.quizData; if(!d) return [];
-  const label=id=>(d.categories.find(c=>c.id===id)||{}).label||"语文";
-  let pool=S.category==="all" ? d.questions : d.questions.filter(q=>q.category===S.category);
-  if(!pool.length) pool=d.questions;
-  return pool.map(q=>({
-    key:"quiz:"+q.id, s:"语文·"+label(q.category),
-    q:q.q, o:q.o.slice(), a:q.a,
-    // 知识点关联必须随源题一起进入抽题池，否则 makeDeck() 出来的题会丢失 kb
-    kb:Array.isArray(q.kb)?q.kb.slice():[],
-    // tip/src 来自 JSON，一律 esc 后再拼进可信 HTML 片段
-    tip:"<b>"+esc(q.src||label(q.category))+"</b><br>"+esc(q.tip)
-  }));
+  return libQuizSources(S.quizData, S.category);
 }
 
 /* ============================================================
@@ -945,64 +950,6 @@ function quizSources(){
    normalizeWords 做 schema 校验 + 去重；来自 JSON 的文本渲染时一律经
    esc() 转义，避免词库内容被当成 HTML 执行。
    ============================================================ */
-function esc(s){
-  return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-}
-function normalizeWords(raw){
-  if(!raw || typeof raw!=="object" || !Array.isArray(raw.words)) throw new Error("缺少 words 数组");
-  const str=(o,k)=>typeof o[k]==="string"?o[k].trim():"";
-  const num=(o,k)=>Number.isFinite(Number(o[k]))?Number(o[k]):0;
-  const seen=new Set();
-  const words=raw.words
-    .filter(w=>w && typeof w==="object" && typeof w.word==="string" && w.word.trim() && typeof w.meaning==="string" && w.meaning.trim())
-    .map(w=>{
-      const word=w.word.trim(), meaning=w.meaning.trim();
-      return {
-        id:(typeof w.id==="string"&&w.id.trim()?w.id.trim():word.toLowerCase().replace(/\s+/g,"_")),
-        word, meaning,
-        phonetic:str(w,"phonetic"), pos:str(w,"pos"),
-        gloss:str(w,"gloss")||meaning,               // 完整词典释义，答题后揭示
-        example:str(w,"example"), exampleCn:str(w,"exampleCn"),
-        topic:str(w,"topic"), level:num(w,"level")||1,
-        isPhrase:!!w.isPhrase,                      // 短语/习惯用语，词卡需缩小字号
-        book:str(w,"book"),                         // 教材册 id
-        stage:str(w,"stage")||"all",                // primary / junior / senior / theme
-        grade:num(w,"grade"), term:num(w,"term"),
-        edition:str(w,"edition"), unit:str(w,"unit"), unitTitle:str(w,"unitTitle"),
-        source:str(w,"source"),
-        alsoIn:Array.isArray(w.alsoIn)?w.alsoIn.filter(x=>typeof x==="string"):[]
-      };
-    })
-    .filter(w=>{ const k=(w.stage==="theme"?"T:":"B:")+w.word.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
-  if(words.length<4) throw new Error("有效单词不足 4 个，无法组成四选一");
-  let topics=[];
-  if(Array.isArray(raw.topics)){
-    topics=raw.topics
-      .filter(t=>t && typeof t==="object" && typeof t.id==="string" && typeof t.label==="string")
-      .map(t=>({
-        id:t.id.trim(), label:t.label.trim(), color:str(t,"color")||"#2E96C4",
-        fullLabel:str(t,"fullLabel")||t.label.trim(),
-        stage:str(t,"stage")||"all", kind:str(t,"kind")||"theme",
-        grade:num(t,"grade"), term:num(t,"term"), order:num(t,"order"), wordCount:num(t,"wordCount")
-      }));
-  }
-  if(!topics.length){
-    const palette=["#F05436","#FFC53D","#2E96C4","#279A64","#7B5BC4","#FFDBD0"];
-    topics=[...new Set(words.map(w=>w.topic).filter(Boolean))].map((id,i)=>({id,label:id,fullLabel:id,color:palette[i%palette.length],stage:"all",kind:"theme",order:i,wordCount:0,grade:0,term:0}));
-  }
-  /* v2：学级与教材册元数据；v1 老词库自动补一个「全部」学级，保持可用 */
-  let stages=Array.isArray(raw.stages)
-    ? raw.stages.filter(s=>s && typeof s.id==="string" && typeof s.label==="string")
-        .map(s=>({id:s.id.trim(),label:s.label.trim(),color:str(s,"color")||"#2E96C4",order:num(s,"order")}))
-        .sort((a,b)=>a.order-b.order)
-    : [];
-  if(!stages.length) stages=[{id:"all",label:"全部",color:"#2E96C4",order:0}];
-  const books=Array.isArray(raw.books)
-    ? raw.books.filter(b=>b && typeof b.id==="string")
-        .map(b=>({id:b.id.trim(),title:str(b,"title")||b.id.trim(),shortLabel:str(b,"shortLabel"),stage:str(b,"stage"),grade:num(b,"grade"),term:num(b,"term"),edition:str(b,"edition")}))
-    : [];
-  return {topics,words,stages,books};
-}
 async function initWords(){
   let data=null, source="";
   try{ if(window.WORD_BUNDLE) data=normalizeWords(window.WORD_BUNDLE); }catch(e){ console.warn("[词库] 内嵌副本无效：",e.message); }
@@ -1027,29 +974,6 @@ async function initWords(){
    再 fetch quiz.json 覆盖。语文题按「专题」分类，题库里的 o[0]
    恒为正确项，交给 makeQuestion 洗牌，和词卡源题保持一致。
    ============================================================ */
-function normalizeQuiz(raw){
-  if(!raw || typeof raw!=="object" || !Array.isArray(raw.questions)) throw new Error("缺少 questions 数组");
-  const str=(o,k)=>typeof o[k]==="string"?o[k].trim():"";
-  const cats=(Array.isArray(raw.categories)?raw.categories:[])
-    .filter(c=>c && typeof c.id==="string" && typeof c.label==="string")
-    .map(c=>({id:c.id.trim(),label:c.label.trim(),color:str(c,"color")||"#2E96C4",desc:str(c,"desc"),order:Number(c.order)||0}))
-    .sort((a,b)=>a.order-b.order);
-  const seen=new Set();
-  const questions=raw.questions
-    .filter(q=>q && typeof q.q==="string" && q.q.trim() && Array.isArray(q.o) && q.o.length===4 && q.o.every(x=>typeof x==="string" && x.trim()))
-    .map(q=>{
-      const a=Number(q.a);
-      if(!Number.isInteger(a)||a<0||a>3) return null;
-      const id=str(q,"id")||"q"+seen.size;
-      return {id, category:str(q,"category")||"poetry", q:q.q.trim(), o:q.o.map(x=>x.trim()), a,
-              tip:str(q,"tip"), src:str(q,"src"),
-              kb:Array.isArray(q.kb)?q.kb.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim()):[]};
-    })
-    .filter(q=>{ if(!q||seen.has(q.id)) return false; seen.add(q.id); return true; });
-  if(questions.length<4) throw new Error("有效语文题不足 4 道，无法组成四选一");
-  const known=new Set(cats.map(c=>c.id));
-  return {version:Number(raw.version)||1, categories:cats, questions};
-}
 async function initQuiz(){
   let data=null, source="";
   try{ if(window.QUIZ_BUNDLE) data=normalizeQuiz(window.QUIZ_BUNDLE); }catch(e){ console.warn("[语文题库] 内嵌副本无效：",e.message); }
@@ -1076,20 +1000,6 @@ async function initQuiz(){
      usedBy    哪些题目/单词挂了这个知识点（构建脚本反算）
    所有正文来自本地 Markdown，渲染时仍统一经 esc() 转义。
    ============================================================ */
-function normalizeKb(raw){
-  if(!raw || typeof raw!=="object" || !Array.isArray(raw.nodes)) throw new Error("缺少 nodes 数组");
-  const arr=(v)=>Array.isArray(v)?v.map(String).filter(Boolean):[];
-  const nodes=raw.nodes.filter(n=>n && typeof n.id==="string" && typeof n.title==="string").map(n=>({
-    id:n.id.trim(), title:n.title.trim(), subject:String(n.subject||""), type:String(n.type||""),
-    tags:arr(n.tags), aliases:arr(n.aliases), body:String(n.body||""),
-    outlinks:arr(n.outlinks), backlinks:arr(n.backlinks),
-    linkLabels:(n.linkLabels && typeof n.linkLabels==="object")?n.linkLabels:{},
-    usedBy:{questions:arr(n.usedBy&&n.usedBy.questions), words:arr(n.usedBy&&n.usedBy.words)}
-  }));
-  const indexById={};
-  nodes.forEach((n,i)=>{ indexById[n.id]=i; });
-  return {version:Number(raw.version)||1, nodes, indexById};
-}
 async function initKnowledge(){
   let data=null, source="";
   try{ if(window.KB_BUNDLE) data=normalizeKb(window.KB_BUNDLE); }catch(e){ console.warn("[知识库] 内嵌副本无效：",e.message); }
@@ -1110,11 +1020,7 @@ async function initKnowledge(){
 const KB_TYPE_LABEL={person:"人物",work:"作品",book:"典籍",idiom:"成语",concept:"概念",event:"事件",place:"地点",word:"词语"};
 let kbLastFocus=null;
 
-function kbNode(id){
-  const d=S.kbData;
-  if(!d || d.indexById[id]===undefined) return null;
-  return d.nodes[d.indexById[id]];
-}
+function kbNode(id){ return findKbNode(S.kbData,id) || null; }
 /* 把 [[id|显示文字]] 变成可继续点击的按钮；正文已 esc 过，这里只处理链接 */
 function wikiHtml(s){
   return s.replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g,(_m,id,label)=>{
@@ -1174,120 +1080,30 @@ document.addEventListener("click",e=>{
   if(e.target.id==="kbClose" || e.target.id==="kbModal"){ e.preventDefault(); closeKbCard(); }
 });
 
-/* 词卡题同样是「源题」：o[0] 恒为正确项，交给 makeQuestion 洗牌。
-   先按「学级 → 分组（教材册 / 趣味主题）」两级筛选，干扰项优先级为
-   同组 → 同学级 → 全库，按文本去重，保证 4 个选项互不重复且恰好 1 个正确项。 */
-/* 单局只抽这么多词生成源题：词库涨到数千词后，若逐词对全库 filter+shuffle
-   会退化成 O(n²) 并拖慢开局。60 个足够 10 题 + 换题 + 排除已用题。 */
-const WORD_POOL_CAP = 60;
-function stageWords(){
-  const all=S.wordData ? S.wordData.words : [];
-  return S.stage==="all" ? all.slice() : all.filter(w=>w.stage===S.stage);
-}
+/* ============================================================
+   抽题池：词卡 / 语文题库 / 学科题统一转成「源题」，再交给数据层组牌。
+   具体算法（干扰项三级候选、O(n²) 规避、选项去重）见 src/lib/sources.ts，
+   这里只负责把页面状态 S 转成函数参数。
+   ============================================================ */
 function wordSources(){
-  const data=S.wordData;
-  if(!data) return [];
-  const all=data.words, scoped=stageWords();
-  let pool=(S.subject==="all" ? scoped.slice() : scoped.filter(w=>w.topic===S.subject));
-  if(pool.length<4) pool=scoped.slice();
-  // 分组词数不足一局时先用同学级、再用全库补足，避免同一局出现重复单词
-  if(pool.length<TOTAL){
-    const extra=shuffle(scoped.filter(w=>!pool.some(x=>x.id===w.id)));
-    while(pool.length<TOTAL && extra.length) pool.push(extra.shift());
-  }
-  if(pool.length<TOTAL){
-    const extra=shuffle(all.filter(w=>!pool.some(x=>x.id===w.id)));
-    while(pool.length<TOTAL && extra.length) pool.push(extra.shift());
-  }
-  // ① 抽题池：大词库先随机抽样，避免逐词对全库做 filter/shuffle 的 O(n²)
-  pool = shuffle(pool).slice(0, WORD_POOL_CAP);
-  // ② 三级干扰项候选（同组 → 同学级 → 全库）只洗一次，供所有题共用；
-  //    每题从随机起点轮询，既不重复复制大数组，也保证各题干扰项不同。
-  const ids=new Set(pool.map(x=>x.id));
-  const mid=scoped.filter(x=>!ids.has(x.id)); mid.forEach(x=>ids.add(x.id));
-  const far=all.filter(x=>!ids.has(x.id));
-  const candidates=[...shuffle(pool), ...shuffle(mid), ...shuffle(far)];
-  const labelOf=id=>(data.topics.find(t=>t.id===id)||{}).label||"英语词卡";
-  const bookOf=w=>(data.books||[]).find(b=>b.id===w.book);
-  const out=[];
-  pool.forEach(w=>{
-    const mode=WORD_QMODE==="mix" ? (rand(2)?"en2cn":"cn2en") : WORD_QMODE;
-    const field=mode==="en2cn"?"meaning":"word";
-    const correct=w[field];
-    const seen=new Set([String(correct).toLowerCase()]);
-    const wrong=[];
-    const start=rand(candidates.length);
-    for(let j=0;j<candidates.length && wrong.length<3;j++){
-      const t=candidates[(start+j)%candidates.length][field];
-      const k=String(t).toLowerCase();
-      if(!seen.has(k)){ seen.add(k); wrong.push(t); }
-    }
-    if(wrong.length<3) return;   // 凑不齐 4 个选项就跳过，绝不出残题
-    const book=bookOf(w);
-    const src=book ? book.title+(w.unitTitle?" · "+w.unitTitle:"") : "趣味主题 · "+labelOf(w.topic);
-    const tip="<b>"+esc(w.word)+"</b> "+esc(w.phonetic)+" "+esc(w.pos)+" "+esc(w.meaning)+
-      (w.example?"<br>例句："+esc(w.example)+(w.exampleCn?"（"+esc(w.exampleCn)+"）":""):"")+
-      '<br><span class="tip-src">出处：'+esc(src)+"</span>";
-    out.push({
-      key:"word:"+w.id,
-      q:mode==="en2cn"?"这个单词是什么意思？":"下面哪个单词是它？",
-      s:"词卡·"+labelOf(w.topic),
-      o:[correct,...wrong], a:0, tip,
-      word:w, type:"word", qmode:mode
-    });
+  return libWordSources(S.wordData, {
+    stage:S.stage, topic:S.subject, qmode:WORD_QMODE, total:TOTAL
   });
-  return out;
 }
 function sourcePool(){
   if(S.mode==="words") return wordSources();
   if(S.subject==="语文") return S.quizReady ? quizSources() : [];
   // 全部混合：学科题 + 语文题库（语文题已从 BANK 移除）
-  if(S.subject==="all") return BANK.concat(S.quizReady?quizSources():[]);
-  return bySubject(S.subject);
+  if(S.subject==="all") return bankSources(BANK).concat(S.quizReady?quizSources():[]);
+  return bankSources(bySubject(S.subject));
 }
+/* 内建学科题转源题（o[0] 即正确项，只补 key） */
+function bankSources(list){
+  return list.map(q=>({key:q.q, s:q.s, q:q.q, o:q.o.slice(), a:q.a, tip:q.tip}));
+}
+function makeQuestion(src,avoidSlot=-1){ return libMakeQuestion(src,avoidSlot); }
+function makeDeck(){ return libMakeDeck(sourcePool,{total:TOTAL}); }
 
-/* ---------- question factory ----------
-   「源题」有两个来源：BANK（学科题）与 wordSources()（英语词卡），
-   两者结构一致：选项顺序固定，a 为正确项下标。
-   每局开始时把源题转换成「运行态题目」：
-     options —— 随机排列后的 4 个选项文本
-     answer  —— 正确答案在 options 中的下标（即孩子看到的 A/B/C/D）
-   之后渲染、判定、道具、反馈一律只读取运行态题目，绝不回头引用源题的 o/a，
-   这样「显示位置」与「判定索引」永远一致，也便于以后接入错题库、多题型。
-   avoidSlot 让相邻两题的正确答案不落在同一个字母，避免孩子靠位置蒙答案。
------------------------------------------- */
-function makeQuestion(src,avoidSlot=-1){
-  const tagged=src.o.map((text,orig)=>({text,orig}));
-  let order,slot=-1;
-  for(let tries=0;tries<8;tries++){
-    order=shuffle(tagged);
-    slot=order.findIndex(x=>x.orig===src.a);
-    if(slot!==avoidSlot) break;
-  }
-  return {
-    q:src.q,
-    s:src.s,
-    tip:src.tip,
-    key:src.key||src.q,            // 本局去重标识（词卡用 word:id，避免换到同一个词）
-    type:src.type||"text",
-    word:src.word||null, qmode:src.qmode||"",
-    kb:Array.isArray(src.kb)?src.kb.slice():[],
-    options:order.map(x=>x.text),
-    answer:slot                    // 唯一判定依据
-  };
-}
-function makeDeck(){
-  let pool=shuffle(sourcePool());
-  if(!pool.length) return [];
-  const out=[]; let prevSlot=-1;
-  while(out.length<TOTAL){
-    if(!pool.length) pool=shuffle(sourcePool());
-    const item=makeQuestion(pool.shift(),prevSlot);
-    prevSlot=item.answer;
-    out.push(item);
-  }
-  return out;
-}
 function announce(msg){ $("#live").textContent=""; setTimeout(()=>{ $("#live").textContent=msg; },30); }
 function toast(msg){
   const old=$(".toast"); if(old) old.remove();
@@ -1658,13 +1474,13 @@ function choose(i){
   const q=S.deck[S.index];
   const ok = i===q.answer;
   const secs=(performance.now()-S.qStart)/1000;
-  const fast = ok && secs<=8;
+  const fast = ok && isFast(secs);
 
   let gain=0;
   if(ok){
     S.combo++; S.maxCombo=Math.max(S.maxCombo,S.combo);
     S.correct++;
-    gain=100+Math.min((S.combo-1)*20,100)+(fast?30:0);
+    gain=scoreForAnswer(S.combo,fast);
     S.score+=gain;
     if(fast) S.fastCount++;
     S.nodeStates[S.index]="ok";
@@ -1768,12 +1584,11 @@ function useSkip(){
   const used=new Set(S.deck.map(d=>d.key||d.q));
   const cur=S.deck[S.index];
   const all=sourcePool();                       // 只构建一次，避免重复生成全库源题
-  let pool=all.filter(q=>!used.has(q.key||q.q));
-  if(!pool.length) pool=all.filter(q=>(q.key||q.q)!==(cur.key||cur.q));
-  if(!pool.length){ toast("没有更多可换的题啦～"); return; }
+  const next=pickReplacement(all,used,cur.key||cur.q);
+  if(!next){ toast("没有更多可换的题啦～"); return; }
   S.skips--;
   const prevSlot=S.index>0 ? S.deck[S.index-1].answer : -1;
-  S.deck[S.index]=makeQuestion(pick(pool),prevSlot);  // 换进来的题同样要随机排列
+  S.deck[S.index]=makeQuestion(next,prevSlot);  // 换进来的题同样要随机排列
   sfx("tool"); renderQuestion(true);
   toast("换好啦，这题重新来～");
 }
@@ -1782,20 +1597,14 @@ function useSkip(){
 function finish(){
   clearTimeout(fastTimer);
   const secs=Math.max(1,Math.round((performance.now()-S.gameStart)/1000));
-  const rate=S.answered?Math.round(S.correct/S.answered*100):0;
-  let stars= rate>=90?3 : rate>=70?2 : 1;
-  if(S.lives<=0) stars=Math.min(stars,2);
+  const rate=accuracy(S);
+  const stars=starsFor(S);
 
   const prevBest=readBest();
   const isRecord=S.score>prevBest;
   if(isRecord) writeBest(S.score);
 
-  const badges=[];
-  if(S.correct===S.answered && S.answered>=TOTAL) badges.push(["i-trophy","满分学霸"]);
-  if(S.maxCombo>=5) badges.push(["i-bolt","连击达人"]);
-  if(S.fastCount>=4) badges.push(["i-clock","闪电快手"]);
-  if(S.lives===3) badges.push(["i-heart","毫发无伤"]);
-  badges.push(["i-flag","勇敢探险家"]);
+  const badges=badgesFor(S,TOTAL).map(b=>[b.icon,b.label]);
 
   $("#resultTitle").textContent= stars===3?"完美通关！":stars===2?"闯关成功！":"闯关完成！";
   $("#resultSub").textContent= stars===3?"星仔惊呆了，这成绩太漂亮啦～":stars===2?"很棒！再练一练就能拿三星啦～":"每一次尝试都在变强，星仔给你盖章！";
@@ -1822,7 +1631,7 @@ function startGame(){
   if(!deck.length){ toast("这一组的题目还不够，换一组试试～"); return; }
   ac(); // unlock audio on user gesture
   S.deck=deck; S.index=0; S.score=0; S.combo=0; S.maxCombo=0;
-  S.lives=3; S.correct=0; S.answered=0; S.fastCount=0; S.hints=2; S.skips=1;
+  S.lives=INITIAL_LIVES; S.correct=0; S.answered=0; S.fastCount=0; S.hints=INITIAL_HINTS; S.skips=INITIAL_SKIPS;
   S.nodeStates=[]; S.locked=false; S.gameStart=performance.now();
   sfx("click");
   showView("play");

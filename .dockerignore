@@ -1,0 +1,10 @@
+# Docker 相关
+node_modules/
+.git/
+文言文/
+_verify.html
+_s.html
+_regress.html
+_regress2.html
+.DS_Store
+*.log

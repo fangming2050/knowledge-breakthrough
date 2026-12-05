@@ -1,0 +1,74 @@
+/**
+ * 通用小工具：随机数、洗牌、HTML 转义。
+ *
+ * 所有随机函数都接受可注入的 `rng`，测试时可以传固定序列做确定性验证。
+ */
+
+export type Rng = () => number;
+
+/** `[0, max)` 的整数。 */
+export function rand(max: number, rng: Rng = Math.random): number {
+  return Math.floor(rng() * max);
+}
+
+/** 从数组随机取一个（空数组返回 undefined，调用方需自行保证非空）。 */
+export function pick<T>(arr: readonly T[], rng: Rng = Math.random): T | undefined {
+  if (arr.length === 0) return undefined;
+  return arr[rand(arr.length, rng)];
+}
+
+/**
+ * Fisher–Yates 洗牌，返回新数组，不改动入参。
+ * 洗牌质量直接影响「正确答案位置是否均匀」，所以固定用这个实现。
+ */
+export function shuffle<T>(arr: readonly T[], rng: Rng = Math.random): T[] {
+  const out = arr.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = rand(i + 1, rng);
+    const a = out[i] as T;
+    const b = out[j] as T;
+    out[i] = b;
+    out[j] = a;
+  }
+  return out;
+}
+
+const ESC_MAP: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+/**
+ * HTML 转义。来自 JSON / Markdown 的文本渲染前必须经过它，
+ * 避免词库、题库内容被当成 HTML 执行。
+ */
+export function esc(input: unknown): string {
+  const s = input == null ? "" : String(input);
+  return s.replace(/[&<>"']/g, (c) => ESC_MAP[c] as string);
+}
+
+/** 把未知值收窄成「去空白的字符串」，否则给默认值。 */
+export function str(obj: Record<string, unknown>, key: string, fallback = ""): string {
+  const v = obj[key];
+  return typeof v === "string" ? v.trim() : fallback;
+}
+
+/** 把未知值收窄成有限数字，否则给默认值 0。 */
+export function num(obj: Record<string, unknown>, key: string): number {
+  const v = Number(obj[key]);
+  return Number.isFinite(v) ? v : 0;
+}
+
+/** 是否普通对象（排除 null 与数组）。 */
+export function isPlainObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+/** 把未知值收窄成字符串数组（过滤空项）。 */
+export function toStringArray(v: unknown): string[] {
+  if (!Array.isArray(v)) return [];
+  return v.filter((x): x is string => typeof x === "string" && x.trim() !== "").map((x) => x.trim());
+}
