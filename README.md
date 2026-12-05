@@ -308,3 +308,78 @@ CORS 拦截，双击预览立刻报错。esbuild 用 `--format=iife` 打成普�
 小喇叭走浏览器原生 `SpeechSynthesis`（Web Speech API），零依赖、不耗流量。启动时从 `getVoices()` 里**显式挑一个英文语音**（优先美音、自然音色，排除中文与搞怪语音），并监听 `voiceschanged` 等语音列表异步加载完成——只写 `lang="en-US"` 而不指定 `voice` 时，中文系统的浏览器常拿默认中文引擎念英文，会逐字母拼读、怪腔怪调。若系统一个英文语音都没有，会提示换 Chrome 或到系统设置里安装英文朗读声音（macOS 选 Samantha / Alex，Windows 选 Microsoft Aria / Zira）。朗读前还会把词条里的 `...`、`sb.`、`sth.` 转成能读的英文，避免被念成 "dot dot dot" / "S B"。
 
 键盘：`1-4` / `A-D` 选答案，`H` 提示，`S` 换题，`R` 听发音，`Enter` 下一题。
+
+## 两套前端与 GitHub Pages 部署
+
+仓库里同时存在两套前端，共用同一份数据层（`src/lib/`）与同一批编译产物：
+
+| 版本 | 入口 | 说明 |
+|---|---|---|
+| 原版 | `index.html` | 单文件、内联样式与脚本，零构建依赖 |
+| React 版 | `index.react.html` → `dist/` | Vite + React + Tailwind，组件化 |
+
+### 部署方式：`gh-pages` 分支
+
+GitHub Pages 走「分支部署」模式，从某个分支的**根目录**读 `index.html`。
+React 版的产物放在独立的 `gh-pages` 分支，`master` 保持源码原样——
+这样线上不会把 `src/`、`tests/`、`knowledge-bank/` 这些源码一起暴露出去。
+
+```
+master          源码（原版 index.html + React 源码 + 数据源）
+  │
+  ├─ npm run deploy    构建 + 推送产物
+  ▼
+gh-pages        只有站点文件（index.html / assets/ / *.json / *.bundle.js）
+  │
+  ▼
+GitHub Pages    从 gh-pages 分支根目录提供静态文件
+```
+
+**首次切换**（只需做一次）：
+
+1. `npm run deploy` 构建并推送 `gh-pages` 分支
+2. GitHub → Settings → Pages → Build and deployment
+   - Source 选 **Deploy from a branch**
+   - Branch 选 **`gh-pages` / (root)**
+   - Save
+3. 等 1~2 分钟，访问 https://fangming2050.github.io/knowledge-breakthrough/
+
+**日常发布**：改完源码后
+
+```bash
+npm run build:data     # 若改过 knowledge-bank / quiz-data / words-data
+npm run deploy         # 构建并推送 gh-pages
+```
+
+**回滚到原版**：把 Pages 的 Branch 改回 `master / (root)` 即可。
+原版 `index.html` 一直留在 master 里，从未被删除。
+
+### 部署脚本做了什么
+
+`deploy.mjs` 在推送前会逐项校验产物，任一项不通过就拒绝发布：
+
+- `index.html` 里引用的每个 `./xxx` 资源都真实存在（不会推出白屏站点）
+- 三个数据副本（`words` / `quiz` / `knowledge`）齐全
+- `assets/app.js` 不含 ESM `import`/`export`（产物必须自包含）
+- `index.html` 不含 `<script type="module">`——module 脚本在 `file://`
+  下会被 CORS 拦，去掉后双击 `dist/index.html` 也能玩
+
+`gh-pages` 分支每次都被**完全重建**（清空工作区再放入产物），
+不会残留上一版的 hash 文件，也不会混入源码。
+
+调试用法：
+
+```bash
+node deploy.mjs --dry-run    # 只构建 + 校验，不推送
+node deploy.mjs --no-build   # 复用已有 dist/，跳过构建
+```
+
+### React 版单独预览
+
+```bash
+npm run dev            # 开发服务器（热更新）
+npm run build:react    # 只构建，产物在 dist/
+npm run preview:react  # 预览构建产物
+```
+
+`dist/index.html` 是自包含的，直接双击也能玩（相对路径 + 无 module 脚本）。
