@@ -75,6 +75,10 @@ function cleanZh(raw) {
       .replace(/《[^》]*》/g, "")            // 《英汉医学词典》等来源标注
       .replace(/\[[^\]]*\]/g, "")           // [计] [测]
       .replace(/〔[^〕]*〕/g, "")            // 〔尤指划船〕
+      .replace(/〈[^〉]*〉/g, "")            // 〈美〉〈英〉〈口〉〈非正式〉等地域/语体标注
+      .replace(/【[^】]*】/g, "")            // 【食】【医】【旅】等学科标注
+      .replace(/〖[^〗]*〗/g, "")
+      .replace(/［[^］]*］/g, "")
       .replace(/<[^>]*>/g, "")
       .replace(/“[^”]*”/g, "")              // “wait/just a minute” 之类的引文
       .replace(/[（(][^）)]*[）)]/g, "")     // (=pen-friend) /（法语）/（俚）
@@ -171,7 +175,8 @@ for (const book of books) {
       const early = overrideOf(en);
       const meaning = (typeof early.meaning === "string" && early.meaning.trim())
         ? early.meaning.trim() : autoMeaning;
-      if (!meaning) return;                // 词典只有变体说明且无人工修正，跳过
+      // 词典只有变体说明或原数据是「无」占位且不人工修正，都不进四选一
+      if (!meaning || /^(无|暂无|未收录|-|—)$/.test(meaning)) return;
       const level = book.stage === "senior" ? 3
         : book.stage === "junior" ? 2
         : book.grade >= 5 ? 2 : 1;
@@ -206,7 +211,7 @@ if (existsSync(themePath)) {
   (Array.isArray(t.words) ? t.words : []).forEach(w => {
     const word = String(w.word || "").trim();
     const meaning = String(w.meaning || "").trim();
-    if (!word || !meaning) return;
+    if (!word || !meaning || /^(无|暂无|未收录|-|—)$/.test(meaning)) return;
     rows.push({
       id: String(w.id || slug(word)),
       word, meaning,

@@ -344,10 +344,8 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
 .word-speak.speaking{background:var(--sun-soft)}
 /* 看中文选英文时，答题前不能剧透发音 */
 .word-card[data-qmode="cn2en"]:not(.revealed) .word-speak{display:none}
-.word-reveal{display:none;margin-top:14px;padding-top:13px;border-top:2.5px dashed var(--ink-3)}
-.word-card.revealed .word-reveal{display:block;animation:revealIn var(--d3) var(--e-out)}
-@keyframes revealIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.word-card.revealed .word-reveal{animation:none}}
+/* 释义不再展开把页面撑长：答完后由半透明浮层统一呈现 */
+.word-reveal{display:none}
 .word-meaning{font-size:19px;font-weight:900;line-height:1.6;margin:0 0 6px}
 .word-example{font-size:15px;font-weight:700;line-height:1.7;margin:0;color:var(--ink-2);white-space:pre-line}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -378,21 +376,26 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
 @keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .opt-mark{margin-left:auto;font-size:23px;flex:none;line-height:1}
 
-/* Feedback */
+/* Feedback —— 半透明浮层盖在选项上方，不占文档流，答完不必下滑找「下一题」 */
+.answer-stage{position:relative}
 .feedback{
-  display:flex;align-items:center;gap:16px;margin-top:22px;padding:16px 18px;
+  position:absolute;left:0;right:0;top:0;min-height:100%;z-index:5;
+  display:flex;align-items:center;gap:16px;padding:16px 18px;
   border:3px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--sh-sm);
+  background:rgba(255,246,229,.86);
   animation:fbIn var(--d2) var(--e-out) both;
 }
 .feedback[hidden]{display:none}
-@keyframes fbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.feedback.ok{background:var(--mint-soft)}
-.feedback.no{background:var(--coral-soft)}
+@keyframes fbIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.feedback.ok{background:rgba(205,239,217,.86)}
+.feedback.no{background:rgba(255,219,208,.86)}
 .fb-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;font-size:26px;font-weight:900}
 .feedback.ok .fb-icon{background:var(--mint);color:#fff}
 .feedback.no .fb-icon{background:var(--coral);color:#fff}
 .fb-body{flex:1;min-width:0}
 .fb-title{font-size:19px;font-weight:900;margin:0 0 4px}
+.fb-word{font-size:16px;font-weight:900;line-height:1.55;margin:0 0 6px;white-space:pre-line}
+.fb-word[hidden]{display:none}
 .fb-tip{font-size:13.5px;line-height:1.6;font-weight:600;color:var(--ink-2);margin:0}
 .fb-tip b{color:var(--ink)}
 .fb-next{flex:none}
@@ -674,11 +677,17 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
             </div>
           </div>
           <h2 class="q-text" id="qText">题目加载中…</h2>
-          <div class="options" id="options" role="group" aria-label="答案选项"></div>
-          <div class="feedback" id="feedback" hidden aria-live="polite">
-            <div class="fb-icon" id="fbIcon">✓</div>
-            <div class="fb-body"><p class="fb-title" id="fbTitle"></p><p class="fb-tip" id="fbTip"></p></div>
-            <button class="btn btn--sm btn--mint fb-next" id="nextBtn">下一题 <svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg></button>
+          <div class="answer-stage">
+            <div class="options" id="options" role="group" aria-label="答案选项"></div>
+            <div class="feedback" id="feedback" hidden aria-live="polite">
+              <div class="fb-icon" id="fbIcon">✓</div>
+              <div class="fb-body">
+                <p class="fb-title" id="fbTitle"></p>
+                <p class="fb-word" id="fbWord" hidden></p>
+                <p class="fb-tip" id="fbTip"></p>
+              </div>
+              <button class="btn btn--sm btn--mint fb-next" id="nextBtn">下一题 <svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg></button>
+            </div>
           </div>
         </div>
       </div>
@@ -1349,6 +1358,8 @@ function renderQuestion(keepCard){
   $("#qNum").textContent="第 "+(S.index+1)+" / "+TOTAL+" 关";
   $("#qText").textContent=q.q;
   $("#feedback").hidden=true;
+  $("#fbWord").hidden=true;
+  $(".answer-stage").style.minHeight="";
   renderWordCard(q);
 
   // 8-second "lightning bonus" window — after it passes, switch to a low-pressure encouraging note
@@ -1415,31 +1426,43 @@ function choose(i){
     else b.classList.add("is-dim");
   });
 
-  // feedback
+  // feedback —— 半透明浮层盖在选项上，不占文档流，答完不用下滑找「下一题」
   const fb=$("#feedback");
   fb.hidden=false; fb.className="feedback "+(ok?"ok":"no");
+  fb.style.minHeight=$("#options").offsetHeight+"px";  // absolute 的百分比 min-height 不可靠，按选项实测高度铺满
   $("#fbIcon").textContent=ok?"✓":"✗";
   $("#fbTitle").textContent= ok
     ? pick(["太棒啦，答对了！","漂亮，这题拿下！","稳稳得分！","厉害，完全是学霸！","没错，就是它！"])
     : pick(["差一点点～","没关系，记住它！","这题有点小陷阱","别灰心，继续冲！","学会啦，下一题更稳！"]);
+  const wordBox=$("#fbWord");
+  if(q.type==="word"){
+    const w=q.word;
+    wordBox.hidden=false;
+    wordBox.textContent=[w.word,w.phonetic,w.pos].filter(Boolean).join("  ")+"\n"+w.meaning+"\n"+$("#wordExample").textContent;
+    $("#wordCard").classList.add("revealed");   // cn2en 的发音按钮仍靠它解锁
+  }else wordBox.hidden=true;
   // q.tip 是可信的 HTML 片段；词卡 tip 里来自 JSON 的文本已在 wordSources() 中 esc 过
-  $("#fbTip").innerHTML= ok
-    ? "<b>原来如此：</b>"+q.tip+(fast?" ⚡<b>闪电奖励 +30</b>":"")+(S.combo>=2?"　🔥<b>连击 x"+S.combo+"</b>":"")
-    : "<b>正确答案：</b>"+ "ABCD".charAt(q.answer)+"．"+esc(q.options[q.answer])+"<br><b>原来如此：</b>"+q.tip;
-  if(q.type==="word") $("#wordCard").classList.add("revealed");
+  const reward=(fast?" ⚡<b>闪电奖励 +30</b>":"")+(S.combo>=2?"　🔥<b>连击 x"+S.combo+"</b>":"");
+  if(q.type==="word"){
+    // 词卡释义已在 fbWord 完整给出，这里只补奖励；答错补选项字母，避免同一段话重复两遍
+    $("#fbTip").innerHTML=ok ? reward : "<b>正确答案：</b>"+"ABCD".charAt(q.answer)+reward;
+  }else{
+    $("#fbTip").innerHTML= ok
+      ? "<b>原来如此：</b>"+q.tip+reward
+      : "<b>正确答案：</b>"+ "ABCD".charAt(q.answer)+"．"+esc(q.options[q.answer])+"<br><b>原来如此：</b>"+q.tip;
+  }
   const nx=$("#nextBtn");
   nx.innerHTML=(S.index>=TOTAL-1||S.lives<=0 ? "看看成绩 " : "下一题 ")+'<svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg>';
+  // 浮层内容多行时会高于选项区：让选项区跟着长高，浮层下边框才不会贴到卡片下边缘被裁切
+  $(".answer-stage").style.minHeight=fb.getBoundingClientRect().height+"px";
 
-  // juice —— 词卡模式把庆祝特效下移，避免盖住刚翻开的释义与例句
+  // juice —— 浮层盖住选项区，飘分与粒子统一放到题干右侧空白，别压住浮层文字
   const card=$("#quizCard").getBoundingClientRect();
-  const isWord=q.type==="word";
-  const fxY=card.top+card.height*(isWord?.55:.35);
   if(ok){
     sfx("correct"); setMood("happy");
-    burst(card.left+card.width*.5,fxY,24);
-    /* 词卡模式：飘分放到题干右侧的空白区，别压住四个选项或刚翻开的释义 */
-    if(isWord) floatScore("+"+gain,card.left+card.width*.76,card.top+card.height*.43);
-    else       floatScore("+"+gain,card.left+card.width*.5,card.top+140);
+    /* 飘分与粒子放到卡片右上角的空白区，不压题干，也不压反馈浮层 */
+    burst(card.left+card.width*.84,card.top+62,18);
+    floatScore("+"+gain,card.left+card.width*.78,card.top+58);
     $("#bubble").innerHTML=pick(["哇！<b>答对啦～</b>","<b>好厉害！</b>继续冲！","星仔给你鼓掌！","这题<b>稳稳拿下</b>！"]);
   }else{
     sfx("wrong"); setMood("sad");
@@ -1564,6 +1587,13 @@ $("#homeBtn").addEventListener("click",goHome);
 $("#muteBtn").addEventListener("click",toggleMute);
 $$("#modeSwitch .mode").forEach(b=>b.addEventListener("click",()=>switchMode(b.dataset.mode)));
 $("#wordSpeak").addEventListener("click",speakWord);
+window.addEventListener("resize",()=>{
+  const fb=$("#feedback");
+  if(!fb.hidden){
+    fb.style.minHeight=$("#options").offsetHeight+"px";
+    $(".answer-stage").style.minHeight=fb.getBoundingClientRect().height+"px";
+  }
+});
 $("#mascotHome").addEventListener("click",poke);
 $("#mascotPlay").addEventListener("click",()=>{
   $("#bubble").innerHTML=pick(ENCOURAGE);
