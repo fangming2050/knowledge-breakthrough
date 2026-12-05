@@ -1,0 +1,38 @@
+/* ================= Play: HUD ================= */
+.play-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 60px}
+.hud{
+  display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);flex-wrap:wrap;
+  background:var(--card);border:var(--line);border-radius:var(--r-md);
+  box-shadow:var(--sh);padding:14px 20px;margin-bottom:26px;
+}
+.hud-progress{display:flex;align-items:center;gap:6px;flex:1;min-width:220px}
+.node{
+  width:22px;height:22px;border-radius:50%;border:2.5px solid var(--ink);background:var(--card);
+  display:grid;place-items:center;font-size:11px;font-weight:900;font-family:var(--font-num);flex:none;
+  transition:transform var(--d2) var(--e-quart),background var(--d2);
+}
+.node.done{background:var(--mint);color:#fff}
+.node.wrong{background:var(--coral);color:#fff}
+.node.now{background:var(--sun);transform:scale(1.32);box-shadow:0 0 0 4px var(--sun-soft)}
+.node-line{width:clamp(6px,1vw,14px);height:0;border-top:2.5px dashed var(--ink-3);flex:1}
+.hud-label{font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--ink-2);margin-right:4px;white-space:nowrap}
+.stamp{
+  background:var(--coral-soft);border:2.5px dashed var(--coral-deep);border-radius:10px;
+  padding:5px 13px;transform:rotate(-4deg);text-align:center;min-width:106px;
+}
+.stamp span{display:block;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--coral-deep)}
+.stamp b{font-family:var(--font-num);font-size:27px;line-height:1;color:var(--coral-deep)}
+.stamp.pop{animation:stampPop .4s var(--e-quart)}
+@keyframes stampPop{0%{transform:rotate(-4deg) scale(1)}45%{transform:rotate(-9deg) scale(1.24)}100%{transform:rotate(-4deg) scale(1)}}
+.lives{display:flex;gap:4px;font-size:23px;color:var(--coral)}
+.lives .life{transition:transform var(--d2) var(--e-quart),opacity var(--d2);display:inline-block}
+.lives .life.lost{opacity:.25;transform:scale(.7) rotate(-18deg);color:var(--ink-3)}
+.lives.hit{animation:hitShake .4s ease-in-out}
+@keyframes hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.combo{
+  display:none;align-items:center;gap:5px;background:var(--ink);color:var(--sun);
+  border-radius:var(--r-pill);padding:6px 12px;font-weight:900;font-size:15px;font-family:var(--font-num);
+}
+.combo.on{display:inline-flex;animation:comboPop .4s var(--e-quart)}
+@keyframes comboPop{0%{transform:scale(.5) rotate(-12deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1)}}
+

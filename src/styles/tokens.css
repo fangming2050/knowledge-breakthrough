@@ -1,0 +1,49 @@
+/**
+ * 设计令牌 —— 从原版 index.html 的 :root 原样搬来，数值一个都没改。
+ *
+ * 命名约定：--c-* 是颜色，--r-* 是不规则圆角，--sh-* 是实心偏移阴影。
+ * 这里只放「值」，不放任何选择器，方便以后换皮或接 Tailwind 的 @theme。
+ */
+:root {
+  /* ---- Surface & ink (warm tinted, never pure black/white) ---- */
+  --paper: #fff6e5;
+  --paper-2: #ffebcb;
+  --card: #fffcf5;
+  --ink: #3a2a22;
+  --ink-2: #795a45;
+  --ink-3: #b79a83;
+  --dot: #ebd3ac;
+
+  /* ---- Playful palette ---- */
+  --coral: #f05436;
+  --coral-soft: #ffdbd0;
+  --coral-deep: #a32e18;
+  --sun: #ffc53d;
+  --sun-soft: #ffebae;
+  --sky: #2e96c4;
+  --sky-soft: #cde9f7;
+  --mint: #279a64;
+  --mint-soft: #cdefd9;
+  --grape: #7b5bc4;
+
+  /* ---- Structure ---- */
+  --line: 3px solid var(--ink);
+  --sh: 7px 7px 0 var(--ink);
+  --sh-sm: 4px 4px 0 var(--ink);
+  --sh-press: 2px 2px 0 var(--ink);
+  --r-lg: 28px 34px 26px 32px / 32px 26px 34px 28px;
+  --r-md: 18px 22px 17px 21px / 21px 17px 22px 18px;
+  --r-sm: 12px 15px 11px 14px / 14px 11px 15px 12px;
+  --r-pill: 999px;
+
+  /* ---- Motion ---- */
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --e-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --d1: 120ms;
+  --d2: 260ms;
+  --d3: 420ms;
+
+  --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-num: "DIN Alternate", "Arial Rounded MT Bold", ui-rounded, "PingFang SC", system-ui, sans-serif;
+}

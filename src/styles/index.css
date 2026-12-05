@@ -1,0 +1,13 @@
+/**
+ * 样式入口。加载顺序沿用原版 index.html 里 CSS 的书写顺序，
+ * 保证层叠结果与之一致（尤其 responsive 必须在最后）。
+ */
+@import "./tokens.css";
+@import "./global.css";
+@import "./button.css";
+@import "./home.css";
+@import "./hud.css";
+@import "./play.css";
+@import "./result.css";
+@import "./fx.css";
+@import "./responsive.css";

@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* Tailwind 的 preflight 会改掉一些基础样式，这里只在 base 层补回原版行为。
+   组件类全部沿用原版 index.html 的手写规则（见各 *.css），一处视觉都不改。 */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  /* Tailwind preflight 会给 html/body 设 line-height:1.5，原版是浏览器默认的 normal。
+     不还原会让每个未显式声明行高的元素高 2~3px，整页累积下移 —— 视觉 1:1 的前提。 */
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Tailwind preflight 会给 html/body 设 line-height:1.5，原版是浏览器默认的 normal。
+     不还原会让每个未显式声明行高的元素高 2~3px，整页累积下移 —— 视觉 1:1 的前提。 */
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    line-height: normal;
+    color: var(--ink);
+    font-family: var(--font);
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
+    background-size: 24px 24px;
+    overflow-x: hidden;
+  }
+  /* 表单控件回到 normal；kbd 例外 —— 原版里 kbd 继承父级 line-height（如 .home-foot 的 1.9），
+     这也决定了它的行内高度，不能改写。 */
+  button,
+  input,
+  select,
+  textarea {
+    line-height: normal;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: auto -12vw -30vh auto;
+    width: 62vw;
+    height: 62vw;
+    border-radius: 50%;
+    background: #ffe7bc;
+    opacity: 0.55;
+    z-index: -1;
+    pointer-events: none;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -28vh auto auto -18vw;
+    width: 46vw;
+    height: 46vw;
+    border-radius: 50%;
+    background: #ffe0d2;
+    opacity: 0.5;
+    z-index: -1;
+    pointer-events: none;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+/* 通用工具类与按钮（原版同名同值） */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.icon--solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ================= Shared shell ================= */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px clamp(16px, 3vw, 40px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 0.5px;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--sun);
+  border: var(--line);
+  border-radius: 12px 14px 11px 13px/13px 11px 14px 12px;
+  box-shadow: var(--sh-sm);
+  color: var(--coral);
+  transform: rotate(-7deg);
+  font-size: 22px;
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-2);
+  letter-spacing: 2px;
+  margin-top: 1px;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chip-best {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: var(--sh-sm);
+}
+.chip-best b {
+  font-family: var(--font-num);
+  font-size: 17px;
+  color: var(--coral);
+}
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: var(--sh-sm);
+  font-size: 19px;
+  transition: transform var(--d1) var(--e-quart), box-shadow var(--d1) var(--e-quart);
+}
+.icon-btn:hover {
+  transform: translateY(-2px);
+}
+.icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--sh-press);
+}
+
+/* ================= View switching ================= */
+.view {
+  display: none;
+}
+body[data-view="home"] .view-home,
+body[data-view="play"] .view-play,
+body[data-view="result"] .view-result {
+  display: block;
+  animation: viewIn var(--d3) var(--e-out) both;
+}
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
