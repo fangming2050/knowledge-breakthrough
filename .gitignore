@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# 本地验证用的临时页面（构建脚本与页面本体不产生这些文件）
+/_verify.html
+/_s.html

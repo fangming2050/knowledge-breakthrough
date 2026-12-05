@@ -176,6 +176,15 @@ body[data-view="result"] .view-result{display:block;animation:viewIn var(--d3) v
 .mode[aria-selected="true"]{background:var(--ink);color:var(--card);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--coral)}
 .mode:disabled{opacity:.45;cursor:wait}
 .mode-hint{margin:0 0 18px;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.6}
+/* 学级切换（仅英语词卡模式）：小学 / 初中 / 高中 / 趣味主题，未收录的学级置灰 */
+.stage-switch{display:inline-flex;flex-wrap:wrap;gap:5px;padding:4px;margin:0 0 12px;border:2.5px solid var(--ink);border-radius:var(--r-pill);background:var(--paper-2);box-shadow:var(--sh-sm)}
+.stage-switch[hidden]{display:none}
+.stage-tab{border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink-2);padding:6px 14px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:background var(--d1),color var(--d1),transform var(--d1)}
+.stage-tab:hover:not(:disabled){background:var(--card)}
+.stage-tab[aria-selected="true"]{background:var(--ink);color:var(--card);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sky)}
+.stage-tab:disabled{opacity:.42;cursor:not-allowed}
+.subject:disabled{opacity:.42;cursor:not-allowed}
+.tip-src{display:inline-block;margin-top:3px;font-size:12px;font-weight:800;color:var(--ink-2)}
 .pick-label{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--ink-2);margin:0 0 10px}
 .subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:28px;max-width:440px}
 /* 词卡模式：全部单词独占一行，剩下 6 个主题正好排成整齐的 3x2 */
@@ -337,7 +346,7 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
 @keyframes revealIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.word-card.revealed .word-reveal{animation:none}}
 .word-meaning{font-size:19px;font-weight:900;line-height:1.6;margin:0 0 6px}
-.word-example{font-size:15px;font-weight:700;line-height:1.7;margin:0;color:var(--ink-2)}
+.word-example{font-size:15px;font-weight:700;line-height:1.7;margin:0;color:var(--ink-2);white-space:pre-line}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{
   display:flex;align-items:center;gap:14px;text-align:left;min-height:74px;
@@ -532,6 +541,7 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
           <button class="mode" type="button" role="tab" data-mode="words" aria-selected="false"><svg class="icon" style="width:17px;height:17px"><use href="#i-cards"/></svg>英语词卡</button>
         </div>
         <p class="mode-hint" id="modeHint">五大学科混着来，答对收星星～</p>
+        <div class="stage-switch" id="stageSwitch" role="tablist" aria-label="选择学级" hidden></div>
         <p class="pick-label" id="pickLabel">今天想挑战哪一科？</p>
         <div class="subjects" id="subjects" role="group" aria-label="选择题目的科目"></div>
         <button class="btn btn--sun" id="startBtn">出发！开始闯关 <svg class="icon" style="width:22px;height:22px"><use href="#i-arrow"/></svg></button>
@@ -786,7 +796,7 @@ const TOTAL = 10;
 const WORD_QMODE = "en2cn";
 const MODES = [
   {id:"quiz",  hint:"五大学科混着来，答对收星星～",       speech:"嗨！我是星仔，<br>一起出发吧～"},
-  {id:"words", hint:"单词卡 + 真人发音，答完还会翻开例句～", speech:"一起背单词吧！<br><b>点小喇叭能听发音～</b>"}
+  {id:"words", hint:"按学级 / 教材分册背单词，答完翻开释义与出处～", speech:"一起背单词吧！<br><b>点小喇叭能听发音～</b>"}
 ];
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -796,7 +806,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 let fastTimer = null;
 
 const S = {
-  mode:"quiz", subject:"all", deck:[], index:0, score:0, combo:0, maxCombo:0,
+  mode:"quiz", subject:"all", stage:"primary", deck:[], index:0, score:0, combo:0, maxCombo:0,
   lives:3, correct:0, answered:0, fastCount:0, hints:2, skips:1,
   locked:false, eliminated:[], qStart:0, gameStart:0, muted:false,
   nodeStates:[], lastChosen:-1,
@@ -860,6 +870,8 @@ function esc(s){
 }
 function normalizeWords(raw){
   if(!raw || typeof raw!=="object" || !Array.isArray(raw.words)) throw new Error("缺少 words 数组");
+  const str=(o,k)=>typeof o[k]==="string"?o[k].trim():"";
+  const num=(o,k)=>Number.isFinite(Number(o[k]))?Number(o[k]):0;
   const seen=new Set();
   const words=raw.words
     .filter(w=>w && typeof w==="object" && typeof w.word==="string" && w.word.trim() && typeof w.meaning==="string" && w.meaning.trim())
@@ -868,27 +880,47 @@ function normalizeWords(raw){
       return {
         id:(typeof w.id==="string"&&w.id.trim()?w.id.trim():word.toLowerCase().replace(/\s+/g,"_")),
         word, meaning,
-        phonetic:typeof w.phonetic==="string"?w.phonetic.trim():"",
-        pos:typeof w.pos==="string"?w.pos.trim():"",
-        example:typeof w.example==="string"?w.example.trim():"",
-        exampleCn:typeof w.exampleCn==="string"?w.exampleCn.trim():"",
-        topic:typeof w.topic==="string"?w.topic.trim():"",
-        level:Number.isFinite(Number(w.level))?Number(w.level):1
+        phonetic:str(w,"phonetic"), pos:str(w,"pos"),
+        gloss:str(w,"gloss")||meaning,               // 完整词典释义，答题后揭示
+        example:str(w,"example"), exampleCn:str(w,"exampleCn"),
+        topic:str(w,"topic"), level:num(w,"level")||1,
+        book:str(w,"book"),                         // 教材册 id
+        stage:str(w,"stage")||"all",                // primary / junior / senior / theme
+        grade:num(w,"grade"), term:num(w,"term"),
+        edition:str(w,"edition"), unit:str(w,"unit"), unitTitle:str(w,"unitTitle"),
+        source:str(w,"source"),
+        alsoIn:Array.isArray(w.alsoIn)?w.alsoIn.filter(x=>typeof x==="string"):[]
       };
     })
-    .filter(w=>{ const k=w.word.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
+    .filter(w=>{ const k=(w.stage==="theme"?"T:":"B:")+w.word.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
   if(words.length<4) throw new Error("有效单词不足 4 个，无法组成四选一");
   let topics=[];
   if(Array.isArray(raw.topics)){
     topics=raw.topics
       .filter(t=>t && typeof t==="object" && typeof t.id==="string" && typeof t.label==="string")
-      .map(t=>({id:t.id.trim(),label:t.label.trim(),color:typeof t.color==="string"?t.color:"#2E96C4"}));
+      .map(t=>({
+        id:t.id.trim(), label:t.label.trim(), color:str(t,"color")||"#2E96C4",
+        fullLabel:str(t,"fullLabel")||t.label.trim(),
+        stage:str(t,"stage")||"all", kind:str(t,"kind")||"theme",
+        grade:num(t,"grade"), term:num(t,"term"), order:num(t,"order"), wordCount:num(t,"wordCount")
+      }));
   }
   if(!topics.length){
     const palette=["#F05436","#FFC53D","#2E96C4","#279A64","#7B5BC4","#FFDBD0"];
-    topics=[...new Set(words.map(w=>w.topic).filter(Boolean))].map((id,i)=>({id,label:id,color:palette[i%palette.length]}));
+    topics=[...new Set(words.map(w=>w.topic).filter(Boolean))].map((id,i)=>({id,label:id,fullLabel:id,color:palette[i%palette.length],stage:"all",kind:"theme",order:i,wordCount:0,grade:0,term:0}));
   }
-  return {topics,words};
+  /* v2：学级与教材册元数据；v1 老词库自动补一个「全部」学级，保持可用 */
+  let stages=Array.isArray(raw.stages)
+    ? raw.stages.filter(s=>s && typeof s.id==="string" && typeof s.label==="string")
+        .map(s=>({id:s.id.trim(),label:s.label.trim(),color:str(s,"color")||"#2E96C4",order:num(s,"order")}))
+        .sort((a,b)=>a.order-b.order)
+    : [];
+  if(!stages.length) stages=[{id:"all",label:"全部",color:"#2E96C4",order:0}];
+  const books=Array.isArray(raw.books)
+    ? raw.books.filter(b=>b && typeof b.id==="string")
+        .map(b=>({id:b.id.trim(),title:str(b,"title")||b.id.trim(),shortLabel:str(b,"shortLabel"),stage:str(b,"stage"),grade:num(b,"grade"),term:num(b,"term"),edition:str(b,"edition")}))
+    : [];
+  return {topics,words,stages,books};
 }
 async function initWords(){
   let data=null, source="";
@@ -904,33 +936,46 @@ async function initWords(){
   }
   if(!data){ console.warn("[词库] 没有可用词库，英语词卡入口已停用"); return; }
   S.wordData=data; S.wordSource=source; S.wordsReady=true;
-  console.info("[词库] 来源 "+source+"，"+data.words.length+" 个单词 / "+data.topics.length+" 个主题");
+  console.info("[词库] 来源 "+source+"，"+data.words.length+" 个单词 / "+(data.stages||[]).length+" 个学级 / "+(data.books||[]).length+" 册 / "+data.topics.length+" 个分组");
 }
 
 /* 词卡题同样是「源题」：o[0] 恒为正确项，交给 makeQuestion 洗牌。
-   干扰项优先取同主题的其他词，再用全库补足，按文本去重，
-   保证 4 个选项互不重复且恰好只有 1 个正确项。 */
+   先按「学级 → 分组（教材册 / 趣味主题）」两级筛选，干扰项优先级为
+   同组 → 同学级 → 全库，按文本去重，保证 4 个选项互不重复且恰好 1 个正确项。 */
+function stageWords(){
+  const all=S.wordData ? S.wordData.words : [];
+  return S.stage==="all" ? all.slice() : all.filter(w=>w.stage===S.stage);
+}
 function wordSources(){
   const data=S.wordData;
   if(!data) return [];
-  const all=data.words;
-  const inTopic=all.filter(w=>S.subject==="all"||w.topic===S.subject);
-  let pool=inTopic.length>=4 ? inTopic.slice() : all.slice();
-  // 单主题词数不足一局时，用其他主题补足，避免同一局出现重复单词
+  const all=data.words, scoped=stageWords();
+  let pool=(S.subject==="all" ? scoped.slice() : scoped.filter(w=>w.topic===S.subject));
+  if(pool.length<4) pool=scoped.slice();
+  // 分组词数不足一局时先用同学级、再用全库补足，避免同一局出现重复单词
+  if(pool.length<TOTAL){
+    const extra=shuffle(scoped.filter(w=>!pool.some(x=>x.id===w.id)));
+    while(pool.length<TOTAL && extra.length) pool.push(extra.shift());
+  }
   if(pool.length<TOTAL){
     const extra=shuffle(all.filter(w=>!pool.some(x=>x.id===w.id)));
     while(pool.length<TOTAL && extra.length) pool.push(extra.shift());
   }
+  // 三级候选只保留补集，避免全库模式下重复洗同一个大数组
+  const ids=new Set(pool.map(x=>x.id));
+  const mid=scoped.filter(x=>!ids.has(x.id)); mid.forEach(x=>ids.add(x.id));
+  const far=all.filter(x=>!ids.has(x.id));
   const labelOf=id=>(data.topics.find(t=>t.id===id)||{}).label||"英语词卡";
+  const bookOf=w=>(data.books||[]).find(b=>b.id===w.book);
   const out=[];
   pool.forEach(w=>{
     const mode=WORD_QMODE==="mix" ? (rand(2)?"en2cn":"cn2en") : WORD_QMODE;
     const field=mode==="en2cn"?"meaning":"word";
     const correct=w[field];
     const candidates=[
-      ...shuffle(pool.filter(x=>x.id!==w.id)).map(x=>x[field]),
-      ...shuffle(all.filter(x=>x.id!==w.id)).map(x=>x[field])
-    ];
+      ...shuffle(pool.filter(x=>x.id!==w.id)),
+      ...shuffle(mid), ...shuffle(far)
+    ].map(x=>x[field]);
     const seen=new Set([String(correct).toLowerCase()]);
     const wrong=[];
     for(const t of candidates){
@@ -939,8 +984,11 @@ function wordSources(){
       if(wrong.length===3) break;
     }
     if(wrong.length<3) return;   // 凑不齐 4 个选项就跳过，绝不出残题
+    const book=bookOf(w);
+    const src=book ? book.title+(w.unitTitle?" · "+w.unitTitle:"") : "趣味主题 · "+labelOf(w.topic);
     const tip="<b>"+esc(w.word)+"</b> "+esc(w.phonetic)+" "+esc(w.pos)+" "+esc(w.meaning)+
-      (w.example?"<br>例句："+esc(w.example)+(w.exampleCn?"（"+esc(w.exampleCn)+"）":""):"");
+      (w.example?"<br>例句："+esc(w.example)+(w.exampleCn?"（"+esc(w.exampleCn)+"）":""):"")+
+      '<br><span class="tip-src">出处：'+esc(src)+"</span>";
     out.push({
       key:"word:"+w.id,
       q:mode==="en2cn"?"这个单词是什么意思？":"下面哪个单词是它？",
@@ -1053,10 +1101,46 @@ function showView(v){
 }
 
 /* ---------- home ---------- */
+/* 词库 v2 按「学级 → 分组」两级筛选。学级定义来自 words.json 的 stages，
+   未来往 words-data/ 加初中/高中册文件后会自动出现在这里，无需改代码。 */
+function ensureStage(){
+  const d=S.wordData; if(!d) return;
+  const count=id=>id==="all" ? d.words.length : d.words.filter(w=>w.stage===id).length;
+  const stages=d.stages||[];
+  if(S.stage!=="all" && (!stages.some(s=>s.id===S.stage) || !count(S.stage))){
+    const first=stages.find(s=>count(s.id)>0);
+    S.stage=first?first.id:"all";
+  }
+}
+function renderStages(){
+  const box=$("#stageSwitch");
+  box.hidden=S.mode!=="words" || !S.wordsReady;
+  if(box.hidden) return;
+  ensureStage();
+  const d=S.wordData;
+  const count=id=>id==="all" ? d.words.length : d.words.filter(w=>w.stage===id).length;
+  box.innerHTML="";
+  [{id:"all",label:"全部学级"},...(d.stages||[])].forEach(s=>{
+    const n=count(s.id);
+    const b=document.createElement("button");
+    b.className="stage-tab"; b.type="button"; b.dataset.stage=s.id; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected",String(s.id===S.stage));
+    b.textContent=s.label;
+    b.disabled=n===0 && s.id!=="all";
+    b.title=b.disabled?"还没收录这个学级：往 words-data/ 加一册文件并重跑 build 就自动出现":n+" 个单词";
+    b.addEventListener("click",()=>{ S.stage=s.id; S.subject="all"; renderStages(); renderSubjects(); sfx("click"); });
+    box.appendChild(b);
+  });
+}
+function currentTopics(){
+  const d=S.wordData; if(!d) return [];
+  return (d.topics||[]).filter(t=>S.stage==="all"||t.stage===S.stage)
+    .slice().sort((a,b)=>(a.order||0)-(b.order||0)||String(a.label).localeCompare(String(b.label),"zh"));
+}
 function currentSubjects(){
   if(S.mode!=="words") return SUBJECTS;
-  const list=[{id:"all",label:"全部单词",color:"#F05436"}];
-  if(S.wordData) S.wordData.topics.forEach(t=>list.push({id:t.id,label:t.label,color:t.color}));
+  const list=[{id:"all",label:S.stage==="all"?"全部单词":"本学级全部",color:"#F05436"}];
+  currentTopics().forEach(t=>list.push({id:t.id,label:t.label,color:t.color,count:t.wordCount}));
   return list;
 }
 function renderModes(){
@@ -1081,12 +1165,18 @@ function renderSubjects(){
     b.addEventListener("click",()=>{ S.subject=s.id; renderSubjects(); sfx("click"); });
     box.appendChild(b);
   });
-  $("#pickLabel").textContent=S.mode==="words"?"想背哪一组单词？":"今天想挑战哪一科？";
+  let label="今天想挑战哪一科？";
+  if(S.mode==="words"){
+    label = S.stage==="all" ? "想背哪一册 / 哪一组单词？"
+      : S.stage==="theme" ? "选一组主题词，开始背单词："
+      : "选一册（或全部）开始背单词：";
+  }
+  $("#pickLabel").textContent=label;
 }
 function switchMode(id){
   if(id===S.mode || (id==="words" && !S.wordsReady)) return;
   S.mode=id; S.subject="all";
-  renderModes(); renderSubjects(); sfx("click");
+  renderModes(); renderStages(); renderSubjects(); sfx("click");
   $("#heroSpeech").innerHTML=(MODES.find(x=>x.id===id)||MODES[0]).speech;
 }
 /* 词卡发音：Web Speech API，浏览器原生、零依赖、不耗流量 */
@@ -1168,7 +1258,16 @@ function renderWordCard(q){
   $("#wordPos").textContent=w.pos||"";
   $("#wordPos").hidden=!w.pos;
   $("#wordMeaning").textContent=[w.word,w.phonetic,w.pos,w.meaning].filter(Boolean).join("  ");
-  $("#wordExample").textContent=w.example ? w.example+(w.exampleCn?"  —— "+w.exampleCn:"") : "";
+  /* 教材词没有例句，改为揭示「完整词典释义 + 教材出处」，把年级/册信息用起来 */
+  const book=((S.wordData&&S.wordData.books)||[]).find(b=>b.id===w.book);
+  const topic=((S.wordData&&S.wordData.topics)||[]).find(t=>t.id===w.topic);
+  const src=book ? book.title+(w.unitTitle?" · "+w.unitTitle:"") : "趣味主题 · "+(topic?topic.label:"词卡");
+  const g=(w.gloss||"").trim();
+  const detail=[];
+  if(w.example) detail.push(w.example+(w.exampleCn?"  —— "+w.exampleCn:""));
+  if(g && g!==w.meaning) detail.push("完整释义："+(g.length>56?g.slice(0,56)+"…":g));
+  detail.push("出处："+src+(w.alsoIn&&w.alsoIn.length?"（另见于 "+w.alsoIn.length+" 册）":""));
+  $("#wordExample").textContent=detail.join("\n");
   const sp=$("#wordSpeak");
   sp.dataset.word=w.word;
   sp.setAttribute("aria-label",en2cn?"朗读单词 "+w.word:"听一听 "+w.word+" 的发音");
@@ -1310,8 +1409,9 @@ function useSkip(){
   if(S.skips<=0 || S.locked) return;
   const used=new Set(S.deck.map(d=>d.key||d.q));
   const cur=S.deck[S.index];
-  let pool=sourcePool().filter(q=>!used.has(q.key||q.q));
-  if(!pool.length) pool=sourcePool().filter(q=>(q.key||q.q)!==(cur.key||cur.q));
+  const all=sourcePool();                       // 只构建一次，避免重复生成全库源题
+  let pool=all.filter(q=>!used.has(q.key||q.q));
+  if(!pool.length) pool=all.filter(q=>(q.key||q.q)!==(cur.key||cur.q));
   if(!pool.length){ toast("没有更多可换的题啦～"); return; }
   S.skips--;
   const prevSlot=S.index>0 ? S.deck[S.index-1].answer : -1;
@@ -1428,6 +1528,7 @@ document.addEventListener("keydown",e=>{
   applyMute();
   await initWords();          // http(s) 抓 words.json；file:// 用内嵌副本
   renderModes();
+  renderStages();
   renderSubjects();
   renderHUD(false);
 })();
