@@ -8,6 +8,7 @@
 <!-- words.json 的同步副本，让 file:// 双击预览也能加载完整词库（fetch 在 file:// 下会被 CORS 拦） -->
 <script src="words.bundle.js"></script>
 <script src="quiz.bundle.js"></script>
+<script src="knowledge.bundle.js"></script>
 <!--
   DESIGN CONTEXT (impeccable)
   Audience : 小学高年级 ~ 初中生（约 8-15 岁），在电脑浏览器中独立作答
@@ -402,6 +403,61 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
 .fb-tip b{color:var(--ink)}
 .fb-next{flex:none}
 
+/* Knowledge —— 答案里的延伸阅读标签 + 知识点弹窗 */
+.fb-kb{margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fb-kb[hidden]{display:none}
+.fb-kb-label{font-size:12px;font-weight:900;color:var(--ink-2)}
+.kb-chip{
+  display:inline-flex;align-items:center;gap:3px;padding:3px 10px;
+  font:inherit;font-size:12px;font-weight:800;line-height:1.5;color:var(--ink);
+  background:var(--sky-soft);border:2px solid var(--ink);border-radius:999px;
+  cursor:pointer;box-shadow:2px 2px 0 var(--ink-3);
+  transition:transform .12s var(--e-out),box-shadow .12s var(--e-out);
+}
+.kb-chip::before{content:"↗";font-size:11px}
+.kb-chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink-3);background:#fff}
+.kb-chip:active{transform:translate(1px,1px);box-shadow:0 0 0 var(--ink-3)}
+.kb-modal{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;
+  background:rgba(58,42,34,.55);animation:kbFade .18s var(--e-out) both;
+}
+.kb-modal[hidden]{display:none}
+@keyframes kbFade{from{opacity:0}to{opacity:1}}
+.kb-panel{
+  position:relative;width:min(680px,100%);max-height:min(82vh,760px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);
+  box-shadow:10px 10px 0 rgba(58,42,34,.35);animation:kbPop .22s var(--e-out) both;
+}
+@keyframes kbPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.kb-close{
+  position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;
+  display:grid;place-items:center;font-size:22px;font-weight:900;line-height:1;color:var(--ink);
+  background:var(--sun);border:3px solid var(--ink);border-radius:50%;
+  cursor:pointer;box-shadow:2px 2px 0 var(--ink-3);
+}
+.kb-head{padding:22px 26px 14px;border-bottom:3px dashed var(--dot);background:var(--paper-2)}
+.kb-kind{display:inline-block;padding:2px 10px;font-size:11px;font-weight:900;color:#fff;background:var(--sky);border:2px solid var(--ink);border-radius:999px}
+.kb-title{font-size:28px;font-weight:900;margin:8px 40px 6px 0;color:var(--coral-deep)}
+.kb-meta{display:flex;flex-wrap:wrap;gap:6px}
+.kb-tag{padding:2px 8px;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--paper);border:2px solid var(--dot);border-radius:999px}
+.kb-scroll{overflow-y:auto;padding:18px 26px 24px}
+.kb-h4{font-size:15px;font-weight:900;margin:14px 0 6px;padding-left:10px;border-left:5px solid var(--sun);color:var(--ink)}
+.kb-p{font-size:14px;line-height:1.75;margin:0 0 8px;color:var(--ink)}
+.kb-li{position:relative;margin:3px 0;padding-left:16px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.kb-li::before{content:"★";position:absolute;left:0;color:var(--sun);font-size:11px}
+.kb-link{display:inline;padding:1px 5px;font:inherit;font-size:inherit;font-weight:900;color:var(--sky);background:var(--sky-soft);border:0;border-bottom:2px solid var(--sky);border-radius:3px;cursor:pointer}
+.kb-link:hover{background:var(--sun-soft);color:var(--ink)}
+.kb-rel{margin-top:16px;padding-top:12px;border-top:3px dashed var(--dot)}
+.kb-rel-label{display:block;margin-bottom:6px;font-size:12px;font-weight:900;color:var(--ink-2)}
+.kb-rel-row{display:flex;flex-wrap:wrap;gap:6px}
+.kb-none{font-size:12px;color:var(--ink-3)}
+.kb-foot{margin-top:18px;padding-top:12px;border-top:3px dashed var(--dot);font-size:12px;font-weight:700;color:var(--ink-3)}
+@media (prefers-reduced-motion: reduce){
+  .kb-modal,.kb-panel{animation:none}
+  .kb-chip{transition:none}
+}
+
 /* ================= Result / certificate ================= */
 .result-wrap{max-width:800px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 70px}
 .cert{
@@ -688,6 +744,7 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
                 <p class="fb-title" id="fbTitle"></p>
                 <p class="fb-word" id="fbWord" hidden></p>
                 <p class="fb-tip" id="fbTip"></p>
+                <div class="fb-kb" id="fbKb" hidden></div>
               </div>
               <button class="btn btn--sm btn--mint fb-next" id="nextBtn">下一题 <svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg></button>
             </div>
@@ -817,7 +874,8 @@ const S = {
   locked:false, eliminated:[], qStart:0, gameStart:0, muted:false,
   nodeStates:[], lastChosen:-1,
   wordsReady:false, wordData:null, wordSource:"",
-  quizReady:false, quizData:null
+  quizReady:false, quizData:null,
+  kbReady:false, kbData:null
 };
 
 /* ---------- storage (safe on file://) ---------- */
@@ -870,6 +928,8 @@ function quizSources(){
   return pool.map(q=>({
     key:"quiz:"+q.id, s:"语文·"+label(q.category),
     q:q.q, o:q.o.slice(), a:q.a,
+    // 知识点关联必须随源题一起进入抽题池，否则 makeDeck() 出来的题会丢失 kb
+    kb:Array.isArray(q.kb)?q.kb.slice():[],
     // tip/src 来自 JSON，一律 esc 后再拼进可信 HTML 片段
     tip:"<b>"+esc(q.src||label(q.category))+"</b><br>"+esc(q.tip)
   }));
@@ -982,7 +1042,8 @@ function normalizeQuiz(raw){
       if(!Number.isInteger(a)||a<0||a>3) return null;
       const id=str(q,"id")||"q"+seen.size;
       return {id, category:str(q,"category")||"poetry", q:q.q.trim(), o:q.o.map(x=>x.trim()), a,
-              tip:str(q,"tip"), src:str(q,"src")};
+              tip:str(q,"tip"), src:str(q,"src"),
+              kb:Array.isArray(q.kb)?q.kb.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim()):[]};
     })
     .filter(q=>{ if(!q||seen.has(q.id)) return false; seen.add(q.id); return true; });
   if(questions.length<4) throw new Error("有效语文题不足 4 道，无法组成四选一");
@@ -1005,6 +1066,113 @@ async function initQuiz(){
   console.info("[语文题库] 来源 "+source+"，"+data.questions.length+" 道题 / "+data.categories.length+" 个专题");
   ensureCategory();
 }
+
+/* ============================================================
+   KNOWLEDGE BANK — 知识点网络（knowledge-bank/*.md 的编译产物）
+   ------------------------------------------------------------
+   与词库/题库同构的双通道加载。节点之间靠稳定 id 互链：
+     outlinks  正向链接（人写的 [[id|文字]]）
+     backlinks 反向链接（构建脚本自动反算）
+     usedBy    哪些题目/单词挂了这个知识点（构建脚本反算）
+   所有正文来自本地 Markdown，渲染时仍统一经 esc() 转义。
+   ============================================================ */
+function normalizeKb(raw){
+  if(!raw || typeof raw!=="object" || !Array.isArray(raw.nodes)) throw new Error("缺少 nodes 数组");
+  const arr=(v)=>Array.isArray(v)?v.map(String).filter(Boolean):[];
+  const nodes=raw.nodes.filter(n=>n && typeof n.id==="string" && typeof n.title==="string").map(n=>({
+    id:n.id.trim(), title:n.title.trim(), subject:String(n.subject||""), type:String(n.type||""),
+    tags:arr(n.tags), aliases:arr(n.aliases), body:String(n.body||""),
+    outlinks:arr(n.outlinks), backlinks:arr(n.backlinks),
+    linkLabels:(n.linkLabels && typeof n.linkLabels==="object")?n.linkLabels:{},
+    usedBy:{questions:arr(n.usedBy&&n.usedBy.questions), words:arr(n.usedBy&&n.usedBy.words)}
+  }));
+  const indexById={};
+  nodes.forEach((n,i)=>{ indexById[n.id]=i; });
+  return {version:Number(raw.version)||1, nodes, indexById};
+}
+async function initKnowledge(){
+  let data=null, source="";
+  try{ if(window.KB_BUNDLE) data=normalizeKb(window.KB_BUNDLE); }catch(e){ console.warn("[知识库] 内嵌副本无效：",e.message); }
+  if(data) source="knowledge.bundle.js";
+  if(location.protocol!=="file:"){
+    try{
+      const res=await fetch("./knowledge.json",{cache:"no-store"});
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      data=normalizeKb(await res.json()); source="knowledge.json";
+    }catch(e){ console.warn("[知识库] knowledge.json 加载失败，改用内嵌副本：",e.message); }
+  }
+  if(!data){ console.warn("[知识库] 没有可用知识库，答案里的延伸阅读入口已停用"); return; }
+  S.kbData=data; S.kbReady=true;
+  console.info("[知识库] 来源 "+source+"，"+data.nodes.length+" 个知识点");
+}
+
+/* ---------- 知识点卡片：从答案标签点进去，再顺着双链继续逛 ---------- */
+const KB_TYPE_LABEL={person:"人物",work:"作品",concept:"概念",event:"事件",place:"地点",word:"词语"};
+let kbLastFocus=null;
+
+function kbNode(id){
+  const d=S.kbData;
+  if(!d || d.indexById[id]===undefined) return null;
+  return d.nodes[d.indexById[id]];
+}
+/* 把 [[id|显示文字]] 变成可继续点击的按钮；正文已 esc 过，这里只处理链接 */
+function wikiHtml(s){
+  return s.replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g,(_m,id,label)=>{
+    const tid=id.trim(), text=(label&&label.trim())?label.trim():tid;
+    return '<button class="kb-link" data-kb="'+esc(tid)+'">'+esc(text)+'</button>';
+  });
+}
+function renderKbBody(body){
+  const out=[];
+  for(const raw of esc(body).split("\n")){
+    const t=raw.trim();
+    if(!t) continue;
+    if(t.startsWith("## "))      out.push('<h4 class="kb-h4">'+t.slice(3)+'</h4>');
+    else if(t.startsWith("- "))  out.push('<div class="kb-li">'+wikiHtml(t.slice(2))+'</div>');
+    else                         out.push('<p class="kb-p">'+wikiHtml(t)+'</p>');
+  }
+  return out.join("");
+}
+function kbRelRow(ids,label){
+  if(!ids||!ids.length) return "";
+  const chips=ids.map(id=>{ const n=kbNode(id); return n?'<button class="kb-chip" data-kb="'+esc(n.id)+'">'+esc(n.title)+'</button>':""; }).join("");
+  return chips?'<div class="kb-rel"><span class="kb-rel-label">'+esc(label)+'：</span><div class="kb-rel-row">'+chips+'</div></div>':"";
+}
+function kbCatLabel(file){
+  const id=String(file||"").replace(/\.json$/i,"");
+  const c=S.quizData && S.quizData.categories.find(x=>x.id===id);
+  return c?c.label:id;
+}
+function openKbCard(id){
+  const n=kbNode(id);
+  if(!n){ toast("这个知识点暂时找不到了～"); return; }
+  kbLastFocus=document.activeElement;
+  $("#kbKind").textContent=KB_TYPE_LABEL[n.type]||n.type;
+  $("#kbTitle").textContent=n.title;
+  const meta=n.tags.slice();
+  n.aliases.forEach(a=>{ if(!meta.includes(a)) meta.push(a); });
+  $("#kbMeta").innerHTML=meta.map(t=>'<span class="kb-tag">'+esc(t)+'</span>').join("");
+  $("#kbBody").innerHTML=renderKbBody(n.body);
+  let links=kbRelRow(n.outlinks,"相关知识点")+kbRelRow(n.backlinks,"反过来指向它的");
+  const used=n.usedBy.questions.map(f=>kbCatLabel(f)).concat(n.usedBy.words);
+  if(used.length) links+='<div class="kb-rel"><span class="kb-rel-label">出现在这些题库：</span><div class="kb-rel-row">'+used.map(u=>'<span class="kb-tag">'+esc(u)+'</span>').join("")+'</div></div>';
+  $("#kbLinks").innerHTML=links;
+  $("#kbFoot").textContent="知识点 ID："+n.id+"　·　点蓝色文字或标签，可以继续逛下去";
+  $("#kbModal").hidden=false;
+  $("#kbClose").focus();
+}
+function closeKbCard(){
+  if($("#kbModal").hidden) return;
+  $("#kbModal").hidden=true;
+  if(kbLastFocus && kbLastFocus.isConnected && kbLastFocus.focus) kbLastFocus.focus();
+  kbLastFocus=null;
+}
+/* 事件委托：卡片 DOM 在脚本之后，统一在 document 上监听，避免初始化时序问题 */
+document.addEventListener("click",e=>{
+  const link=e.target.closest(".kb-chip,.kb-link");
+  if(link){ e.preventDefault(); openKbCard(link.dataset.kb); return; }
+  if(e.target.id==="kbClose" || e.target.id==="kbModal"){ e.preventDefault(); closeKbCard(); }
+});
 
 /* 词卡题同样是「源题」：o[0] 恒为正确项，交给 makeQuestion 洗牌。
    先按「学级 → 分组（教材册 / 趣味主题）」两级筛选，干扰项优先级为
@@ -1103,6 +1271,7 @@ function makeQuestion(src,avoidSlot=-1){
     key:src.key||src.q,            // 本局去重标识（词卡用 word:id，避免换到同一个词）
     type:src.type||"text",
     word:src.word||null, qmode:src.qmode||"",
+    kb:Array.isArray(src.kb)?src.kb.slice():[],
     options:order.map(x=>x.text),
     answer:slot                    // 唯一判定依据
   };
@@ -1447,6 +1616,7 @@ function renderQuestion(keepCard){
   $("#qText").textContent=q.q;
   $("#feedback").hidden=true;
   $("#fbWord").hidden=true;
+  $("#fbKb").hidden=true;
   $(".answer-stage").style.minHeight="";
   renderWordCard(q);
 
@@ -1539,6 +1709,15 @@ function choose(i){
       ? "<b>原来如此：</b>"+q.tip+reward
       : "<b>正确答案：</b>"+ "ABCD".charAt(q.answer)+"．"+esc(q.options[q.answer])+"<br><b>原来如此：</b>"+q.tip;
   }
+  // 答案里的延伸阅读：把题目关联的知识点渲染成可点击标签，点开即可顺着双链漫游
+  const kbBox=$("#fbKb");
+  kbBox.innerHTML="";
+  if(q.kb && q.kb.length && S.kbReady){
+    const chips=q.kb.map(id=>{ const n=kbNode(id); return n?'<button class="kb-chip" data-kb="'+esc(n.id)+'">'+esc(n.title)+'</button>':""; }).join("");
+    if(chips){ kbBox.innerHTML='<span class="fb-kb-label">延伸阅读：</span>'+chips; kbBox.hidden=false; }
+    else kbBox.hidden=true;
+  }else kbBox.hidden=true;
+
   const nx=$("#nextBtn");
   nx.innerHTML=(S.index>=TOTAL-1||S.lives<=0 ? "看看成绩 " : "下一题 ")+'<svg class="icon" style="width:18px;height:18px"><use href="#i-arrow"/></svg>';
   // 浮层内容多行时会高于选项区：让选项区跟着长高，浮层下边框才不会贴到卡片下边缘被裁切
@@ -1692,6 +1871,7 @@ document.addEventListener("keydown",e=>{
   if(e.metaKey||e.ctrlKey||e.altKey) return;
   const v=document.body.dataset.view;
   const k=e.key.toLowerCase();
+  if(k==="escape" && !$("#kbModal").hidden){ e.preventDefault(); closeKbCard(); return; }
   if(v==="home"){
     if(k==="enter" && !(document.activeElement instanceof HTMLButtonElement)){ e.preventDefault(); startGame(); }
     return;
@@ -1722,6 +1902,7 @@ document.addEventListener("keydown",e=>{
   }
   await initQuiz();           // 语文分类题库：http(s) 抓 quiz.json；file:// 用内嵌副本
   await initWords();          // http(s) 抓 words.json；file:// 用内嵌副本
+  await initKnowledge();      // 知识点网络：http(s) 抓 knowledge.json；file:// 用内嵌副本
   renderModes();
   renderStages();
   renderSubjects();
@@ -1729,5 +1910,22 @@ document.addEventListener("keydown",e=>{
   renderHUD(false);
 })();
 </script>
+
+<!-- 知识点卡片（Obsidian 式双向链接漫游） -->
+<div class="kb-modal" id="kbModal" hidden>
+  <div class="kb-panel" role="dialog" aria-modal="true" aria-labelledby="kbTitle">
+    <button class="kb-close" id="kbClose" aria-label="关闭知识点卡片">×</button>
+    <div class="kb-head">
+      <span class="kb-kind" id="kbKind"></span>
+      <h3 class="kb-title" id="kbTitle"></h3>
+      <div class="kb-meta" id="kbMeta"></div>
+    </div>
+    <div class="kb-scroll">
+      <div class="kb-body" id="kbBody"></div>
+      <div id="kbLinks"></div>
+      <div class="kb-foot" id="kbFoot"></div>
+    </div>
+  </div>
+</div>
 </body>
 </html>

@@ -80,7 +80,9 @@ for (const file of files) {
       o: opts,
       a: ans,
       tip: String(q.tip || "").trim(),
-      src: String(q.src || "").trim()
+      src: String(q.src || "").trim(),
+      // 关联到 knowledge-bank 的知识点 id（可选）；由 build-kb.mjs 校验是否存在
+      kb: Array.isArray(q.kb) ? q.kb.filter(x => typeof x === "string" && x.trim()).map(x => x.trim()) : []
     });
     count++;
   });

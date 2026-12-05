@@ -1,0 +1,1419 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "cn-bai-ju-yi",
+      "title": "白居易",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "新乐府运动"
+      ],
+      "aliases": [
+        "白乐天",
+        "香山居士"
+      ],
+      "body": "白居易（772—846），字乐天，号香山居士，唐代诗人。他主张诗歌要反映现实、为事而作，是「新乐府运动」的倡导者。他的诗语言浅显明白，连老奶奶都能听懂。\n\n## 课本里读到\n- 《赋得古原草送别》：「野火烧不尽，春风吹又生。」写小草顽强的生命力。\n- 《忆江南》：「日出江花红胜火，春来江水绿如蓝。」写江南春天的艳丽。\n- 《卖炭翁》：写一位卖炭老人的辛酸，表达对百姓的同情。\n\n## 相关知识点\n- 他提倡诗歌反映现实，继承了 [[cn-du-fu|杜甫]] 的现实主义传统。\n- 与诗人元稹并称「元白」，两人一起推动新乐府运动。",
+      "outlinks": [
+        "cn-du-fu"
+      ],
+      "linkLabels": {
+        "cn-du-fu": "杜甫"
+      },
+      "backlinks": [
+        "cn-du-fu",
+        "cn-liu-yu-xi"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-chun-xiao",
+      "title": "春晓",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "五言绝句",
+        "春天",
+        "孟浩然"
+      ],
+      "aliases": [
+        "春眠不觉晓"
+      ],
+      "body": "《春晓》是唐代诗人孟浩然的名作。诗人春天睡得香，醒来听见到处鸟叫，想起昨夜的风雨声，不由得担心落花。全诗从听觉写起，把爱春、惜春的心情写得轻轻淡淡。\n\n## 原诗\n> 春眠不觉晓，处处闻啼鸟。\n> 夜来风雨声，花落知多少。\n\n## 读诗要点\n- 「晓」是天亮，「不觉晓」是睡得太香，不知不觉天亮了。\n- 「花落知多少」是疑问，也是叹息：不知道有多少花被打落了？\n\n## 相关知识点\n- 作者 [[cn-meng-hao-ran|孟浩然]] 是唐代山水田园诗人，与 [[cn-wang-wei|王维]] 并称「王孟」。\n- 同样是写春景，[[cn-yang-wan-li|杨万里]] 的《晓出净慈寺送林子方》写的是盛夏西湖。",
+      "outlinks": [
+        "cn-meng-hao-ran",
+        "cn-wang-wei",
+        "cn-yang-wan-li"
+      ],
+      "linkLabels": {
+        "cn-meng-hao-ran": "孟浩然",
+        "cn-wang-wei": "王维",
+        "cn-yang-wan-li": "杨万里"
+      },
+      "backlinks": [
+        "cn-meng-hao-ran"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-deng-guan-que-lou",
+      "title": "登鹳雀楼",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "五言绝句",
+        "登高",
+        "王之涣"
+      ],
+      "aliases": [
+        "白日依山尽"
+      ],
+      "body": "《登鹳雀楼》是唐代诗人王之涣的登临名作。鹳雀楼在今天的山西永济。诗人登上高楼，看夕阳靠山、黄河入海，由此悟出一个道理：想要看得更远，就要站得更高。\n\n## 原诗\n> 白日依山尽，黄河入海流。\n> 欲穷千里目，更上一层楼。\n\n## 读诗要点\n- 「白日依山尽」写远景：太阳挨着山慢慢落下。\n- 「欲穷千里目」的「穷」是「尽、极」的意思，想把千里之外的景色看个够。\n\n## 相关知识点\n- 作者 [[cn-wang-zhi-huan|王之涣]] 是唐代诗人，流传下来的诗不多，这首最有名。\n- 「更上一层楼」后来常用来鼓励人：想取得更大进步，就要再努力一把。",
+      "outlinks": [
+        "cn-wang-zhi-huan"
+      ],
+      "linkLabels": {
+        "cn-wang-zhi-huan": "王之涣"
+      },
+      "backlinks": [
+        "cn-wang-zhi-huan"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-du-fu",
+      "title": "杜甫",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "现实主义",
+        "诗圣"
+      ],
+      "aliases": [
+        "杜子美",
+        "少陵野老",
+        "诗圣"
+      ],
+      "body": "杜甫（712—770），字子美，号少陵野老，唐代伟大的现实主义诗人，被后人称为「诗圣」。他的诗真实记录了国家的动荡和百姓的疾苦，所以也被称为「诗史」。\n\n## 课本里读到\n- 《春望》：「国破山河在，城春草木深。」写战乱后长安的荒凉。\n- 《绝句》：「两个黄鹂鸣翠柳，一行白鹭上青天。」色彩明丽，对仗工整。\n- 《茅屋为秋风所破歌》：「安得广厦千万间，大庇天下寒士俱欢颜。」写出他关心穷苦人的胸怀。\n\n## 相关知识点\n- 与 [[cn-li-bai|李白]] 并称「李杜」，被合称为唐代诗坛的两座高峰。\n- 他关心现实的诗风，后来被 [[cn-bai-ju-yi|白居易]] 等人继承，发展成新乐府运动。",
+      "outlinks": [
+        "cn-li-bai",
+        "cn-bai-ju-yi"
+      ],
+      "linkLabels": {
+        "cn-li-bai": "李白",
+        "cn-bai-ju-yi": "白居易"
+      },
+      "backlinks": [
+        "cn-bai-ju-yi",
+        "cn-li-bai",
+        "cn-su-shi"
+      ],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-fan-zhong-yan",
+      "title": "范仲淹",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "宋代",
+        "政治家",
+        "文学家",
+        "改革家"
+      ],
+      "aliases": [
+        "范希文",
+        "文正公"
+      ],
+      "body": "范仲淹（989—1052），字希文，北宋政治家、文学家。他主持过「庆历新政」，一生以天下事为己任。他写的《岳阳楼记》虽然没去过岳阳楼，却靠一幅画写出了千古名篇。\n\n## 课本里读到\n- 《岳阳楼记》：「先天下之忧而忧，后天下之乐而乐。」在天下人忧愁之前先忧愁，在天下人快乐之后才快乐——这是他一生胸怀的写照。\n- 文中「不以物喜，不以己悲」，说的是不因外物好坏和自己的得失而或喜或悲。\n\n## 相关知识点\n- 他与 [[cn-ou-yang-xiu|欧阳修]] 同为庆历新政的推动者，欧阳修还为他写过碑文。\n- 这种以天下为己任的精神，可以追溯到 [[cn-kong-zi|孔子]] 的儒家理想；后来 [[cn-wang-an-shi|王安石]] 的变法也是同一脉络。",
+      "outlinks": [
+        "cn-ou-yang-xiu",
+        "cn-kong-zi",
+        "cn-wang-an-shi"
+      ],
+      "linkLabels": {
+        "cn-ou-yang-xiu": "欧阳修",
+        "cn-kong-zi": "孔子",
+        "cn-wang-an-shi": "王安石"
+      },
+      "backlinks": [
+        "cn-kong-zi",
+        "cn-ou-yang-xiu",
+        "cn-wang-an-shi"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-gou-jian",
+      "title": "勾践",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "春秋",
+        "越国君主",
+        "卧薪尝胆"
+      ],
+      "aliases": [
+        "越王勾践"
+      ],
+      "body": "勾践（？—公元前465年），春秋末期越国国君。「卧薪尝胆」讲的就是他的故事：越国被吴国打败后，他睡在柴草上，每天尝苦胆，提醒自己不忘耻辱。经过多年积蓄力量，越国终于报仇复国。\n\n## 课本里读到\n- 「卧薪尝胆」：睡柴草（薪）、尝苦胆，比喻刻苦自励、发愤图强。\n- 这个故事告诉我们：一时的失败并不可怕，只要不放弃、肯下功夫，就有重新站起来的一天。\n\n## 相关知识点\n- 这段历史记载在 [[cn-si-ma-qian|司马迁]] 的《史记·越王勾践世家》里。\n- 和 [[cn-zu-ti|祖逖]]「闻鸡起舞」一样，都是「有志者事竟成」的例子。",
+      "outlinks": [
+        "cn-si-ma-qian",
+        "cn-zu-ti"
+      ],
+      "linkLabels": {
+        "cn-si-ma-qian": "司马迁",
+        "cn-zu-ti": "祖逖"
+      },
+      "backlinks": [
+        "cn-si-ma-qian",
+        "cn-zu-ti"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-han-fei-zi",
+      "title": "韩非子",
+      "subject": "chinese",
+      "type": "book",
+      "tags": [
+        "先秦",
+        "法家",
+        "寓言",
+        "典故出处"
+      ],
+      "aliases": [
+        "韩非",
+        "韩子"
+      ],
+      "body": "《韩非子》是战国末期法家代表人物韩非的著作。韩非把「法、术、势」结合起来，主张用严明的法度治理国家。书里有许多生动的小故事，我们课本里的成语「守株待兔」「自相矛盾」「滥竽充数」都出自这里。\n\n## 课本里读到\n- 「守株待兔」出自《五蠹》：农夫偶然捡到撞死在树桩上的兔子，从此天天守着树桩，比喻死守经验、妄想不劳而获。\n- 「自相矛盾」出自《难一》：卖东西的人既夸盾什么都刺不穿，又夸矛什么都能刺穿，两句话打架，比喻言行前后不一致。\n- 「滥竽充数」出自《内储说上》：南郭先生不会吹竽，却混在乐队里充数，比喻没有真本领的人混在行家里。\n\n## 相关知识点\n- 与 [[wk-zhan-guo-ce|《战国策》]]、[[wk-lv-shi-chun-qiu|《吕氏春秋》]] 一样，都是先秦寓言故事的宝库。\n- 这些故事短小有趣，读起来像寓言，其实是为了讲清深刻道理。",
+      "outlinks": [
+        "wk-zhan-guo-ce",
+        "wk-lv-shi-chun-qiu"
+      ],
+      "linkLabels": {
+        "wk-zhan-guo-ce": "《战国策》",
+        "wk-lv-shi-chun-qiu": "《吕氏春秋》"
+      },
+      "backlinks": [
+        "wk-lv-shi-chun-qiu",
+        "wk-xin-xu",
+        "wk-zhan-guo-ce"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-jing-ye-si",
+      "title": "静夜思",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "五言绝句",
+        "思乡",
+        "李白"
+      ],
+      "aliases": [
+        "床前明月光"
+      ],
+      "body": "《静夜思》是唐代诗人李白写的一首五言绝句，全诗只有二十个字，却是中国最有名的思乡诗之一。诗写的是诗人在异乡的夜里，看见月光洒在地上，以为是霜；抬头望月，低头就想起了故乡。\n\n## 原诗\n> 床前明月光，疑是地上霜。\n> 举头望明月，低头思故乡。\n\n## 读诗要点\n- 「疑是地上霜」的「疑」是「以为、好像」，不是「怀疑」。月光洁白，所以看成了霜。\n- 「举头」和「低头」是两个连续动作：望月——思乡，把看见的景和心里的情连在一起。\n\n## 相关知识点\n- 作者是 [[cn-li-bai|李白]]，他被称为「诗仙」。\n- 与 [[wk-wang-lu-shan-pu-bu|《望庐山瀑布》]] 同出李白之手：一首写思乡，一首写壮景，风格大不相同。",
+      "outlinks": [
+        "cn-li-bai",
+        "wk-wang-lu-shan-pu-bu"
+      ],
+      "linkLabels": {
+        "cn-li-bai": "李白",
+        "wk-wang-lu-shan-pu-bu": "《望庐山瀑布》"
+      },
+      "backlinks": [
+        "wk-wang-lu-shan-pu-bu"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-kong-zi",
+      "title": "孔子",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "春秋",
+        "思想家",
+        "教育家",
+        "儒家"
+      ],
+      "aliases": [
+        "孔丘",
+        "仲尼",
+        "至圣先师"
+      ],
+      "body": "孔子（公元前551—前479），名丘，字仲尼，春秋时期鲁国人，是我国古代伟大的思想家、教育家，儒家学派的创始人。他主张「仁」和「礼」，开创了私人讲学的风气，相传有弟子三千。\n\n## 课本里读到\n- 《论语》记录孔子和弟子的言行：「三人行，必有我师焉」「学而时习之，不亦说乎」「温故而知新，可以为师矣」，讲的都是虚心学习、勤于温习的道理。\n- 他强调「知之为知之，不知为不知」，懂得就是懂得，不懂就是不懂，这才是求实的态度。\n\n## 相关知识点\n- 弟子及再传弟子把他的话整理成 [[wk-lun-yu|《论语》]]，这是了解孔子思想最重要的书。\n- 后世儒家学者如 [[cn-fan-zhong-yan|范仲淹]]「先天下之忧而忧」的胸怀，也继承了孔子以天下为己任的精神。",
+      "outlinks": [
+        "wk-lun-yu",
+        "cn-fan-zhong-yan"
+      ],
+      "linkLabels": {
+        "wk-lun-yu": "《论语》",
+        "cn-fan-zhong-yan": "范仲淹"
+      },
+      "backlinks": [
+        "cn-fan-zhong-yan",
+        "cn-kuang-heng",
+        "wk-lun-yu"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-kuang-heng",
+      "title": "匡衡",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "西汉",
+        "勤学",
+        "凿壁偷光"
+      ],
+      "aliases": [
+        "匡稚圭"
+      ],
+      "body": "匡衡，西汉人。家里很穷，买不起灯油，他就在墙上凿了一个小洞，借邻居家的灯光读书，这就是成语「凿壁偷光」的来历。后来他凭着刻苦学到了很多知识，还做了大官。\n\n## 课本里读到\n- 「凿壁偷光」：形容家境贫寒却仍然刻苦读书。\n- 古人求学不易：匡衡借光、车胤囊萤（用袋子装萤火虫照明）、孙康映雪（借雪的反光读书），都是勤学的故事。\n\n## 相关知识点\n- 与 [[cn-zu-ti|祖逖]]「闻鸡起舞」、[[cn-li-bai|李白]]「铁杵磨成针」一样，都是「只要肯下功夫就能成功」的例子。\n- 这种勤学精神，正是 [[cn-kong-zi|孔子]]「学而不厌」所提倡的。",
+      "outlinks": [
+        "cn-zu-ti",
+        "cn-li-bai",
+        "cn-kong-zi"
+      ],
+      "linkLabels": {
+        "cn-zu-ti": "祖逖",
+        "cn-li-bai": "李白",
+        "cn-kong-zi": "孔子"
+      },
+      "backlinks": [
+        "cn-zhu-ge-liang",
+        "cn-zu-ti"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-li-bai",
+      "title": "李白",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "浪漫主义",
+        "诗仙"
+      ],
+      "aliases": [
+        "李太白",
+        "青莲居士",
+        "诗仙"
+      ],
+      "body": "李白（701—762），字太白，号青莲居士，唐代伟大的浪漫主义诗人，被后人称为「诗仙」。他的诗想象奇特、气势豪放，读起来像在天上飞。\n\n## 课本里读到\n- 《静夜思》：「床前明月光，疑是地上霜。举头望明月，低头思故乡。」写的是在异乡思念家乡。\n- 《望庐山瀑布》：「飞流直下三千尺，疑是银河落九天。」用夸张把瀑布写得像银河从天上落下来。\n- 《赠汪伦》：「桃花潭水深千尺，不及汪伦送我情。」写朋友之间深厚的情谊。\n\n## 相关知识点\n- 与 [[cn-du-fu|杜甫]] 并称「李杜」，两人是唐代最有名的诗人，一个浪漫，一个现实。\n- 写过《赠孟浩然》赞美 [[cn-meng-hao-ran|孟浩然]]：「吾爱孟夫子，风流天下闻。」",
+      "outlinks": [
+        "cn-du-fu",
+        "cn-meng-hao-ran"
+      ],
+      "linkLabels": {
+        "cn-du-fu": "杜甫",
+        "cn-meng-hao-ran": "孟浩然"
+      },
+      "backlinks": [
+        "cn-du-fu",
+        "cn-kuang-heng",
+        "cn-li-dao-yuan",
+        "cn-meng-hao-ran",
+        "cn-meng-jiao",
+        "cn-wang-bo",
+        "cn-wang-zhi-huan",
+        "wk-jing-ye-si",
+        "wk-wang-lu-shan-pu-bu"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json",
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-li-bing",
+      "title": "李冰",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "战国",
+        "秦国",
+        "水利工程",
+        "都江堰"
+      ],
+      "aliases": [
+        "李冰父子"
+      ],
+      "body": "李冰，战国时期秦国蜀郡太守。他主持修建了都江堰水利工程，把岷江水分成内江和外江，既能防洪又能灌溉，使成都平原从此成为旱涝保收的「天府之国」。这项工程至今仍在发挥作用。\n\n## 课本里读到\n- 都江堰位于今天的四川成都附近，由鱼嘴、飞沙堰、宝瓶口等部分组成，是古人智慧的结晶。\n- 注意区分：上古治水的是大禹，战国修都江堰的是李冰，两人生活在不同时代。\n\n## 相关知识点\n- 《史记·河渠书》里提到「蜀守冰凿离碓」，记下了 [[cn-si-ma-qian|司马迁]] 所了解的这项工程。\n- 和大禹治水一样，都江堰也体现了中国人「与水相处、变害为利」的智慧。",
+      "outlinks": [
+        "cn-si-ma-qian"
+      ],
+      "linkLabels": {
+        "cn-si-ma-qian": "司马迁"
+      },
+      "backlinks": [
+        "cn-si-ma-qian"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-li-dao-yuan",
+      "title": "郦道元",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "北魏",
+        "地理学家",
+        "散文家"
+      ],
+      "aliases": [
+        "郦善长"
+      ],
+      "body": "郦道元（约470—527），字善长，北魏地理学家、散文家。他遍游各地、考察水道，为《水经》作注，写成四十卷《水经注》。这本书既是地理名著，也是优美的山水散文集。\n\n## 课本里读到\n- 《三峡》选自《水经注》：「自三峡七百里中，两岸连山，略无阙处。重岩叠嶂，隐天蔽日。」写的是长江三峡两岸群山连绵、几乎没有空缺的景象。「阙」通「缺」。\n- 文中按春夏秋冬写三峡：夏天水急，「虽乘奔御风，不以疾也」；秋天则「林寒涧肃，常有高猿长啸」。\n\n## 相关知识点\n- [[cn-li-bai|李白]] 的《早发白帝城》「朝辞白帝彩云间，千里江陵一日还」也写长江三峡行船之快，两篇可以对照着读。\n- 《水经注》与 [[wk-zuo-zhuan|《左传》]] 一样，都是既有史料价值又有文学价值的古代名著。",
+      "outlinks": [
+        "cn-li-bai",
+        "wk-zuo-zhuan"
+      ],
+      "linkLabels": {
+        "cn-li-bai": "李白",
+        "wk-zuo-zhuan": "《左传》"
+      },
+      "backlinks": [
+        "wk-zuo-zhuan"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-lian-po",
+      "title": "廉颇",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "战国",
+        "赵国",
+        "名将",
+        "负荆请罪"
+      ],
+      "aliases": [
+        "廉将军"
+      ],
+      "body": "廉颇，战国时期赵国名将，勇猛善战，一生为赵国立下许多战功。他起初看不起出身低微却官位更高的蔺相如，处处刁难；后来明白蔺相如处处避让是为了国家大局，十分羞愧，于是脱去上衣、背着荆条登门请罪。\n\n## 课本里读到\n- 「负荆请罪」：背着荆条向人认错赔罪，表示真心实意地道歉。荆条是古代用来打人的树枝，背着它上门就是甘愿受罚。\n- 「将相和」：将军与丞相和好，同心协力保卫国家。\n\n## 相关知识点\n- 与他「将相和」的是 [[cn-lin-xiang-ru|蔺相如]]，两人都以国家为重。\n- 故事出自 [[cn-si-ma-qian|司马迁]]《史记·廉颇蔺相如列传》；长平之战中接替他的是 [[cn-zhao-kuo|赵括]]。",
+      "outlinks": [
+        "cn-lin-xiang-ru",
+        "cn-si-ma-qian",
+        "cn-zhao-kuo"
+      ],
+      "linkLabels": {
+        "cn-lin-xiang-ru": "蔺相如",
+        "cn-si-ma-qian": "司马迁",
+        "cn-zhao-kuo": "赵括"
+      },
+      "backlinks": [
+        "cn-lin-xiang-ru",
+        "cn-si-ma-qian",
+        "cn-zhao-kuo"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-lin-xiang-ru",
+      "title": "蔺相如",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "战国",
+        "赵国",
+        "外交家",
+        "完璧归赵"
+      ],
+      "aliases": [
+        "蔺相如"
+      ],
+      "body": "蔺相如，战国时期赵国大臣。他原本只是个门客，却凭着机智和勇敢，两次为赵国立下大功：「完璧归赵」保住和氏璧，「渑池之会」维护赵国尊严。后来他被封为上卿，职位比大将廉颇还高。\n\n## 课本里读到\n- 「完璧归赵」：秦王想骗取赵国的和氏璧，蔺相如带璧入秦，识破秦王诡计，最终把璧完好无损地带回赵国。\n- 「负荆请罪」：老将军廉颇不服气，蔺相如处处避让他，说「先国家之急而后私仇」。廉颇知道后十分惭愧，背着荆条登门请罪，两人成为知己。\n\n## 相关知识点\n- 与 [[cn-lian-po|廉颇]] 的「将相和」是《史记》里最有名的故事之一，一个顾全大局，一个知错能改。\n- 故事出自 [[cn-si-ma-qian|司马迁]] 的《史记·廉颇蔺相如列传》。",
+      "outlinks": [
+        "cn-lian-po",
+        "cn-si-ma-qian"
+      ],
+      "linkLabels": {
+        "cn-lian-po": "廉颇",
+        "cn-si-ma-qian": "司马迁"
+      },
+      "backlinks": [
+        "cn-lian-po",
+        "cn-si-ma-qian"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-liu-yu-xi",
+      "title": "刘禹锡",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "唯物主义思想家"
+      ],
+      "aliases": [
+        "刘梦得",
+        "诗豪"
+      ],
+      "body": "刘禹锡（772—842），字梦得，唐代文学家、哲学家，被白居易称为「诗豪」。他一生多次被贬，却始终乐观刚强，诗里常有一种不服输的劲头。\n\n## 课本里读到\n- 《陋室铭》：「山不在高，有仙则名；水不在深，有龙则灵。斯是陋室，惟吾德馨。」房子简陋不要紧，住的人品德高尚就不陋。「铭」是刻在器物上警戒自己的文体。\n- 《望洞庭》：「湖光秋月两相和，潭面无风镜未磨。」把无风的洞庭湖面比作没磨过的铜镜。\n- 《浪淘沙》：「九曲黄河万里沙，浪淘风簸自天涯。」写出黄河的雄浑气势。\n\n## 相关知识点\n- 他与 [[cn-bai-ju-yi|白居易]] 晚年唱和很多，并称「刘白」；白居易曾赞他「彭城刘梦得，诗豪者也」。\n- 他和 [[cn-zhou-dun-yi|周敦颐]] 都借具体事物说理：一个写陋室，一个写莲花，托物言志。",
+      "outlinks": [
+        "cn-bai-ju-yi",
+        "cn-zhou-dun-yi"
+      ],
+      "linkLabels": {
+        "cn-bai-ju-yi": "白居易",
+        "cn-zhou-dun-yi": "周敦颐"
+      },
+      "backlinks": [
+        "cn-zhou-dun-yi"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-lv-shi-chun-qiu",
+      "title": "吕氏春秋",
+      "subject": "chinese",
+      "type": "book",
+      "tags": [
+        "先秦",
+        "杂家",
+        "寓言",
+        "典故出处"
+      ],
+      "aliases": [
+        "吕览"
+      ],
+      "body": "《吕氏春秋》是战国末期秦国相国吕不韦组织门客共同编写的一部书，内容兼收各家学说，被称为「杂家」代表作。书中保存了很多寓言故事，「掩耳盗铃」「刻舟求剑」都出自这里。\n\n## 课本里读到\n- 「掩耳盗铃」出自《自知》：捂住自己的耳朵去偷铃，以为别人也听不见，比喻自己欺骗自己。\n- 「刻舟求剑」出自《察今》：剑掉进江里，船走了，记号还在船上，按记号当然找不到剑，比喻拘泥成法、不知变通。\n\n## 相关知识点\n- 与 [[wk-han-fei-zi|《韩非子》]]、[[wk-zhan-guo-ce|《战国策》]] 同为先秦寓言故事的集中出处。\n- 「刻舟求剑」与「守株待兔」都在讲「情况变了，办法不变」，可以放在一起比较。",
+      "outlinks": [
+        "wk-han-fei-zi",
+        "wk-zhan-guo-ce"
+      ],
+      "linkLabels": {
+        "wk-han-fei-zi": "《韩非子》",
+        "wk-zhan-guo-ce": "《战国策》"
+      },
+      "backlinks": [
+        "wk-han-fei-zi",
+        "wk-zhan-guo-ce"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-lun-yu",
+      "title": "论语",
+      "subject": "chinese",
+      "type": "book",
+      "tags": [
+        "先秦",
+        "儒家经典",
+        "语录体",
+        "孔子"
+      ],
+      "aliases": [
+        "论语"
+      ],
+      "body": "《论语》是孔子弟子及再传弟子记录孔子及其弟子言行的一部语录体著作，共二十篇。它不像故事书那样有完整情节，而是一句一句的对话和格言，却是了解孔子思想最重要的书。\n\n## 课本里读到\n- 「学而时习之，不亦说乎」：「说」通「悦」，读 yuè，意思是愉快。学了又按时温习，不也很愉快吗？\n- 「三人行，必有我师焉」：几个人一起走路，其中一定有可以当老师的人——要虚心向别人学习。\n- 「温故而知新，可以为师矣」：温习旧知识能有新体会，就可以做老师了。\n\n## 相关知识点\n- 记录了 [[cn-kong-zi|孔子]] 的思想，他是儒家学派的创始人。\n- 与道家的 [[wk-zhuang-zi|《庄子》]] 并称先秦思想的两大经典。\n- 宋代 [[cn-zhou-dun-yi|周敦颐]] 在《爱莲说》里推崇的君子人格，也源于《论语》的仁礼思想。",
+      "outlinks": [
+        "cn-kong-zi",
+        "wk-zhuang-zi",
+        "cn-zhou-dun-yi"
+      ],
+      "linkLabels": {
+        "cn-kong-zi": "孔子",
+        "wk-zhuang-zi": "《庄子》",
+        "cn-zhou-dun-yi": "周敦颐"
+      },
+      "backlinks": [
+        "cn-kong-zi",
+        "cn-zhou-dun-yi",
+        "wk-zhuang-zi"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-meng-hao-ran",
+      "title": "孟浩然",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "山水田园"
+      ],
+      "aliases": [
+        "孟襄阳"
+      ],
+      "body": "孟浩然（689—740），唐代山水田园诗人，襄阳人，世称「孟襄阳」。他一生大部分时间隐居在家乡，诗多写田园生活和山水风光，风格清淡自然。\n\n## 课本里读到\n- [[wk-chun-xiao|《春晓》]]：「春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。」写春天早晨醒来时的所见所想。\n- 《宿建德江》：「移舟泊烟渚，日暮客愁新。」写旅途中的愁思。\n\n## 相关知识点\n- 与 [[cn-wang-wei|王维]] 并称「王孟」，是盛唐山水田园诗派的代表。\n- [[cn-li-bai|李白]] 很敬重他，写过《赠孟浩然》：「吾爱孟夫子，风流天下闻。」\n- 与 [[cn-meng-jiao|孟郊]] 同姓，都是唐代诗人；孟郊的《游子吟》写母爱，他的《春晓》写春景。",
+      "outlinks": [
+        "wk-chun-xiao",
+        "cn-wang-wei",
+        "cn-li-bai",
+        "cn-meng-jiao"
+      ],
+      "linkLabels": {
+        "wk-chun-xiao": "《春晓》",
+        "cn-wang-wei": "王维",
+        "cn-li-bai": "李白",
+        "cn-meng-jiao": "孟郊"
+      },
+      "backlinks": [
+        "cn-li-bai",
+        "cn-tao-yuan-ming",
+        "cn-wang-wei",
+        "wk-chun-xiao"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-meng-jiao",
+      "title": "孟郊",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "苦吟"
+      ],
+      "aliases": [
+        "孟东野"
+      ],
+      "body": "孟郊（751—814），字东野，唐代诗人。他写诗非常认真，反复推敲字句，被称为「苦吟诗人」。他与韩愈并称「韩孟」，诗风清峭峻拔。\n\n## 课本里读到\n- 《游子吟》：「慈母手中线，游子身上衣。临行密密缝，意恐迟迟归。谁言寸草心，报得三春晖。」歌颂伟大的母爱，是千古传诵的名篇。\n\n## 相关知识点\n- 《游子吟》写亲情，与 [[cn-li-bai|李白]] 的《静夜思》、[[cn-wang-wei|王维]] 的《九月九日忆山东兄弟》一样，都是课本里打动人心的情感名篇。\n- 与韩愈并称「韩孟」，是中唐「韩孟诗派」的代表。",
+      "outlinks": [
+        "cn-li-bai",
+        "cn-wang-wei"
+      ],
+      "linkLabels": {
+        "cn-li-bai": "李白",
+        "cn-wang-wei": "王维"
+      },
+      "backlinks": [
+        "cn-meng-hao-ran"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-ou-yang-xiu",
+      "title": "欧阳修",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "宋代",
+        "文学家",
+        "唐宋八大家",
+        "史学家"
+      ],
+      "aliases": [
+        "欧阳永叔",
+        "醉翁",
+        "六一居士"
+      ],
+      "body": "欧阳修（1007—1072），字永叔，号醉翁，晚年号六一居士，北宋文学家、史学家，「唐宋八大家」之一。他倡导平实自然的文风，奖掖后进，苏轼、曾巩等都得到过他的赏识。\n\n## 课本里读到\n- 《醉翁亭记》：「醉翁之意不在酒，在乎山水之间也。」这句后来常用来指本意不在此、而在别处。文章写滁州琅琊山的山水和百姓游玩的热闹，处处用「也」字收尾，读来从容有味。\n- 他与人合修《新唐书》，独撰《新五代史》。\n\n## 相关知识点\n- 嘉祐二年他主持科举时录取了 [[cn-su-shi|苏轼]]，称他是「奇才」，后来苏轼成为文坛领袖。\n- 他与 [[cn-fan-zhong-yan|范仲淹]] 共同参与庆历新政，范仲淹被贬时他挺身辩护。",
+      "outlinks": [
+        "cn-su-shi",
+        "cn-fan-zhong-yan"
+      ],
+      "linkLabels": {
+        "cn-su-shi": "苏轼",
+        "cn-fan-zhong-yan": "范仲淹"
+      },
+      "backlinks": [
+        "cn-fan-zhong-yan"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-si-ma-qian",
+      "title": "司马迁",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "西汉",
+        "史学家",
+        "散文家"
+      ],
+      "aliases": [
+        "司马子长",
+        "太史公"
+      ],
+      "body": "司马迁（约公元前145—？），字子长，西汉史学家。他继承父亲遗志，遍游名山大川、搜集史料，即使遭受宫刑也忍辱著书，终于写成《史记》——我国第一部纪传体通史，被鲁迅称为「史家之绝唱，无韵之离骚」。\n\n## 课本里读到\n- 《史记》用「本纪、世家、列传、表、书」五种体例，写了从黄帝到汉武帝三千多年的历史。课文里读到的许多成语故事，如「完璧归赵」「负荆请罪」「纸上谈兵」，都出自《史记》。\n- 《报任安书》中「人固有一死，或重于泰山，或轻于鸿毛」，表达了他发愤著书的决心。\n\n## 相关知识点\n- [[cn-lin-xiang-ru|蔺相如]] 与 [[cn-lian-po|廉颇]] 的故事出自《史记·廉颇蔺相如列传》。\n- 越王 [[cn-gou-jian|勾践]] 卧薪尝胆的事迹，记在《史记·越王勾践世家》里。\n- [[cn-zhao-kuo|赵括]] 长平之战的教训，也附记在廉颇蔺相如的传记之后。\n- 《史记·河渠书》还记下了蜀守 [[cn-li-bing|李冰]] 开凿离碓、修建都江堰的事迹。",
+      "outlinks": [
+        "cn-lin-xiang-ru",
+        "cn-lian-po",
+        "cn-gou-jian",
+        "cn-zhao-kuo",
+        "cn-li-bing"
+      ],
+      "linkLabels": {
+        "cn-lin-xiang-ru": "蔺相如",
+        "cn-lian-po": "廉颇",
+        "cn-gou-jian": "勾践",
+        "cn-zhao-kuo": "赵括",
+        "cn-li-bing": "李冰"
+      },
+      "backlinks": [
+        "cn-gou-jian",
+        "cn-li-bing",
+        "cn-lian-po",
+        "cn-lin-xiang-ru",
+        "cn-zhao-kuo",
+        "cn-zu-ti"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-su-shi",
+      "title": "苏轼",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "宋代",
+        "诗人",
+        "唐宋八大家",
+        "豪放派"
+      ],
+      "aliases": [
+        "苏东坡",
+        "东坡居士"
+      ],
+      "body": "苏轼（1037—1101），字子瞻，号东坡居士，北宋文学家，是「唐宋八大家」之一。他诗词文书画样样精通，性格豁达开朗，即使被贬到远方，也能写出乐观的诗。\n\n## 课本里读到\n- 《题西林壁》：「不识庐山真面目，只缘身在此山中。」说明身在其中反而不容易看清全局。\n- 《饮湖上初晴后雨》：「欲把西湖比西子，淡妆浓抹总相宜。」把西湖比作美女西施。\n- 《念奴娇·赤壁怀古》：气势豪放，是豪放派词作的代表。\n\n## 相关知识点\n- 他非常喜爱 [[cn-tao-yuan-ming|陶渊明]]，写了很多「和陶诗」向这位东晋诗人致敬。\n- 他推崇 [[cn-du-fu|杜甫]] 的诗，认为杜甫的作品值得反复学习。",
+      "outlinks": [
+        "cn-tao-yuan-ming",
+        "cn-du-fu"
+      ],
+      "linkLabels": {
+        "cn-tao-yuan-ming": "陶渊明",
+        "cn-du-fu": "杜甫"
+      },
+      "backlinks": [
+        "cn-ou-yang-xiu",
+        "cn-tao-yuan-ming",
+        "cn-wang-an-shi",
+        "cn-yang-wan-li"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-tao-hua-yuan-ji",
+      "title": "桃花源记",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "东晋",
+        "散文",
+        "理想世界",
+        "陶渊明"
+      ],
+      "aliases": [
+        "世外桃源"
+      ],
+      "body": "《桃花源记》是东晋诗人陶渊明的散文名篇。文章写一个渔人顺着溪水划船，穿过一片桃花林，发现一个与世隔绝的山村：那里土地肥沃、房屋整齐，人们安居乐业，不知道外面经历过多少朝代。渔人出来后再去找，却再也找不到了。\n\n## 读文要点\n- 成语「世外桃源」就出自这篇文章，指与世隔绝的美好地方，也常用来指脱离现实的幻想之地。\n- 「不足为外人道也」：村里人请渔人不要对外人说，为后来「再也找不到」埋下伏笔。\n\n## 相关知识点\n- 作者 [[cn-tao-yuan-ming|陶渊明]] 是田园诗派的创始人。\n- 唐代 [[cn-wang-wei|王维]] 写过《桃源行》，用诗的形式再讲了一遍桃花源的故事。\n- 它与 [[wk-zhuang-zi|《庄子》]] 里的小国寡民式理想有相通之处，都是对现实世界的一种超越想象。",
+      "outlinks": [
+        "cn-tao-yuan-ming",
+        "cn-wang-wei",
+        "wk-zhuang-zi"
+      ],
+      "linkLabels": {
+        "cn-tao-yuan-ming": "陶渊明",
+        "cn-wang-wei": "王维",
+        "wk-zhuang-zi": "《庄子》"
+      },
+      "backlinks": [
+        "cn-tao-yuan-ming"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-tao-yuan-ming",
+      "title": "陶渊明",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "东晋",
+        "诗人",
+        "田园诗派"
+      ],
+      "aliases": [
+        "陶潜",
+        "五柳先生",
+        "靖节先生"
+      ],
+      "body": "陶渊明（约365—427），名潜，字元亮，号五柳先生，东晋诗人，是中国「田园诗派」的创始人。他不愿为官，回到乡下种田读书，诗里写的多是田园风光和劳动生活。\n\n## 课本里读到\n- [[wk-tao-hua-yuan-ji|《桃花源记》]]：描绘了一个与世隔绝、安宁美好的世界，「世外桃源」这个成语就出自这里。\n- 《饮酒》：「采菊东篱下，悠然见南山。」写出悠闲自在的田园生活。\n- 《归园田居》：写他辞官回乡、躬耕田亩的生活。\n\n## 相关知识点\n- 他开创的田园诗风，影响了后来的 [[cn-wang-wei|王维]]、[[cn-meng-hao-ran|孟浩然]] 等唐代诗人。\n- 宋代的 [[cn-su-shi|苏轼]] 十分仰慕他，写了许多「和陶诗」。",
+      "outlinks": [
+        "wk-tao-hua-yuan-ji",
+        "cn-wang-wei",
+        "cn-meng-hao-ran",
+        "cn-su-shi"
+      ],
+      "linkLabels": {
+        "wk-tao-hua-yuan-ji": "《桃花源记》",
+        "cn-wang-wei": "王维",
+        "cn-meng-hao-ran": "孟浩然",
+        "cn-su-shi": "苏轼"
+      },
+      "backlinks": [
+        "cn-su-shi",
+        "cn-wang-wei",
+        "wk-tao-hua-yuan-ji",
+        "wk-zhuang-zi"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-wang-an-shi",
+      "title": "王安石",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "宋代",
+        "诗人",
+        "政治家",
+        "唐宋八大家"
+      ],
+      "aliases": [
+        "王介甫",
+        "半山",
+        "荆公"
+      ],
+      "body": "王安石（1021—1086），字介甫，号半山，北宋政治家、文学家。他主持过「熙宁变法」，也是「唐宋八大家」之一。他的诗前期多写社会现实，后期退居金陵后写了许多清新工整的写景小诗。\n\n## 课本里读到\n- 《元日》：「爆竹声中一岁除，春风送暖入屠苏。千门万户曈曈日，总把新桃换旧符。」写农历正月初一的热闹：放爆竹、喝屠苏酒、换桃符。「桃符」就是后来春联的前身。\n- 《泊船瓜洲》：「春风又绿江南岸，明月何时照我还。」其中「绿」字据说反复推敲才定下，是炼字的著名例子。\n\n## 相关知识点\n- 北宋的 [[cn-fan-zhong-yan|范仲淹]] 主持「庆历新政」，比他的变法更早，两人都是想振兴国家的改革家。\n- 他曾与 [[cn-su-shi|苏轼]] 在政见上有分歧，但两人彼此欣赏对方的才华；苏轼写史论时多次谈到王安石。",
+      "outlinks": [
+        "cn-fan-zhong-yan",
+        "cn-su-shi"
+      ],
+      "linkLabels": {
+        "cn-fan-zhong-yan": "范仲淹",
+        "cn-su-shi": "苏轼"
+      },
+      "backlinks": [
+        "cn-fan-zhong-yan",
+        "cn-yang-wan-li"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-wang-bo",
+      "title": "王勃",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "初唐四杰"
+      ],
+      "aliases": [
+        "王子安"
+      ],
+      "body": "王勃（650—676），字子安，初唐诗人，「初唐四杰」之一（另外三位是杨炯、卢照邻、骆宾王）。他才华出众，可惜英年早逝，只活了二十七岁。\n\n## 课本里读到\n- 《送杜少府之任蜀州》：「海内存知己，天涯若比邻。」写友情不受距离阻隔，是送别诗里的名句。\n- 《滕王阁序》：「落霞与孤鹜齐飞，秋水共长天一色。」是千古传诵的骈文名篇。\n\n## 相关知识点\n- 他的《送杜少府之任蜀州》与 [[cn-li-bai|李白]] 的《赠汪伦》都是课本里著名的送别诗。\n- 作为「初唐四杰」之一，他为唐代诗歌的繁荣打下了基础。",
+      "outlinks": [
+        "cn-li-bai"
+      ],
+      "linkLabels": {
+        "cn-li-bai": "李白"
+      },
+      "backlinks": [
+        "cn-wang-zhi-huan"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-wang-wei",
+      "title": "王维",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "山水田园",
+        "诗佛"
+      ],
+      "aliases": [
+        "王摩诘",
+        "诗佛"
+      ],
+      "body": "王维（701—761），字摩诘，唐代山水田园诗人，被后人称为「诗佛」。他信奉佛教，诗里常有安静空灵的意境。苏轼评价他「诗中有画，画中有诗」——读他的诗，就像在看一幅画。\n\n## 课本里读到\n- 《九月九日忆山东兄弟》：「独在异乡为异客，每逢佳节倍思亲。」写重阳节思念家乡亲人。\n- 《相思》：「红豆生南国，春来发几枝。」用红豆寄托思念。\n- 《山居秋暝》：「空山新雨后，天气晚来秋。」写山村傍晚的清新。\n\n## 相关知识点\n- 与 [[cn-meng-hao-ran|孟浩然]] 并称「王孟」，同属山水田园诗派。\n- 他笔下的田园生活，继承了 [[cn-tao-yuan-ming|陶渊明]] 开创的田园诗传统。",
+      "outlinks": [
+        "cn-meng-hao-ran",
+        "cn-tao-yuan-ming"
+      ],
+      "linkLabels": {
+        "cn-meng-hao-ran": "孟浩然",
+        "cn-tao-yuan-ming": "陶渊明"
+      },
+      "backlinks": [
+        "cn-meng-hao-ran",
+        "cn-meng-jiao",
+        "cn-tao-yuan-ming",
+        "wk-chun-xiao",
+        "wk-tao-hua-yuan-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-wang-zhi-huan",
+      "title": "王之涣",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "唐代",
+        "诗人",
+        "边塞诗"
+      ],
+      "aliases": [
+        "王季凌"
+      ],
+      "body": "王之涣（688—742），字季凌，唐代诗人。他擅长写边塞风光，诗虽流传下来的不多，但首首都是名作。「旗亭画壁」的典故讲的就是他和王昌龄、高适比试诗名的故事。\n\n## 课本里读到\n- [[wk-deng-guan-que-lou|《登鹳雀楼》]]：「白日依山尽，黄河入海流。欲穷千里目，更上一层楼。」后两句告诉我们站得更高才能看得更远。\n- 《凉州词》：「黄河远上白云间，一片孤城万仞山。」写边塞的辽阔苍凉。\n\n## 相关知识点\n- 他与 [[cn-li-bai|李白]] 同为唐代诗人，《登鹳雀楼》和《静夜思》都是课本里必背的名篇。\n- 与高适、王昌龄齐名，同属唐代边塞诗人。\n- 同为唐代诗人的 [[cn-wang-bo|王勃]] 以《送杜少府之任蜀州》闻名，两人都有千古传诵的名句。",
+      "outlinks": [
+        "wk-deng-guan-que-lou",
+        "cn-li-bai",
+        "cn-wang-bo"
+      ],
+      "linkLabels": {
+        "wk-deng-guan-que-lou": "《登鹳雀楼》",
+        "cn-li-bai": "李白",
+        "cn-wang-bo": "王勃"
+      },
+      "backlinks": [
+        "wk-deng-guan-que-lou"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-wang-lu-shan-pu-bu",
+      "title": "望庐山瀑布",
+      "subject": "chinese",
+      "type": "work",
+      "tags": [
+        "唐代",
+        "七言绝句",
+        "夸张",
+        "李白"
+      ],
+      "aliases": [
+        "飞流直下三千尺"
+      ],
+      "body": "《望庐山瀑布》是李白游览庐山香炉峰时写下的一首七言绝句。诗把瀑布写得像银河从天上落下来，气势磅礴，是夸张手法的经典例子。\n\n## 原诗\n> 日照香炉生紫烟，遥看瀑布挂前川。\n> 飞流直下三千尺，疑是银河落九天。\n\n## 读诗要点\n- 「三千尺」不是量出来的，是夸张，极写瀑布之长。\n- 「疑是银河落九天」用想象把瀑布比作银河，「九天」指极高的天空。\n\n## 相关知识点\n- 作者 [[cn-li-bai|李白]] 是浪漫主义诗人，最擅长这种奇特想象。\n- 与 [[wk-jing-ye-si|《静夜思》]] 同出李白之手，一首豪放、一首深情，可以对照着读。",
+      "outlinks": [
+        "cn-li-bai",
+        "wk-jing-ye-si"
+      ],
+      "linkLabels": {
+        "cn-li-bai": "李白",
+        "wk-jing-ye-si": "《静夜思》"
+      },
+      "backlinks": [
+        "wk-jing-ye-si"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-xin-xu",
+      "title": "新序",
+      "subject": "chinese",
+      "type": "book",
+      "tags": [
+        "西汉",
+        "刘向",
+        "历史故事",
+        "典故出处"
+      ],
+      "aliases": [
+        "刘向新序"
+      ],
+      "body": "《新序》是西汉学者刘向编撰的历史故事集，收录了许多先秦到汉代的小故事，用来劝人向善、警戒过失。成语「叶公好龙」就出自《新序·杂事》。\n\n## 课本里读到\n- 「叶公好龙」：叶公天天画龙、谈龙，真龙来了却吓得逃跑。比喻嘴上说爱好某事物，实际上并不真爱好，甚至害怕它。\n- 读这个故事要分清「表面喜欢」和「真的喜欢」：真喜欢一件事，就该愿意面对它真实的样子。\n\n## 相关知识点\n- 编者刘向还整理过 [[wk-zhan-guo-ce|《战国策》]]，「狐假虎威」「亡羊补牢」就收在那本书里。\n- 「叶公好龙」和 [[wk-han-fei-zi|《韩非子》]] 里的「滥竽充数」都在提醒我们：真伪要经得起检验。",
+      "outlinks": [
+        "wk-zhan-guo-ce",
+        "wk-han-fei-zi"
+      ],
+      "linkLabels": {
+        "wk-zhan-guo-ce": "《战国策》",
+        "wk-han-fei-zi": "《韩非子》"
+      },
+      "backlinks": [
+        "wk-zhan-guo-ce"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-yang-wan-li",
+      "title": "杨万里",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "宋代",
+        "诗人",
+        "中兴四大诗人",
+        "诚斋体"
+      ],
+      "aliases": [
+        "杨诚斋",
+        "诚斋先生"
+      ],
+      "body": "杨万里（1127—1206），字廷秀，号诚斋，南宋诗人。他与陆游、范成大、尤袤并称「中兴四大诗人」。他的诗语言浅白、活泼有趣，常常从小场景里发现大自然的妙处，后人把这种风格叫作「诚斋体」。\n\n## 课本里读到\n- 《晓出净慈寺送林子方》：「接天莲叶无穷碧，映日荷花别样红。」写六月西湖的荷叶荷花：碧绿的叶子一直铺到天边，荷花被阳光映得格外红。\n- 《小池》：「小荷才露尖尖角，早有蜻蜓立上头。」细心观察小小的荷叶和蜻蜓，充满童趣。\n\n## 相关知识点\n- 他和 [[cn-su-shi|苏轼]] 都是宋代写西湖的名家，苏轼的《饮湖上初晴后雨》也描绘了西湖美景。\n- 同是宋代诗人的 [[cn-wang-an-shi|王安石]] 写过《元日》，两人都在诗里留下了传统的节日与风景。",
+      "outlinks": [
+        "cn-su-shi",
+        "cn-wang-an-shi"
+      ],
+      "linkLabels": {
+        "cn-su-shi": "苏轼",
+        "cn-wang-an-shi": "王安石"
+      },
+      "backlinks": [
+        "wk-chun-xiao"
+      ],
+      "usedBy": {
+        "questions": [
+          "poetry.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-zhan-guo-ce",
+      "title": "战国策",
+      "subject": "chinese",
+      "type": "book",
+      "tags": [
+        "先秦",
+        "史书",
+        "寓言",
+        "典故出处"
+      ],
+      "aliases": [
+        "战国策"
+      ],
+      "body": "《战国策》是一部记录战国时期各国策士言行的史书，由西汉刘向整理编订并定名。里面有不少脍炙人口的寓言：画蛇添足、亡羊补牢、狐假虎威，都出自这本书。\n\n## 课本里读到\n- 「画蛇添足」出自《齐策》：比赛画蛇的人给蛇添上脚，反而输了，比喻多此一举、把事情弄糟。\n- 「亡羊补牢」出自《楚策》：羊丢了赶紧修羊圈，还不算晚，比喻出了问题及时补救。\n- 「狐假虎威」出自《楚策》：狐狸借老虎的威风吓跑百兽，比喻依仗别人的势力欺压人。\n\n## 相关知识点\n- 整理者刘向还编了 [[wk-xin-xu|《新序》]]，「叶公好龙」就收在那里。\n- 与 [[wk-han-fei-zi|《韩非子》]]、[[wk-lv-shi-chun-qiu|《吕氏春秋》]] 并称先秦寓言的三大来源。",
+      "outlinks": [
+        "wk-xin-xu",
+        "wk-han-fei-zi",
+        "wk-lv-shi-chun-qiu"
+      ],
+      "linkLabels": {
+        "wk-xin-xu": "《新序》",
+        "wk-han-fei-zi": "《韩非子》",
+        "wk-lv-shi-chun-qiu": "《吕氏春秋》"
+      },
+      "backlinks": [
+        "wk-han-fei-zi",
+        "wk-lv-shi-chun-qiu",
+        "wk-xin-xu",
+        "wk-zuo-zhuan"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-zhao-kuo",
+      "title": "赵括",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "战国",
+        "赵国",
+        "纸上谈兵",
+        "长平之战"
+      ],
+      "aliases": [
+        "赵括"
+      ],
+      "body": "赵括，战国时期赵国将领，是名将赵奢的儿子。他从小熟读兵书，谈起打仗头头是道，却没有实战经验。长平之战中，赵王让他接替老将廉颇，他照搬书本、贸然出击，结果被秦军大败，四十万赵军覆没。\n\n## 课本里读到\n- 「纸上谈兵」：在纸面上谈论用兵，比喻空谈理论、不能解决实际问题。\n- 这个成语提醒我们：书本知识要和实际结合，光会说不算真本事。\n\n## 相关知识点\n- 他接替的是老将 [[cn-lian-po|廉颇]]；两人的经历说明「经验」在实战中有多重要。\n- 与 [[cn-zhu-ge-liang|诸葛亮]] 形成鲜明对照：一个空谈兵书招致大败，一个审时度势、谨慎用兵。\n- 事情记在 [[cn-si-ma-qian|司马迁]] 的《史记》里。",
+      "outlinks": [
+        "cn-lian-po",
+        "cn-zhu-ge-liang",
+        "cn-si-ma-qian"
+      ],
+      "linkLabels": {
+        "cn-lian-po": "廉颇",
+        "cn-zhu-ge-liang": "诸葛亮",
+        "cn-si-ma-qian": "司马迁"
+      },
+      "backlinks": [
+        "cn-lian-po",
+        "cn-si-ma-qian",
+        "cn-zhu-ge-liang"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-zhou-dun-yi",
+      "title": "周敦颐",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "宋代",
+        "哲学家",
+        "理学奠基人"
+      ],
+      "aliases": [
+        "周茂叔",
+        "濂溪先生"
+      ],
+      "body": "周敦颐（1017—1073），字茂叔，号濂溪，北宋哲学家。他写了《太极图说》《通书》，是宋明理学的开山人物。短短一篇《爱莲说》让他家喻户晓。\n\n## 课本里读到\n- 《爱莲说》：「出淤泥而不染，濯清涟而不妖，中通外直，不蔓不枝，香远益清，亭亭净植。」莲花从污泥里长出来却不被沾染，经过清水洗涤却不显得妖媚。作者借莲花比喻君子高洁的品格。\n- 文中还用菊比喻隐逸者、用牡丹比喻富贵者，只有莲是「花之君子」。\n\n## 相关知识点\n- 《爱莲说》的君子理想来自 [[wk-lun-yu|《论语》]] 里「君子」的人格追求，比如「君子谋道不谋食」。\n- 同为宋代的 [[cn-liu-yu-xi|刘禹锡]] 在《陋室铭》里用陋室表现安贫乐道，两篇文章都用了「托物言志」的写法。",
+      "outlinks": [
+        "wk-lun-yu",
+        "cn-liu-yu-xi"
+      ],
+      "linkLabels": {
+        "wk-lun-yu": "《论语》",
+        "cn-liu-yu-xi": "刘禹锡"
+      },
+      "backlinks": [
+        "cn-liu-yu-xi",
+        "wk-lun-yu"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-zhu-ge-liang",
+      "title": "诸葛亮",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "三国",
+        "蜀汉",
+        "政治家",
+        "军事家"
+      ],
+      "aliases": [
+        "诸葛孔明",
+        "卧龙",
+        "武侯"
+      ],
+      "body": "诸葛亮（181—234），字孔明，号卧龙，三国时期蜀汉丞相。他博览群书、足智多谋，刘备「三顾茅庐」请他出山后，他辅佐刘备建立蜀汉，提出著名的《隆中对》战略。他写的《出师表》情真意切，是千古传诵的表文。\n\n## 课本里读到\n- 「三顾茅庐」：刘备三次亲自到隆中拜访诸葛亮，请他辅佐。后来比喻真心诚意地一再邀请有才能的人。\n- 《出师表》：「鞠躬尽瘁，死而后已」——恭敬谨慎地工作到最后一刻，常用来赞美无私奉献的精神。\n\n## 相关知识点\n- 与 [[cn-zhao-kuo|赵括]] 刚好形成对照：一个脚踏实地、审时度势，一个只会空谈兵书；都和「用兵」有关，结局却大不相同。\n- 「三顾茅庐」就像 [[cn-kuang-heng|匡衡]] 凿壁偷光一样，都体现了对求学、求才的执着。",
+      "outlinks": [
+        "cn-zhao-kuo",
+        "cn-kuang-heng"
+      ],
+      "linkLabels": {
+        "cn-zhao-kuo": "赵括",
+        "cn-kuang-heng": "匡衡"
+      },
+      "backlinks": [
+        "cn-zhao-kuo"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-zhuang-zi",
+      "title": "庄子",
+      "subject": "chinese",
+      "type": "book",
+      "tags": [
+        "先秦",
+        "道家",
+        "寓言",
+        "典故出处"
+      ],
+      "aliases": [
+        "南华经",
+        "庄周"
+      ],
+      "body": "《庄子》是战国时道家代表人物庄周的著作，想象奇特、寓言丰富。书中把深刻哲理藏在有趣的故事里，「井底之蛙」「庖丁解牛」「鹏程万里」都出自这里。\n\n## 课本里读到\n- 「井底之蛙」出自《秋水》：住在井底的青蛙以为天只有井口大，比喻见识短浅、眼界不宽。\n- 同篇里还有「东海之鳖」的故事：大海辽阔，井里的青蛙根本想象不到，用来提醒人要见世面。\n\n## 相关知识点\n- 与儒家的 [[wk-lun-yu|《论语》]] 并称先秦思想的两座高峰：一个讲仁礼，一个讲逍遥。\n- 东晋诗人 [[cn-tao-yuan-ming|陶渊明]] 的诗文中常有庄子式的旷达与自由，如「采菊东篱下，悠然见南山」。",
+      "outlinks": [
+        "wk-lun-yu",
+        "cn-tao-yuan-ming"
+      ],
+      "linkLabels": {
+        "wk-lun-yu": "《论语》",
+        "cn-tao-yuan-ming": "陶渊明"
+      },
+      "backlinks": [
+        "wk-lun-yu",
+        "wk-tao-hua-yuan-ji"
+      ],
+      "usedBy": {
+        "questions": [
+          "idiom.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "cn-zu-ti",
+      "title": "祖逖",
+      "subject": "chinese",
+      "type": "person",
+      "tags": [
+        "东晋",
+        "爱国将领",
+        "闻鸡起舞"
+      ],
+      "aliases": [
+        "祖士雅"
+      ],
+      "body": "祖逖（266—321），字士雅，东晋名将。他和好友刘琨都胸怀报国之志，每天一听到鸡叫就起床练剑，从不同断，这就是「闻鸡起舞」。后来祖逖率军北伐，收复了黄河以南的大片土地。\n\n## 课本里读到\n- 「闻鸡起舞」：听到鸡叫就起来舞剑，比喻有志气的人及时奋发、勤学苦练。\n- 它和「卧薪尝胆」不同：一个是发愤图强雪耻，一个是抓紧时间练本领。\n\n## 相关知识点\n- 与他一起练剑的是刘琨；「闻鸡起舞」常与 [[cn-gou-jian|勾践]] 卧薪尝胆、[[cn-kuang-heng|匡衡]] 凿壁偷光放在一起讲勤奋。\n- 他的故事记在唐代房玄龄等人编撰的正史《晋书》里，与 [[cn-si-ma-qian|司马迁]]《史记》中的名将列传一样，都是正史里的人物篇章。",
+      "outlinks": [
+        "cn-gou-jian",
+        "cn-kuang-heng",
+        "cn-si-ma-qian"
+      ],
+      "linkLabels": {
+        "cn-gou-jian": "勾践",
+        "cn-kuang-heng": "匡衡",
+        "cn-si-ma-qian": "司马迁"
+      },
+      "backlinks": [
+        "cn-gou-jian",
+        "cn-kuang-heng"
+      ],
+      "usedBy": {
+        "questions": [
+          "people.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "wk-zuo-zhuan",
+      "title": "左传",
+      "subject": "chinese",
+      "type": "book",
+      "tags": [
+        "先秦",
+        "编年史",
+        "历史散文"
+      ],
+      "aliases": [
+        "春秋左氏传",
+        "左氏春秋"
+      ],
+      "body": "《左传》全称《春秋左氏传》，是我国第一部叙事详细的编年体史书，相传为春秋时鲁国史官左丘明所作。它按年份记载春秋时期的历史，战争、外交、人物对话写得生动具体。\n\n## 课本里读到\n- 《曹刿论战》选自《左传·庄公十年》：齐国攻打鲁国，曹刿求见鲁庄公，指挥作战。他提出「一鼓作气，再而衰，三而竭」——第一次击鼓士气最旺，第二次衰落，第三次就耗尽了。\n- 文章说明打仗不只看兵力，更要取信于民、把握战机。\n\n## 相关知识点\n- 与 [[wk-zhan-guo-ce|《战国策》]] 同为先秦历史散文的代表：一个记春秋，一个记战国。\n- 北魏 [[cn-li-dao-yuan|郦道元]] 的《水经注》同样既是地理名著，也是优美的古代散文。",
+      "outlinks": [
+        "wk-zhan-guo-ce",
+        "cn-li-dao-yuan"
+      ],
+      "linkLabels": {
+        "wk-zhan-guo-ce": "《战国策》",
+        "cn-li-dao-yuan": "郦道元"
+      },
+      "backlinks": [
+        "cn-li-dao-yuan"
+      ],
+      "usedBy": {
+        "questions": [
+          "prose.json"
+        ],
+        "words": []
+      }
+    }
+  ],
+  "indexById": {
+    "cn-bai-ju-yi": 0,
+    "wk-chun-xiao": 1,
+    "wk-deng-guan-que-lou": 2,
+    "cn-du-fu": 3,
+    "cn-fan-zhong-yan": 4,
+    "cn-gou-jian": 5,
+    "wk-han-fei-zi": 6,
+    "wk-jing-ye-si": 7,
+    "cn-kong-zi": 8,
+    "cn-kuang-heng": 9,
+    "cn-li-bai": 10,
+    "cn-li-bing": 11,
+    "cn-li-dao-yuan": 12,
+    "cn-lian-po": 13,
+    "cn-lin-xiang-ru": 14,
+    "cn-liu-yu-xi": 15,
+    "wk-lv-shi-chun-qiu": 16,
+    "wk-lun-yu": 17,
+    "cn-meng-hao-ran": 18,
+    "cn-meng-jiao": 19,
+    "cn-ou-yang-xiu": 20,
+    "cn-si-ma-qian": 21,
+    "cn-su-shi": 22,
+    "wk-tao-hua-yuan-ji": 23,
+    "cn-tao-yuan-ming": 24,
+    "cn-wang-an-shi": 25,
+    "cn-wang-bo": 26,
+    "cn-wang-wei": 27,
+    "cn-wang-zhi-huan": 28,
+    "wk-wang-lu-shan-pu-bu": 29,
+    "wk-xin-xu": 30,
+    "cn-yang-wan-li": 31,
+    "wk-zhan-guo-ce": 32,
+    "cn-zhao-kuo": 33,
+    "cn-zhou-dun-yi": 34,
+    "cn-zhu-ge-liang": 35,
+    "wk-zhuang-zi": 36,
+    "cn-zu-ti": 37,
+    "wk-zuo-zhuan": 38
+  }
+}

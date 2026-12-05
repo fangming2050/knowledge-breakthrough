@@ -3,6 +3,73 @@
 纯静态单页答题游戏，零外部依赖，电脑浏览器打开即可玩。
 线上地址：https://fangming2050.github.io/knowledge-breakthrough/
 
+## 知识库：Obsidian 式双向链接（知识点关联）
+
+知识点用 **Markdown 文件**管理，可以直接拿 Obsidian 打开 `knowledge-bank/` 目录编辑、预览双链，
+不需要学私有格式。答题后，题目关联的知识点会以「延伸阅读」小标签出现在反馈浮层里，
+点开卡片能顺着双链一直逛下去——这就是「答完这道题，还能认识这个人/这个概念」的入口。
+
+```
+knowledge-bank/                ← 唯一真源（人工维护，一个知识点一个 .md，按科目分目录）
+  chinese/cn-li-bai.md          人物 · 李白
+  chinese/cn-gou-jian.md        人物 · 勾践
+  chinese/wk-lun-yu.md          典籍 · 论语
+  chinese/wk-jing-ye-si.md      作品 · 静夜思
+  …                              （当前 39 个知识点，覆盖四类语文题）
+        │  node build-kb.mjs（解析 frontmatter + 双链 → 校验 → 反算反链/被引用）
+        ▼
+knowledge.json / knowledge.bundle.js   ← 编译产物，请勿手改
+```
+
+**单条知识点文件长这样**（`knowledge-bank/chinese/cn-li-bai.md`）：
+
+```markdown
+---
+id: cn-li-bai          # 全局唯一、永不改动的稳定 ID；文件名也用 id.md
+title: 李白
+subject: chinese
+type: person           # person / work / concept / event / place / word
+tags: [唐代, 诗人, 诗仙]
+aliases: [李太白, 青莲居士]
+---
+
+李白，唐代浪漫主义诗人，被后人称为「诗仙」。
+
+## 相关知识点
+- 与 [[cn-du-fu|杜甫]] 并称「李杜」。
+```
+
+三条必须遵守的约定：
+
+1. **链接写 `[[id|显示文字]]`，不写标题**——笔记改名后 `[[标题]]` 会全断，`[[id]]` 不会。
+2. **只写正向链接**，反向链接（谁引用了我）由构建脚本自动反算，不要手写。
+3. **文件名 = `id.md`**，id 全局唯一；脚本会校验双链目标存在、`kb` 引用存在，断链直接构建失败。
+
+**让题目挂上知识点**：在 `quiz-data/*.json`（或 `words-data` 的词条）里加可选字段 `kb`：
+
+```json
+{ "q": "「床前明月光」的下一句是什么？", "o": [...], "a": 0,
+  "src": "《静夜思》· 李白", "tip": "……", "kb": ["cn-li-bai"] }
+```
+
+**标准管理流程**（三步，和题库/词库一致）：
+
+```bash
+# ① 用 Obsidian 编辑/新增知识点，或在题目里填 kb
+# ② 重新构建（两个脚本都要跑：kb 需要读题库的 kb 字段来反算 usedBy）
+node build-quiz.mjs
+node build-kb.mjs
+# ③ 提交源数据 + 两个产物
+git add knowledge-bank/ quiz-data/ knowledge.json knowledge.bundle.js quiz.json quiz.bundle.js
+```
+
+当前规模：**39 个知识点 / 91 条正向链接 / 零孤立节点**，四类语文题 **40/40 全部挂接**：
+- `type: person` 人物 **27** 个：李白、杜甫等诗人 10 位，孔子、司马迁、范仲淹等学者/文人 9 位，勾践、蔺相如、诸葛亮等历史人物 8 位；
+- `type: book` 典籍 **7** 部：论语、左传、韩非子、战国策、吕氏春秋、庄子、新序（成语典故与文言文的主要出处）；
+- `type: work` 作品 **5** 部：静夜思、春晓、望庐山瀑布、登鹳雀楼、桃花源记。
+若新增题目，务必给它挂 `kb`，并确认 `quizSources()` 会把 `kb` 传进抽题池（曾因漏传导致本地看不到标签）。
+`knowledge.bundle.js` 是 `knowledge.json` 的同步副本，供 `file://` 双击预览；线上 http(s) 优先 `fetch` JSON。
+
 ## 语文题库：分类管理
 
 语文题已从 `index.html` 里抽离，改为和英语词库同构的 JSON 题库，**按专题分类**：
@@ -170,7 +237,10 @@ git add words-data/ words.json words.bundle.js
 | 文件 | 作用 |
 |---|---|
 | `index.html` | 游戏页面（HTML/CSS/JS；数学/科学等学科题仍在 `BANK`，语文题走 `quiz.json`） |
-| `quiz-data/*.json` | **语文题库唯一真源**：4 个专题各一个文件 |
+| `knowledge-bank/**/*.md` | **知识库唯一真源**：一个知识点一个 `.md`，Obsidian 可直接编辑 |
+| `knowledge.json` / `knowledge.bundle.js` | 知识库编译产物（线上 fetch / 本地双击副本） |
+| `build-kb.mjs` | 知识库编译脚本：解析双链、校验断链、反算反链与 usedBy |
+| `quiz-data/*.json` | **语文题库唯一真源**：4 个专题各一个文件（题目可用 `kb` 挂知识点） |
 | `quiz.json` / `quiz.bundle.js` | 语文题库编译产物（线上 fetch / 本地双击副本） |
 | `build-quiz.mjs` | 语文题库编译脚本（幂等，可反复运行） |
 | `words-data/*.json` | **词库唯一真源**：教材册 + 趣味主题 + 人工修正 |
@@ -187,6 +257,8 @@ git add words-data/ words.json words.bundle.js
 词卡答题前只露单词 / 音标 / 词性；答完后反馈以半透明浮层盖在选项上方（仍能看见选项），
 词卡释义与出处也收进浮层；浮层内容多行时选项区自动增高以留出卡片内边距，
 不必下滑就能点「下一题」。点小喇叭可听原生发音。
+答完题若带有知识点关联，浮层里会出现「延伸阅读」标签，点开弹出知识点卡片，
+卡片正文里的蓝色双链和下方标签都能继续点，按 `Esc` 或点 × / 遮罩关闭。
 
 小喇叭走浏览器原生 `SpeechSynthesis`（Web Speech API），零依赖、不耗流量。启动时从 `getVoices()` 里**显式挑一个英文语音**（优先美音、自然音色，排除中文与搞怪语音），并监听 `voiceschanged` 等语音列表异步加载完成——只写 `lang="en-US"` 而不指定 `voice` 时，中文系统的浏览器常拿默认中文引擎念英文，会逐字母拼读、怪腔怪调。若系统一个英文语音都没有，会提示换 Chrome 或到系统设置里安装英文朗读声音（macOS 选 Samantha / Alex，Windows 选 Microsoft Aria / Zira）。朗读前还会把词条里的 `...`、`sb.`、`sth.` 转成能读的英文，避免被念成 "dot dot dot" / "S B"。
 
