@@ -7,6 +7,7 @@
 <title>星仔答题大冒险 · 知识探险队</title>
 <!-- words.json 的同步副本，让 file:// 双击预览也能加载完整词库（fetch 在 file:// 下会被 CORS 拦） -->
 <script src="words.bundle.js"></script>
+<script src="quiz.bundle.js"></script>
 <!--
   DESIGN CONTEXT (impeccable)
   Audience : 小学高年级 ~ 初中生（约 8-15 岁），在电脑浏览器中独立作答
@@ -548,6 +549,7 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
         </div>
         <p class="mode-hint" id="modeHint">五大学科混着来，答对收星星～</p>
         <div class="stage-switch" id="stageSwitch" role="tablist" aria-label="选择学级" hidden></div>
+        <div class="stage-switch" id="categorySwitch" role="tablist" aria-label="选择语文专题" hidden></div>
         <p class="pick-label" id="pickLabel">今天想挑战哪一科？</p>
         <div class="subjects" id="subjects" role="group" aria-label="选择题目的科目"></div>
         <button class="btn btn--sun" id="startBtn">出发！开始闯关 <svg class="icon" style="width:22px;height:22px"><use href="#i-arrow"/></svg></button>
@@ -734,13 +736,8 @@ kbd{display:inline-block;background:var(--card);border:2px solid var(--ink-3);bo
    QUESTION BANK — 适合小学高年级 ~ 初中，题干与解析均经过核校
    ============================================================ */
 const BANK = [
-  // 语文
-  {s:"语文",q:"「床前明月光」的下一句是什么？",o:["疑是地上霜","举头望明月","低头思故乡","月落乌啼霜满天"],a:0,tip:"出自李白的《静夜思》：床前明月光，疑是地上霜。举头望明月，低头思故乡。"},
-  {s:"语文",q:"「春眠不觉晓，处处闻啼鸟」的作者是谁？",o:["李白","杜甫","孟浩然","白居易"],a:2,tip:"这是唐代诗人孟浩然的《春晓》，写的是春天早晨醒来时的情景。"},
-  {s:"语文",q:"成语「守株待兔」属于哪一类故事？",o:["神话传说","寓言故事","历史战役","民间歌谣"],a:1,tip:"出自《韩非子·五蠹》：农夫偶然捡到撞死在树桩上的兔子，便放下农具天天等，比喻死守经验、不知变通。"},
-  {s:"语文",q:"「三人行，必有我师焉」出自哪本书？",o:["《论语》","《西游记》","《史记》","《诗经》"],a:0,tip:"出自《论语·述而》，是孔子的话：几个人一起走路，其中一定有可以当我老师的人。"},
-  {s:"语文",q:"下列哪个词和「高兴」的意思最接近？",o:["悲伤","欢喜","愤怒","惊慌"],a:1,tip:"「欢喜」和「高兴」都表示心情愉快，是近义词；其余三个都是不同的情绪。"},
-  {s:"语文",q:"「画蛇添足」告诉我们什么道理？",o:["做事要越快越好","多花时间总没错","做了多余的事反而把事情弄糟","画画要先打草稿"],a:2,tip:"故事里的人给蛇添上脚，反而失去了酒。比喻多此一举，不但没好处，还会坏事。"},
+  /* 语文题已迁至 quiz-data/ 分类题库，由 quiz.json 动态加载；
+     这里只保留数学 / 科学 / 历史国学 / 地理常识等学科题。 */
   // 数学
   {s:"数学",q:"1 + 2 + 3 + … + 10 的结果是多少？",o:["45","50","55","60"],a:2,tip:"首尾配对：(1+10)+(2+9)+(3+8)+(4+7)+(5+6) = 11 × 5 = 55。"},
   {s:"数学",q:"一个正方形边长 5 厘米，它的周长是多少？",o:["10 厘米","20 厘米","25 厘米","25 平方厘米"],a:1,tip:"周长 = 边长 × 4 = 20 厘米。25 平方厘米是它的面积，注意别把周长和面积弄混啦。"},
@@ -771,10 +768,6 @@ const BANK = [
   {s:"地理常识",q:"被称为「春城」的是我国哪座城市？",o:["哈尔滨","昆明","广州","成都"],a:1,tip:"云南昆明海拔较高、纬度偏低，冬无严寒夏无酷暑，四季如春，所以叫「春城」。"},
   {s:"地理常识",q:"在一般地图上，海洋通常用哪种颜色表示？",o:["绿色","黄色","蓝色","棕色"],a:2,tip:"地图上常用蓝色表示水域，颜色越深往往代表越深；绿色多为平原，棕黄色多为高原山地。"},
   {s:"地理常识",q:"遇到火灾需要逃生时，下面哪种做法是正确的？",o:["乘电梯快速下楼","用湿毛巾捂住口鼻、弯腰低姿撤离","躲进衣柜里等待","把门窗全部打开"],a:1,tip:"烟雾向上聚集且有毒，弯腰低姿、用湿毛巾捂口鼻能减少吸入；火灾时千万不要乘电梯。"},
-  {s:"语文",q:"「飞流直下三千尺」主要用了哪种修辞手法？",o:["比喻","拟人","夸张","排比"],a:2,tip:"出自李白《望庐山瀑布》，「三千尺」是夸张的说法，极写瀑布之长，并非真的量过。"},
-  {s:"语文",q:"「亡羊补牢」里的「牢」指的是什么？",o:["监狱","羊圈","牢房","牢固"],a:1,tip:"出自《战国策》：羊跑丢了赶紧修补羊圈，还不算晚。比喻出了问题及时补救，可以防止再受损失。"},
-  {s:"语文",q:"「日出江花红胜火，春来江水绿如蓝」写的是哪个季节？",o:["春","夏","秋","冬"],a:0,tip:"出自白居易《忆江南》，下一句就点明了「春来」，写的是江南春晨江边的艳丽景色。"},
-  {s:"语文",q:"《论语》主要记录的是谁的言行？",o:["孔子及其弟子","老子","孟子","庄子"],a:0,tip:"《论语》由孔子的弟子及再传弟子记录整理，以语录体记下孔子与弟子的言行，是儒家经典。"},
   {s:"数学",q:"一个圆的半径是 3 厘米，它的直径是多少？",o:["3 厘米","6 厘米","9 厘米","12 厘米"],a:1,tip:"直径 = 半径 × 2 = 6 厘米。半径是从圆心到边，直径要穿过圆心连起两边。"},
   {s:"数学",q:"把 0.25 化成最简分数是多少？",o:["1/2","1/4","2/5","1/25"],a:1,tip:"0.25 = 25/100，分子分母同除以 25 得 1/4。"},
   {s:"数学",q:"下面哪个图形恰好只有一条对称轴？",o:["正方形","圆","等腰三角形","长方形"],a:2,tip:"等腰三角形只有 1 条（顶角到底边中点）；长方形 2 条、正方形 4 条、圆有无数条。"},
@@ -818,11 +811,12 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 let fastTimer = null;
 
 const S = {
-  mode:"quiz", subject:"all", stage:"primary", deck:[], index:0, score:0, combo:0, maxCombo:0,
+  mode:"quiz", subject:"all", stage:"primary", category:"all", deck:[], index:0, score:0, combo:0, maxCombo:0,
   lives:3, correct:0, answered:0, fastCount:0, hints:2, skips:1,
   locked:false, eliminated:[], qStart:0, gameStart:0, muted:false,
   nodeStates:[], lastChosen:-1,
-  wordsReady:false, wordData:null, wordSource:""
+  wordsReady:false, wordData:null, wordSource:"",
+  quizReady:false, quizData:null
 };
 
 /* ---------- storage (safe on file://) ---------- */
@@ -866,6 +860,19 @@ function sfx(kind){
 /* ---------- utils ---------- */
 function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=rand(i+1); [r[i],r[j]]=[r[j],r[i]]; } return r; }
 function bySubject(id){ return id==="all" ? BANK.slice() : BANK.filter(q=>q.s===id); }
+/* 语文题来自分类题库，转成与 BANK 同构的源题；o[0] 恒为正确项 */
+function quizSources(){
+  const d=S.quizData; if(!d) return [];
+  const label=id=>(d.categories.find(c=>c.id===id)||{}).label||"语文";
+  let pool=S.category==="all" ? d.questions : d.questions.filter(q=>q.category===S.category);
+  if(!pool.length) pool=d.questions;
+  return pool.map(q=>({
+    key:"quiz:"+q.id, s:"语文·"+label(q.category),
+    q:q.q, o:q.o.slice(), a:q.a,
+    // tip/src 来自 JSON，一律 esc 后再拼进可信 HTML 片段
+    tip:"<b>"+esc(q.src||label(q.category))+"</b><br>"+esc(q.tip)
+  }));
+}
 
 /* ============================================================
    WORD BANK — 唯一数据源是 words.json
@@ -952,6 +959,52 @@ async function initWords(){
   console.info("[词库] 来源 "+source+"，"+data.words.length+" 个单词 / "+(data.stages||[]).length+" 个学级 / "+(data.books||[]).length+" 册 / "+data.topics.length+" 个分组");
 }
 
+/* ============================================================
+   QUIZ BANK — 语文题唯一数据源是 quiz.json（quiz-data/ 编译产物）
+   ------------------------------------------------------------
+   与词库同构：先读 window.QUIZ_BUNDLE（file:// 可用），http(s) 下
+   再 fetch quiz.json 覆盖。语文题按「专题」分类，题库里的 o[0]
+   恒为正确项，交给 makeQuestion 洗牌，和词卡源题保持一致。
+   ============================================================ */
+function normalizeQuiz(raw){
+  if(!raw || typeof raw!=="object" || !Array.isArray(raw.questions)) throw new Error("缺少 questions 数组");
+  const str=(o,k)=>typeof o[k]==="string"?o[k].trim():"";
+  const cats=(Array.isArray(raw.categories)?raw.categories:[])
+    .filter(c=>c && typeof c.id==="string" && typeof c.label==="string")
+    .map(c=>({id:c.id.trim(),label:c.label.trim(),color:str(c,"color")||"#2E96C4",desc:str(c,"desc"),order:Number(c.order)||0}))
+    .sort((a,b)=>a.order-b.order);
+  const seen=new Set();
+  const questions=raw.questions
+    .filter(q=>q && typeof q.q==="string" && q.q.trim() && Array.isArray(q.o) && q.o.length===4 && q.o.every(x=>typeof x==="string" && x.trim()))
+    .map(q=>{
+      const a=Number(q.a);
+      if(!Number.isInteger(a)||a<0||a>3) return null;
+      const id=str(q,"id")||"q"+seen.size;
+      return {id, category:str(q,"category")||"poetry", q:q.q.trim(), o:q.o.map(x=>x.trim()), a,
+              tip:str(q,"tip"), src:str(q,"src")};
+    })
+    .filter(q=>{ if(!q||seen.has(q.id)) return false; seen.add(q.id); return true; });
+  if(questions.length<4) throw new Error("有效语文题不足 4 道，无法组成四选一");
+  const known=new Set(cats.map(c=>c.id));
+  return {version:Number(raw.version)||1, categories:cats, questions};
+}
+async function initQuiz(){
+  let data=null, source="";
+  try{ if(window.QUIZ_BUNDLE) data=normalizeQuiz(window.QUIZ_BUNDLE); }catch(e){ console.warn("[语文题库] 内嵌副本无效：",e.message); }
+  if(data) source="quiz.bundle.js";
+  if(location.protocol!=="file:"){
+    try{
+      const res=await fetch("./quiz.json",{cache:"no-store"});
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      data=normalizeQuiz(await res.json()); source="quiz.json";
+    }catch(e){ console.warn("[语文题库] quiz.json 加载失败，改用内嵌副本：",e.message); }
+  }
+  if(!data){ console.warn("[语文题库] 没有可用题库，语文专题入口已停用"); return; }
+  S.quizData=data; S.quizReady=true;
+  console.info("[语文题库] 来源 "+source+"，"+data.questions.length+" 道题 / "+data.categories.length+" 个专题");
+  ensureCategory();
+}
+
 /* 词卡题同样是「源题」：o[0] 恒为正确项，交给 makeQuestion 洗牌。
    先按「学级 → 分组（教材册 / 趣味主题）」两级筛选，干扰项优先级为
    同组 → 同学级 → 全库，按文本去重，保证 4 个选项互不重复且恰好 1 个正确项。 */
@@ -1016,7 +1069,13 @@ function wordSources(){
   });
   return out;
 }
-function sourcePool(){ return S.mode==="words" ? wordSources() : bySubject(S.subject); }
+function sourcePool(){
+  if(S.mode==="words") return wordSources();
+  if(S.subject==="语文") return S.quizReady ? quizSources() : [];
+  // 全部混合：学科题 + 语文题库（语文题已从 BANK 移除）
+  if(S.subject==="all") return BANK.concat(S.quizReady?quizSources():[]);
+  return bySubject(S.subject);
+}
 
 /* ---------- question factory ----------
    「源题」有两个来源：BANK（学科题）与 wordSources()（英语词卡），
@@ -1130,6 +1189,32 @@ function ensureStage(){
     S.stage=first?first.id:"all";
   }
 }
+/* 语文专题切换：选中「语文」且题库就绪时才出现，复用学级页签样式 */
+function ensureCategory(){
+  const d=S.quizData; if(!d) return;
+  if(S.category!=="all" && !d.categories.some(c=>c.id===S.category)) S.category="all";
+}
+function renderCategories(){
+  const box=$("#categorySwitch");
+  const show=S.mode==="quiz" && S.subject==="语文" && S.quizReady;
+  box.hidden=!show;
+  if(!show) return;
+  ensureCategory();
+  const d=S.quizData;
+  box.innerHTML="";
+  const count=id=>id==="all" ? d.questions.length : d.questions.filter(q=>q.category===id).length;
+  [{id:"all",label:"全部专题",color:"#F05436"},...d.categories].forEach(c=>{
+    const n=count(c.id);
+    const b=document.createElement("button");
+    b.className="stage-tab"; b.type="button"; b.dataset.category=c.id; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected",String(c.id===S.category));
+    b.textContent=c.label;
+    b.disabled=n===0 && c.id!=="all";
+    b.title=b.disabled?"这个专题还没有题目：往 quiz-data/ 加文件并重跑 build 就会自动出现":n+" 道题";
+    b.addEventListener("click",()=>{ S.category=c.id; renderCategories(); sfx("click"); });
+    box.appendChild(b);
+  });
+}
 function renderStages(){
   const box=$("#stageSwitch");
   box.hidden=S.mode!=="words" || !S.wordsReady;
@@ -1180,7 +1265,7 @@ function renderSubjects(){
     b.setAttribute("aria-pressed",String(s.id===S.subject));
     const dot=document.createElement("span"); dot.className="dot"; dot.style.background=s.color;
     b.appendChild(dot); b.appendChild(document.createTextNode(s.label));
-    b.addEventListener("click",()=>{ S.subject=s.id; renderSubjects(); sfx("click"); });
+    b.addEventListener("click",()=>{ S.subject=s.id; renderSubjects(); renderCategories(); sfx("click"); });
     box.appendChild(b);
   });
   let label="今天想挑战哪一科？";
@@ -1188,13 +1273,15 @@ function renderSubjects(){
     label = S.stage==="all" ? "想背哪一册 / 哪一组单词？"
       : S.stage==="theme" ? "选一组主题词，开始背单词："
       : "选一册（或全部）开始背单词：";
+  }else if(S.subject==="语文" && S.quizReady){
+    label="想挑战语文的哪个专题？";
   }
   $("#pickLabel").textContent=label;
 }
 function switchMode(id){
   if(id===S.mode || (id==="words" && !S.wordsReady)) return;
   S.mode=id; S.subject="all";
-  renderModes(); renderStages(); renderSubjects(); sfx("click");
+  renderModes(); renderStages(); renderSubjects(); renderCategories(); sfx("click");
   $("#heroSpeech").innerHTML=(MODES.find(x=>x.id===id)||MODES[0]).speech;
 }
 /* ---------- 词卡发音：浏览器原生 Web Speech API ----------
@@ -1632,10 +1719,12 @@ document.addEventListener("keydown",e=>{
       else speechSynthesis.onvoiceschanged=refreshEnVoice;
     }catch(e){}
   }
+  await initQuiz();           // 语文分类题库：http(s) 抓 quiz.json；file:// 用内嵌副本
   await initWords();          // http(s) 抓 words.json；file:// 用内嵌副本
   renderModes();
   renderStages();
   renderSubjects();
+  renderCategories();
   renderHUD(false);
 })();
 </script>
