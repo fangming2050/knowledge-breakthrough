@@ -177,7 +177,11 @@ export function HomeView({
           </button>
         </div>
 
-        {/* ---------- 展开区：当前玩法的具体选项 ---------- */}
+        {/* ---------- 展开区：当前玩法的具体选项 ----------
+         * 学级（词卡模式）单独占一行；然后是「科目 / 专题」双栏：
+         * 左栏选科目，右栏选该科目的专题。专题固定在右栏，
+         * 点科目时它不会跑到上方把整个面板顶开。
+         */}
         <div className="deck-panel" data-mode={state.mode}>
           {showStages ? (
             <div className="opt-row">
@@ -201,44 +205,66 @@ export function HomeView({
             </div>
           ) : null}
 
-          {showCategories ? (
-            <div className="opt-row">
-              <span className="opt-label">专题</span>
-              <div className="stage-switch" id="categorySwitch" role="tablist" aria-label={`选择${state.subject}专题`}>
-                {categories.map((c) => (
+          <div className="pick-cols">
+            <div className="pick-col">
+              <span className="opt-label">{state.mode === "words" ? "主题" : "科目"}</span>
+              <div
+                className="subjects"
+                id="subjects"
+                role="group"
+                aria-label="选择题目的科目"
+                data-mode={state.mode}
+              >
+                {subjects.map((s) => (
                   <button
-                    key={c.id}
-                    className="stage-tab"
+                    key={s.id}
+                    className="subject"
                     type="button"
-                    role="tab"
-                    aria-selected={state.category === c.id}
-                    disabled={c.count === 0 && c.id !== "all"}
-                    title={c.count === 0 && c.id !== "all" ? "这个专题还没有题目" : `${c.count} 道题`}
-                    onClick={() => onPickCategory(c.id)}
+                    data-id={s.id}
+                    aria-pressed={state.subject === s.id}
+                    onClick={() => onPickSubject(s.id)}
                   >
-                    {c.label}
+                    <span className="dot" style={{ background: s.color }} />
+                    {s.label}
                   </button>
                 ))}
               </div>
             </div>
-          ) : null}
 
-          <div className="opt-row opt-row--subject">
-            <span className="opt-label">{state.mode === "words" ? "主题" : "科目"}</span>
-            <div className="subjects" id="subjects" role="group" aria-label="选择题目的科目" data-mode={state.mode}>
-              {subjects.map((s) => (
-                <button
-                  key={s.id}
-                  className="subject"
-                  type="button"
-                  data-id={s.id}
-                  aria-pressed={state.subject === s.id}
-                  onClick={() => onPickSubject(s.id)}
+            {/* 右栏：专题。知识闯关模式的语文 / 英语语法才有专题；
+                其他情况用一个占位条说明，保持两栏高度稳定，面板不跳。 */}
+            <div className="pick-col pick-col--topic">
+              <span className="opt-label">专题</span>
+              {showCategories ? (
+                <div
+                  className="stage-switch"
+                  id="categorySwitch"
+                  role="tablist"
+                  aria-label={`选择${state.subject}专题`}
                 >
-                  <span className="dot" style={{ background: s.color }} />
-                  {s.label}
-                </button>
-              ))}
+                  {categories.map((c) => (
+                    <button
+                      key={c.id}
+                      className="stage-tab"
+                      type="button"
+                      role="tab"
+                      aria-selected={state.category === c.id}
+                      disabled={c.count === 0 && c.id !== "all"}
+                      title={c.count === 0 && c.id !== "all" ? "这个专题还没有题目" : `${c.count} 道题`}
+                      onClick={() => onPickCategory(c.id)}
+                    >
+                      {c.label}
+                      <i className="tab-count">{c.count}</i>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="topic-empty">
+                  {state.mode === "words"
+                    ? "词卡模式不分专题，选好主题直接出发"
+                    : "这个科目不分专题，直接出发就好"}
+                </p>
+              )}
             </div>
           </div>
 

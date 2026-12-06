@@ -370,7 +370,35 @@
   margin-bottom: 11px;
 }
 
-/* 科目那一行：标题在上、按钮整行铺开，避免窄容器里被挤成一列 */
+/* ---------- 科目 / 专题双栏 ----------
+ * 为什么要分栏：专题原先排在科目上方，点科目后专题突然出现，
+ * 把整个面板顶下去，孩子的眼睛要重新找一遍。固定成左右两栏后，
+ * 点科目只换右栏内容，左栏与「出发」按钮都不动。
+ *
+ * 右栏给一个 min-height 兜底：有的科目没有专题（数学、科学…），
+ * 显示一行说明，高度与有专题时接近，面板同样不会抖。
+ */
+.pick-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.pick-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+/* 右栏在视觉上是一条独立的选择带，用虚线框与左栏区分开 */
+.pick-col--topic {
+  padding-left: 18px;
+  border-left: 2.5px dashed var(--dot);
+  min-height: 84px;
+}
+
 .opt-row--subject {
   flex-direction: column;
   gap: 7px;
@@ -388,16 +416,78 @@
 .opt-label {
   flex: none;
   min-width: 34px;
-  padding-top: 9px;
+  padding-top: 0;
   font-size: 13px;
   font-weight: 900;
   color: var(--ink-2);
   letter-spacing: 1px;
 }
 
-/* 覆盖旧 home.css 里给这两组页签加的默认外边距，交给 .opt-row 排版 */
+/* 覆盖旧 home.css 里给这两组页签加的默认外边距，交给分栏排版 */
 .deck-panel .stage-switch {
   margin: 0;
+}
+
+/* 右栏专题：默认的胶囊容器把多个页签包在一起，看起来像一整条，
+ * 分不清哪个是独立按钮。这里拆成与左侧科目一致的独立按钮，
+ * 每个专题自带边框和阴影，点击目标一目了然。 */
+.deck-panel .pick-col--topic .stage-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.deck-panel .pick-col--topic .stage-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-sm);
+  transition:
+    transform var(--d1) var(--e-quart),
+    box-shadow var(--d1),
+    background var(--d1);
+}
+
+.deck-panel .pick-col--topic .stage-tab:hover:not(:disabled) {
+  background: var(--paper-2);
+  transform: translateY(-2px);
+}
+
+.deck-panel .pick-col--topic .stage-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--card);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--coral);
+}
+
+.deck-panel .pick-col--topic .stage-tab:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.deck-panel .pick-col--topic .stage-tab:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* 选中时角标反色，保证在深底上仍可读 */
+.deck-panel .pick-col--topic .stage-tab[aria-selected="true"] .tab-count {
+  color: var(--ink);
+  background: var(--sun);
+  border-color: var(--card);
 }
 
 .deck-panel .subjects {
@@ -405,6 +495,47 @@
   max-width: none;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+
+/* 专题页签上的题量小角标，让「这个专题有多大」一眼可见 */
+.stage-tab .tab-count {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 900;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink-3);
+  border-radius: var(--r-pill);
+  vertical-align: 1px;
+}
+
+.stage-tab[aria-selected="true"] .tab-count {
+  color: var(--ink);
+  background: var(--sun-soft);
+  border-color: var(--ink);
+}
+
+.stage-tab:disabled .tab-count {
+  opacity: 0.6;
+}
+
+/* 没有专题时的占位说明：保持右栏高度，不出现空洞 */
+.topic-empty {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink-3);
+  background: var(--paper);
+  border: 2px dashed var(--dot);
+  border-radius: var(--r-sm);
 }
 
 .opt-start {
@@ -538,6 +669,19 @@
 }
 
 /* ---------- 响应式 ---------- */
+/* 平板：两栏还放得下，但右栏专题页签会挤，缩一点间距并允许换行 */
+@media (max-width: 780px) {
+  .pick-cols {
+    gap: 14px;
+  }
+  .pick-col--topic {
+    padding-left: 14px;
+  }
+  .deck-panel .subjects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
   .mode-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -618,8 +762,15 @@
   .mode-cards {
     grid-template-columns: 1fr;
   }
+  /* 手机上三张卡都纵向排列。此前只给知识卡册写了 row，
+     结果图标、标题、副标题全挤成一行，文字被压扁。 */
   .mode-cards .mode-card--kb {
-    flex-direction: row;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mode-cards .mode-card--kb .mc-icon {
+    margin-right: 0;
+    margin-bottom: 4px;
   }
   .opt-row {
     flex-direction: column;
@@ -627,6 +778,18 @@
   }
   .opt-label {
     padding-top: 0;
+  }
+  /* 窄屏双栏折成上下：科目在上、专题在下，顺序与桌面一致（先定科目再看专题） */
+  .pick-cols {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pick-col--topic {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: 0;
+    border-top: 2.5px dashed var(--dot);
+    min-height: 0;
   }
   .deck-panel .subjects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
