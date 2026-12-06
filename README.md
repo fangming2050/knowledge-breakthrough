@@ -50,6 +50,24 @@ aliases: [李太白, 青莲居士]
 2. **只写正向链接**，反向链接（谁引用了我）由构建脚本自动反算，不要手写。
 3. **文件名 = `id.md`**，id 全局唯一；脚本会校验双链目标存在、`kb` 引用存在，断链直接构建失败。
 
+**外部知识链接（可选 `links`）**：想在知识点弹窗最后一行给出参考网址，在 frontmatter 加 `links` 列表。
+写法是「标题 | 地址」，只写地址时自动用域名兜底；只接受 `http(s)`（`javascript:` 之类会被丢弃并报错）：
+
+```markdown
+---
+id: en-modal-can
+title: 情态动词 can
+subject: english
+type: concept
+links:
+  - "牛津词典 · can 释义 | https://www.oxfordlearnersdictionaries.com/definition/english/can1"
+  - https://englishlive.ef.com/en/blog/language-lab/modal-verbs   # 无标题，显示 englishlive.ef.com
+---
+```
+
+弹窗底部固定有「知识链接」一栏：有链接就逐条列出（新标签页打开），没有就显示「暂无知识链接」。
+**加之前最好先点开确认地址有效**——曾经凭印象写过路径，结果是 404。
+
 **让题目挂上知识点**：在 `quiz-data/*.json`（或 `words-data` 的词条）里加可选字段 `kb`：
 
 ```json

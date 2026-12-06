@@ -193,4 +193,45 @@ describe("normalizeKb", () => {
     expect(data.nodes[0]?.tags).toEqual(["a", "b"]);
     expect(data.nodes[0]?.outlinks).toEqual(["x"]);
   });
+
+  it("links 缺失时补空数组（渲染层据此显示「暂无知识链接」）", () => {
+    const data = normalizeKb({ nodes: [node()] });
+    expect(data.nodes[0]?.links).toEqual([]);
+    expect(normalizeKb({ nodes: [node({ links: undefined })] }).nodes[0]?.links).toEqual([]);
+    expect(normalizeKb({ nodes: [node({ links: "not-array" })] }).nodes[0]?.links).toEqual([]);
+  });
+
+  it("links 保留标题与地址，label 缺省时回落到 url", () => {
+    const data = normalizeKb({
+      nodes: [
+        node({
+          links: [
+            { label: "牛津词典", url: "https://example.com/a" },
+            { url: "https://example.com/b" },
+          ],
+        }),
+      ],
+    });
+    expect(data.nodes[0]?.links).toEqual([
+      { label: "牛津词典", url: "https://example.com/a" },
+      { label: "https://example.com/b", url: "https://example.com/b" },
+    ]);
+  });
+
+  it("links 丢弃 javascript: 等非 http(s) 地址与重复项", () => {
+    const data = normalizeKb({
+      nodes: [
+        node({
+          links: [
+            { label: "坏", url: "javascript:alert(1)" },
+            { label: "数据", url: "data:text/html,<script>" },
+            { label: "好", url: "https://ok.example.com" },
+            { label: "重复", url: "https://ok.example.com" },
+            { label: "缺地址" },
+          ],
+        }),
+      ],
+    });
+    expect(data.nodes[0]?.links).toEqual([{ label: "好", url: "https://ok.example.com" }]);
+  });
 });

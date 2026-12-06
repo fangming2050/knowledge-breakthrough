@@ -5,6 +5,9 @@ subject: english
 type: concept
 tags: [英语, 语法, 情态动词, can]
 aliases: [can, 会做某事, 能够]
+links:
+  - "牛津词典 · can 释义 | https://www.oxfordlearnersdictionaries.com/definition/english/can1"
+  - "EF 英语 · 情态动词用法 | https://englishlive.ef.com/en/blog/language-lab/modal-verbs"
 ---
 
 can 是小学最早学的**情态动词**，意思是「会、能、可以」。它像个「不变化的小帮手」，后面永远跟着动词原形。

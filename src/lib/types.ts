@@ -111,6 +111,14 @@ export interface KbUsedBy {
   words: string[];
 }
 
+/** 知识点外挂的一条外部链接（frontmatter 的 `links`）。 */
+export interface KbLink {
+  /** 展示文字；frontmatter 没写时由构建脚本用域名兜底 */
+  label: string;
+  /** 只允许 http(s) */
+  url: string;
+}
+
 export interface KbNode {
   id: string;
   title: string;
@@ -118,6 +126,8 @@ export interface KbNode {
   type: string;
   tags: string[];
   aliases: string[];
+  /** 外部知识链接，展示在知识点卡片最后面；可为空数组 */
+  links: KbLink[];
   body: string;
   outlinks: string[];
   backlinks: string[];

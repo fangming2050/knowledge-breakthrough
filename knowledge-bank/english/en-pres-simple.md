@@ -5,6 +5,8 @@ subject: english
 type: concept
 tags: [英语, 语法, 时态, 四年级]
 aliases: [Simple Present, 一般现在时态]
+links:
+  - "EF · 一般现在时 | https://www.ef.com/wwen/english-resources/english-grammar/simple-present-tense/"
 ---
 
 一般现在时用来讲三件事：**经常做的事**（习惯）、**一直不变的事**（事实）、**现在的状态**。它是小学英语出现最多的时态。

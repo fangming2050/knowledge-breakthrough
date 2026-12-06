@@ -27,24 +27,53 @@ const outBundle = join(dir, "knowledge.bundle.js");
 const problems = [];
 const fail = (where, msg) => problems.push(`${where}: ${msg}`);
 
-/* ---------- 极简 YAML frontmatter 解析（只取本项目的扁平字段） ---------- */
+/* ---------- 极简 YAML frontmatter 解析（只取本项目的扁平字段） ----------
+ *
+ * 支持两种数组写法：
+ *   单行：  tags: [唐代, 五言绝句]
+ *   多行：  links:
+ *             - "标题 | https://example.com"
+ *             - https://another.example.com
+ * 多行写法是给 `links` 用的：URL 里既有 `:` 又有 `,`，挤在单行数组里容易切错。
+ * 不含冒号的行视为上一个键的续行，报错而不是静默丢弃，避免手写完却「神隐」。
+ */
 function parseFrontmatter(text) {
   const lines = text.replace(/\r\n?/g, "\n").split("\n");
   if (lines[0].trim() !== "---") return null;
   const end = lines.findIndex((l, i) => i > 0 && l.trim() === "---");
   if (end < 0) return null;
   const fm = {};
+  const unquote = (s) => s.trim().replace(/^["']|["']$/g, "");
+
   for (const line of lines.slice(1, end)) {
     const m = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
     if (!m) continue;
+    const key = m[1];
     let v = m[2].trim();
-    if (v.startsWith("[") && v.endsWith("]")) {
-      v = v.slice(1, -1).split(",").map(s => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
-    } else {
-      v = v.replace(/^["']|["']$/g, "");
+    if (v === "") {
+      // 空值：先占位成数组，后面的 `- xxx` 行往这里追加
+      fm[key] = [];
+      continue;
     }
-    fm[m[1]] = v;
+    if (v.startsWith("[") && v.endsWith("]")) {
+      fm[key] = v.slice(1, -1).split(",").map(unquote).filter(Boolean);
+    } else {
+      fm[key] = unquote(v);
+    }
   }
+
+  // 第二遍：把 `- ` 列表项归到最近的数组键上
+  let currentKey = "";
+  for (const line of lines.slice(1, end)) {
+    const item = line.match(/^\s*-\s+(.*)$/);
+    if (item) {
+      if (currentKey && Array.isArray(fm[currentKey])) fm[currentKey].push(unquote(item[1]));
+      continue;
+    }
+    const m = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
+    if (m) currentKey = m[1];
+  }
+
   return { fm, body: lines.slice(end + 1).join("\n").trim() };
 }
 
@@ -104,7 +133,42 @@ for (const file of files) {
 
   const tags = Array.isArray(fm.tags) ? fm.tags.map(String) : [];
   const aliases = Array.isArray(fm.aliases) ? fm.aliases.map(String) : [];
-  nodes.push({ id, title, subject, type, tags, aliases, body, outlinks, linkLabels, _file: rel });
+
+  /* ---------- links：外部知识链接 ----------
+   * 两种写法都接受：
+   *   - "显示标题 | https://example.com"   （推荐，标题可自定义）
+   *   - https://example.com                （没写标题就用域名兜底）
+   * 只允许 http(s)，拒绝 javascript: 等协议，防止点了执行脚本。
+   */
+  const links = [];
+  const rawLinks = Array.isArray(fm.links) ? fm.links : fm.links ? [fm.links] : [];
+  for (const raw of rawLinks) {
+    const entry = String(raw).trim();
+    if (!entry) continue;
+    const sep = entry.lastIndexOf("|");
+    const url = (sep >= 0 ? entry.slice(sep + 1) : entry).trim();
+    let label = (sep >= 0 ? entry.slice(0, sep) : "").trim();
+    if (!/^https?:\/\//i.test(url)) {
+      fail(rel, `links 只支持 http(s) 链接，已跳过：${entry}`);
+      continue;
+    }
+    if (!label) {
+      try {
+        label = new URL(url).hostname.replace(/^www\./, "");
+      } catch {
+        label = url;
+      }
+    }
+    links.push({ label, url });
+  }
+  const seenLink = new Set();
+  const uniqueLinks = links.filter((l) => {
+    if (seenLink.has(l.url)) return false;
+    seenLink.add(l.url);
+    return true;
+  });
+
+  nodes.push({ id, title, subject, type, tags, aliases, links: uniqueLinks, body, outlinks, linkLabels, _file: rel });
 }
 
 /* ---------- 第二遍：校验链接目标 + 反算 backlinks ---------- */

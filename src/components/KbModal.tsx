@@ -83,6 +83,7 @@ export function KbModal({ node, data, categoryLabel, onClose, onNavigate }: KbMo
   const outChips = chips(node.outlinks);
   const backChips = chips(node.backlinks);
   const usedQuestions = node.usedBy.questions.map((f) => categoryLabel(f.replace(/\.json$/i, "")));
+  const links = node.links ?? [];
   const usedWords = node.usedBy.words;
   const meta = [...node.tags];
   for (const a of node.aliases) if (!meta.includes(a)) meta.push(a);
@@ -146,6 +147,33 @@ export function KbModal({ node, data, categoryLabel, onClose, onNavigate }: KbMo
                 </div>
               </div>
             ) : null}
+
+            {/* 知识链接：卡片最后一块。没有链接时也占位，避免家长/老师以为功能坏了 */}
+            <div className="kb-rel kb-links">
+              <span className="kb-rel-label">知识链接：</span>
+              {links.length ? (
+                <ul className="kb-link-list">
+                  {links.map((l) => (
+                    <li key={l.url}>
+                      <a
+                        className="kb-ext"
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={l.url}
+                      >
+                        {l.label}
+                        <span className="kb-ext-arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="kb-none">暂无知识链接</p>
+              )}
+            </div>
           </div>
           <div className="kb-foot" id="kbFoot">
             知识点 ID：{node.id}　·　点蓝色文字或标签，可以继续逛下去

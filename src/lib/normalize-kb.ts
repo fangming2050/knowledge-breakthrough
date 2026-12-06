@@ -7,8 +7,25 @@
  * - usedBy    哪些题目/单词挂了这个知识点（构建脚本反算）
  */
 
-import type { KbData, KbNode } from "./types.js";
+import type { KbData, KbLink, KbNode } from "./types.js";
 import { isPlainObject, num, toStringArray } from "./utils.js";
+
+/** 外部链接：只收 http(s)，其余协议（javascript:、data: …）一律丢弃 */
+function normalizeLinks(v: unknown): KbLink[] {
+  if (!Array.isArray(v)) return [];
+  const out: KbLink[] = [];
+  const seen = new Set<string>();
+  for (const item of v) {
+    if (!isPlainObject(item)) continue;
+    const url = typeof item["url"] === "string" ? item["url"].trim() : "";
+    if (!/^https?:\/\//i.test(url)) continue;
+    if (seen.has(url)) continue;
+    seen.add(url);
+    const label = typeof item["label"] === "string" ? item["label"].trim() : "";
+    out.push({ label: label || url, url });
+  }
+  return out;
+}
 
 function normalizeLinkLabels(v: unknown): Record<string, string> {
   const out: Record<string, string> = {};
@@ -39,6 +56,7 @@ function normalizeNode(raw: unknown): KbNode | null {
     type: String(raw["type"] ?? ""),
     tags: toStringArray(raw["tags"]),
     aliases: toStringArray(raw["aliases"]),
+    links: normalizeLinks(raw["links"]),
     body: String(raw["body"] ?? ""),
     outlinks: toStringArray(raw["outlinks"]),
     backlinks: toStringArray(raw["backlinks"]),

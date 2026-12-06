@@ -226,3 +226,25 @@ describe("知识点正文渲染（真实数据）", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("知识点外部链接", () => {
+  it("所有 links 都是 http(s)，且 label/url 非空", () => {
+    const bad: string[] = [];
+    for (const n of kb.nodes) {
+      for (const l of n.links) {
+        if (!/^https?:\/\//i.test(l.url)) bad.push(`${n.id}: 非 http(s) ${l.url}`);
+        if (!l.label.trim()) bad.push(`${n.id}: 空标题 ${l.url}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("同一节点的链接不重复", () => {
+    const dup: string[] = [];
+    for (const n of kb.nodes) {
+      const urls = n.links.map((l) => l.url);
+      if (new Set(urls).size !== urls.length) dup.push(n.id);
+    }
+    expect(dup).toEqual([]);
+  });
+});
