@@ -68,7 +68,7 @@ node build-kb.mjs
 git add knowledge-bank/ quiz-data/ knowledge.json knowledge.bundle.js quiz.json quiz.bundle.js
 ```
 
-当前规模：**162 个知识点 / 424 条正向链接 / 零断链 / 零孤立节点**，四类语文题 **190/190 全部挂接**：
+当前规模：**171 个知识点（语文 162 + 英语语法 9）/ 零断链 / 零孤立节点**，五类题 **391/391 全部挂接**：
 - `type: person` 人物 **30** 个：李白、杜甫等诗人，孔子、司马迁、范仲淹等学者/文人，勾践、蔺相如、诸葛亮等历史人物；新增柳宗元、李密、王禹偁；
 - `type: book` 典籍 **8** 部：论语、左传、韩非子、战国策、吕氏春秋、庄子、新序、古文观止；
 - `type: work` 作品 **24** 部：静夜思、春晓等诗词 5 部 + 《古文观止》20 篇文言文解析（陋室铭、爱莲说、桃花源记、五柳先生传、小石城山记、曹刿论战、烛之武退秦师、季梁谏追楚师、郑庄公戒饬守臣、齐桓下拜受胙、出师表、陈情表、捕蛇者说、种树郭橐驼传、待漏院记、滕王阁序、岳阳楼记、醉翁亭记、前赤壁赋、报任安书）。
@@ -79,9 +79,9 @@ git add knowledge-bank/ quiz-data/ knowledge.json knowledge.bundle.js quiz.json 
 若新增题目，务必给它挂 `kb`，并确认 `quizSources()` 会把 `kb` 传进抽题池（曾因漏传导致本地看不到标签）。
 `knowledge.bundle.js` 是 `knowledge.json` 的同步副本，供 `file://` 双击预览；线上 http(s) 优先 `fetch` JSON。
 
-## 语文题库：分类管理
+## 题库：分类管理
 
-语文题已从 `index.html` 里抽离，改为和英语词库同构的 JSON 题库，**按专题分类**：
+语文题与英语语法题都已从 `index.html` 里抽离，改为和英语词库同构的 JSON 题库，**按专题分类**：
 
 ```
 quiz-data/                     ← 唯一真源（人工维护，一个专题一个文件）
@@ -89,13 +89,38 @@ quiz-data/                     ← 唯一真源（人工维护，一个专题一
   prose.json                    文言文（60 题，含 20 篇古文观止解析衍生题）
   people.json                   名人事迹（10 题）
   idiom.json                    成语典故（110 题，100 个成语知识点全覆盖）
+  english.json                  英语语法（201 题，四年级五大语法板块）
         │  node build-quiz.mjs（扫描目录 → 字段校验 → 去重 → 合并）
         ▼
 quiz.json / quiz.bundle.js      ← 编译产物，请勿手改
 ```
 
-当前规模：4 个专题 / 190 题（诗词 10 + 文言文 60 + 名人 10 + 成语 110）。玩法上选「知识闯关 → 语文」即出现专题页签，
-可单选一个专题，也可选「全部专题」混合；「全部混合」里也包含语文题。
+当前规模：5 个专题 / 391 题（诗词 10 + 文言文 60 + 名人 10 + 成语 110 + 英语语法 201）。
+玩法上选「知识闯关 → 语文」或「知识闯关 → 英语语法」即出现对应专题页签，
+可单选一个专题，也可选「全部专题」混合；「全部混合」里语文题与英语题都会抽到。
+
+**学科如何区分**：分类 id 以 `en-` 开头即视为英语语法，其余视为语文。前端用
+`sliceQuizBySubject()`（`src/lib/sources.ts`）按前缀把题库切成两个学科，因此**新增英语专题
+只要 id 用 `en-` 开头，再在 `SUBJECTS`（`src/data/bank.ts`）里加一个入口即可**。
+
+### 英语语法专题（english，201 题）
+
+面向人教 PEP 四年级，五大板块全部挂到 `knowledge-bank/english/` 的语法卡片上（答题后点标签即进入）：
+
+| 板块 | 知识点 id | 题量 |
+|---|---|---|
+| 一般现在时 · be 动词 | `en-pres-be` | 29 |
+| 一般现在时 · 实义动词与三单 | `en-pres-simple` | 28 |
+| 一般将来时 · be going to | `en-future-be-going-to` | 31 |
+| 一般将来时 · will | `en-future-will` | 12 |
+| 情态动词 can | `en-modal-can` | 25 |
+| 一般疑问句 | `en-yn-question` | 27 |
+| What 特殊疑问句 | `en-wh-what` | 24 |
+| Where 特殊疑问句 | `en-wh-where` | 25 |
+
+另有 `en-grammar` 作为语法地图目录页。句型覆盖：选择填空、三选一并改错（Which is right/wrong）、
+中译英、情景对话回答，全部场景取自四年级上下册教材单元（教室、书包、家、职业、课程表、天气、农场、衣服）。
+
 
 **新增专题或加题**（不用改页面代码）：
 
@@ -245,13 +270,13 @@ git add words-data/ words.json words.bundle.js
 
 | 文件 | 作用 |
 |---|---|
-| `index.html` | 游戏页面（HTML/CSS/JS；数学/科学等学科题仍在 `BANK`，语文题走 `quiz.json`） |
+| `index.html` | 游戏页面（HTML/CSS/JS；数学/科学等学科题仍在 `BANK`，语文题与英语语法题走 `quiz.json`） |
 | `knowledge-bank/**/*.md` | **知识库唯一真源**：一个知识点一个 `.md`，Obsidian 可直接编辑 |
 | `knowledge.json` / `knowledge.bundle.js` | 知识库编译产物（线上 fetch / 本地双击副本） |
 | `build-kb.mjs` | 知识库编译脚本：解析双链、校验断链、反算反链与 usedBy |
-| `quiz-data/*.json` | **语文题库唯一真源**：4 个专题各一个文件（题目可用 `kb` 挂知识点） |
-| `quiz.json` / `quiz.bundle.js` | 语文题库编译产物（线上 fetch / 本地双击副本） |
-| `build-quiz.mjs` | 语文题库编译脚本（幂等，可反复运行） |
+| `quiz-data/*.json` | **题库唯一真源**：5 个专题各一个文件（id 以 `en-` 开头归英语语法；题目可用 `kb` 挂知识点） |
+| `quiz.json` / `quiz.bundle.js` | 题库编译产物（线上 fetch / 本地双击副本） |
+| `build-quiz.mjs` | 题库编译脚本（幂等，可反复运行） |
 | `words-data/*.json` | **词库唯一真源**：教材册 + 趣味主题 + 人工修正 |
 | `words.json` | 网站所需格式的编译产物，线上 `fetch` 它 |
 | `words.bundle.js` | 同一份数据的 JS 副本，供 `file://` 双击使用 |

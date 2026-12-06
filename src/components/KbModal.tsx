@@ -9,6 +9,7 @@
 import { useEffect, useRef } from "react";
 import type { KbNode } from "../lib/types.js";
 import type { KbData } from "../lib/types.js";
+import { renderKbBody } from "../lib/render-kb.js";
 
 export const KB_TYPE_LABEL: Record<string, string> = {
   person: "人物",
@@ -20,27 +21,6 @@ export const KB_TYPE_LABEL: Record<string, string> = {
   place: "地点",
   word: "词语",
 };
-
-/** 正文里的 [[id]] / [[id|文字]] → 可点击按钮；正文文本必须先过 esc() */
-function wikiHtml(escaped: string): string {
-  return escaped.replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g, (_m, id: string, label?: string) => {
-    const tid = id.trim();
-    const text = label && label.trim() ? label.trim() : tid;
-    return `<button class="kb-link" data-kb="${tid}">${text}</button>`;
-  });
-}
-
-function renderKbBody(bodyEscaped: string): string {
-  const out: string[] = [];
-  for (const raw of bodyEscaped.split("\n")) {
-    const t = raw.trim();
-    if (!t) continue;
-    if (t.startsWith("## ")) out.push(`<h4 class="kb-h4">${t.slice(3)}</h4>`);
-    else if (t.startsWith("- ")) out.push(`<div class="kb-li">${wikiHtml(t.slice(2))}</div>`);
-    else out.push(`<p class="kb-p">${wikiHtml(t)}</p>`);
-  }
-  return out.join("");
-}
 
 interface KbModalProps {
   node: KbNode;

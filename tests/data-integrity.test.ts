@@ -13,6 +13,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { normalizeQuiz } from "../src/lib/normalize-quiz.js";
+import { renderKbBody } from "../src/lib/render-kb.js";
 import { normalizeKb, findKbNode } from "../src/lib/normalize-kb.js";
 import { normalizeWords } from "../src/lib/normalize-words.js";
 import { quizSources } from "../src/lib/sources.js";
@@ -35,17 +36,26 @@ const kb = normalizeKb(readJson("knowledge.json"));
 const words = normalizeWords(readJson("words.json"));
 
 describe("真实数据规模", () => {
-  it("题库四个专题共 190 题（诗词 10 + 文言文 60 + 名人 10 + 成语 110）", () => {
+  it("题库五个专题共 391 题（诗词 10 + 文言文 60 + 名人 10 + 成语 110 + 英语语法 201）", () => {
     const byCat: Record<string, number> = {};
     for (const q of quiz.questions) byCat[q.category] = (byCat[q.category] ?? 0) + 1;
-    expect(quiz.questions.length).toBe(190);
+    expect(quiz.questions.length).toBe(391);
     expect(byCat["idiom"]).toBe(110);
     expect(byCat["prose"]).toBe(60);
+    expect(byCat["english"]).toBe(201);
   });
 
-  it("知识库 162 个节点，含 100 个成语", () => {
-    expect(kb.nodes.length).toBe(162);
+  it("英语语法专题每题都挂在英语语法知识点上", () => {
+    const enQuestions = quiz.questions.filter((q) => q.category === "english");
+    expect(enQuestions.length).toBe(201);
+    const bad = enQuestions.filter((q) => !q.kb.some((id) => id.startsWith("en-")));
+    expect(bad.map((q) => q.q)).toEqual([]);
+  });
+
+  it("知识库 171 个节点（162 语文 + 9 英语语法，含 1 个目录页），含 100 个成语", () => {
+    expect(kb.nodes.length).toBe(171);
     expect(kb.nodes.filter((n) => n.type === "idiom").length).toBe(100);
+    expect(kb.nodes.filter((n) => n.subject === "english").length).toBe(9);
   });
 
   it("词库有词、学级与分册", () => {
@@ -146,7 +156,7 @@ describe("quizSources 与浏览器抽题路径一致", () => {
     const sources = quizSources(quiz);
     const rng = seeded(7);
     const withKb = sources.filter((s) => (s.kb?.length ?? 0) > 0).length;
-    expect(withKb).toBe(190);
+    expect(withKb).toBe(quiz.questions.length);
     const run = makeQuestion(sources[0]!, -1, rng);
     expect(run.kb.length).toBeGreaterThan(0);
   });
@@ -181,5 +191,38 @@ describe("知识库链接健康度", () => {
     const idioms = kb.nodes.filter((n) => n.type === "idiom");
     const unreferenced = idioms.filter((n) => n.usedBy.questions.length === 0).map((n) => n.id);
     expect(unreferenced).toEqual([]);
+  });
+});
+
+describe("知识点正文渲染（真实数据）", () => {
+  it("所有节点的正文渲染后都不残留 ** 星号", () => {
+    const dirty: string[] = [];
+    for (const n of kb.nodes) {
+      const html = renderKbBody(n.body);
+      if (html.includes("**")) dirty.push(n.id);
+    }
+    expect(dirty).toEqual([]);
+  });
+
+  it("每行表格都被解析成 table，不留下裸竖线段落", () => {
+    const stray: string[] = [];
+    for (const n of kb.nodes) {
+      const html = renderKbBody(n.body);
+      // 段落/列表里出现 | 开头，说明表格没被接住
+      for (const m of html.matchAll(/<(?:p|div) class="kb-(?:p|li)">(\|[^<]*)/g)) {
+        stray.push(`${n.id}: ${m[1]?.slice(0, 20)}`);
+      }
+    }
+    expect(stray).toEqual([]);
+  });
+
+  it("含表格的知识点确实生成了 table 元素", () => {
+    const withTable = kb.nodes.filter((n) => /^\s*\|/m.test(n.body)).map((n) => n.id);
+    expect(withTable.length).toBeGreaterThan(0);
+    const missing = withTable.filter((id) => {
+      const n = kb.nodes.find((x) => x.id === id)!;
+      return !renderKbBody(n.body).includes('<table class="kb-table">');
+    });
+    expect(missing).toEqual([]);
   });
 });
