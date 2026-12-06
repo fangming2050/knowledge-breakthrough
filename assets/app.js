@@ -14950,6 +14950,21 @@ function normalizeQuiz(raw) {
   }
   return { version: num(raw, "version") || 1, categories, questions };
 }
+function normalizeLinks(v) {
+  if (!Array.isArray(v)) return [];
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const item of v) {
+    if (!isPlainObject(item)) continue;
+    const url = typeof item["url"] === "string" ? item["url"].trim() : "";
+    if (!/^https?:\/\//i.test(url)) continue;
+    if (seen.has(url)) continue;
+    seen.add(url);
+    const label = typeof item["label"] === "string" ? item["label"].trim() : "";
+    out.push({ label: label || url, url });
+  }
+  return out;
+}
 function normalizeLinkLabels(v) {
   const out = {};
   if (!isPlainObject(v)) return out;
@@ -14977,6 +14992,7 @@ function normalizeNode(raw) {
     type: String(raw["type"] ?? ""),
     tags: toStringArray(raw["tags"]),
     aliases: toStringArray(raw["aliases"]),
+    links: normalizeLinks(raw["links"]),
     body: String(raw["body"] ?? ""),
     outlinks: toStringArray(raw["outlinks"]),
     backlinks: toStringArray(raw["backlinks"]),
@@ -15742,6 +15758,7 @@ function KbModal({ node, data, categoryLabel, onClose, onNavigate }) {
   const outChips = chips(node.outlinks);
   const backChips = chips(node.backlinks);
   const usedQuestions = node.usedBy.questions.map((f) => categoryLabel(f.replace(/\.json$/i, "")));
+  const links = node.links ?? [];
   const usedWords = node.usedBy.words;
   const meta = [...node.tags];
   for (const a of node.aliases) if (!meta.includes(a)) meta.push(a);
@@ -15782,7 +15799,24 @@ function KbModal({ node, data, categoryLabel, onClose, onNavigate }) {
             usedQuestions.length || usedWords.length ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "kb-rel", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kb-rel-label", children: "出现在这些题库：" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "kb-rel-row", children: [...usedQuestions, ...usedWords].map((u, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kb-tag", children: u }, `${u}-${i}`)) })
-            ] }) : null
+            ] }) : null,
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "kb-rel kb-links", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kb-rel-label", children: "知识链接：" }),
+              links.length ? /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "kb-link-list", children: links.map((l) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "a",
+                {
+                  className: "kb-ext",
+                  href: l.url,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  title: l.url,
+                  children: [
+                    l.label,
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kb-ext-arrow", "aria-hidden": "true", children: "↗" })
+                  ]
+                }
+              ) }, l.url)) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "kb-none", children: "暂无知识链接" })
+            ] })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "kb-foot", id: "kbFoot", children: [
             "知识点 ID：",

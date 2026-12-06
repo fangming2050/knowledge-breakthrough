@@ -2181,8 +2181,51 @@ kbd {
   display: flex;
 }
 
+.kb-links {
+  margin-top: 18px;
+}
+
+.kb-link-list {
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.kb-ext {
+  max-width: 100%;
+  color: var(--sky);
+  background: var(--sky-soft);
+  border: 2px solid var(--sky);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 8px;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.kb-ext:hover {
+  color: var(--ink);
+  background: var(--sun-soft);
+  border-color: var(--ink);
+}
+
+.kb-ext-arrow {
+  flex: none;
+  font-size: 11px;
+}
+
 .kb-none {
   color: var(--ink-3);
+  margin: 0;
   font-size: 12px;
 }
 
