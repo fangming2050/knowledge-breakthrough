@@ -1,0 +1,673 @@
+/* ================= 首页 · 学习工作台 =================
+ *
+ * 布局从「左文右图」改成纵向三层卡片，最大宽度收紧到 980px，
+ * 让 10 岁孩子在平板上不用大幅移动视线就能看全。
+ *
+ * 视觉继续沿用 tokens.css：暖纸底、3px 墨线、实心偏移阴影、不规则圆角。
+ */
+
+.desk {
+  max-width: 980px;
+  padding-top: clamp(18px, 3vw, 34px);
+  padding-bottom: 48px;
+}
+
+/* ---------- 问候条 ---------- */
+.desk-hello {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 30px);
+  align-items: center;
+  padding: clamp(16px, 2.4vw, 24px);
+  padding-bottom: clamp(18px, 2.6vw, 26px);
+  background: var(--card);
+  border: var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh);
+  margin-bottom: 20px;
+}
+
+.hello-art {
+  position: relative;
+  width: clamp(96px, 15vw, 132px);
+  flex: none;
+}
+
+.hello-mascot {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* 星仔身后的太阳色圆底 */
+.hello-art::before {
+  content: "";
+  position: absolute;
+  inset: -8% -8% -8% -8%;
+  border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
+  background: var(--sun-soft);
+  border: 2.5px dashed var(--ink-3);
+  transform: rotate(-8deg);
+}
+
+.hello-speech::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--card);
+  border-left: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.hello-speech {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translate(-50%, 100%);
+  width: max-content;
+  max-width: 156px;
+  text-align: center;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-sm);
+  box-shadow: var(--sh-sm);
+  z-index: 3;
+  text-align: center;
+}
+
+.hello-copy {
+  min-width: 0;
+  padding-bottom: 6px;
+}
+
+.hello-title {
+  font-size: clamp(24px, 2.9vw, 32px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin: 10px 0 6px;
+  color: var(--ink);
+}
+
+.hello-title em {
+  font-style: normal;
+  color: var(--coral);
+  text-shadow:
+    -1.5px -1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink),
+    -1.5px 1.5px 0 var(--ink), 1.5px 1.5px 0 var(--ink),
+    3px 3px 0 var(--sun);
+}
+
+.hello-sub {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+
+.hello-sub strong {
+  color: var(--ink);
+  background: var(--sun-soft);
+  padding: 0 5px;
+  border-radius: 5px;
+  font-weight: 900;
+}
+
+/* 今日目标进度 */
+.goal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.goal-bar {
+  flex: 1;
+  height: 16px;
+  background: var(--paper-2);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.goal-bar span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--mint) 0 8px,
+    #34b276 8px 16px
+  );
+  border-right: 2.5px solid var(--ink);
+  transition: width var(--d3) var(--e-out);
+}
+
+.goal-num {
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.goal-num i {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ---------- 玩法卡片 ---------- */
+.deck-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 12px;
+}
+
+.deck-label > span:first-child {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.deck-label-hint {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 14px 15px 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-sm);
+  cursor: pointer;
+  transition:
+    transform var(--d1) var(--e-quart),
+    box-shadow var(--d1),
+    background var(--d1);
+}
+
+.mode-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 6px 8px 0 var(--ink);
+}
+
+.mode-card:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--sh-press);
+}
+
+.mode-card:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+
+.mode-card:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* 选中态：整卡换色 + 左上角打勾 */
+.mode-card[aria-selected="true"] {
+  background: var(--mint-soft);
+  transform: translateY(-3px);
+  box-shadow: 6px 8px 0 var(--ink);
+}
+
+.mode-card--quiz[aria-selected="true"] {
+  background: var(--sky-soft);
+}
+
+.mode-card--words[aria-selected="true"] {
+  background: var(--mint-soft);
+}
+
+.mc-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 4px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.mode-card--quiz .mc-icon {
+  background: var(--sky-soft);
+}
+
+.mode-card--words .mc-icon {
+  background: var(--mint-soft);
+}
+
+.mode-card--kb .mc-icon {
+  background: var(--sun-soft);
+}
+
+.mc-title {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.mc-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.mc-foot {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-2);
+  padding: 3px 9px;
+  border: 2px solid var(--ink-3);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+}
+
+.mc-foot b {
+  font-family: var(--font-num);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+/* 选中卡片右上角的勾 */
+.mc-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sun);
+}
+
+.mode-card[aria-selected="true"] .mc-check {
+  display: grid;
+}
+
+/* 即将开放 */
+.mode-card--kb {
+  position: relative;
+}
+
+.mc-soon {
+  position: absolute;
+  top: 12px;
+  right: -6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--card);
+  background: var(--grape);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  transform: rotate(6deg);
+}
+
+.mode-card--kb:hover {
+  border-color: var(--grape);
+}
+
+/* ---------- 展开区 ---------- */
+.deck-panel {
+  padding: 16px 18px;
+  background: var(--card);
+  border: var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-sm);
+  margin-bottom: 18px;
+}
+
+.deck-panel[data-mode="words"] {
+  background: linear-gradient(0deg, var(--card), var(--card)) padding-box;
+}
+
+.opt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 11px;
+}
+
+/* 科目那一行：标题在上、按钮整行铺开，避免窄容器里被挤成一列 */
+.opt-row--subject {
+  flex-direction: column;
+  gap: 7px;
+}
+
+.opt-row--subject .opt-label {
+  padding-top: 0;
+  min-width: 0;
+}
+
+.opt-row:last-of-type {
+  margin-bottom: 0;
+}
+
+.opt-label {
+  flex: none;
+  min-width: 34px;
+  padding-top: 9px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink-2);
+  letter-spacing: 1px;
+}
+
+/* 覆盖旧 home.css 里给这两组页签加的默认外边距，交给 .opt-row 排版 */
+.deck-panel .stage-switch {
+  margin: 0;
+}
+
+.deck-panel .subjects {
+  margin-bottom: 0;
+  max-width: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.opt-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2.5px dashed var(--dot);
+}
+
+.opt-start .pick-label {
+  margin: 0;
+}
+
+.start-btn {
+  min-width: 220px;
+  font-size: 17px;
+}
+
+/* ---------- 今日数据 ---------- */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(150px, 1.4fr);
+  gap: 10px;
+  padding: 14px;
+  background: var(--paper-2);
+  border: 2.5px dashed var(--ink-3);
+  border-radius: var(--r-md);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 2px;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  letter-spacing: 0.5px;
+}
+
+.stat-num {
+  font-family: var(--font-num);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.stat-num i {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-3);
+  margin-left: 2px;
+}
+
+.week-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 2px dashed var(--dot);
+  padding-left: 12px;
+  min-width: 0;
+}
+
+.week-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.week-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40px;
+}
+
+.week-bar {
+  flex: 1;
+  min-width: 0;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  border-radius: 4px 4px 2px 2px;
+}
+
+.week-bar.is-empty {
+  background: var(--card);
+  border-style: dashed;
+  border-color: var(--ink-3);
+}
+
+.week-bar.is-today {
+  background: var(--coral);
+}
+
+.week-days {
+  display: flex;
+  gap: 4px;
+}
+
+.week-days span {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+.week-days span.is-today {
+  color: var(--coral-deep);
+}
+
+/* ---------- 旧首页遗留的插画类：工作台不再使用，保留定义以免别处引用报错 ---------- */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  min-height: calc(100dvh - 92px);
+  padding-bottom: 40px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .mode-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* 第三张（知识卡册）跨两列，宽度不被压缩 */
+  .mode-cards .mode-card--kb {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .mode-cards .mode-card--kb .mc-icon {
+    margin-bottom: 0;
+    margin-right: 4px;
+  }
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .week-wrap {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 2px dashed var(--dot);
+    padding-left: 0;
+    padding-top: 10px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+  .week-chart {
+    flex: 1;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 620px) {
+  .desk {
+    padding-top: 14px;
+  }
+  .desk-hello {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding-bottom: 26px;
+  }
+  .hello-art {
+    width: 120px;
+  }
+  .hello-art::before {
+    inset: -4% -4% -4% -4%;
+  }
+  /* 手机上星仔的对话气泡会挤，直接藏掉（首页已有文字引导） */
+  .hello-speech::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--card);
+  border-left: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.hello-speech {
+    display: none;
+  }
+  .hello-copy {
+    padding-bottom: 0;
+  }
+  .hello-sub {
+    margin-inline: auto;
+  }
+  .goal {
+    margin-inline: auto;
+  }
+  .mode-cards {
+    grid-template-columns: 1fr;
+  }
+  .mode-cards .mode-card--kb {
+    flex-direction: row;
+  }
+  .opt-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-label {
+    padding-top: 0;
+  }
+  .deck-panel .subjects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .opt-start {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .start-btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .week-days span {
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-bar span,
+  .mode-card {
+    transition: none;
+  }
+}
+
+/* ---------- 顶栏在窄屏的表现 ----------
+ * 品牌名带一行小字副标题，加上最高分圆角标签，在 390px 下会被挤成两行。
+ * 这里让品牌副标题在手机上隐藏、最高分标签不换行，保持单行清爽。
+ */
+@media (max-width: 620px) {
+  .brand small {
+    display: none;
+  }
+  .chip-best {
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .chip-best b {
+    font-size: 15px;
+  }
+}

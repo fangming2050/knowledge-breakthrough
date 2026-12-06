@@ -35,6 +35,7 @@ import {
   wordSources,
 } from "./lib/index.js";
 import type { KbNode, RunQuestion, SourceQuestion, Word } from "./lib/types.js";
+import { recordRound, summarize } from "./lib/progress.js";
 
 /* ---------- 本地存储（file:// 下 localStorage 可能抛错，全部 try 包住） ---------- */
 const BEST_KEY = "star-quiz-best";
@@ -101,6 +102,8 @@ export default function App() {
   const [best, setBest] = useState(readBest);
   const [isRecord, setIsRecord] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  /** 今日学习记录（工作台用）。结算时写入，返回首页时重读。 */
+  const [progress, setProgress] = useState(() => summarize());
   const [speechText, setSpeechText] = useState(MODE_SPEECH.quiz);
   const [bubble, setBubble] = useState("星仔在给你加油！<br><b>仔细读题哦～</b>");
   const [feedbackTitle, setFeedbackTitle] = useState("");
@@ -282,6 +285,9 @@ export default function App() {
     setIsRecord(record);
     if (record) writeBest(state.score);
     setBest(Math.max(prev, state.score));
+    // 累计到今日记录：工作台的「今日已答 / 正确率 / 连续天数」全靠这里
+    recordRound(state.correct, state.answered, state.maxCombo);
+    setProgress(summarize());
     sfx("finish");
     window.setTimeout(confettiRain, 180);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -339,6 +345,8 @@ export default function App() {
     stop();
     dispatch({ type: "GO_HOME" });
     setSpeechText(MODE_SPEECH[state.mode]);
+    // 回到工作台时重读今日记录，保证看到最新进度
+    setProgress(summarize());
   };
 
   const toggleMute = () => {
@@ -459,6 +467,12 @@ export default function App() {
           categories={categoryTabs}
           pickLabel={pickLabel}
           modeHint={modeHint}
+          progress={progress}
+          totals={{
+            quiz: state.quizData?.questions.length ?? 0,
+            words: state.wordData?.words.length ?? 0,
+            kb: state.kbData?.nodes.length ?? 0,
+          }}
           onSwitchMode={(m) => {
             dispatch({ type: "SET_MODE", mode: m });
             setSpeechText(MODE_SPEECH[m]);
@@ -478,6 +492,10 @@ export default function App() {
           }}
           onStart={startGame}
           onPokeMascot={pokeMascot}
+          onOpenKb={() => {
+            sfx("click");
+            setSpeechText("知识卡册还在<strong>赶路</strong>，<br>先去闯关收集它吧！");
+          }}
         />
 
         {state.deck.length ? (

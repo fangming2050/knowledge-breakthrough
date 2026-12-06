@@ -23,3 +23,6 @@
 
 # Vite 构建产物（React 版，由 npm run build:react 生成）
 /dist/
+
+# 设计预览截图（临时对照用，不入库）
+/工作台预览-*.png

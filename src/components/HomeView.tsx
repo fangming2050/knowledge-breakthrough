@@ -1,14 +1,19 @@
 /**
- * 首页：模式切换 → 学级 / 专题页签 → 科目选择 → 出发。
+ * 首页 = 学习工作台。
  *
- * 页签的显示条件与原版一致：
- *   - 学级页签只在「英语词卡」模式且词库就绪时出现
- *   - 语文专题页签只在「知识闯关」+ 选中语文 + 题库就绪时出现
+ * 结构从「一列表单」改成三层：
+ *   1. 问候条：星仔打招呼 + 今日目标进度
+ *   2. 玩法卡片：知识闯关 / 英语词卡 / 知识卡册，点一下切换玩法
+ *   3. 今日数据：真实累计（无记录时显示 0，不编造）
+ *
+ * 交互原则：卡片点一下立即切换 mode 并展开对应选项，不需要「先进去再选」。
+ * 原来的学级 / 专题 / 科目选择器保留，挪到卡片下方的「展开区」，选中卡片配色跟着变。
  */
 import { Icon } from "./Icon.js";
 import { Mascot } from "./Mascot.js";
 import type { GameState, Mode } from "../state/game-state.js";
 import type { SubjectDef } from "../data/bank.js";
+import type { Summary } from "../lib/progress.js";
 
 interface HomeViewProps {
   state: GameState;
@@ -18,13 +23,21 @@ interface HomeViewProps {
   categories: { id: string; label: string; count: number }[];
   pickLabel: string;
   modeHint: string;
+  /** 今日学习记录（真实累计） */
+  progress: Summary;
+  /** 各玩法可选内容规模，用于卡片副标题 */
+  totals: { quiz: number; words: number; kb: number };
   onSwitchMode: (m: Mode) => void;
   onPickStage: (id: string) => void;
   onPickCategory: (id: string) => void;
   onPickSubject: (id: string) => void;
   onStart: () => void;
   onPokeMascot: () => void;
+  /** 知识卡册（暂未开放，点击给提示） */
+  onOpenKb: () => void;
 }
+
+const DAILY_GOAL = 10;
 
 export function HomeView({
   state,
@@ -33,13 +46,15 @@ export function HomeView({
   stages,
   categories,
   pickLabel,
-  modeHint,
+  progress,
+  totals,
   onSwitchMode,
   onPickStage,
   onPickCategory,
   onPickSubject,
   onStart,
   onPokeMascot,
+  onOpenKb,
 }: HomeViewProps) {
   const showStages = state.mode === "words" && state.wordsReady;
   const showCategories =
@@ -47,173 +62,264 @@ export function HomeView({
     (state.subject === "语文" || state.subject === "英语") &&
     state.quizReady;
 
+  const goalDone = Math.min(progress.todayAnswered, DAILY_GOAL);
+  const goalPct = Math.round((goalDone / DAILY_GOAL) * 100);
+  const weekMax = Math.max(1, ...progress.week.map((d) => d.answered));
+
   return (
     <section className="view view-home" aria-labelledby="homeTitle">
-      <div className="wrap home-grid">
-        <div className="home-copy">
-          <div className="eyebrow">
-            <Icon id="i-star" solid style={{ color: "var(--coral)" }} /> 知识探险队 · 第 1 季
-          </div>
-          <h1 className="hero-title" id="homeTitle">
-            答题<em>大冒险！</em>
-          </h1>
-          <p className="hero-sub">
-            和星仔一起闯过 <strong>10 道关卡</strong>，答对收星星、连击拿加分，还能用道具救场。答错也不怕，星仔会把小知识悄悄讲给你听～
-          </p>
+      <div className="wrap desk">
 
-          <div className="rules">
-            <div className="rule">
-              <i>
-                <Icon id="i-star" solid />
-              </i>
-              答对得 100 分
-            </div>
-            <div className="rule">
-              <i>
-                <Icon id="i-bolt" solid />
-              </i>
-              连击越打越高
-            </div>
-            <div className="rule">
-              <i>
-                <Icon id="i-heart" solid />
-              </i>
-              3 颗爱心护体
-            </div>
+        {/* ---------- 问候条 ---------- */}
+        <div className="desk-hello">
+          <div className="hello-art" aria-hidden="true">
+            <Mascot
+              mood={state.mood}
+              onClick={onPokeMascot}
+              className="hello-mascot"
+              label="吉祥物星仔，一只圆滚滚的小狐狸，点一下听它说话"
+            />
+            <div className="hello-speech" dangerouslySetInnerHTML={{ __html: speech }} />
           </div>
 
-          <div className="mode-switch" id="modeSwitch" role="tablist" aria-label="选择游戏模式">
-            <button
-              className="mode"
-              type="button"
-              role="tab"
-              aria-selected={state.mode === "quiz"}
-              disabled={false}
-              onClick={() => onSwitchMode("quiz")}
-            >
-              <Icon id="i-book" size={17} />
-              知识闯关
-            </button>
-            <button
-              className="mode"
-              type="button"
-              role="tab"
-              aria-selected={state.mode === "words"}
-              disabled={!state.wordsReady}
-              title={state.wordsReady ? "" : "词库加载中…"}
-              onClick={() => onSwitchMode("words")}
-            >
-              <Icon id="i-cards" size={17} />
-              英语词卡
-            </button>
-          </div>
-          <p className="mode-hint" id="modeHint">
-            {modeHint}
-          </p>
+          <div className="hello-copy">
+            <div className="eyebrow">
+              <Icon id="i-star" solid style={{ color: "var(--coral)" }} /> 知识探险队 · 第 1 季
+            </div>
+            <h1 className="hello-title" id="homeTitle">
+              今天想<em>闯哪一关</em>？
+            </h1>
+            <p className="hello-sub">
+              {progress.todayAnswered > 0 ? (
+                <>
+                  今天已经答了 <strong>{progress.todayAnswered}</strong> 题
+                  {progress.todayAnswered >= DAILY_GOAL ? (
+                    <>，目标完成啦，真棒！</>
+                  ) : (
+                    <>，再答 <strong>{DAILY_GOAL - progress.todayAnswered}</strong> 题就达成今日目标</>
+                  )}
+                </>
+              ) : (
+                <>今天的第一个挑战还在等你，答对就能收星星，还能把错题的小知识带回家～</>
+              )}
+            </p>
 
+            <div className="goal">
+              <div className="goal-bar" role="progressbar" aria-valuemin={0} aria-valuemax={DAILY_GOAL} aria-valuenow={goalDone} aria-label="今日答题目标进度">
+                <span style={{ width: goalPct + "%" }} />
+              </div>
+              <span className="goal-num">
+                {goalDone}<i>/{DAILY_GOAL}</i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* ---------- 玩法卡片 ---------- */}
+        <div className="deck-label">
+          <span>选个玩法</span>
+          <span className="deck-label-hint">{modeHintFor(state.mode)}</span>
+        </div>
+
+        <div className="mode-cards" role="tablist" aria-label="选择玩法">
+          <button
+            className="mode-card mode-card--quiz"
+            type="button"
+            role="tab"
+            aria-selected={state.mode === "quiz"}
+            onClick={() => onSwitchMode("quiz")}
+          >
+            <span className="mc-icon">
+              <Icon id="i-book" size={26} />
+            </span>
+            <span className="mc-title">知识闯关</span>
+            <span className="mc-sub">语文 · 英语 · 数学等 6 科</span>
+            <span className="mc-foot">
+              <b>{totals.quiz}</b> 道题
+            </span>
+            <span className="mc-check" aria-hidden="true">
+              <Icon id="i-check" size={16} />
+            </span>
+          </button>
+
+          <button
+            className="mode-card mode-card--words"
+            type="button"
+            role="tab"
+            aria-selected={state.mode === "words"}
+            disabled={!state.wordsReady}
+            title={state.wordsReady ? "" : "词库加载中…"}
+            onClick={() => onSwitchMode("words")}
+          >
+            <span className="mc-icon">
+              <Icon id="i-cards" size={26} />
+            </span>
+            <span className="mc-title">英语词卡</span>
+            <span className="mc-sub">按册背单词，能听发音</span>
+            <span className="mc-foot">
+              <b>{totals.words.toLocaleString("en-US")}</b> 个单词
+            </span>
+            <span className="mc-check" aria-hidden="true">
+              <Icon id="i-check" size={16} />
+            </span>
+          </button>
+
+          <button className="mode-card mode-card--kb" type="button" onClick={onOpenKb}>
+            <span className="mc-icon">
+              <Icon id="i-bulb" size={26} />
+            </span>
+            <span className="mc-title">知识卡册</span>
+            <span className="mc-sub">查成语、诗词、语法</span>
+            <span className="mc-foot">
+              <b>{totals.kb}</b> 个知识点
+            </span>
+            <span className="mc-soon">即将开放</span>
+          </button>
+        </div>
+
+        {/* ---------- 展开区：当前玩法的具体选项 ---------- */}
+        <div className="deck-panel" data-mode={state.mode}>
           {showStages ? (
-            <div className="stage-switch" id="stageSwitch" role="tablist" aria-label="选择学级">
-              {stages.map((s) => (
-                <button
-                  key={s.id}
-                  className="stage-tab"
-                  type="button"
-                  role="tab"
-                  aria-selected={state.stage === s.id}
-                  disabled={s.count === 0 && s.id !== "all"}
-                  title={
-                    s.count === 0 && s.id !== "all"
-                      ? "还没收录这个学级：往 words-data/ 加一册文件并重跑 build 就自动出现"
-                      : `${s.count} 个单词`
-                  }
-                  onClick={() => onPickStage(s.id)}
-                >
-                  {s.label}
-                </button>
-              ))}
+            <div className="opt-row">
+              <span className="opt-label">学级</span>
+              <div className="stage-switch" id="stageSwitch" role="tablist" aria-label="选择学级">
+                {stages.map((s) => (
+                  <button
+                    key={s.id}
+                    className="stage-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected={state.stage === s.id}
+                    disabled={s.count === 0 && s.id !== "all"}
+                    title={s.count === 0 && s.id !== "all" ? "还没收录这个学级" : `${s.count} 个单词`}
+                    onClick={() => onPickStage(s.id)}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : null}
 
           {showCategories ? (
-            <div className="stage-switch" id="categorySwitch" role="tablist" aria-label={`选择${state.subject}专题`}>
-              {categories.map((c) => (
-                <button
-                  key={c.id}
-                  className="stage-tab"
-                  type="button"
-                  role="tab"
-                  aria-selected={state.category === c.id}
-                  disabled={c.count === 0 && c.id !== "all"}
-                  title={
-                    c.count === 0 && c.id !== "all"
-                      ? "这个专题还没有题目：往 quiz-data/ 加文件并重跑 build 就会自动出现"
-                      : `${c.count} 道题`
-                  }
-                  onClick={() => onPickCategory(c.id)}
-                >
-                  {c.label}
-                </button>
-              ))}
+            <div className="opt-row">
+              <span className="opt-label">专题</span>
+              <div className="stage-switch" id="categorySwitch" role="tablist" aria-label={`选择${state.subject}专题`}>
+                {categories.map((c) => (
+                  <button
+                    key={c.id}
+                    className="stage-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected={state.category === c.id}
+                    disabled={c.count === 0 && c.id !== "all"}
+                    title={c.count === 0 && c.id !== "all" ? "这个专题还没有题目" : `${c.count} 道题`}
+                    onClick={() => onPickCategory(c.id)}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : null}
 
-          <p className="pick-label" id="pickLabel">
-            {pickLabel}
-          </p>
-          <div className="subjects" id="subjects" role="group" aria-label="选择题目的科目" data-mode={state.mode}>
-            {subjects.map((s) => (
-              <button
-                key={s.id}
-                className="subject"
-                type="button"
-                data-id={s.id}
-                aria-pressed={state.subject === s.id}
-                onClick={() => onPickSubject(s.id)}
-              >
-                <span className="dot" style={{ background: s.color }} />
-                {s.label}
-              </button>
-            ))}
+          <div className="opt-row opt-row--subject">
+            <span className="opt-label">{state.mode === "words" ? "主题" : "科目"}</span>
+            <div className="subjects" id="subjects" role="group" aria-label="选择题目的科目" data-mode={state.mode}>
+              {subjects.map((s) => (
+                <button
+                  key={s.id}
+                  className="subject"
+                  type="button"
+                  data-id={s.id}
+                  aria-pressed={state.subject === s.id}
+                  onClick={() => onPickSubject(s.id)}
+                >
+                  <span className="dot" style={{ background: s.color }} />
+                  {s.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <button className="btn btn--sun" id="startBtn" onClick={onStart}>
-            出发！开始闯关 <Icon id="i-arrow" size={22} />
-          </button>
-
-          <p className="home-foot">
-            小提示：答题时按 <kbd>1</kbd>
-            <kbd>2</kbd>
-            <kbd>3</kbd>
-            <kbd>4</kbd> 或 <kbd>A</kbd>
-            <kbd>B</kbd>
-            <kbd>C</kbd>
-            <kbd>D</kbd> 选答案，<kbd>Enter</kbd> 进入下一题。
-            <br />
-            英语词卡模式按 <kbd>R</kbd> 听发音；点击右边的星仔，它会跟你说句悄悄话。
-          </p>
+          <div className="opt-start">
+            <p className="pick-label" id="pickLabel">
+              {pickLabel}
+            </p>
+            <button className="btn btn--sun start-btn" id="startBtn" onClick={onStart}>
+              出发！开始闯关 <Icon id="i-arrow" size={22} />
+            </button>
+          </div>
         </div>
 
-        <div className="hero-art">
-          <div className="art-blob" aria-hidden="true" />
-          <div className="speech" id="heroSpeech" dangerouslySetInnerHTML={{ __html: speech }} />
-          <div className="sticker sticker--star" aria-hidden="true">
-            <Icon id="i-star" solid size={32} />
+        {/* ---------- 今日数据 ---------- */}
+        <div className="stats-strip" aria-label="今日学习数据">
+          <div className="stat">
+            <span className="stat-label">今日已答</span>
+            <span className="stat-num">
+              {progress.todayAnswered}
+              <i>题</i>
+            </span>
           </div>
-          <div className="sticker sticker--bulb" aria-hidden="true">
-            <Icon id="i-bulb" size={28} />
+          <div className="stat">
+            <span className="stat-label">今日正确率</span>
+            <span className="stat-num">
+              {progress.todayAnswered > 0 ? progress.todayAccuracy : "—"}
+              {progress.todayAnswered > 0 ? <i>%</i> : null}
+            </span>
           </div>
-          <div className="sticker sticker--abc" aria-hidden="true">
-            ABC
+          <div className="stat">
+            <span className="stat-label">连续打卡</span>
+            <span className="stat-num">
+              {progress.streak}
+              <i>天</i>
+            </span>
           </div>
-          <div className="sticker sticker--123" aria-hidden="true">
-            1 2 3
+          <div className="stat">
+            <span className="stat-label">最高连击</span>
+            <span className="stat-num">{progress.maxCombo}</span>
           </div>
-          <div className="sticker sticker--pencil" aria-hidden="true">
-            <Icon id="i-pencil" size={26} />
+
+          <div className="week-wrap" aria-label="最近 7 天答题量">
+            <span className="stat-label">最近 7 天</span>
+            <div className="week-chart">
+              <div className="week-bars">
+                {progress.week.map((d) => (
+                  <span
+                    key={d.key}
+                    className={"week-bar" + (d.isToday ? " is-today" : "") + (d.answered ? "" : " is-empty")}
+                    title={`${d.key}：${d.answered} 题`}
+                    style={{ height: Math.max(12, Math.round((d.answered / weekMax) * 34)) + "px" }}
+                  >
+                    <i className="sr-only">{d.answered} 题</i>
+                  </span>
+                ))}
+              </div>
+              <div className="week-days" aria-hidden="true">
+                {progress.week.map((d) => (
+                  <span key={d.key} className={d.isToday ? "is-today" : ""}>
+                    {["日", "一", "二", "三", "四", "五", "六"][(new Date(d.key + "T00:00:00").getDay())]}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
-          <Mascot mood={state.mood} onClick={onPokeMascot} label="吉祥物星仔，一只圆滚滚的小狐狸" />
         </div>
+
+        <p className="home-foot">
+          小提示：答题时按 <kbd>1</kbd>
+          <kbd>2</kbd>
+          <kbd>3</kbd>
+          <kbd>4</kbd> 或 <kbd>A</kbd>
+          <kbd>B</kbd>
+          <kbd>C</kbd>
+          <kbd>D</kbd> 选答案，<kbd>Enter</kbd> 进下一题。英语词卡按 <kbd>R</kbd> 听发音。
+        </p>
       </div>
     </section>
   );
+}
+
+function modeHintFor(mode: Mode): string {
+  return mode === "words" ? "按学级或主题挑一组词" : "五大板块任你挑";
 }
