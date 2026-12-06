@@ -15179,7 +15179,7 @@ function filterQuizPool(data, category) {
   return filtered.length ? filtered : data.questions.slice();
 }
 function isEnglishCategory(id) {
-  return id.startsWith("en-");
+  return id === "english" || id === "en" || id.startsWith("en-");
 }
 function sliceQuizBySubject(data, subject) {
   if (!data) return null;
@@ -16138,7 +16138,7 @@ const BANK = [
 const SUBJECTS = [
   { id: "all", label: "全部混合", color: "var(--coral)" },
   { id: "语文", label: "语文", color: "var(--coral)" },
-  { id: "英语", label: "英语语法", color: "var(--grape)" },
+  { id: "英语", label: "英语", color: "var(--grape)" },
   { id: "数学", label: "数学", color: "var(--sky)" },
   { id: "科学", label: "科学", color: "var(--mint)" },
   { id: "历史国学", label: "历史国学", color: "var(--grape)" },
