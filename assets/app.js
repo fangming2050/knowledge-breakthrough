@@ -14689,40 +14689,64 @@ function HomeView({
           s.id
         )) })
       ] }) : null,
-      showCategories ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "opt-row", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "opt-label", children: "专题" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "stage-switch", id: "categorySwitch", role: "tablist", "aria-label": `选择${state.subject}专题`, children: categories.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            className: "stage-tab",
-            type: "button",
-            role: "tab",
-            "aria-selected": state.category === c.id,
-            disabled: c.count === 0 && c.id !== "all",
-            title: c.count === 0 && c.id !== "all" ? "这个专题还没有题目" : `${c.count} 道题`,
-            onClick: () => onPickCategory(c.id),
-            children: c.label
-          },
-          c.id
-        )) })
-      ] }) : null,
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "opt-row opt-row--subject", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "opt-label", children: state.mode === "words" ? "主题" : "科目" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "subjects", id: "subjects", role: "group", "aria-label": "选择题目的科目", "data-mode": state.mode, children: subjects.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            className: "subject",
-            type: "button",
-            "data-id": s.id,
-            "aria-pressed": state.subject === s.id,
-            onClick: () => onPickSubject(s.id),
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "dot", style: { background: s.color } }),
-              s.label
-            ]
-          },
-          s.id
-        )) })
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pick-cols", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pick-col", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "opt-label", children: state.mode === "words" ? "主题" : "科目" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "subjects",
+              id: "subjects",
+              role: "group",
+              "aria-label": "选择题目的科目",
+              "data-mode": state.mode,
+              children: subjects.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "button",
+                {
+                  className: "subject",
+                  type: "button",
+                  "data-id": s.id,
+                  "aria-pressed": state.subject === s.id,
+                  onClick: () => onPickSubject(s.id),
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "dot", style: { background: s.color } }),
+                    s.label
+                  ]
+                },
+                s.id
+              ))
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pick-col pick-col--topic", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "opt-label", children: "专题" }),
+          showCategories ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "stage-switch",
+              id: "categorySwitch",
+              role: "tablist",
+              "aria-label": `选择${state.subject}专题`,
+              children: categories.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "button",
+                {
+                  className: "stage-tab",
+                  type: "button",
+                  role: "tab",
+                  "aria-selected": state.category === c.id,
+                  disabled: c.count === 0 && c.id !== "all",
+                  title: c.count === 0 && c.id !== "all" ? "这个专题还没有题目" : `${c.count} 道题`,
+                  onClick: () => onPickCategory(c.id),
+                  children: [
+                    c.label,
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("i", { className: "tab-count", children: c.count })
+                  ]
+                },
+                c.id
+              ))
+            }
+          ) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "topic-empty", children: state.mode === "words" ? "词卡模式不分专题，选好主题直接出发" : "这个科目不分专题，直接出发就好" })
+        ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "opt-start", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "pick-label", id: "pickLabel", children: pickLabel }),
