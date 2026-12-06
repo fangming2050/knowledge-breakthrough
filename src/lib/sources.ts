@@ -36,9 +36,16 @@ export function filterQuizPool(data: QuizData, category: string): QuizData["ques
   return filtered.length ? filtered : data.questions.slice();
 }
 
-/** 题库按学科切分：`en-` 前缀的分类属于英语语法，其余是语文。 */
+/**
+ * 题库按学科切分：英语分类属于英语，其余是语文。
+ *
+ * 分类 id 的约定是 `en-` 前缀，但最早那个分类就叫 `english`（没有连字符），
+ * 只判断 `en-` 会把它漏成语文，导致「语文」科目下出现「英语语法」专题。
+ * 这里显式认下 `english` 与 `en` / `en-xxx` 两种写法。
+ * 不用 `startsWith("en")`：那样会把 `end`、`energy` 之类误判成英语。
+ */
 export function isEnglishCategory(id: string): boolean {
-  return id.startsWith("en-");
+  return id === "english" || id === "en" || id.startsWith("en-");
 }
 
 /**

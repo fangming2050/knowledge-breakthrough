@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { QuizData, WordData } from "../src/lib/types.js";
-import { bankSources, quizSources, sliceQuizBySubject, wordSources, stageWords } from "../src/lib/sources.js";
+import { bankSources, isEnglishCategory, quizSources, sliceQuizBySubject, wordSources, stageWords } from "../src/lib/sources.js";
 import type { Rng } from "../src/lib/utils.js";
 
 function seeded(seed: number): Rng {
@@ -238,5 +238,39 @@ describe("sliceQuizBySubject", () => {
 
   it("null 安全", () => {
     expect(sliceQuizBySubject(null, "英语")).toBeNull();
+  });
+});
+
+describe("isEnglishCategory 与真实分类 id", () => {
+  /**
+   * 回归测试：线上真源里的英语分类 id 是 `english`（没有连字符），
+   * 而判定只认 `en-` 前缀，结果「语文」科目下冒出了「英语语法」专题。
+   */
+  it("english 这种无连字符的写法也要认作英语", () => {
+    expect(isEnglishCategory("english")).toBe(true);
+    expect(isEnglishCategory("en-grammar")).toBe(true);
+    expect(isEnglishCategory("en")).toBe(true);
+  });
+
+  it("语文分类不能被误判成英语", () => {
+    for (const id of ["poetry", "prose", "people", "idiom", "math"]) {
+      expect(isEnglishCategory(id)).toBe(false);
+    }
+  });
+
+  it("用 english 作 id 时，语文一侧不再出现英语专题", () => {
+    const data: QuizData = {
+      version: 2,
+      categories: [
+        { id: "idiom", label: "成语典故", color: "#0f0", desc: "", order: 1 },
+        { id: "english", label: "英语语法", color: "#00f", desc: "", order: 5 },
+      ],
+      questions: [
+        { id: "i1", category: "idiom", q: "成语题", o: ["A", "B", "C", "D"], a: 0, tip: "", src: "", kb: [] },
+        { id: "e1", category: "english", q: "语法题", o: ["A", "B", "C", "D"], a: 0, tip: "", src: "", kb: [] },
+      ],
+    };
+    expect(sliceQuizBySubject(data, "语文")?.categories.map((c) => c.id)).toEqual(["idiom"]);
+    expect(sliceQuizBySubject(data, "英语")?.categories.map((c) => c.id)).toEqual(["english"]);
   });
 });
