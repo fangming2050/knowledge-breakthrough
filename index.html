@@ -8,12 +8,23 @@
     <!-- 样式从 HTML 直接引入，Vite 才会把它抽成独立的 css 文件 -->
     <link rel="stylesheet" href="/src/styles/index.css" />
     <!--
-      数据副本以普通 script 同步加载，让 file:// 双击 dist/index.html 也能玩：
-      fetch 在 file:// 下会被 CORS 拦，只能靠这三个 bundle 提供数据。
+      数据副本只在 file:// 下才需要：浏览器不允许 file:// 页面 fetch 本地 JSON（CORS），
+      只能靠同步 <script> 提供数据。
+
+      http(s) 下走的是 fetch("./xxx.json")，这几份副本完全用不上。它们合计约 1.5MB
+      （words.bundle.js 一个就 1.2MB），同步加载会阻塞首屏 —— 曾经要等 21 秒才能看到首页。
+      所以改成只在 file: 协议下插入。
+
+      判断必须内联成同步脚本：load.ts 在挂载后的 effect 里立刻读 window.*_BUNDLE，
+      放到 React 里插入就来不及了。
     -->
-    <script src="./words.bundle.js"></script>
-    <script src="./quiz.bundle.js"></script>
-    <script src="./knowledge.bundle.js"></script>
+    <script>
+      if (location.protocol === "file:") {
+        document.write('<script src="./words.bundle.js"><\/script>');
+        document.write('<script src="./quiz.bundle.js"><\/script>');
+        document.write('<script src="./knowledge.bundle.js"><\/script>');
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
