@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { QuizData, WordData } from "../src/lib/types.js";
-import { bankSources, quizSources, wordSources, stageWords } from "../src/lib/sources.js";
+import { bankSources, quizSources, sliceQuizBySubject, wordSources, stageWords } from "../src/lib/sources.js";
 import type { Rng } from "../src/lib/utils.js";
 
 function seeded(seed: number): Rng {
@@ -205,5 +205,38 @@ describe("bankSources", () => {
     ]);
     expect(out.map((s) => s.key)).toEqual(["1+1=?", "天是蓝的？"]);
     expect(out[1]?.a).toBe(1);
+  });
+});
+
+describe("sliceQuizBySubject", () => {
+  function mixed(): QuizData {
+    return {
+      version: 2,
+      categories: [
+        { id: "poetry", label: "诗词", color: "#f00", desc: "", order: 1 },
+        { id: "en-grammar", label: "英语语法", color: "#0f0", desc: "", order: 5 },
+      ],
+      questions: [
+        { id: "p1", category: "poetry", q: "诗题", o: ["对A", "错B", "错C", "错D"], a: 0, tip: "", src: "《诗》", kb: ["wk-a"] },
+        { id: "e1", category: "en-grammar", q: "语法题", o: ["对A", "错B", "错C", "错D"], a: 0, tip: "", src: "be 动词", kb: ["en-pres-be"] },
+      ],
+    };
+  }
+
+  it("按 en- 前缀把英语语法题与语文题分开", () => {
+    const data = mixed();
+    expect(sliceQuizBySubject(data, "语文")?.questions.map((q) => q.id)).toEqual(["p1"]);
+    expect(sliceQuizBySubject(data, "英语")?.questions.map((q) => q.id)).toEqual(["e1"]);
+    // 原数据不被改动
+    expect(data.questions.length).toBe(2);
+  });
+
+  it("英语题源题学科前缀为「英语·」", () => {
+    const out = quizSources(sliceQuizBySubject(mixed(), "英语"));
+    expect(out[0]?.s).toBe("英语·英语语法");
+  });
+
+  it("null 安全", () => {
+    expect(sliceQuizBySubject(null, "英语")).toBeNull();
   });
 });

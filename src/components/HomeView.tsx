@@ -43,7 +43,9 @@ export function HomeView({
 }: HomeViewProps) {
   const showStages = state.mode === "words" && state.wordsReady;
   const showCategories =
-    state.mode === "quiz" && state.subject === "语文" && state.quizReady;
+    state.mode === "quiz" &&
+    (state.subject === "语文" || state.subject === "英语") &&
+    state.quizReady;
 
   return (
     <section className="view view-home" aria-labelledby="homeTitle">
@@ -133,7 +135,7 @@ export function HomeView({
           ) : null}
 
           {showCategories ? (
-            <div className="stage-switch" id="categorySwitch" role="tablist" aria-label="选择语文专题">
+            <div className="stage-switch" id="categorySwitch" role="tablist" aria-label={`选择${state.subject}专题`}>
               {categories.map((c) => (
                 <button
                   key={c.id}

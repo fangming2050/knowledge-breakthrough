@@ -36,11 +36,38 @@ export function filterQuizPool(data: QuizData, category: string): QuizData["ques
   return filtered.length ? filtered : data.questions.slice();
 }
 
+/** 题库按学科切分：`en-` 前缀的分类属于英语语法，其余是语文。 */
+export function isEnglishCategory(id: string): boolean {
+  return id.startsWith("en-");
+}
+
 /**
- * 语文分类题库 → 源题。
+ * 取某个学科下的题库子集。
+ *
+ * 「全部混合」模式下语文题与英语题要分开抽，否则 quizSources(all) 会把两边混在一起。
+ * 返回新对象，不改动原数据。
+ */
+export function sliceQuizBySubject(
+  data: QuizData | null | undefined,
+  subject: "语文" | "英语",
+): QuizData | null {
+  if (!data) return null;
+  const wantEnglish = subject === "英语";
+  const categories = (data.categories ?? []).filter((c) => isEnglishCategory(c.id) === wantEnglish);
+  const ids = new Set(categories.map((c) => c.id));
+  return {
+    version: data.version,
+    categories,
+    questions: data.questions.filter((q) => ids.has(q.category)),
+  };
+}
+
+/** 语文分类题库 → 源题。
  *
  * 关键：`kb` 必须随源题一起进入抽题池，否则 makeDeck() 出来的题会丢掉
  * 知识点关联，答题后看不到「延伸阅读」标签。这个疏漏曾是线上 bug。
+ *
+ * 学科名前缀按分类 id 决定：`en-` 开头是英语语法题，其余算语文。
  */
 export function quizSources(
   data: QuizData | null | undefined,
@@ -49,12 +76,13 @@ export function quizSources(
   if (!data) return [];
   const labelOf = (id: string): string =>
     data.categories.find((c) => c.id === id)?.label ?? "语文";
+  const subjectOf = (id: string): "英语" | "语文" => (id.startsWith("en-") ? "英语" : "语文");
 
   return filterQuizPool(data, category).map((q) => {
     const label = labelOf(q.category);
     return {
       key: "quiz:" + q.id,
-      s: "语文·" + label,
+      s: subjectOf(q.category) + "·" + label,
       q: q.q,
       o: q.o.slice(),
       a: q.a,

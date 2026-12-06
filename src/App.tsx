@@ -31,6 +31,7 @@ import {
   pick,
   pickReplacement,
   quizSources,
+  sliceQuizBySubject,
   wordSources,
 } from "./lib/index.js";
 import type { KbNode, RunQuestion, SourceQuestion, Word } from "./lib/types.js";
@@ -82,7 +83,7 @@ const ENCOURAGE = [
   "你已经比昨天的自己更厉害啦！",
 ];
 const MODE_HINT: Record<"quiz" | "words", string> = {
-  quiz: "五大学科混着来，答对收星星～",
+  quiz: "五大板块混着来，答对收星星～",
   words: "按学级 / 教材分册背单词，答完翻开释义与出处～",
 };
 const MODE_SPEECH: Record<"quiz" | "words", string> = {
@@ -153,7 +154,8 @@ export default function App() {
       }
       const bank = bankSources(BANK);
       const quiz = state.quizReady ? quizSources(state.quizData, state.category) : [];
-      if (state.subject === "语文") return quiz;
+      if (state.subject === "语文") return quizSources(sliceQuizBySubject(state.quizData, "语文"), state.category);
+      if (state.subject === "英语") return quizSources(sliceQuizBySubject(state.quizData, "英语"), state.category);
       if (state.subject === "all") return bank.concat(quiz);
       return bankSources(BANK.filter((q) => q.s === state.subject));
     };
@@ -173,14 +175,14 @@ export default function App() {
   }, [state.wordData]);
 
   const categoryTabs = useMemo(() => {
-    const d = state.quizData;
-    if (!d) return [];
+    const d = sliceQuizBySubject(state.quizData, state.subject === "英语" ? "英语" : "语文");
+    if (!d || !d.questions.length) return [];
     const count = (id: string) =>
       id === "all" ? d.questions.length : d.questions.filter((q) => q.category === id).length;
     return [{ id: "all", label: "全部专题", count: d.questions.length }].concat(
       (d.categories ?? []).map((c) => ({ id: c.id, label: c.label, count: count(c.id) })),
     );
-  }, [state.quizData]);
+  }, [state.quizData, state.subject]);
 
   const subjects = useMemo(() => {
     if (state.mode !== "words") return SUBJECTS as unknown as { id: string; label: string; color: string }[];
@@ -207,7 +209,9 @@ export default function App() {
       if (state.stage === "theme") return "选一组主题词，开始背单词：";
       return "选一册（或全部）开始背单词：";
     }
-    if (state.subject === "语文" && state.quizReady) return "想挑战语文的哪个专题？";
+    if ((state.subject === "语文" || state.subject === "英语") && state.quizReady) {
+      return `想挑战${state.subject}的哪个专题？`;
+    }
     return "今天想挑战哪一科？";
   }, [state.mode, state.stage, state.subject, state.quizReady]);
 

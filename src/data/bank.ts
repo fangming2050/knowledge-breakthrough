@@ -2,12 +2,14 @@
  * 内建学科题库（数学 / 科学 / 历史国学 / 地理常识）。
  *
  * 语文题不在这里：它们已迁到 quiz-data/ 分类题库，由 quiz.json 动态加载。
+ * 英语语法题也不在这里：它们放在 quiz-data/english.json（分类 id 以 `en-` 开头），
+ * 前端会把它单独抽成一个「英语语法」学科入口。
  * 每条题目均满足「o[0] 为正确项，a 为其下标」的源题不变式。
  */
 import type { BankQuestion } from "../lib/types.js";
 
 export const BANK: readonly BankQuestion[] = [
-  /* 语文题已迁至 quiz-data/ 分类题库，由 quiz.json 动态加载；
+  /* 语文题已迁至 quiz-data/ 分类题库，英语语法题在 quiz-data/english.json；
      这里只保留数学 / 科学 / 历史国学 / 地理常识等学科题。 */
   // 数学
   {s:"数学",q:"1 + 2 + 3 + … + 10 的结果是多少？",o:["45","50","55","60"],a:2,tip:"首尾配对：(1+10)+(2+9)+(3+8)+(4+7)+(5+6) = 11 × 5 = 55。"},
@@ -68,6 +70,7 @@ export interface SubjectDef {
 export const SUBJECTS: readonly SubjectDef[] = [
   {id:"all",label:"全部混合",color:"var(--coral)"},
   {id:"语文",label:"语文",color:"var(--coral)"},
+  {id:"英语",label:"英语语法",color:"var(--grape)"},
   {id:"数学",label:"数学",color:"var(--sky)"},
   {id:"科学",label:"科学",color:"var(--mint)"},
   {id:"历史国学",label:"历史国学",color:"var(--grape)"},
