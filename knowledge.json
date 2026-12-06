@@ -5631,6 +5631,370 @@
         ],
         "words": []
       }
+    },
+    {
+      "id": "en-modal-can",
+      "title": "情态动词 can",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "情态动词",
+        "can"
+      ],
+      "aliases": [
+        "can",
+        "会做某事",
+        "能够"
+      ],
+      "body": "can 是小学最早学的**情态动词**，意思是「会、能、可以」。它像个「不变化的小帮手」，后面永远跟着动词原形。\n\n## 结构公式\n- 肯定句：主语 + can + 动词原形　→ I **can swim**.\n- 否定句：主语 + **can't** + 动词原形（can't = cannot）　→ She **can't dance**.\n- 疑问句：**Can** + 主语 + 动词原形？　→ **Can** you play the guitar?\n\n## 三种意思\n| 意思 | 例句 |\n|---|---|\n| 能力（会） | My father can cook noodles. |\n| 请求许可（可以吗） | Can I have some noodles? — Sure. |\n| 可能 | It can be very cold here in winter. |\n\n## 易错点（考试最爱考）\n- ❌ He cans swim. ✅ He **can** swim.（can 不加 -s）\n- ❌ She can to sing. ✅ She can **sing**.（不加 to）\n- ❌ She can singing. ✅ She can **sing**.（不加 -ing）\n- ❌ Can you fly? No, I **don't**. ✅ No, I **can't**.（Can 问就用 Can 答）\n- 「不会」直接在 can 后加 not，**不需要** doesn't：❌ He doesn't can swim. ✅ He **can't** swim.\n\n## 回答方式\n- Yes, I / she / they **can**.\n- No, I / she / they **can't**.\n\n## 相关知识点\n- can 的问句是典型的 [[en-yn-question|一般疑问句]]，用 Yes / No 回答。\n- 「会做的事」用一般现在时讲习惯时，still 要还原成动词原形加 -s：He **can** swim, and he **swims** every day.（对比 [[en-pres-simple|一般现在时]]）",
+      "outlinks": [
+        "en-yn-question",
+        "en-pres-simple"
+      ],
+      "linkLabels": {
+        "en-yn-question": "一般疑问句",
+        "en-pres-simple": "一般现在时"
+      },
+      "backlinks": [
+        "en-grammar",
+        "en-pres-simple",
+        "en-yn-question"
+      ],
+      "usedBy": {
+        "questions": [
+          "english.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "en-grammar",
+      "title": "小学英语语法地图",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "四年级",
+        "索引"
+      ],
+      "aliases": [
+        "语法总览",
+        "English Grammar"
+      ],
+      "body": "这是小学四、五年级英语最核心的五个语法板块。每个卡片都用「结构公式 + 例句 + 易错点」的方式讲解，可以像查字典一样随时点开复习。\n\n## 五个板块\n- [[en-pres-simple|一般现在时]]：说习惯、说事实，第三人称单数动词要加 -s。\n- [[en-pres-be|be 动词（am / is / are）]]：说「是什么、怎么样、在哪里」，是组句的地基。\n- [[en-future-be-going-to|一般将来时（be going to）]]：说打算做的事，be 动词随主语变。\n- [[en-future-will|一般将来时（will）]]：说「将会」，will 后面永远动词原形。\n- [[en-modal-can|情态动词 can]]：说「会 / 不会」「能不能」，can 永远不变形。\n- [[en-yn-question|一般疑问句]]：用 Yes / No 回答的问句，助动词或 be 动词提到句首。\n- [[en-wh-what|What 特殊疑问句]]：问「什么」，What 后面可以加 colour、day 等名词。\n- [[en-wh-where|Where 特殊疑问句]]：问「在哪里」，回答用「介词 + 地点」。\n\n## 一句口诀串起来\n> 有 be 用 be，没 be 找助动词；can 和 will 不变化，后面动词用原形。\n\n## 相关知识点\n- 语法是句子的骨架，单词才是血肉。想把单词背扎实，可以回到「背单词」模式按册复习人教 PEP 四年级上下册的核心词。",
+      "outlinks": [
+        "en-pres-simple",
+        "en-pres-be",
+        "en-future-be-going-to",
+        "en-future-will",
+        "en-modal-can",
+        "en-yn-question",
+        "en-wh-what",
+        "en-wh-where"
+      ],
+      "linkLabels": {
+        "en-pres-simple": "一般现在时",
+        "en-pres-be": "be 动词（am / is / are）",
+        "en-future-be-going-to": "一般将来时（be going to）",
+        "en-future-will": "一般将来时（will）",
+        "en-modal-can": "情态动词 can",
+        "en-yn-question": "一般疑问句",
+        "en-wh-what": "What 特殊疑问句",
+        "en-wh-where": "Where 特殊疑问句"
+      },
+      "backlinks": [],
+      "usedBy": {
+        "questions": [],
+        "words": []
+      }
+    },
+    {
+      "id": "en-future-be-going-to",
+      "title": "一般将来时 be going to",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "时态",
+        "四年级",
+        "将来时"
+      ],
+      "aliases": [
+        "be going to",
+        "打算做某事"
+      ],
+      "body": "「be going to + 动词原形」表示**已经计划好、打算要做**的事，或者根据眼前的迹象**预测**马上要发生的事。\n\n## 结构公式\n- 肯定句：主语 + am / is / are + going to + 动词原形\n  - I **am going to** visit my grandparents.\n  - She **is going to** buy a new dress.\n- 否定句：主语 + am / is / are + **not** + going to + 动词原形\n  - We **aren't going to** play football today.\n- 疑问句：Am / Is / Are + 主语 + going to + 动词原形？\n  - **Are** you going to the park? — Yes, I **am**.\n\n## be 动词怎么选\n和 [[en-pres-be|be 动词]]完全一样：I 用 am，he / she / it 和单数名词用 is，you / we / they 和复数名词用 are。\n\n## 典型例句（都是四年级常见场景）\n- I'm going to **be** a doctor.（我打算当医生。）\n- What are you going to **do** this weekend?（这个周末你打算做什么？）\n- It's going to **rain**.（要下雨了。）\n- They are going to **have** a picnic next Sunday.（他们下周日打算去野餐。）\n\n## 易错点\n- be 动词不能丢：She **is** going to sing.（不能说 She going to sing.）\n- going to 后面跟**动词原形**：going to **sings** ❌ → going to **sing** ✅\n- 不能和 do / does 混用：**What are you going to do?**（不是 What do you going to do?）\n- 和 [[en-future-will|will]] 的区别：be going to 多是「早就打算好的」，will 多是「说话时才决定的、或者单纯的将来」。\n\n## 相关知识点\n- 问「去哪儿」用 [[en-wh-where|Where]]，问「做什么」用 [[en-wh-what|What]]。\n- 问句变 Yes / No 回答，方法同 [[en-yn-question|一般疑问句]]。",
+      "outlinks": [
+        "en-pres-be",
+        "en-future-will",
+        "en-wh-where",
+        "en-wh-what",
+        "en-yn-question"
+      ],
+      "linkLabels": {
+        "en-pres-be": "be 动词",
+        "en-future-will": "will",
+        "en-wh-where": "Where",
+        "en-wh-what": "What",
+        "en-yn-question": "一般疑问句"
+      },
+      "backlinks": [
+        "en-future-will",
+        "en-grammar",
+        "en-pres-simple",
+        "en-wh-where"
+      ],
+      "usedBy": {
+        "questions": [
+          "english.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "en-future-will",
+      "title": "一般将来时 will",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "时态",
+        "将来时"
+      ],
+      "aliases": [
+        "will",
+        "将会"
+      ],
+      "body": "「will + 动词原形」表示**将来会发生**的事，常用于说话时临时决定的、预测的、或者承诺的事。\n\n## 结构公式\n- 肯定句：主语 + will + 动词原形　→ I **will** visit my aunt next week.\n- 否定句：主语 + **won't** + 动词原形（won't = will not）　→ It **won't** rain tomorrow.\n- 疑问句：**Will** + 主语 + 动词原形？　→ **Will** you come tomorrow? — Yes, I **will**.\n\n## 三个特点\n1. **will 永远不变形**：I will / he will / they will，不加 -s。\n2. **后面一定跟动词原形**：will **go**，不是 will to go、will goes、will went。\n3. 副词放在 will 和动词之间：I will **always** remember you.\n\n## 时间标志词\ntomorrow（明天）、next week / next Sunday（下周 / 下周日）、this evening（今晚）、in two days（两天后）、soon（不久）。\n\n## 典型例句\n- See you tomorrow!（明天见！）\n- Tomorrow is my birthday.（明天是我的生日。）\n- Will you help me?（你会帮我吗？）\n\n## 易错点\n- 「我明天去公园」两种说法都对：I **will go** to the park tomorrow. / I **am going to** go to the park tomorrow.\n- 「两天后」用 **in** two days，不用 after two days。\n\n## 相关知识点\n- 计划性更强的说法见 [[en-future-be-going-to|be going to]]。\n- 这些句子的问句结构可对照 [[en-yn-question|一般疑问句]]。",
+      "outlinks": [
+        "en-future-be-going-to",
+        "en-yn-question"
+      ],
+      "linkLabels": {
+        "en-future-be-going-to": "be going to",
+        "en-yn-question": "一般疑问句"
+      },
+      "backlinks": [
+        "en-future-be-going-to",
+        "en-grammar"
+      ],
+      "usedBy": {
+        "questions": [
+          "english.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "en-pres-simple",
+      "title": "一般现在时",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "时态",
+        "四年级"
+      ],
+      "aliases": [
+        "Simple Present",
+        "一般现在时态"
+      ],
+      "body": "一般现在时用来讲三件事：**经常做的事**（习惯）、**一直不变的事**（事实）、**现在的状态**。它是小学英语出现最多的时态。\n\n## 结构公式\n- 肯定句：主语 + 动词原形（主语是第三人称单数时动词加 -s / -es）\n  - I **get up** at seven every day.\n  - He **gets** up at seven every day.\n- 否定句：主语 + **don't / doesn't** + 动词原形\n  - I **don't** like apples. / She **doesn't** like apples.\n- 疑问句：**Do / Does** + 主语 + 动词原形？\n  - **Do** you like English? / **Does** he play basketball?\n\n## 第三人称单数怎么加 -s\n| 情况 | 变化 | 例子 |\n|---|---|---|\n| 一般动词 | 直接加 -s | play → plays，like → likes |\n| 以 s、x、ch、sh、o 结尾 | 加 -es | watch → watches，go → goes，do → does |\n| 辅音字母 + y 结尾 | y 变 i 加 -es | fly → flies，study → studies |\n| 特殊 | 单独记 | have → has |\n\n## 时间标志词\noften（经常）、usually（通常）、always（总是）、every day（每天）、sometimes（有时）、on Mondays（每逢周一）。\n\n## 易错点\n- **doesn't / does 后面一定要用原形**：She doesn't **like**（不是 likes）carrots.\n- 主语是 I / you / we / they 或复数名词时，动词不加 -s。\n- 太阳东升、水往低处流这类客观事实，也用一般现在时：The sun **rises** in the east.\n\n## 相关知识点\n- 「是、在、怎么样」用 [[en-pres-be|be 动词]]，不用 do / does。\n- 「会 / 不会」用 [[en-modal-can|情态动词 can]]。\n- 提到「明天、下周要做的事」，要换成 [[en-future-be-going-to|一般将来时]]。",
+      "outlinks": [
+        "en-pres-be",
+        "en-modal-can",
+        "en-future-be-going-to"
+      ],
+      "linkLabels": {
+        "en-pres-be": "be 动词",
+        "en-modal-can": "情态动词 can",
+        "en-future-be-going-to": "一般将来时"
+      },
+      "backlinks": [
+        "en-grammar",
+        "en-modal-can",
+        "en-pres-be",
+        "en-wh-what"
+      ],
+      "usedBy": {
+        "questions": [
+          "english.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "en-yn-question",
+      "title": "一般疑问句",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "句型",
+        "疑问句"
+      ],
+      "aliases": [
+        "Yes No 问句",
+        "一般疑问句",
+        "General Question"
+      ],
+      "body": "一般疑问句就是**能用 Yes / No 回答**的问句。造它的秘诀只有一句话：**把「be 动词」或「助动词」提到主语前面**。\n\n## 三条造法\n| 原句 | 问句 | 做法 |\n|---|---|---|\n| This **is** your bag. | **Is** this your bag? | be 动词提前 |\n| You **like** music. | **Do** you like music? | 加助动词 do |\n| She **goes** to school. | **Does** she **go** to school? | 加 does，动词还原 |\n| He **can** swim. | **Can** he swim? | can 提前 |\n\n## 回答要对得上\n| 提问 | 肯定回答 | 否定回答 |\n|---|---|---|\n| Is he...? | Yes, he **is**. | No, he **isn't**. |\n| Are you...? | Yes, I **am**. | No, I'm **not**. |\n| Do you...? | Yes, I **do**. | No, I **don't**. |\n| Does she...? | Yes, she **does**. | No, she **doesn't**. |\n| Can you...? | Yes, I **can**. | No, I **can't**. |\n| Is there...? | Yes, there **is**. | No, there **isn't**. |\n\n## 易错点\n- 回答不能用缩写结尾：Yes, I **am**.（不能说 Yes, I'm.）\n- 不能只重复动词：❌ Yes, I like. ✅ Yes, I **do**.\n- 问句用 these / those，回答换成 **they**：Are these your socks? — No, **they** aren't.\n- Does 后面动词必须还原：❌ Does she likes...? ✅ Does she **like**...?\n\n## 相关知识点\n- 带疑问词（What / Where / Who）的问句不叫一般疑问句，见 [[en-wh-what|What 特殊疑问句]]、[[en-wh-where|Where 特殊疑问句]]。\n- be 动词的用法见 [[en-pres-be|be 动词]]，can 的问法见 [[en-modal-can|情态动词 can]]。",
+      "outlinks": [
+        "en-wh-what",
+        "en-wh-where",
+        "en-pres-be",
+        "en-modal-can"
+      ],
+      "linkLabels": {
+        "en-wh-what": "What 特殊疑问句",
+        "en-wh-where": "Where 特殊疑问句",
+        "en-pres-be": "be 动词",
+        "en-modal-can": "情态动词 can"
+      },
+      "backlinks": [
+        "en-future-be-going-to",
+        "en-future-will",
+        "en-grammar",
+        "en-modal-can",
+        "en-pres-be",
+        "en-wh-what",
+        "en-wh-where"
+      ],
+      "usedBy": {
+        "questions": [
+          "english.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "en-pres-be",
+      "title": "be 动词 am / is / are",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "一般现在时",
+        "be动词"
+      ],
+      "aliases": [
+        "am is are",
+        "系动词"
+      ],
+      "body": "be 动词是英语里最忙的小词，意思是「是、在、怎么样」。它自己会变形，跟着主语走，一共有三个样子：**am、is、are**。\n\n## 结构公式\n- 肯定句：主语 + am / is / are + 其他　→ I **am** happy. She **is** a nurse.\n- 否定句：主语 + am / is / are + **not** + 其他　→ They **aren't** here.\n- 疑问句：Am / Is / Are + 主语 + 其他？　→ **Are** you from China?\n\n## 怎么选：口诀最好用\n> 我用 am，你用 are，is 跟着他她它；单数名词用 is，复数名词全用 are。\n\n| 主语 | be 动词 | 例子 |\n|---|---|---|\n| I | am | I am ten years old. |\n| you / we / they | are | We are in the same class. |\n| he / she / it | is | It is sunny today. |\n| 单数名词 | is | My cat is on the chair. |\n| 复数名词（含 shoes、glasses、parents） | are | My shoes are under the bed. |\n\n## 易错点\n- 不能漏掉 be 动词：**My pen is in the bag.**（不能说 My pen in the bag.）\n- shoes（鞋）、glasses（眼镜）、pants（裤子）永远是复数，要用 are。\n- hair 在英语里当作不可数名词，用 is：His hair is short.\n- 缩写：isn't = is not，aren't = are not；句末回答 **Yes, I am.** 不能缩写成 I'm。\n\n## 相关知识点\n- 想知道动词 do / play / like 怎么变第三人称单数，见 [[en-pres-simple|一般现在时]]。\n- be 动词提到句首就是 [[en-yn-question|一般疑问句]]。",
+      "outlinks": [
+        "en-pres-simple",
+        "en-yn-question"
+      ],
+      "linkLabels": {
+        "en-pres-simple": "一般现在时",
+        "en-yn-question": "一般疑问句"
+      },
+      "backlinks": [
+        "en-future-be-going-to",
+        "en-grammar",
+        "en-pres-simple",
+        "en-wh-what",
+        "en-yn-question"
+      ],
+      "usedBy": {
+        "questions": [
+          "english.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "en-wh-what",
+      "title": "What 特殊疑问句",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "句型",
+        "疑问词",
+        "what"
+      ],
+      "aliases": [
+        "What",
+        "什么",
+        "特殊疑问句"
+      ],
+      "body": "What 问的是「**什么**」。特殊疑问句和一般疑问句最大的不同：**不能用 Yes / No 回答**，必须给出具体信息。\n\n## 结构公式\n- What + be 动词 + 主语？　→ **What is** this? — It's a fan.\n- What + 助动词 + 主语 + 动词原形？　→ **What do** you want? / **What does** he do?\n- What 作主语时直接接动词　→ **What is** in your schoolbag?\n\n## 常见组合（What 后面加名词，问得更细）\n| 问句 | 问什么 | 回答示例 |\n|---|---|---|\n| What **colour** is it? | 颜色 | It's blue. |\n| What **day** is it today? | 星期 | It's Monday. |\n| What **time** is it? | 时间 | It's seven o'clock. |\n| What **class** do you have? | 什么课 | I have English. |\n\n## 典型例句\n- What's your name?（你叫什么名字？）\n- What are these? — They're green beans.\n- What do you have for lunch? — I have rice and beef.\n- What does your mother do? — She is a nurse.\n- What are you going to do this weekend?\n\n## 易错点\n- 助动词不能丢：❌ What you want? ✅ What **do** you want?\n- is / are 要跟主语一致：these 用 What **are** these?\n- 回答单数用 **It's**，复数用 **They're**。\n- 问「人」要用 Who，不要用 What：**Who is** your English teacher?\n\n## 相关知识点\n- 问地点用 [[en-wh-where|Where]]。\n- 问句的 yes / no 版本见 [[en-yn-question|一般疑问句]]。\n- 回答里常用到 [[en-pres-be|be 动词]] 和 [[en-pres-simple|一般现在时]]。",
+      "outlinks": [
+        "en-wh-where",
+        "en-yn-question",
+        "en-pres-be",
+        "en-pres-simple"
+      ],
+      "linkLabels": {
+        "en-wh-where": "Where",
+        "en-yn-question": "一般疑问句",
+        "en-pres-be": "be 动词",
+        "en-pres-simple": "一般现在时"
+      },
+      "backlinks": [
+        "en-future-be-going-to",
+        "en-grammar",
+        "en-wh-where",
+        "en-yn-question"
+      ],
+      "usedBy": {
+        "questions": [
+          "english.json"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "en-wh-where",
+      "title": "Where 特殊疑问句",
+      "subject": "english",
+      "type": "concept",
+      "tags": [
+        "英语",
+        "语法",
+        "句型",
+        "疑问词",
+        "where"
+      ],
+      "aliases": [
+        "Where",
+        "在哪里",
+        "地点疑问句"
+      ],
+      "body": "Where 问的是「**在哪里**」。回答时一般用「**介词 + 地点**」，比如 in the box、on the first floor、next to the office。\n\n## 结构公式\n- Where + be 动词 + 主语？　→ **Where is** my art book? — It's in your schoolbag.\n- Where + 助动词 + 主语 + 动词原形？　→ **Where does** your mother **work**?\n- Where + be + 主语 + from？　→ **Where are** you **from**? — I'm from China.\n\n## 回答用的介词（比记单词更重要）\n| 介词短语 | 意思 | 例句 |\n|---|---|---|\n| in the box | 在盒子里 | It's in the box. |\n| on the table / on the first floor | 在桌上 / 在一层 | It's on the first floor. |\n| under the chair | 在椅子下 | It's under the chair. |\n| next to the library | 紧挨着图书馆 | It's next to the library. |\n| at school | 在学校 | I have lunch at school. |\n\n## 易错点\n- be 动词要跟主语一致：shoes / glasses / kids 用 **Where are**...\n- 有助动词时动词用原形：❌ Where does she lives? ✅ Where does she **live**?\n- be from 不能说成「Where do you from?」：✅ **Where are you from?**\n- 回答也要有 be 动词：❌ He in the classroom. ✅ He **is** in the classroom.\n\n## 相关知识点\n- 问「什么」用 [[en-wh-what|What]]。\n- Where 句型的 yes / no 版本是 [[en-yn-question|一般疑问句]]。\n- 地点表达常搭配 [[en-future-be-going-to|be going to]]（打算去哪儿）。",
+      "outlinks": [
+        "en-wh-what",
+        "en-yn-question",
+        "en-future-be-going-to"
+      ],
+      "linkLabels": {
+        "en-wh-what": "What",
+        "en-yn-question": "一般疑问句",
+        "en-future-be-going-to": "be going to"
+      },
+      "backlinks": [
+        "en-future-be-going-to",
+        "en-grammar",
+        "en-wh-what",
+        "en-yn-question"
+      ],
+      "usedBy": {
+        "questions": [
+          "english.json"
+        ],
+        "words": []
+      }
     }
   ],
   "indexById": {
@@ -5795,6 +6159,15 @@
     "cy-zi-xiang-mao-dun": 158,
     "cn-zu-ti": 159,
     "wk-zui-weng-ting-ji": 160,
-    "wk-zuo-zhuan": 161
+    "wk-zuo-zhuan": 161,
+    "en-modal-can": 162,
+    "en-grammar": 163,
+    "en-future-be-going-to": 164,
+    "en-future-will": 165,
+    "en-pres-simple": 166,
+    "en-yn-question": 167,
+    "en-pres-be": 168,
+    "en-wh-what": 169,
+    "en-wh-where": 170
   }
 }

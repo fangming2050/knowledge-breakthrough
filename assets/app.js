@@ -14560,7 +14560,7 @@ function HomeView({
   onPokeMascot
 }) {
   const showStages = state.mode === "words" && state.wordsReady;
-  const showCategories = state.mode === "quiz" && state.subject === "语文" && state.quizReady;
+  const showCategories = state.mode === "quiz" && (state.subject === "语文" || state.subject === "英语") && state.quizReady;
   return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "view view-home", "aria-labelledby": "homeTitle", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap home-grid", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "home-copy", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow", children: [
@@ -14638,7 +14638,7 @@ function HomeView({
         },
         s.id
       )) }) : null,
-      showCategories ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "stage-switch", id: "categorySwitch", role: "tablist", "aria-label": "选择语文专题", children: categories.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+      showCategories ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "stage-switch", id: "categorySwitch", role: "tablist", "aria-label": `选择${state.subject}专题`, children: categories.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx(
         "button",
         {
           className: "stage-tab",
@@ -15042,14 +15042,29 @@ function filterQuizPool(data, category) {
   const filtered = data.questions.filter((q) => q.category === category);
   return filtered.length ? filtered : data.questions.slice();
 }
+function isEnglishCategory(id) {
+  return id.startsWith("en-");
+}
+function sliceQuizBySubject(data, subject) {
+  if (!data) return null;
+  const wantEnglish = subject === "英语";
+  const categories = (data.categories ?? []).filter((c) => isEnglishCategory(c.id) === wantEnglish);
+  const ids = new Set(categories.map((c) => c.id));
+  return {
+    version: data.version,
+    categories,
+    questions: data.questions.filter((q) => ids.has(q.category))
+  };
+}
 function quizSources(data, category = "all") {
   if (!data) return [];
   const labelOf = (id) => data.categories.find((c) => c.id === id)?.label ?? "语文";
+  const subjectOf = (id) => id.startsWith("en-") ? "英语" : "语文";
   return filterQuizPool(data, category).map((q) => {
     const label = labelOf(q.category);
     return {
       key: "quiz:" + q.id,
-      s: "语文·" + label,
+      s: subjectOf(q.category) + "·" + label,
       q: q.q,
       o: q.o.slice(),
       a: q.a,
@@ -15626,6 +15641,57 @@ function ResultView({ state, elapsedSec, best, isRecord, onAgain, onHome }) {
     ] })
   ] }) }) });
 }
+function inline(escaped) {
+  return escaped.replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g, (_m, id, label) => {
+    const tid = id.trim();
+    const text = label && label.trim() ? label.trim() : tid;
+    return `<button class="kb-link" data-kb="${tid}">${text}</button>`;
+  }).replace(/\*\*([^*]+?)\*\*/g, "<b>$1</b>");
+}
+function cells(line) {
+  const links = [];
+  const guarded = line.replace(/\[\[[^\]]*?\]\]/g, (m) => {
+    links.push(m);
+    return `\0${links.length - 1}\0`;
+  });
+  return guarded.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map((c) => c.trim().replace(/\u0000(\d+)\u0000/g, (_m, i) => links[Number(i)] ?? ""));
+}
+function isDivider(line) {
+  return /^\s*\|?[\s:|-]+\|?\s*$/.test(line) && line.includes("-") && line.includes("|");
+}
+function renderTable(rows) {
+  const body = rows.filter((r) => !isDivider(r)).map(cells);
+  if (!body.length) return "";
+  const [head, ...rest] = body;
+  const th = (head ?? []).map((c) => `<th>${inline(c)}</th>`).join("");
+  const trs = rest.map((r) => "<tr>" + r.map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>").join("");
+  return `<table class="kb-table"><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>`;
+}
+function renderKbBody(bodyEscaped) {
+  const out = [];
+  const lines = bodyEscaped.replace(/\r\n?/g, "\n").split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const t = (lines[i] ?? "").trim();
+    if (!t) continue;
+    if (t.startsWith("|")) {
+      const rows = [];
+      while (i < lines.length && (lines[i] ?? "").trim().startsWith("|")) {
+        rows.push((lines[i] ?? "").trim());
+        i++;
+      }
+      i--;
+      out.push(renderTable(rows));
+      continue;
+    }
+    if (t.startsWith("## ")) out.push(`<h4 class="kb-h4">${inline(t.slice(3))}</h4>`);
+    else if (t.startsWith("### ")) out.push(`<h4 class="kb-h4 kb-h5">${inline(t.slice(4))}</h4>`);
+    else if (t.startsWith("- ")) out.push(`<div class="kb-li">${inline(t.slice(2))}</div>`);
+    else if (t.startsWith("> ")) out.push(`<div class="kb-quote">${inline(t.slice(2))}</div>`);
+    else if (t === ">") continue;
+    else out.push(`<p class="kb-p">${inline(t)}</p>`);
+  }
+  return out.join("");
+}
 const KB_TYPE_LABEL = {
   person: "人物",
   work: "作品",
@@ -15636,24 +15702,6 @@ const KB_TYPE_LABEL = {
   place: "地点",
   word: "词语"
 };
-function wikiHtml(escaped) {
-  return escaped.replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g, (_m, id, label) => {
-    const tid = id.trim();
-    const text = label && label.trim() ? label.trim() : tid;
-    return `<button class="kb-link" data-kb="${tid}">${text}</button>`;
-  });
-}
-function renderKbBody(bodyEscaped) {
-  const out = [];
-  for (const raw of bodyEscaped.split("\n")) {
-    const t = raw.trim();
-    if (!t) continue;
-    if (t.startsWith("## ")) out.push(`<h4 class="kb-h4">${t.slice(3)}</h4>`);
-    else if (t.startsWith("- ")) out.push(`<div class="kb-li">${wikiHtml(t.slice(2))}</div>`);
-    else out.push(`<p class="kb-p">${wikiHtml(t)}</p>`);
-  }
-  return out.join("");
-}
 function KbModal({ node, data, categoryLabel, onClose, onNavigate }) {
   const closeRef = reactExports.useRef(null);
   const bodyRef = reactExports.useRef(null);
@@ -15883,7 +15931,7 @@ function reducer(state, action) {
   }
 }
 const BANK = [
-  /* 语文题已迁至 quiz-data/ 分类题库，由 quiz.json 动态加载；
+  /* 语文题已迁至 quiz-data/ 分类题库，英语语法题在 quiz-data/english.json；
      这里只保留数学 / 科学 / 历史国学 / 地理常识等学科题。 */
   // 数学
   { s: "数学", q: "1 + 2 + 3 + … + 10 的结果是多少？", o: ["45", "50", "55", "60"], a: 2, tip: "首尾配对：(1+10)+(2+9)+(3+8)+(4+7)+(5+6) = 11 × 5 = 55。" },
@@ -15936,6 +15984,7 @@ const BANK = [
 const SUBJECTS = [
   { id: "all", label: "全部混合", color: "var(--coral)" },
   { id: "语文", label: "语文", color: "var(--coral)" },
+  { id: "英语", label: "英语语法", color: "var(--grape)" },
   { id: "数学", label: "数学", color: "var(--sky)" },
   { id: "科学", label: "科学", color: "var(--mint)" },
   { id: "历史国学", label: "历史国学", color: "var(--grape)" },
@@ -16276,7 +16325,7 @@ const ENCOURAGE = [
   "你已经比昨天的自己更厉害啦！"
 ];
 const MODE_HINT = {
-  quiz: "五大学科混着来，答对收星星～",
+  quiz: "五大板块混着来，答对收星星～",
   words: "按学级 / 教材分册背单词，答完翻开释义与出处～"
 };
 const MODE_SPEECH = {
@@ -16338,7 +16387,8 @@ function App() {
       }
       const bank = bankSources(BANK);
       const quiz = state.quizReady ? quizSources(state.quizData, state.category) : [];
-      if (state.subject === "语文") return quiz;
+      if (state.subject === "语文") return quizSources(sliceQuizBySubject(state.quizData, "语文"), state.category);
+      if (state.subject === "英语") return quizSources(sliceQuizBySubject(state.quizData, "英语"), state.category);
       if (state.subject === "all") return bank.concat(quiz);
       return bankSources(BANK.filter((q) => q.s === state.subject));
     };
@@ -16353,13 +16403,13 @@ function App() {
     );
   }, [state.wordData]);
   const categoryTabs = reactExports.useMemo(() => {
-    const d = state.quizData;
-    if (!d) return [];
+    const d = sliceQuizBySubject(state.quizData, state.subject === "英语" ? "英语" : "语文");
+    if (!d || !d.questions.length) return [];
     const count = (id) => id === "all" ? d.questions.length : d.questions.filter((q) => q.category === id).length;
     return [{ id: "all", label: "全部专题", count: d.questions.length }].concat(
       (d.categories ?? []).map((c) => ({ id: c.id, label: c.label, count: count(c.id) }))
     );
-  }, [state.quizData]);
+  }, [state.quizData, state.subject]);
   const subjects = reactExports.useMemo(() => {
     if (state.mode !== "words") return SUBJECTS;
     const d = state.wordData;
@@ -16381,7 +16431,9 @@ function App() {
       if (state.stage === "theme") return "选一组主题词，开始背单词：";
       return "选一册（或全部）开始背单词：";
     }
-    if (state.subject === "语文" && state.quizReady) return "想挑战语文的哪个专题？";
+    if ((state.subject === "语文" || state.subject === "英语") && state.quizReady) {
+      return `想挑战${state.subject}的哪个专题？`;
+    }
     return "今天想挑战哪一科？";
   }, [state.mode, state.stage, state.subject, state.quizReady]);
   const wordDetail = reactExports.useMemo(() => {
