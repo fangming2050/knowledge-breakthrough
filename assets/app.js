@@ -14544,6 +14544,7 @@ function Mascot({ mood, onClick, className = "", label }) {
     }
   );
 }
+const DAILY_GOAL = 10;
 function HomeView({
   state,
   speech,
@@ -14551,158 +14552,253 @@ function HomeView({
   stages,
   categories,
   pickLabel,
-  modeHint,
+  progress,
+  totals,
   onSwitchMode,
   onPickStage,
   onPickCategory,
   onPickSubject,
   onStart,
-  onPokeMascot
+  onPokeMascot,
+  onOpenKb
 }) {
   const showStages = state.mode === "words" && state.wordsReady;
   const showCategories = state.mode === "quiz" && (state.subject === "语文" || state.subject === "英语") && state.quizReady;
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "view view-home", "aria-labelledby": "homeTitle", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap home-grid", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "home-copy", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-star", solid: true, style: { color: "var(--coral)" } }),
-        " 知识探险队 · 第 1 季"
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "hero-title", id: "homeTitle", children: [
-        "答题",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: "大冒险！" })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "hero-sub", children: [
-        "和星仔一起闯过 ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: "10 道关卡" }),
-        "，答对收星星、连击拿加分，还能用道具救场。答错也不怕，星仔会把小知识悄悄讲给你听～"
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rules", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rule", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-star", solid: true }) }),
-          "答对得 100 分"
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rule", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-bolt", solid: true }) }),
-          "连击越打越高"
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rule", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-heart", solid: true }) }),
-          "3 颗爱心护体"
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mode-switch", id: "modeSwitch", role: "tablist", "aria-label": "选择游戏模式", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
+  const goalDone = Math.min(progress.todayAnswered, DAILY_GOAL);
+  const goalPct = Math.round(goalDone / DAILY_GOAL * 100);
+  const weekMax = Math.max(1, ...progress.week.map((d) => d.answered));
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "view view-home", "aria-labelledby": "homeTitle", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap desk", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "desk-hello", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hello-art", "aria-hidden": "true", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          Mascot,
           {
-            className: "mode",
-            type: "button",
-            role: "tab",
-            "aria-selected": state.mode === "quiz",
-            disabled: false,
-            onClick: () => onSwitchMode("quiz"),
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-book", size: 17 }),
-              "知识闯关"
-            ]
+            mood: state.mood,
+            onClick: onPokeMascot,
+            className: "hello-mascot",
+            label: "吉祥物星仔，一只圆滚滚的小狐狸，点一下听它说话"
           }
         ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            className: "mode",
-            type: "button",
-            role: "tab",
-            "aria-selected": state.mode === "words",
-            disabled: !state.wordsReady,
-            title: state.wordsReady ? "" : "词库加载中…",
-            onClick: () => onSwitchMode("words"),
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-cards", size: 17 }),
-              "英语词卡"
-            ]
-          }
-        )
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "hello-speech", dangerouslySetInnerHTML: { __html: speech } })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mode-hint", id: "modeHint", children: modeHint }),
-      showStages ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "stage-switch", id: "stageSwitch", role: "tablist", "aria-label": "选择学级", children: stages.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "button",
-        {
-          className: "stage-tab",
-          type: "button",
-          role: "tab",
-          "aria-selected": state.stage === s.id,
-          disabled: s.count === 0 && s.id !== "all",
-          title: s.count === 0 && s.id !== "all" ? "还没收录这个学级：往 words-data/ 加一册文件并重跑 build 就自动出现" : `${s.count} 个单词`,
-          onClick: () => onPickStage(s.id),
-          children: s.label
-        },
-        s.id
-      )) }) : null,
-      showCategories ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "stage-switch", id: "categorySwitch", role: "tablist", "aria-label": `选择${state.subject}专题`, children: categories.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "button",
-        {
-          className: "stage-tab",
-          type: "button",
-          role: "tab",
-          "aria-selected": state.category === c.id,
-          disabled: c.count === 0 && c.id !== "all",
-          title: c.count === 0 && c.id !== "all" ? "这个专题还没有题目：往 quiz-data/ 加文件并重跑 build 就会自动出现" : `${c.count} 道题`,
-          onClick: () => onPickCategory(c.id),
-          children: c.label
-        },
-        c.id
-      )) }) : null,
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "pick-label", id: "pickLabel", children: pickLabel }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "subjects", id: "subjects", role: "group", "aria-label": "选择题目的科目", "data-mode": state.mode, children: subjects.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        "button",
-        {
-          className: "subject",
-          type: "button",
-          "data-id": s.id,
-          "aria-pressed": state.subject === s.id,
-          onClick: () => onPickSubject(s.id),
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "dot", style: { background: s.color } }),
-            s.label
-          ]
-        },
-        s.id
-      )) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { className: "btn btn--sun", id: "startBtn", onClick: onStart, children: [
-        "出发！开始闯关 ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-arrow", size: 22 })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "home-foot", children: [
-        "小提示：答题时按 ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "1" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "2" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "3" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "4" }),
-        " 或 ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "A" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "B" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "C" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "D" }),
-        " 选答案，",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "Enter" }),
-        " 进入下一题。",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
-        "英语词卡模式按 ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "R" }),
-        " 听发音；点击右边的星仔，它会跟你说句悄悄话。"
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hello-copy", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-star", solid: true, style: { color: "var(--coral)" } }),
+          " 知识探险队 · 第 1 季"
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "hello-title", id: "homeTitle", children: [
+          "今天想",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: "闯哪一关" }),
+          "？"
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "hello-sub", children: progress.todayAnswered > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          "今天已经答了 ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: progress.todayAnswered }),
+          " 题",
+          progress.todayAnswered >= DAILY_GOAL ? /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "，目标完成啦，真棒！" }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+            "，再答 ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: DAILY_GOAL - progress.todayAnswered }),
+            " 题就达成今日目标"
+          ] })
+        ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "今天的第一个挑战还在等你，答对就能收星星，还能把错题的小知识带回家～" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "goal", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "goal-bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": DAILY_GOAL, "aria-valuenow": goalDone, "aria-label": "今日答题目标进度", children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { width: goalPct + "%" } }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "goal-num", children: [
+            goalDone,
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("i", { children: [
+              "/",
+              DAILY_GOAL
+            ] })
+          ] })
+        ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hero-art", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "art-blob", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "speech", id: "heroSpeech", dangerouslySetInnerHTML: { __html: speech } }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticker sticker--star", "aria-hidden": "true", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-star", solid: true, size: 32 }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticker sticker--bulb", "aria-hidden": "true", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-bulb", size: 28 }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticker sticker--abc", "aria-hidden": "true", children: "ABC" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticker sticker--123", "aria-hidden": "true", children: "1 2 3" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sticker sticker--pencil", "aria-hidden": "true", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-pencil", size: 26 }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Mascot, { mood: state.mood, onClick: onPokeMascot, label: "吉祥物星仔，一只圆滚滚的小狐狸" })
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "deck-label", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "选个玩法" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "deck-label-hint", children: modeHintFor(state.mode) })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mode-cards", role: "tablist", "aria-label": "选择玩法", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          className: "mode-card mode-card--quiz",
+          type: "button",
+          role: "tab",
+          "aria-selected": state.mode === "quiz",
+          onClick: () => onSwitchMode("quiz"),
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-icon", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-book", size: 26 }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-title", children: "知识闯关" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-sub", children: "语文 · 英语 · 数学等 6 科" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "mc-foot", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: totals.quiz }),
+              " 道题"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-check", "aria-hidden": "true", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-check", size: 16 }) })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          className: "mode-card mode-card--words",
+          type: "button",
+          role: "tab",
+          "aria-selected": state.mode === "words",
+          disabled: !state.wordsReady,
+          title: state.wordsReady ? "" : "词库加载中…",
+          onClick: () => onSwitchMode("words"),
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-icon", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-cards", size: 26 }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-title", children: "英语词卡" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-sub", children: "按册背单词，能听发音" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "mc-foot", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: totals.words.toLocaleString("en-US") }),
+              " 个单词"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-check", "aria-hidden": "true", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-check", size: 16 }) })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { className: "mode-card mode-card--kb", type: "button", onClick: onOpenKb, children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-icon", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-bulb", size: 26 }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-title", children: "知识卡册" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-sub", children: "查成语、诗词、语法" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "mc-foot", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: totals.kb }),
+          " 个知识点"
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-soon", children: "即将开放" })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "deck-panel", "data-mode": state.mode, children: [
+      showStages ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "opt-row", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "opt-label", children: "学级" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "stage-switch", id: "stageSwitch", role: "tablist", "aria-label": "选择学级", children: stages.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            className: "stage-tab",
+            type: "button",
+            role: "tab",
+            "aria-selected": state.stage === s.id,
+            disabled: s.count === 0 && s.id !== "all",
+            title: s.count === 0 && s.id !== "all" ? "还没收录这个学级" : `${s.count} 个单词`,
+            onClick: () => onPickStage(s.id),
+            children: s.label
+          },
+          s.id
+        )) })
+      ] }) : null,
+      showCategories ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "opt-row", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "opt-label", children: "专题" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "stage-switch", id: "categorySwitch", role: "tablist", "aria-label": `选择${state.subject}专题`, children: categories.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            className: "stage-tab",
+            type: "button",
+            role: "tab",
+            "aria-selected": state.category === c.id,
+            disabled: c.count === 0 && c.id !== "all",
+            title: c.count === 0 && c.id !== "all" ? "这个专题还没有题目" : `${c.count} 道题`,
+            onClick: () => onPickCategory(c.id),
+            children: c.label
+          },
+          c.id
+        )) })
+      ] }) : null,
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "opt-row opt-row--subject", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "opt-label", children: state.mode === "words" ? "主题" : "科目" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "subjects", id: "subjects", role: "group", "aria-label": "选择题目的科目", "data-mode": state.mode, children: subjects.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            className: "subject",
+            type: "button",
+            "data-id": s.id,
+            "aria-pressed": state.subject === s.id,
+            onClick: () => onPickSubject(s.id),
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "dot", style: { background: s.color } }),
+              s.label
+            ]
+          },
+          s.id
+        )) })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "opt-start", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "pick-label", id: "pickLabel", children: pickLabel }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { className: "btn btn--sun start-btn", id: "startBtn", onClick: onStart, children: [
+          "出发！开始闯关 ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-arrow", size: 22 })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stats-strip", "aria-label": "今日学习数据", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "今日已答" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "stat-num", children: [
+          progress.todayAnswered,
+          /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: "题" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "今日正确率" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "stat-num", children: [
+          progress.todayAnswered > 0 ? progress.todayAccuracy : "—",
+          progress.todayAnswered > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: "%" }) : null
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "连续打卡" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "stat-num", children: [
+          progress.streak,
+          /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: "天" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "最高连击" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-num", children: progress.maxCombo })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "week-wrap", "aria-label": "最近 7 天答题量", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "最近 7 天" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "week-chart", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "week-bars", children: progress.week.map((d) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "span",
+            {
+              className: "week-bar" + (d.isToday ? " is-today" : "") + (d.answered ? "" : " is-empty"),
+              title: `${d.key}：${d.answered} 题`,
+              style: { height: Math.max(12, Math.round(d.answered / weekMax * 34)) + "px" },
+              children: /* @__PURE__ */ jsxRuntimeExports.jsxs("i", { className: "sr-only", children: [
+                d.answered,
+                " 题"
+              ] })
+            },
+            d.key
+          )) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "week-days", "aria-hidden": "true", children: progress.week.map((d) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: d.isToday ? "is-today" : "", children: ["日", "一", "二", "三", "四", "五", "六"][(/* @__PURE__ */ new Date(d.key + "T00:00:00")).getDay()] }, d.key)) })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "home-foot", children: [
+      "小提示：答题时按 ",
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "1" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "2" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "3" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "4" }),
+      " 或 ",
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "A" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "B" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "C" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "D" }),
+      " 选答案，",
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "Enter" }),
+      " 进下一题。英语词卡按 ",
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "R" }),
+      " 听发音。"
     ] })
   ] }) });
+}
+function modeHintFor(mode) {
+  return mode === "words" ? "按学级或主题挑一组词" : "五大板块任你挑";
 }
 function ProgressNodes({ total, states, current }) {
   const nodes = [];
@@ -16318,6 +16414,83 @@ function useFx() {
   const clear = reactExports.useCallback(() => setItems([]), []);
   return { items, burst, floatScore, confettiRain, clear, remove };
 }
+const KEY = "star-quiz-daily";
+const EMPTY = { days: {}, maxCombo: 0 };
+function dayKey(d = /* @__PURE__ */ new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+function readLog() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return { ...EMPTY, days: {} };
+    const parsed = JSON.parse(raw);
+    const days = {};
+    for (const [k, v] of Object.entries(parsed.days ?? {})) {
+      const answered = Number(v?.answered);
+      const correct = Number(v?.correct);
+      if (Number.isFinite(answered) && Number.isFinite(correct) && answered >= 0) {
+        days[k] = { answered: Math.max(0, Math.round(answered)), correct: Math.max(0, Math.round(correct)) };
+      }
+    }
+    const maxCombo = Number(parsed.maxCombo);
+    return { days, maxCombo: Number.isFinite(maxCombo) && maxCombo > 0 ? Math.round(maxCombo) : 0 };
+  } catch {
+    return { ...EMPTY, days: {} };
+  }
+}
+function writeLog(log) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(log));
+  } catch {
+  }
+}
+function recordRound(correct, answered, maxCombo) {
+  if (!answered) return;
+  const log = readLog();
+  const key = dayKey();
+  const today = log.days[key] ?? { answered: 0, correct: 0 };
+  log.days[key] = {
+    answered: today.answered + Math.max(0, answered),
+    correct: today.correct + Math.max(0, Math.min(correct, answered))
+  };
+  log.maxCombo = Math.max(log.maxCombo, Math.max(0, Math.round(maxCombo)));
+  writeLog(log);
+}
+function shiftDay(base, delta) {
+  const d = new Date(base);
+  d.setDate(d.getDate() + delta);
+  return d;
+}
+function summarize(log = readLog()) {
+  const today = /* @__PURE__ */ new Date();
+  const todayStat = log.days[dayKey(today)] ?? { answered: 0, correct: 0 };
+  const acc = todayStat.answered > 0 ? Math.round(todayStat.correct / todayStat.answered * 100) : 0;
+  let streak = 0;
+  let cursor = log.days[dayKey(today)]?.answered ? today : shiftDay(today, -1);
+  while (log.days[dayKey(cursor)]?.answered) {
+    streak++;
+    cursor = shiftDay(cursor, -1);
+    if (streak > 3650) break;
+  }
+  const week = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = shiftDay(today, -i);
+    const k = dayKey(d);
+    week.push({ key: k, answered: log.days[k]?.answered ?? 0, isToday: i === 0 });
+  }
+  return {
+    todayAnswered: todayStat.answered,
+    todayCorrect: todayStat.correct,
+    todayAccuracy: acc,
+    streak,
+    maxCombo: log.maxCombo,
+    week,
+    activeDays: Object.values(log.days).filter((d) => d.answered > 0).length
+  };
+}
 const BEST_KEY = "star-quiz-best";
 const MUTE_KEY = "star-quiz-muted";
 function readBest() {
@@ -16375,6 +16548,7 @@ function App() {
   const [best, setBest] = reactExports.useState(readBest);
   const [isRecord, setIsRecord] = reactExports.useState(false);
   const [elapsed, setElapsed] = reactExports.useState(0);
+  const [progress, setProgress] = reactExports.useState(() => summarize());
   const [speechText, setSpeechText] = reactExports.useState(MODE_SPEECH.quiz);
   const [bubble, setBubble] = reactExports.useState("星仔在给你加油！<br><b>仔细读题哦～</b>");
   const [feedbackTitle, setFeedbackTitle] = reactExports.useState("");
@@ -16525,6 +16699,8 @@ function App() {
     setIsRecord(record);
     if (record) writeBest(state.score);
     setBest(Math.max(prev, state.score));
+    recordRound(state.correct, state.answered, state.maxCombo);
+    setProgress(summarize());
     sfx("finish");
     window.setTimeout(confettiRain, 180);
   }, [state.view]);
@@ -16574,6 +16750,7 @@ function App() {
     stop();
     dispatch({ type: "GO_HOME" });
     setSpeechText(MODE_SPEECH[state.mode]);
+    setProgress(summarize());
   };
   const toggleMute = () => {
     const m = !state.muted;
@@ -16672,6 +16849,12 @@ function App() {
           categories: categoryTabs,
           pickLabel,
           modeHint,
+          progress,
+          totals: {
+            quiz: state.quizData?.questions.length ?? 0,
+            words: state.wordData?.words.length ?? 0,
+            kb: state.kbData?.nodes.length ?? 0
+          },
           onSwitchMode: (m) => {
             dispatch({ type: "SET_MODE", mode: m });
             setSpeechText(MODE_SPEECH[m]);
@@ -16690,7 +16873,11 @@ function App() {
             sfx("click");
           },
           onStart: startGame,
-          onPokeMascot: pokeMascot
+          onPokeMascot: pokeMascot,
+          onOpenKb: () => {
+            sfx("click");
+            setSpeechText("知识卡册还在<strong>赶路</strong>，<br>先去闯关收集它吧！");
+          }
         }
       ),
       state.deck.length ? /* @__PURE__ */ jsxRuntimeExports.jsx(
