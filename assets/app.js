@@ -15749,6 +15749,235 @@ function badgesFor(stats, total) {
   out.push({ icon: "i-flag", label: "勇敢探险家" });
   return out;
 }
+const DB_NAME = "star-quiz-db";
+const DB_VERSION = 1;
+const STORE = "answers";
+const USER_KEY = "star-quiz-user-id";
+const TS_MIN = 0;
+const TS_MAX = Number.MAX_SAFE_INTEGER;
+function uuid() {
+  const c = typeof globalThis !== "undefined" ? globalThis.crypto : void 0;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (ch) => {
+    const r = Math.random() * 16 | 0;
+    const v = ch === "x" ? r : r & 3 | 8;
+    return v.toString(16);
+  });
+}
+let memoryUserId = null;
+function getUserId() {
+  try {
+    if (typeof localStorage !== "undefined") {
+      const existing = localStorage.getItem(USER_KEY);
+      if (existing) return existing;
+      const id = uuid();
+      localStorage.setItem(USER_KEY, id);
+      return id;
+    }
+  } catch {
+  }
+  if (!memoryUserId) memoryUserId = uuid();
+  return memoryUserId;
+}
+let dbPromise = null;
+function openDb() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve) => {
+    try {
+      if (typeof indexedDB === "undefined") {
+        resolve(null);
+        return;
+      }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE)) {
+          const store = db.createObjectStore(STORE, { keyPath: "answerId" });
+          store.createIndex("by_user_time", ["userId", "timestamp"], { unique: false });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+      req.onblocked = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+  return dbPromise;
+}
+async function saveAnswer(input) {
+  const db = await openDb();
+  if (!db) return;
+  const record = {
+    answerId: uuid(),
+    userId: getUserId(),
+    subject: input.subject,
+    topic: input.topic,
+    result: input.result,
+    durationMs: Math.max(0, Math.round(input.durationMs)),
+    score: Math.max(0, Math.round(input.score)),
+    timestamp: input.timestamp ?? Date.now()
+  };
+  try {
+    await new Promise((resolve) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).put(record);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+      tx.onabort = () => resolve();
+    });
+  } catch {
+  }
+}
+async function getAnswers(userId = getUserId()) {
+  const db = await openDb();
+  if (!db) return [];
+  try {
+    return await new Promise((resolve) => {
+      const tx = db.transaction(STORE, "readonly");
+      const store = tx.objectStore(STORE);
+      const req = store.index("by_user_time").getAll(IDBKeyRange.bound([userId, TS_MIN], [userId, TS_MAX]));
+      req.onsuccess = () => {
+        const rows = req.result ?? [];
+        resolve(rows.sort((a, b) => a.timestamp - b.timestamp));
+      };
+      req.onerror = () => resolve([]);
+    });
+  } catch {
+    return [];
+  }
+}
+const KEY = "star-quiz-daily";
+const EMPTY = { days: {}, maxCombo: 0 };
+function dayKey(d = /* @__PURE__ */ new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+function readLog() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return { ...EMPTY, days: {} };
+    const parsed = JSON.parse(raw);
+    const days = {};
+    for (const [k, v] of Object.entries(parsed.days ?? {})) {
+      const answered = Number(v?.answered);
+      const correct = Number(v?.correct);
+      if (Number.isFinite(answered) && Number.isFinite(correct) && answered >= 0) {
+        days[k] = { answered: Math.max(0, Math.round(answered)), correct: Math.max(0, Math.round(correct)) };
+      }
+    }
+    const maxCombo = Number(parsed.maxCombo);
+    return { days, maxCombo: Number.isFinite(maxCombo) && maxCombo > 0 ? Math.round(maxCombo) : 0 };
+  } catch {
+    return { ...EMPTY, days: {} };
+  }
+}
+function writeLog(log) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(log));
+  } catch {
+  }
+}
+function recordRound(correct, answered, maxCombo) {
+  if (!answered) return;
+  const log = readLog();
+  const key = dayKey();
+  const today = log.days[key] ?? { answered: 0, correct: 0 };
+  log.days[key] = {
+    answered: today.answered + Math.max(0, answered),
+    correct: today.correct + Math.max(0, Math.min(correct, answered))
+  };
+  log.maxCombo = Math.max(log.maxCombo, Math.max(0, Math.round(maxCombo)));
+  writeLog(log);
+}
+function shiftDay$1(base, delta) {
+  const d = new Date(base);
+  d.setDate(d.getDate() + delta);
+  return d;
+}
+function summarize(log = readLog()) {
+  const today = /* @__PURE__ */ new Date();
+  const todayStat = log.days[dayKey(today)] ?? { answered: 0, correct: 0 };
+  const acc = todayStat.answered > 0 ? Math.round(todayStat.correct / todayStat.answered * 100) : 0;
+  let streak = 0;
+  let cursor = log.days[dayKey(today)]?.answered ? today : shiftDay$1(today, -1);
+  while (log.days[dayKey(cursor)]?.answered) {
+    streak++;
+    cursor = shiftDay$1(cursor, -1);
+    if (streak > 3650) break;
+  }
+  const week = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = shiftDay$1(today, -i);
+    const k = dayKey(d);
+    week.push({ key: k, answered: log.days[k]?.answered ?? 0, isToday: i === 0 });
+  }
+  return {
+    todayAnswered: todayStat.answered,
+    todayCorrect: todayStat.correct,
+    todayAccuracy: acc,
+    streak,
+    maxCombo: log.maxCombo,
+    week,
+    activeDays: Object.values(log.days).filter((d) => d.answered > 0).length
+  };
+}
+function shiftDay(base, delta) {
+  const d = new Date(base);
+  d.setDate(d.getDate() + delta);
+  return d;
+}
+function percent(correct, answered) {
+  return answered > 0 ? Math.round(correct / answered * 100) : 0;
+}
+function isCorrect(r) {
+  return r.result === "correct";
+}
+function summarizeAnswers(records, now = /* @__PURE__ */ new Date()) {
+  const todayK = dayKey(now);
+  const byDay = /* @__PURE__ */ new Map();
+  let totalAnswered = 0;
+  let totalCorrect = 0;
+  for (const r of records) {
+    if (!Number.isFinite(r.timestamp) || r.timestamp <= 0) continue;
+    const k = dayKey(new Date(r.timestamp));
+    const bucket = byDay.get(k) ?? { answered: 0, correct: 0 };
+    bucket.answered += 1;
+    if (isCorrect(r)) bucket.correct += 1;
+    byDay.set(k, bucket);
+    totalAnswered += 1;
+    if (isCorrect(r)) totalCorrect += 1;
+  }
+  const today = byDay.get(todayK) ?? { answered: 0, correct: 0 };
+  let streak = 0;
+  let cursor = today.answered ? now : shiftDay(now, -1);
+  while (byDay.get(dayKey(cursor))?.answered) {
+    streak += 1;
+    cursor = shiftDay(cursor, -1);
+    if (streak > 3650) break;
+  }
+  const week = [];
+  for (let i = 6; i >= 0; i--) {
+    const k = dayKey(shiftDay(now, -i));
+    const b = byDay.get(k) ?? { answered: 0, correct: 0 };
+    week.push({ key: k, answered: b.answered, correct: b.correct, isToday: i === 0 });
+  }
+  return {
+    todayAnswered: today.answered,
+    todayCorrect: today.correct,
+    todayAccuracy: percent(today.correct, today.answered),
+    week,
+    totalAnswered,
+    totalCorrect,
+    totalAccuracy: percent(totalCorrect, totalAnswered),
+    streak
+  };
+}
+function emptyAnswerStats(now = /* @__PURE__ */ new Date()) {
+  return summarizeAnswers([], now);
+}
 function Lives({ lives, hit }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: ["lives", hit ? "hit" : ""].filter(Boolean).join(" "), id: "lives", "aria-label": "剩余爱心", children: Array.from({ length: INITIAL_LIVES }, (_, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "life" + (i >= lives ? " lost" : ""), children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-heart", solid: true, size: 23 }) }, i)) });
 }
@@ -15940,6 +16169,7 @@ function initialState() {
     locked: false,
     eliminated: [],
     qStart: 0,
+    lastDurationMs: 0,
     gameStart: 0,
     nodeStates: [],
     lastChosen: -1,
@@ -16150,10 +16380,11 @@ function wordFeedback(q, detail) {
   if (!w) return "";
   return [w.word, w.phonetic, w.pos].filter(Boolean).join("  ") + "\n" + w.meaning + "\n" + detail;
 }
-function ResultView({ state, elapsedMs: elapsedMs2, best, isRecord, onAgain, onHome }) {
+function ResultView({ state, elapsedMs: elapsedMs2, best, isRecord, stats, onAgain, onHome }) {
   const stars = starsFor(state);
   const rate = accuracy(state);
   const badges = badgesFor(state, TOTAL);
+  const weekMax = Math.max(1, ...stats.week.map((d) => d.answered));
   const title = stars === 3 ? "完美通关！" : stars === 2 ? "闯关成功！" : "闯关完成！";
   const sub = stars === 3 ? "星仔惊呆了，这成绩太漂亮啦～" : stars === 2 ? "很棒！再练一练就能拿三星啦～" : "每一次尝试都在变强，星仔给你盖章！";
   return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "view view-result", "aria-labelledby": "resultTitle", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "result-wrap", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "cert", children: [
@@ -16215,6 +16446,54 @@ function ResultView({ state, elapsedMs: elapsedMs2, best, isRecord, onAgain, onH
           /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-arrow", size: 21 })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("button", { className: "btn", id: "homeBtn", onClick: onHome, children: "换个科目" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "answer-stats", "aria-label": "本机学习统计", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "answer-stats-head", children: [
+          "我的学习档案 ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "本机保存 · 按用户累计" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "answer-stats-grid", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "answer-stat", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "今日已答" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "stat-num", children: [
+              stats.todayAnswered,
+              /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: "题" })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "answer-stat", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "今日正确率" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "stat-num", children: [
+              stats.todayAnswered > 0 ? stats.todayAccuracy : "—",
+              stats.todayAnswered > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: "%" }) : null
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "answer-stat", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "累计已答" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "stat-num", children: [
+              stats.totalAnswered,
+              /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: "题" })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "answer-stat answer-stat--week", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "最近 7 天" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "week-chart", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "week-bars", children: stats.week.map((d) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "span",
+                {
+                  className: "week-bar" + (d.isToday ? " is-today" : "") + (d.answered ? "" : " is-empty"),
+                  title: `${d.key}：${d.answered} 题`,
+                  style: { height: Math.max(12, Math.round(d.answered / weekMax * 34)) + "px" },
+                  children: /* @__PURE__ */ jsxRuntimeExports.jsxs("i", { className: "sr-only", children: [
+                    d.answered,
+                    " 题"
+                  ] })
+                },
+                d.key
+              )) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "week-days", "aria-hidden": "true", children: stats.week.map((d) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: d.isToday ? "is-today" : "", children: ["日", "一", "二", "三", "四", "五", "六"][(/* @__PURE__ */ new Date(d.key + "T00:00:00")).getDay()] }, d.key)) })
+            ] })
+          ] })
+        ] })
       ] })
     ] })
   ] }) }) });
@@ -16579,6 +16858,7 @@ function reducer(state, action) {
         lastGain: 0,
         lastFast: false,
         qStart: action.now,
+        lastDurationMs: 0,
         gameStart: action.now,
         mood: "think"
       };
@@ -16587,7 +16867,8 @@ function reducer(state, action) {
       if (!q || state.locked) return state;
       if (state.eliminated.includes(action.choice)) return state;
       const ok = action.choice === q.answer;
-      const seconds = (action.now - state.qStart) / 1e3;
+      const durationMs = Math.max(0, Math.round(action.now - state.qStart));
+      const seconds = durationMs / 1e3;
       const fast = ok && isFast(seconds);
       const combo = ok ? state.combo + 1 : 0;
       const gain = ok ? scoreForAnswer(combo, fast) : 0;
@@ -16606,6 +16887,7 @@ function reducer(state, action) {
         lives: state.lives - (ok ? 0 : 1),
         lastGain: gain,
         lastFast: fast,
+        lastDurationMs: durationMs,
         nodeStates,
         mood: ok ? MOOD_OK : MOOD_NO
       };
@@ -17066,83 +17348,6 @@ function useFx() {
   const clear = reactExports.useCallback(() => setItems([]), []);
   return { items, burst, floatScore, confettiRain, clear, remove };
 }
-const KEY = "star-quiz-daily";
-const EMPTY = { days: {}, maxCombo: 0 };
-function dayKey(d = /* @__PURE__ */ new Date()) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-function readLog() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return { ...EMPTY, days: {} };
-    const parsed = JSON.parse(raw);
-    const days = {};
-    for (const [k, v] of Object.entries(parsed.days ?? {})) {
-      const answered = Number(v?.answered);
-      const correct = Number(v?.correct);
-      if (Number.isFinite(answered) && Number.isFinite(correct) && answered >= 0) {
-        days[k] = { answered: Math.max(0, Math.round(answered)), correct: Math.max(0, Math.round(correct)) };
-      }
-    }
-    const maxCombo = Number(parsed.maxCombo);
-    return { days, maxCombo: Number.isFinite(maxCombo) && maxCombo > 0 ? Math.round(maxCombo) : 0 };
-  } catch {
-    return { ...EMPTY, days: {} };
-  }
-}
-function writeLog(log) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(log));
-  } catch {
-  }
-}
-function recordRound(correct, answered, maxCombo) {
-  if (!answered) return;
-  const log = readLog();
-  const key = dayKey();
-  const today = log.days[key] ?? { answered: 0, correct: 0 };
-  log.days[key] = {
-    answered: today.answered + Math.max(0, answered),
-    correct: today.correct + Math.max(0, Math.min(correct, answered))
-  };
-  log.maxCombo = Math.max(log.maxCombo, Math.max(0, Math.round(maxCombo)));
-  writeLog(log);
-}
-function shiftDay(base, delta) {
-  const d = new Date(base);
-  d.setDate(d.getDate() + delta);
-  return d;
-}
-function summarize(log = readLog()) {
-  const today = /* @__PURE__ */ new Date();
-  const todayStat = log.days[dayKey(today)] ?? { answered: 0, correct: 0 };
-  const acc = todayStat.answered > 0 ? Math.round(todayStat.correct / todayStat.answered * 100) : 0;
-  let streak = 0;
-  let cursor = log.days[dayKey(today)]?.answered ? today : shiftDay(today, -1);
-  while (log.days[dayKey(cursor)]?.answered) {
-    streak++;
-    cursor = shiftDay(cursor, -1);
-    if (streak > 3650) break;
-  }
-  const week = [];
-  for (let i = 6; i >= 0; i--) {
-    const d = shiftDay(today, -i);
-    const k = dayKey(d);
-    week.push({ key: k, answered: log.days[k]?.answered ?? 0, isToday: i === 0 });
-  }
-  return {
-    todayAnswered: todayStat.answered,
-    todayCorrect: todayStat.correct,
-    todayAccuracy: acc,
-    streak,
-    maxCombo: log.maxCombo,
-    week,
-    activeDays: Object.values(log.days).filter((d) => d.answered > 0).length
-  };
-}
 const BEST_KEY = "star-quiz-best";
 const MUTE_KEY = "star-quiz-muted";
 function readBest() {
@@ -17203,6 +17408,7 @@ function App() {
   const [isRecord, setIsRecord] = reactExports.useState(false);
   const [elapsedMs2, setElapsedMs] = reactExports.useState(0);
   const [progress, setProgress] = reactExports.useState(() => summarize());
+  const [answerStats, setAnswerStats] = reactExports.useState(emptyAnswerStats);
   const [speechText, setSpeechText] = reactExports.useState(MODE_SPEECH.quiz);
   const [bubble, setBubble] = reactExports.useState("星仔在给你加油！<br><b>仔细读题哦～</b>");
   const [feedbackTitle, setFeedbackTitle] = reactExports.useState("");
@@ -17215,6 +17421,14 @@ function App() {
   const { items, burst, floatScore, confettiRain, remove } = useFx();
   const fastTimer = reactExports.useRef(null);
   const prevLocked = reactExports.useRef(false);
+  const lastAnsweredForDb = reactExports.useRef(0);
+  const refreshStats = reactExports.useCallback(async () => {
+    const rows = await getAnswers();
+    setAnswerStats(summarizeAnswers(rows));
+  }, []);
+  reactExports.useEffect(() => {
+    void refreshStats();
+  }, [refreshStats]);
   reactExports.useEffect(() => {
     let alive = true;
     void (async () => {
@@ -17346,6 +17560,32 @@ function App() {
     }
     prevLocked.current = state.locked;
   }, [state.locked, state.lastGain, state.combo, sfx, burst, floatScore]);
+  reactExports.useEffect(() => {
+    const answered = state.answered;
+    if (answered === 0) {
+      lastAnsweredForDb.current = 0;
+      return;
+    }
+    if (answered <= lastAnsweredForDb.current) return;
+    lastAnsweredForDb.current = answered;
+    const ok = state.nodeStates[state.index] === "ok";
+    void saveAnswer({
+      subject: state.subject,
+      topic: state.category,
+      result: ok ? "correct" : "wrong",
+      durationMs: state.lastDurationMs,
+      score: state.lastGain
+    }).then(refreshStats);
+  }, [
+    state.answered,
+    state.index,
+    state.nodeStates,
+    state.subject,
+    state.category,
+    state.lastDurationMs,
+    state.lastGain,
+    refreshStats
+  ]);
   reactExports.useEffect(() => {
     if (state.view !== "result") return;
     stop();
@@ -17492,6 +17732,18 @@ function App() {
     document.body.dataset.view = state.view;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [state.view]);
+  const homeProgress = reactExports.useMemo(
+    () => ({
+      todayAnswered: answerStats.todayAnswered,
+      todayCorrect: answerStats.todayCorrect,
+      todayAccuracy: answerStats.todayAccuracy,
+      streak: answerStats.streak,
+      maxCombo: progress.maxCombo,
+      week: answerStats.week,
+      activeDays: answerStats.totalAnswered > 0 ? answerStats.week.filter((d) => d.answered > 0).length : 0
+    }),
+    [answerStats, progress.maxCombo]
+  );
   const modeHint = state.mode === "words" && !state.wordsReady ? "词库没找到：请检查 words.json，或运行 node build-words.mjs 生成副本。" : MODE_HINT[state.mode];
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(IconSprite, {}),
@@ -17521,7 +17773,7 @@ function App() {
           categories: categoryTabs,
           pickLabel,
           modeHint,
-          progress,
+          progress: homeProgress,
           totals: {
             quiz: state.quizData?.questions.length ?? 0,
             words: state.wordData?.words.length ?? 0,
@@ -17588,6 +17840,7 @@ function App() {
           elapsedMs: elapsedMs2,
           best,
           isRecord,
+          stats: answerStats,
           onAgain: startGame,
           onHome: goHome
         }
