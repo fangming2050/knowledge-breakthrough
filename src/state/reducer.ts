@@ -112,6 +112,7 @@ export function reducer(state: GameState, action: Action): GameState {
         lastGain: 0,
         lastFast: false,
         qStart: action.now,
+        lastDurationMs: 0,
         gameStart: action.now,
         mood: "think",
       };
@@ -122,7 +123,8 @@ export function reducer(state: GameState, action: Action): GameState {
       if (state.eliminated.includes(action.choice)) return state;
 
       const ok = action.choice === q.answer;
-      const seconds = (action.now - state.qStart) / 1000;
+      const durationMs = Math.max(0, Math.round(action.now - state.qStart));
+      const seconds = durationMs / 1000;
       const fast = ok && isFast(seconds);
       const combo = ok ? state.combo + 1 : 0;
       const gain = ok ? scoreForAnswer(combo, fast) : 0;
@@ -143,6 +145,7 @@ export function reducer(state: GameState, action: Action): GameState {
         lives: state.lives - (ok ? 0 : 1),
         lastGain: gain,
         lastFast: fast,
+        lastDurationMs: durationMs,
         nodeStates,
         mood: ok ? MOOD_OK : MOOD_NO,
       };

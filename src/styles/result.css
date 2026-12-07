@@ -39,3 +39,27 @@
   line-height:1.35;transform:rotate(-16deg);opacity:.8;z-index:2;text-align:center;
 }
 
+/* ================= 本机学习档案（IndexedDB 明细统计）================= */
+.answer-stats{
+  margin-top:26px;padding:16px;background:var(--paper-2);
+  border:2.5px dashed var(--ink-3);border-radius:var(--r-md);text-align:left;
+}
+.answer-stats-head{
+  display:flex;align-items:baseline;gap:10px;margin-bottom:12px;
+  font-size:14px;font-weight:900;color:var(--ink);letter-spacing:.5px;
+}
+.answer-stats-head span{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:0}
+.answer-stats-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(150px,1.4fr);gap:10px;
+}
+.answer-stat{display:flex;flex-direction:column;gap:3px;padding:2px}
+.answer-stat--week{
+  border-left:2px dashed var(--dot);padding-left:12px;min-width:0;
+}
+.answer-stat--week .week-chart{margin-top:2px}
+@media (max-width:860px){
+  .answer-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .answer-stat--week{grid-column:1/-1;border-left:0;border-top:2px dashed var(--dot);padding:10px 0 0;flex-direction:row;align-items:center;gap:14px}
+  .answer-stat--week .week-chart{flex:1;max-width:320px}
+}
+

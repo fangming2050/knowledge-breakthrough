@@ -41,6 +41,8 @@ export interface GameState {
   eliminated: number[];
   /** 本题开始时间（performance.now），用于 8 秒闪电判定 */
   qStart: number;
+  /** 本题作答耗时（毫秒），CHOOSE 时定格，供答题明细落库使用 */
+  lastDurationMs: number;
   gameStart: number;
 
   nodeStates: NodeState[];
@@ -83,6 +85,7 @@ export function initialState(): GameState {
     locked: false,
     eliminated: [],
     qStart: 0,
+    lastDurationMs: 0,
     gameStart: 0,
 
     nodeStates: [],

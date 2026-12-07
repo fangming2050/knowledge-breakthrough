@@ -17,3 +17,5 @@ export * from "./make-question.js";
 export * from "./sources.js";
 export * from "./bank-topics.js";
 export * from "./scoring.js";
+export * from "./answer-db.js";
+export * from "./answer-stats.js";

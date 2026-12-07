@@ -8,7 +8,7 @@
  *
  * 规则判定一律走 reducer，这里不重复实现任何计分或连击逻辑。
  */
-import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { TopBar } from "./components/TopBar.js";
 import { IconSprite } from "./components/Icon.js";
 import { HomeView } from "./components/HomeView.js";
@@ -41,6 +41,10 @@ import {
 } from "./lib/index.js";
 import type { KbNode, RunQuestion, SourceQuestion, Word } from "./lib/types.js";
 import { recordRound, summarize } from "./lib/progress.js";
+import type { Summary } from "./lib/progress.js";
+import { getAnswers, saveAnswer } from "./lib/answer-db.js";
+import { emptyAnswerStats, summarizeAnswers } from "./lib/answer-stats.js";
+import type { AnswerStats } from "./lib/answer-stats.js";
 
 /* ---------- 本地存储（file:// 下 localStorage 可能抛错，全部 try 包住） ---------- */
 const BEST_KEY = "star-quiz-best";
@@ -109,8 +113,10 @@ export default function App() {
   const [best, setBest] = useState(readBest);
   const [isRecord, setIsRecord] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
-  /** 今日学习记录（工作台用）。结算时写入，返回首页时重读。 */
+  /** 今日学习记录（工作台用）。最高连击仍来自这里；其余指标被下面的明细统计覆盖。 */
   const [progress, setProgress] = useState(() => summarize());
+  /** 按 userId 从 IndexedDB 明细聚合出的统计（首页 / 结果页共用） */
+  const [answerStats, setAnswerStats] = useState<AnswerStats>(emptyAnswerStats);
   const [speechText, setSpeechText] = useState(MODE_SPEECH.quiz);
   const [bubble, setBubble] = useState("星仔在给你加油！<br><b>仔细读题哦～</b>");
   const [feedbackTitle, setFeedbackTitle] = useState("");
@@ -124,8 +130,20 @@ export default function App() {
   const { items, burst, floatScore, confettiRain, remove } = useFx();
   const fastTimer = useRef<number | null>(null);
   const prevLocked = useRef(false);
+  /** 答题明细落库的「已记录题数」基线，避免同一题重复写入 */
+  const lastAnsweredForDb = useRef(0);
+
+  /** 从 IndexedDB 明细重算统计（挂载时、每次写入后调用） */
+  const refreshStats = useCallback(async () => {
+    const rows = await getAnswers();
+    setAnswerStats(summarizeAnswers(rows));
+  }, []);
 
   /* ---------- 数据加载 ---------- */
+  useEffect(() => {
+    void refreshStats();
+  }, [refreshStats]);
+
   useEffect(() => {
     let alive = true;
     void (async () => {
@@ -285,6 +303,34 @@ export default function App() {
     }
     prevLocked.current = state.locked;
   }, [state.locked, state.lastGain, state.combo, sfx, burst, floatScore]);
+
+  /* ---------- 答题明细落库：每答一题写一条（按 answered 增量触发，天然去重） ---------- */
+  useEffect(() => {
+    const answered = state.answered;
+    if (answered === 0) {
+      lastAnsweredForDb.current = 0; // 新的一局，重置基线
+      return;
+    }
+    if (answered <= lastAnsweredForDb.current) return;
+    lastAnsweredForDb.current = answered;
+    const ok = state.nodeStates[state.index] === "ok";
+    void saveAnswer({
+      subject: state.subject,
+      topic: state.category,
+      result: ok ? "correct" : "wrong",
+      durationMs: state.lastDurationMs,
+      score: state.lastGain,
+    }).then(refreshStats);
+  }, [
+    state.answered,
+    state.index,
+    state.nodeStates,
+    state.subject,
+    state.category,
+    state.lastDurationMs,
+    state.lastGain,
+    refreshStats,
+  ]);
 
   /* ---------- 进入结算 ---------- */
   useEffect(() => {
@@ -464,6 +510,24 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [state.view]);
 
+  /**
+   * 首页「今日数据」统一由 IndexedDB 明细驱动。
+   * maxCombo 明细里没有（回答明细不含连击字段），继续沿用旧 localStorage 的记录。
+   * week 结构比 Summary["week"] 多一个 correct 字段，向下兼容。
+   */
+  const homeProgress: Summary = useMemo(
+    () => ({
+      todayAnswered: answerStats.todayAnswered,
+      todayCorrect: answerStats.todayCorrect,
+      todayAccuracy: answerStats.todayAccuracy,
+      streak: answerStats.streak,
+      maxCombo: progress.maxCombo,
+      week: answerStats.week,
+      activeDays: answerStats.totalAnswered > 0 ? answerStats.week.filter((d) => d.answered > 0).length : 0,
+    }),
+    [answerStats, progress.maxCombo],
+  );
+
   const modeHint =
     state.mode === "words" && !state.wordsReady
       ? "词库没找到：请检查 words.json，或运行 node build-words.mjs 生成副本。"
@@ -497,7 +561,7 @@ export default function App() {
           categories={categoryTabs}
           pickLabel={pickLabel}
           modeHint={modeHint}
-          progress={progress}
+          progress={homeProgress}
           totals={{
             quiz: state.quizData?.questions.length ?? 0,
             words: state.wordData?.words.length ?? 0,
@@ -563,6 +627,7 @@ export default function App() {
           elapsedMs={elapsedMs}
           best={best}
           isRecord={isRecord}
+          stats={answerStats}
           onAgain={startGame}
           onHome={goHome}
         />
