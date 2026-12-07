@@ -75,6 +75,24 @@ links:
   "src": "《静夜思》· 李白", "tip": "……", "kb": ["cn-li-bai"] }
 ```
 
+**标注题目难度**：加可选字段 `level`，值只认 `easy` / `mid` / `hard`（也接受 `易` / `中` / `难` 和 `1` / `2` / `3`）。
+题卡上的难度徽章直接读这个字段：
+
+```json
+{ "q": "「床前明月光」的下一句是什么？", "o": [...], "a": 0,
+  "src": "《静夜思》· 李白", "tip": "……", "kb": ["cn-li-bai"], "level": "easy" }
+```
+
+| 位置 | 字段 | 说明 |
+|---|---|---|
+| `quiz-data/*.json` | `questions[].level` | 语文 / 英语语法题 |
+| `quiz-data/_geo-*.json` | 每题 `level` | 由 `build-geo-bank.mjs` 转写进 `bank.ts` |
+| `src/data/bank.ts` | 每题 `level` | 数学 / 科学 / 历史国学手写题 |
+| `words-data/_themes.json` | 每题 `difficulty` | 趣味主题词 |
+| overrides（`build-words.mjs`） | `difficulty` | 教材词按 `level` 自动推导，可在此覆盖 |
+
+**没填就按「易」**。构建脚本会校验取值，写错（如 `"很难"`）会让 `build-quiz.mjs` 直接报错指出是哪个文件的第几题，不会静默变成一个奇怪的档位。
+
 **标准管理流程**（三步，和题库/词库一致）：
 
 ```bash

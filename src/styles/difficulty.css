@@ -1,0 +1,103 @@
+/* ================= Difficulty: 题卡难度徽章 =================
+ * 对齐现有题卡语言的三条约束：
+ *   1. 描边 2.5px 实心 ink —— 与 .tag 完全一致，并排时不会显得是「外挂组件」；
+ *   2. 阴影 3px 3px 实心偏移 —— 比 .tag 的 --sh-sm（4px）轻 1px，难度是辅助信息，不抢学科标签的权重；
+ *   3. 高度 ≈ .tag —— 含边框约 30px，q-meta 横排时行高不跳动。
+ *
+ * 编码方式：颜色（绿 / 黄 / 紫）+ 点数（1 / 2 / 3）= 双通道，色弱用户也能区分。
+ * 点数用横向 stacked radial-gradient 画在 ::before 里，槽宽随档位变化——
+ * 不额外加 DOM，也不会像 box-shadow 那样被药丸圆角裁掉。
+ */
+
+.diff{
+  --diff-fill: var(--diff-easy);
+  --diff-dot: var(--diff-easy-dot);
+  --diff-ink: var(--diff-easy-ink);
+  --diff-tilt: -1.5deg;
+  --diff-slot: 10px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 5px 12px 5px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--diff-fill);
+  color: var(--diff-ink);
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: .5px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(var(--diff-tilt));
+  white-space: nowrap;
+  user-select: none;
+}
+
+.diff::before{
+  content: "";
+  flex: none;
+  width: var(--diff-slot);
+  height: 10px;
+  background-repeat: no-repeat;
+}
+
+/* 等级主题：只换令牌，结构不变 */
+.diff--easy{
+  --diff-fill: var(--diff-easy); --diff-dot: var(--diff-easy-dot);
+  --diff-ink: var(--diff-easy-ink); --diff-tilt: -1.5deg; --diff-slot: 10px;
+  --diff-dots: radial-gradient(circle at 5px 50%, var(--diff-dot) 2.6px, var(--ink) 2.6px 4.1px, transparent 4.1px);
+}
+.diff--mid{
+  --diff-fill: var(--diff-mid); --diff-dot: var(--diff-mid-dot);
+  --diff-ink: var(--diff-mid-ink); --diff-tilt: 1deg; --diff-slot: 21px;
+  --diff-dots:
+    radial-gradient(circle at 5px 50%,  var(--diff-dot) 2.6px, var(--ink) 2.6px 4.1px, transparent 4.1px),
+    radial-gradient(circle at 16px 50%, var(--diff-dot) 2.6px, var(--ink) 2.6px 4.1px, transparent 4.1px);
+}
+.diff--hard{
+  --diff-fill: var(--diff-hard); --diff-dot: var(--diff-hard-dot);
+  --diff-ink: var(--diff-hard-ink); --diff-tilt: -1deg; --diff-slot: 32px;
+  --diff-dots:
+    radial-gradient(circle at 5px 50%,  var(--diff-dot) 2.6px, var(--ink) 2.6px 4.1px, transparent 4.1px),
+    radial-gradient(circle at 16px 50%, var(--diff-dot) 2.6px, var(--ink) 2.6px 4.1px, transparent 4.1px),
+    radial-gradient(circle at 27px 50%, var(--diff-dot) 2.6px, var(--ink) 2.6px 4.1px, transparent 4.1px);
+}
+.diff::before{ background-image: var(--diff-dots); }
+
+/* 紧凑款：HUD、选项行、结算统计等高密度区域 */
+.diff--sm{
+  padding: 3px 9px 3px 7px;
+  font-size: 11.5px;
+  gap: 5px;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: none;
+  letter-spacing: .3px;
+}
+.diff::before{ transform: scale(.78); transform-origin: left center; }
+.diff.diff--easy{ --diff-slot: 8px; }
+.diff.diff--mid { --diff-slot: 16.5px; }
+.diff.diff--hard{ --diff-slot: 25px; }
+
+/* 反白款：铺在深色或彩色背景上时用（例如结算页的难度分布） */
+.diff--solid{ box-shadow: 2px 2px 0 var(--ink); }
+.diff--solid.diff--easy{ background: var(--mint); --diff-dot: #fff; --diff-fill: var(--mint); color: #fff; }
+.diff--solid.diff--mid { background: var(--sun); --diff-dot: var(--ink); color: var(--ink); }
+.diff--solid.diff--hard{ background: var(--grape); --diff-dot: #fff; color: #fff; }
+
+/* 入场微动效：换题时轻轻「贴」上去，和贴纸语言一致 */
+@keyframes diffStamp{
+  from{ opacity: 0; transform: translateY(-4px) rotate(0deg) scale(.94); }
+  to  { opacity: 1; transform: translateY(0) rotate(var(--diff-tilt)) scale(1); }
+}
+.quiz-card .diff{ animation: diffStamp var(--d2) var(--e-out) both; }
+
+@media (prefers-reduced-motion: reduce){
+  .quiz-card .diff{ animation: none; }
+}
+
+/* 移动端：q-meta 换行时徽章不压扁，字号回收 0.5px 省出横向空间 */
+@media (max-width: 560px){
+  .diff{ font-size: 12px; padding: 4px 10px 4px 8px; letter-spacing: .2px; }
+}

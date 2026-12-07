@@ -25,6 +25,24 @@ import { dirname, join } from "node:path";
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(dir, "words-data");
+
+/**
+ * 词条的难度（易 / 中 / 难）。
+ *
+ * 词库里已有 `level`（1~3，按学级/年级推导），语义就是「这个词有多难」，
+ * 所以直接对齐三档；作者也可以在 overrides / _themes.json 里手填
+ * `difficulty` 覆盖自动结果。缺省按 easy（最保守，不把没标的词标成难）。
+ */
+const DIFF_ALIASES = {
+  easy: "easy", "易": "easy", "1": "easy",
+  mid: "mid", medium: "mid", "中": "mid", "2": "mid",
+  hard: "hard", "难": "hard", "3": "hard"
+};
+const diffOf = (level, override) => {
+  const manual = DIFF_ALIASES[String(override ?? "").trim().toLowerCase()];
+  if (manual) return manual;
+  return level >= 3 ? "hard" : level === 2 ? "mid" : "easy";
+};
 const outJson = join(dir, "words.json");
 const outBundle = join(dir, "words.bundle.js");
 
@@ -189,6 +207,9 @@ for (const book of books) {
         example: "", exampleCn: "",
         topic: book.id,
         level,
+        // 难度（易/中/难）：level 是「册内难度 1~3」，语义正好对齐，直接映射。
+        // 作者也可以在 overrides 里手填 difficulty 覆盖。
+        difficulty: diffOf(level, raw.difficulty),
         book: book.id,
         stage: book.stage, grade: book.grade, term: book.term,
         edition: book.edition, unit: unitId, unitTitle,
@@ -212,6 +233,7 @@ if (existsSync(themePath)) {
     const word = String(w.word || "").trim();
     const meaning = String(w.meaning || "").trim();
     if (!word || !meaning || /^(无|暂无|未收录|-|—)$/.test(meaning)) return;
+    const level = Number(w.level) || 1;
     rows.push({
       id: String(w.id || slug(word)),
       word, meaning,
@@ -222,7 +244,8 @@ if (existsSync(themePath)) {
       example: String(w.example || "").trim(),
       exampleCn: String(w.exampleCn || "").trim(),
       topic: String(w.topic || "").trim(),
-      level: Number(w.level) || 1,
+      level,
+      difficulty: diffOf(level, w.difficulty),
       book: "", stage: "theme", grade: 0, term: 0,
       edition: "", unit: "", unitTitle: "", source: "",
       alsoIn: []
@@ -248,7 +271,7 @@ words = words.map(w => {
   if (!Object.keys(o).length) return w;
   const patched = { ...w };
   for (const k of Object.keys(o)) {
-    if (["word", "meaning", "phonetic", "pos", "gloss", "example", "exampleCn", "topic", "level"].includes(k)) {
+    if (["word", "meaning", "phonetic", "pos", "gloss", "example", "exampleCn", "topic", "level", "difficulty"].includes(k)) {
       patched[k] = typeof o[k] === "string" ? o[k].trim() : o[k];
     }
   }

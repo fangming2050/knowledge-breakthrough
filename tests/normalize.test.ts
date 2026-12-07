@@ -97,6 +97,17 @@ describe("normalizeQuiz", () => {
     expect(() => normalizeQuiz({ questions: [q()] })).toThrow(/不足/);
   });
 
+  it("题目 level 透传成 difficulty，没填默认 easy", () => {
+    const data = normalizeQuiz({
+      questions: [q({ id: "a" }), q({ id: "b", level: "hard" }), q({ id: "c", level: "中" }), q({ id: "d", level: "写错了" })],
+    });
+    const byId = new Map(data.questions.map((x) => [x.id, x.difficulty]));
+    expect(byId.get("a")).toBe("easy");   // 没填
+    expect(byId.get("b")).toBe("hard");   // 英文
+    expect(byId.get("c")).toBe("mid");    // 中文
+    expect(byId.get("d")).toBe("easy");   // 写错 → 兜底
+  });
+
   it("丢弃选项数不为 4 的题", () => {
     const data = normalizeQuiz({
       questions: [

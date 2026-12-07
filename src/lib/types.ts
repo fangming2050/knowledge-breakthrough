@@ -5,6 +5,23 @@
  * 原始 JSON（可能是脏数据）统一用 `unknown` 接收，由各 normalize 函数负责收窄。
  */
 
+/* ============================ 难度等级 ============================ */
+
+/**
+ * 题目难度：易 / 中 / 难。
+ *
+ * 由**数据源作者手填**（`quiz-data/*.json` 的 `level`、`bank.ts` 的 `level`、
+ * 词库的 `level`），归一化时统一收窄成这个联合类型。
+ * 缺省或写错一律按 `easy` 处理 —— 宁可少标难，不要把没标注的题吓到孩子。
+ */
+export type Difficulty = "easy" | "mid" | "hard";
+
+export const DIFFICULTIES: readonly Difficulty[] = ["easy", "mid", "hard"];
+
+export function isDifficulty(v: unknown): v is Difficulty {
+  return v === "easy" || v === "mid" || v === "hard";
+}
+
 /* ============================ 英语词库 ============================ */
 
 /** 词库的一条单词记录（normalize 之后的稳定形态）。 */
@@ -20,6 +37,8 @@ export interface Word {
   exampleCn: string;
   topic: string;
   level: number;
+  /** 手填难度；缺省时归一化成 "easy" */
+  difficulty: Difficulty;
   /** 短语/习惯用语，词卡渲染时需缩小字号 */
   isPhrase: boolean;
   /** 教材册 id */
@@ -96,6 +115,8 @@ export interface QuizQuestion {
   tip: string;
   src: string;
   kb: string[];
+  /** 手填难度；缺省时归一化成 "easy" */
+  difficulty: Difficulty;
 }
 
 export interface QuizData {
@@ -162,6 +183,8 @@ export interface BankQuestion {
   topic?: string;
   /** 关联的 knowledge-bank 知识点 id（可选）；由 build-kb.mjs 校验是否存在 */
   kb?: string[];
+  /** 手填难度；缺省时归一化成 "easy" */
+  level?: Difficulty;
 }
 
 /** 词卡的两种问法：看英文选中文 / 看中文选英文。 */
@@ -188,6 +211,8 @@ export interface SourceQuestion {
   type?: "text" | "word";
   word?: Word | null;
   qmode?: WordQMode | "";
+  /** 难度；缺省时由 makeQuestion 补成 "easy" */
+  difficulty?: Difficulty;
 }
 
 /**
@@ -205,4 +230,6 @@ export interface RunQuestion {
   kb: string[];
   options: string[];
   answer: number;
+  /** 难度（已补齐默认值，运行时一定存在） */
+  difficulty: Difficulty;
 }

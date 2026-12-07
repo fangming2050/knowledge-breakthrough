@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { esc, pick, rand, shuffle, type Rng } from "../src/lib/utils.js";
+import { esc, pick, rand, shuffle, toDifficulty, type Rng } from "../src/lib/utils.js";
 
 /** 线性同余伪随机，保证测试可复现。 */
 function seeded(seed: number): Rng {
@@ -74,5 +74,19 @@ describe("rand / pick", () => {
     const rng = seeded(11);
     const arr = ["a", "b", "c"];
     for (let i = 0; i < 100; i++) expect(arr).toContain(pick(arr, rng));
+  });
+});
+
+describe("toDifficulty（数据源手填 level 的收窄）", () => {
+  it("认三种写法：英文 / 中文 / 数字", () => {
+    for (const v of ["easy", "EASY", " easy ", "易", "1"]) expect(toDifficulty(v)).toBe("easy");
+    for (const v of ["mid", "medium", "MID", "中", "2"]) expect(toDifficulty(v)).toBe("mid");
+    for (const v of ["hard", "HARD", "难", "3"]) expect(toDifficulty(v)).toBe("hard");
+  });
+
+  it("没填、写错、类型不对一律兜底成 easy", () => {
+    for (const v of [undefined, null, "", "   ", "很难", "impossible", 9, {}, []]) {
+      expect(toDifficulty(v)).toBe("easy");
+    }
   });
 });

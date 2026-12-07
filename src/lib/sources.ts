@@ -17,7 +17,7 @@ import type {
 } from "./types.js";
 import { makeQuestion } from "./make-question.js";
 import { BANK_TOPICS } from "./bank-topics.js";
-import { esc, pick, rand, shuffle, type Rng } from "./utils.js";
+import { esc, pick, rand, shuffle, toDifficulty, type Rng } from "./utils.js";
 
 /** 单局进度：总题数由调用方决定，数据层只负责「够不够抽」。 */
 export const TOTAL_QUESTIONS = 10;
@@ -97,6 +97,8 @@ export function quizSources(
       kb: Array.isArray(q.kb) ? q.kb.slice() : [],
       // tip 是可信 HTML 片段：src 与 tip 文本都必须先转义
       tip: "<b>" + esc(q.src || label) + "</b><br>" + esc(q.tip),
+      // 难度由数据源作者手填，归一化时已兜底成 easy
+      difficulty: q.difficulty,
     };
   });
 }
@@ -226,6 +228,8 @@ export function bankSources(bank: readonly BankQuestion[]): SourceQuestion[] {
       a: q.a,
       tip: q.src ? "<b>" + esc(q.src) + "</b><br>" + esc(q.tip) : q.tip,
       kb: Array.isArray(q.kb) ? q.kb.slice() : [],
+      // 内建学科题的 level 直接写在 bank.ts 里，没写就是 easy
+      difficulty: toDifficulty(q.level),
     };
   });
 }

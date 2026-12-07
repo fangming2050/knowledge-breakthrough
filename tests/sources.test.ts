@@ -19,8 +19,8 @@ function quizData(): QuizData {
       { id: "idiom", label: "成语典故", color: "#0f0", desc: "", order: 2 },
     ],
     questions: [
-      { id: "a", category: "poetry", q: "诗题", o: ["对A", "错B", "错C", "错D"], a: 0, tip: "<未转义>", src: "《诗》", kb: ["wk-a"] },
-      { id: "b", category: "idiom", q: "成题", o: ["错A", "对B", "错C", "错D"], a: 1, tip: "提示", src: "《子》", kb: ["cy-b"] },
+      { id: "a", category: "poetry", q: "诗题", o: ["对A", "错B", "错C", "错D"], a: 0, tip: "<未转义>", src: "《诗》", kb: ["wk-a"], difficulty: "easy" as const },
+      { id: "b", category: "idiom", q: "成题", o: ["错A", "对B", "错C", "错D"], a: 1, tip: "提示", src: "《子》", kb: ["cy-b"], difficulty: "mid" as const },
     ],
   };
 }
@@ -47,6 +47,7 @@ function wordData(): WordData {
     unitTitle: "",
     source: "",
     alsoIn: [],
+    difficulty: "easy" as const,
   }));
   return {
     words,
@@ -235,8 +236,8 @@ describe("sliceQuizBySubject", () => {
         { id: "en-grammar", label: "英语语法", color: "#0f0", desc: "", order: 5 },
       ],
       questions: [
-        { id: "p1", category: "poetry", q: "诗题", o: ["对A", "错B", "错C", "错D"], a: 0, tip: "", src: "《诗》", kb: ["wk-a"] },
-        { id: "e1", category: "en-grammar", q: "语法题", o: ["对A", "错B", "错C", "错D"], a: 0, tip: "", src: "be 动词", kb: ["en-pres-be"] },
+        { id: "p1", category: "poetry", q: "诗题", o: ["对A", "错B", "错C", "错D"], a: 0, tip: "", src: "《诗》", kb: ["wk-a"], difficulty: "easy" as const },
+        { id: "e1", category: "en-grammar", q: "语法题", o: ["对A", "错B", "错C", "错D"], a: 0, tip: "", src: "be 动词", kb: ["en-pres-be"], difficulty: "hard" as const },
       ],
     };
   }
@@ -284,8 +285,8 @@ describe("isEnglishCategory 与真实分类 id", () => {
         { id: "english", label: "英语语法", color: "#00f", desc: "", order: 5 },
       ],
       questions: [
-        { id: "i1", category: "idiom", q: "成语题", o: ["A", "B", "C", "D"], a: 0, tip: "", src: "", kb: [] },
-        { id: "e1", category: "english", q: "语法题", o: ["A", "B", "C", "D"], a: 0, tip: "", src: "", kb: [] },
+        { id: "i1", category: "idiom", q: "成语题", o: ["A", "B", "C", "D"], a: 0, tip: "", src: "", kb: [], difficulty: "easy" as const },
+        { id: "e1", category: "english", q: "语法题", o: ["A", "B", "C", "D"], a: 0, tip: "", src: "", kb: [], difficulty: "easy" as const },
       ],
     };
     expect(sliceQuizBySubject(data, "语文")?.categories.map((c) => c.id)).toEqual(["idiom"]);

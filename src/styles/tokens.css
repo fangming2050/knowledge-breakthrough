@@ -26,6 +26,19 @@
   --mint-soft: #cdefd9;
   --grape: #7b5bc4;
 
+  /* ---- Difficulty（难度等级：易 / 中 / 难） ----
+     每个等级三件套：fill = 徽章底色，dot = 侧边色点与阴影色，ink = 文字色（深一档，保证 4.5:1）。
+     三色全部复用上面已有的调色板，不引入新色相，所以和题卡天然同族。 */
+  --diff-easy: var(--mint-soft);
+  --diff-easy-dot: var(--mint);
+  --diff-easy-ink: #1b6b46;
+  --diff-mid: var(--sun-soft);
+  --diff-mid-dot: #e0a018;
+  --diff-mid-ink: #8a5c07;
+  --diff-hard: #e7defb;
+  --diff-hard-dot: var(--grape);
+  --diff-hard-ink: #5b3d9b;
+
   /* ---- Structure ---- */
   --line: 3px solid var(--ink);
   --sh: 7px 7px 0 var(--ink);

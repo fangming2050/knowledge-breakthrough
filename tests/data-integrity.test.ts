@@ -187,6 +187,27 @@ describe("题库完整性", () => {
     const naked = quiz.questions.filter((q) => q.kb.length === 0).map((q) => q.id);
     expect(naked).toEqual([]);
   });
+
+  it("难度字段完整合法：每道题都有 difficulty，且只可能是三档之一", () => {
+    const bad = quiz.questions
+      .filter((q) => !["easy", "mid", "hard"].includes(q.difficulty))
+      .map((q) => q.id);
+    expect(bad).toEqual([]);
+  });
+});
+
+describe("难度数据完整性", () => {
+  it("每个单词都有合法的 difficulty（缺省按易处理，构建脚本必须写出该字段）", () => {
+    const bad = words.words
+      .filter((w) => !["easy", "mid", "hard"].includes(w.difficulty))
+      .map((w) => w.id);
+    expect(bad).toEqual([]);
+  });
+
+  it("内建学科题的 level 只能是三档或未填", () => {
+    const bad = BANK.filter((q) => q.level != null && !["easy", "mid", "hard"].includes(q.level));
+    expect(bad.map((q) => q.q)).toEqual([]);
+  });
 });
 
 describe("答案语义正确性（防回归）", () => {

@@ -7,7 +7,7 @@
  */
 
 import type { Book, Stage, Topic, Word, WordData } from "./types.js";
-import { isPlainObject, num, str, toStringArray } from "./utils.js";
+import { isPlainObject, num, str, toDifficulty, toStringArray } from "./utils.js";
 
 /** 四选一至少需要 4 个词，否则组不出题。 */
 const MIN_WORDS = 4;
@@ -39,6 +39,8 @@ function normalizeWord(raw: unknown): Word | null {
     exampleCn: str(raw, "exampleCn"),
     topic: str(raw, "topic"),
     level: num(raw, "level") || 1,
+    // 词条也能手填难度（词库 JSON 的 level 是「册内序号」，不是难度，别混用）
+    difficulty: toDifficulty(raw["difficulty"]),
     isPhrase: raw["isPhrase"] === true,
     book: str(raw, "book"),
     stage: str(raw, "stage") || "all",

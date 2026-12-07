@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>难度徽章 · UI 设计稿</title>
+<link rel="stylesheet" href="../src/styles/index.css" />
+<style>
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--font); }
+  .page{ max-width:1120px; margin:0 auto; padding:48px 32px 96px; }
+  .hero{ display:flex; align-items:flex-end; gap:18px; margin-bottom:8px; }
+  .hero h1{ font-size:34px; margin:0; letter-spacing:.5px; }
+  .hero .sub{ font-size:14px; font-weight:700; color:var(--ink-2); margin:6px 0 0; }
+  .sec{ margin-top:52px; }
+  .sec-h{ display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .sec-no{ width:30px;height:30px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;background:var(--sun);font-family:var(--font-num);font-weight:900;font-size:15px;box-shadow:2px 2px 0 var(--ink); }
+  .sec-h h2{ font-size:20px; margin:0; }
+  .sec-d{ font-size:13.5px; font-weight:600; color:var(--ink-2); margin:0 0 20px 42px; line-height:1.7; }
+  .panel{ background:var(--card); border:3px solid var(--ink); border-radius:var(--r-lg); box-shadow:var(--sh); padding:26px 28px; }
+  .row{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .lbl{ font-size:11px; font-weight:900; letter-spacing:2px; color:var(--ink-3); }
+  .card-col{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .mini{
+    background:var(--card);border:3px solid var(--ink);border-radius:var(--r-md);
+    box-shadow:var(--sh-sm);padding:16px 16px 18px;position:relative;overflow:hidden;
+  }
+  .mini::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--sun) 0 16px,var(--coral) 16px 32px,var(--sky) 32px 48px,var(--mint) 48px 64px);border-bottom:3px solid var(--ink)}
+  .mini .q-meta{margin:10px 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .mini .q{font-size:15px;font-weight:800;line-height:1.5;margin:0 0 12px}
+  .mini .opt-mini{height:30px;border:2.5px solid var(--ink);border-radius:9px;background:var(--card);box-shadow:2px 2px 0 var(--ink);margin-bottom:7px}
+  .mini .opt-mini:nth-child(3){background:var(--mint-soft)}
+  .swatch{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .sw{ border:3px solid var(--ink); border-radius:var(--r-md); box-shadow:var(--sh-sm); padding:14px; background:var(--card); }
+  .sw h4{ margin:0 0 10px; font-size:14px; display:flex; align-items:center; gap:8px; }
+  .chip{ display:block; height:52px; border:2.5px solid var(--ink); border-radius:10px; margin-bottom:8px; display:flex; align-items:center; justify-content:center; font-family:var(--font-num); font-weight:900; font-size:13px; }
+  .spec{ font-size:11.5px; font-weight:700; color:var(--ink-2); line-height:1.85; }
+  .spec code{ font-family:var(--font-num); color:var(--ink); font-size:11.5px; }
+  .ratio{ display:inline-flex; align-items:center; gap:6px; font-family:var(--font-num); font-weight:900; font-size:11px; padding:2px 8px; border-radius:999px; border:2px solid var(--ink); margin-top:6px; }
+  .dark-band{ background:var(--ink); border-radius:var(--r-md); padding:20px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .dark-band .lbl{ color:#b79a83; }
+  table.spec-t{ width:100%; border-collapse:collapse; font-size:13px; }
+  table.spec-t th{ text-align:left; font-size:11.5px; letter-spacing:1.5px; color:var(--ink-2); padding:8px 10px; border-bottom:3px solid var(--ink); }
+  table.spec-t td{ padding:10px; border-bottom:2px dashed var(--dot); font-weight:700; }
+  table.spec-t td code{ font-family:var(--font-num); font-size:12.5px; }
+  .note{ font-size:12.5px; font-weight:700; color:var(--ink-2); line-height:1.8; margin:14px 0 0; padding-left:14px; border-left:4px solid var(--sun); }
+  .note b{ color:var(--ink); }
+  .do-dont{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .dd{border:3px solid var(--ink);border-radius:var(--r-md);padding:14px 16px;background:var(--card);box-shadow:var(--sh-sm)}
+  .dd h5{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:7px}
+  .dot-x{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;border:2px solid var(--ink);color:#fff;background:var(--coral)}
+  .dot-v{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;border:2px solid var(--ink);color:#fff;background:var(--mint)}
+  .dd p{margin:0;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.7}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="hero">
+    <div class="hero-mark" style="width:56px;height:56px;border:3px solid var(--ink);border-radius:16px;background:var(--sun);box-shadow:var(--sh-sm);display:grid;place-items:center;font-size:26px;">★</div>
+    <div>
+      <h1>题卡难度徽章</h1>
+      <p class="sub">Easy / Medium / Hard · 适配「星仔答题大冒险」现有贴纸风格 · 易=绿　中=黄　难=紫</p>
+    </div>
+  </div>
+
+  <!-- 1. 三档一览 -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-no">1</span><h2>三档一览</h2></div>
+    <p class="sec-d">颜色 + 点数双通道：一眼扫到颜色，色弱时靠 1 / 2 / 3 个点也能区分。三色全部取自题卡已有的调色板（mint / sun / grape），和学科标签同族。</p>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <div class="row" id="main-badges"></div>
+        <div class="row" id="sm-badges" style="gap:10px"></div>
+      </div>
+      <div class="dark-band" style="margin-top:22px">
+        <span class="lbl">反白款</span>
+        <div class="row" id="solid-badges" style="gap:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 题卡实景 -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-no">2</span><h2>题卡实景</h2></div>
+    <p class="sec-d">徽章插在「学科标签 → 关卡号 → 难度 → 抢答提示」这一行的第三位。它比标签轻 1px 阴影、转角 ±1.5°，读起来像顺手贴上的小贴纸，而不是注册表单里的必填项。</p>
+    <div class="card-col" id="cards"></div>
+    <p class="note">若 q-meta 换行，徽章固定在第三位，不会抢跑到学科标签前面 —— <b>学科是「这题考什么」，难度是「这题多难」，认知顺序不能反</b>。</p>
+  </section>
+
+  <!-- 3. 色彩规范 -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-no">3</span><h2>色彩规范</h2></div>
+    <p class="sec-d">每档三件套：fill 底色 / dot 色点与阴影 / ink 文字。文字色都比底色深两档，实测对比度分别为 5.23 : 4.91 : 6.28，全部 ≥ 4.5:1（WCAG AA 正文标准）。</p>
+    <div class="swatch" id="swatches"></div>
+    <p class="note">黄色是最容易翻车的一档：<b>sun-soft 作底时文字绝不能用 sun</b>，必须走 <code>#8a5c07</code> 这种深琥珀，否则白底上直接糊成一片。</p>
+  </section>
+
+  <!-- 3.5 数据接口 -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-no">4</span><h2>难度值从哪来</h2></div>
+    <p class="sec-d">由数据源作者手填 <code>level</code>，构建脚本校验并写入产物，前端归一化后再兜一次底。<b>没填 = 易</b>。</p>
+    <div class="panel">
+      <table class="spec-t">
+        <thead><tr><th style="width:30%">数据源</th><th style="width:26%">字段</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:900">quiz-data/*.json</td><td><code>questions[].level</code></td><td>语文 / 英语语法题</td></tr>
+          <tr><td style="font-weight:900">quiz-data/_geo-*.json</td><td><code>level</code></td><td>由 build-geo-bank 转写进 bank.ts</td></tr>
+          <tr><td style="font-weight:900">src/data/bank.ts</td><td><code>level</code></td><td>数学 / 科学 / 历史国学手写题</td></tr>
+          <tr><td style="font-weight:900">words-data/_themes.json</td><td><code>difficulty</code></td><td>趣味主题词</td></tr>
+          <tr><td style="font-weight:900">build-words overrides</td><td><code>difficulty</code></td><td>教材词按 level 自动推导，可覆盖</td></tr>
+        </tbody>
+      </table>
+      <div class="row" style="margin-top:16px;gap:10px">
+        <span class="lbl">合法取值</span>
+        <span style="font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.9">
+          <b style="color:#1b6b46">easy / 易 / 1</b>　·　<b style="color:#8a5c07">mid / medium / 中 / 2</b>　·　<b style="color:#5b3d9b">hard / 难 / 3</b>　·　<b>留空</b> → 易
+        </span>
+      </div>
+      <p class="note">写错的值（如 <code>"很难"</code>）会让 <code>build-quiz.mjs</code> 报错并指出「哪个文件的第几题」，<b>不会静默变成一个奇怪的档位</b>。运行时再兜一次底，所以漏标永远是「易」，不会凭空变难。</p>
+    </div>
+  </section>
+
+  <!-- 4. 尺寸规范 -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-no">5</span><h2>尺寸与状态</h2></div>
+    <p class="sec-d">默认款进题卡；紧凑款只用于 HUD、选项行、结算统计这类高密度区域，最小点击/视觉单元不小于 22px 高。</p>
+    <div class="panel" style="padding:0;overflow:hidden">
+      <table class="spec-t" id="spec-table"></table>
+    </div>
+    <div class="do-dont" style="margin-top:18px">
+      <div class="dd"><h5><span class="dot-v">✓</span>这样用</h5><p>难度徽章与学科标签保持 8–10px 间距；题卡内每道题只出现一次；换题时带 260ms 落位动效。</p></div>
+      <div class="dd"><h5><span class="dot-x">✕</span>别这样</h5><p>不要用难度色去染整个题卡边框（会和答对/答错的绿、红撞语义）；不要三档同屏出现（一题只有一个难度）。</p></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { DifficultyBadge } from "../src/components/DifficultyBadge.tsx";
+
+const levels = ["easy", "mid", "hard"];
+
+function mount(el, node) { createRoot(el).render(node); }
+
+mount(document.getElementById("main-badges"), React.createElement(React.Fragment, null,
+  levels.map(d => React.createElement(DifficultyBadge, { key: d, difficulty: d }))
+));
+mount(document.getElementById("sm-badges"), React.createElement(React.Fragment, null,
+  React.createElement("span", { className: "lbl" }, "紧凑"),
+  levels.map(d => React.createElement(DifficultyBadge, { key: d, difficulty: d, size: "sm" }))
+));
+mount(document.getElementById("solid-badges"), React.createElement(React.Fragment, null,
+  levels.map(d => React.createElement(DifficultyBadge, { key: d, difficulty: d, variant: "solid" }))
+));
+
+const Q = {
+  easy: { s: "英语", q: "— How are you?\n— I'm fine, ___ you.", opt: "very" },
+  mid: { s: "语文", q: "画竹子之前，心里先有完整的竹子，这叫？", opt: "胸有成竹" },
+  hard: { s: "数学", q: "把一个正方体切成两个长方体，表面积增加了几分之几？", opt: "1/3" },
+};
+mount(document.getElementById("cards"), React.createElement(React.Fragment, null,
+  levels.map(d => React.createElement("div", { key: d, className: "mini" },
+    React.createElement("div", { className: "q-meta" },
+      React.createElement("span", { className: "tag tag--subject" }, Q[d].s),
+      React.createElement("span", { className: "tag tag--num" }, "第 3 / 10 关"),
+      React.createElement(DifficultyBadge, { difficulty: d })
+    ),
+    React.createElement("p", { className: "q" }, Q[d].q),
+    [0,1,2,3].map(i => React.createElement("div", { key: i, className: "opt-mini" }))
+  ))
+));
+
+const tokens = {
+  easy: { name: "易", fill: "#cdefd9", hex: "--mint-soft", dot: "#279a64", ink: "#1b6b46", ratio: "5.23:1" },
+  mid:  { name: "中", fill: "#ffebae", hex: "--sun-soft",  dot: "#e0a018", ink: "#8a5c07", ratio: "4.91:1" },
+  hard: { name: "难", fill: "#e7defb", hex: "自建",       dot: "#7b5bc4", ink: "#5b3d9b", ratio: "6.28:1" },
+};
+document.getElementById("swatches").innerHTML = levels.map(k => {
+  const t = tokens[k];
+  return `<div class="sw">
+    <h4>${k === "easy" ? "●" : k === "mid" ? "●●" : "●●●"} ${t.name} <span style="font-family:var(--font-num);color:var(--ink-3);font-size:11px">${k}</span></h4>
+    <span class="chip" style="background:${t.fill};color:${t.ink}">${t.name}</span>
+    <div class="spec">
+      fill <code>${t.fill}</code><br>
+      dot&nbsp; <code>${t.dot}</code><br>
+      ink&nbsp; <code>${t.ink}</code><br>
+      <span style="color:var(--ink-3)">来源 ${t.hex}</span>
+    </div>
+    <span class="ratio" style="background:${t.fill};color:${t.ink}">对比度 ${t.ratio} AA ✓</span>
+  </div>`;
+}).join("");
+
+const rows = [
+  ["默认款 <code>.diff</code>", "题卡 q-meta、答案解析", "≈30px 高 · 2.5px 描边 · 圆角 pill · 阴影 3/3", "12.5px / 900"],
+  ["紧凑款 <code>.diff--sm</code>", "HUD、选项行、结算统计", "≈24px 高 · 阴影 2/2 · 取消倾斜", "11.5px / 900"],
+  ["反白款 <code>.diff--solid</code>", "深色背景、彩色卡片", "实心填充：易/难用白字，中档保持深墨字", "同默认"],
+];
+document.getElementById("spec-table").innerHTML =
+  `<thead><tr><th style="width:26%">变体</th><th style="width:28%">使用位置</th><th style="width:32%">尺寸 / 结构</th><th>字重字号</th></tr></thead><tbody>` +
+  rows.map(r => `<tr>${r.map((c,i) => `<td${i===0?' style="font-weight:900"':''}>${c}</td>`).join("")}</tr>`).join("") +
+  `</tbody>`;
+</script>
+</body>
+</html>

@@ -72,3 +72,17 @@ export function toStringArray(v: unknown): string[] {
   if (!Array.isArray(v)) return [];
   return v.filter((x): x is string => typeof x === "string" && x.trim() !== "").map((x) => x.trim());
 }
+
+/**
+ * 把数据源里手填的 `level` 收窄成难度三档。
+ *
+ * 数据源由作者手填，可能写 `"mid"`、`"中"`、`"medium"`、`"2"`，也可能根本不写。
+ * 这里统一兜底成 `"easy"`：漏标不该让题目凭空变难，家长看一局全是「难」会以为
+ * 题目出了问题。写错的值也不会报错打断加载，只是安静地退化到 easy。
+ */
+export function toDifficulty(v: unknown): "easy" | "mid" | "hard" {
+  const s = typeof v === "string" ? v.trim().toLowerCase() : typeof v === "number" ? String(v) : "";
+  if (s === "hard" || s === "难" || s === "3") return "hard";
+  if (s === "mid" || s === "medium" || s === "中" || s === "2") return "mid";
+  return "easy";
+}

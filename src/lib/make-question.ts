@@ -56,5 +56,7 @@ export function makeQuestion(
     kb: Array.isArray(src.kb) ? src.kb.slice() : [],
     options: order.map((x) => x.text),
     answer: slot,
+    // 上游没给难度就按「易」——漏标不该让题目凭空变难
+    difficulty: src.difficulty ?? "easy",
   };
 }

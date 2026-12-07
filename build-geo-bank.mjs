@@ -67,6 +67,13 @@ const seenQ = new Set();
 const lines = [];
 const dist = [0, 0, 0, 0];
 const topicTally = {};
+const diffTally = { easy: 0, mid: 0, hard: 0 };
+/** 与 build-quiz.mjs 保持一致的难度别名表 */
+const DIFF_ALIASES = {
+  easy: "easy", "易": "easy", "1": "easy",
+  mid: "mid", medium: "mid", "中": "mid", "2": "mid",
+  hard: "hard", "难": "hard", "3": "hard"
+};
 
 let total = 0;
 for (const rel of SOURCES) {
@@ -114,9 +121,17 @@ for (const rel of SOURCES) {
     topicTally[topic] = (topicTally[topic] ?? 0) + 1;
 
     const str = (s) => JSON.stringify(s);
+    // 难度：源文件写 level，缺省 easy。值为 undefined 时整个 level 字段不出现，
+    // 让 bank.ts 保持简洁（前端 normalize 同样兜底成 easy）
+    const level = DIFF_ALIASES[String(q.level ?? "").trim().toLowerCase()];
+    if (q.level != null && String(q.level).trim() !== "" && !level) {
+      return problems.push(`${tag}：难度 level 无法识别：${JSON.stringify(q.level)}`);
+    }
+    const levelPart = level ? `,level:${str(level)}` : "";
+    if (level) diffTally[level]++;
     lines.push(
       `  {s:"地理常识",q:${str(text)},o:[${shuffled.map(str).join(",")}],a:${a},` +
-        `tip:${str(q.tip)},src:${str(q.src)},kb:[${kb.map(str).join(",")}],topic:${str(topic)}},`,
+        `tip:${str(q.tip)},src:${str(q.src)},kb:[${kb.map(str).join(",")}],topic:${str(topic)}${levelPart}},`,
     );
   });
 }
@@ -141,4 +156,5 @@ writeFileSync(bankPath, next, "utf8");
 
 console.log(`注入完成：${total} 道地理题 → src/data/bank.ts`);
 console.log(`  专题分布：总览 ${topicTally.overview ?? 0} / 中国 ${topicTally.china ?? 0} / 世界 ${topicTally.world ?? 0}`);
+console.log(`  已标难度：易 ${diffTally.easy} / 中 ${diffTally.mid} / 难 ${diffTally.hard}（未标的按易处理）`);
 console.log(`  答案下标：0→${dist[0]} / 1→${dist[1]} / 2→${dist[2]} / 3→${dist[3]}`);

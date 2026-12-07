@@ -12,6 +12,7 @@ import { Lives, Combo } from "./Lives.js";
 import { OptionButton, type OptionState } from "./OptionButton.js";
 import { WordCard } from "./WordCard.js";
 import { FeedbackLayer } from "./FeedbackLayer.js";
+import { DifficultyBadge } from "./DifficultyBadge.js";
 import type { GameState } from "../state/game-state.js";
 import { TOTAL } from "../state/game-state.js";
 import { COMBO_DISPLAY_MIN } from "../lib/index.js";
@@ -157,6 +158,7 @@ export function PlayView({
               <span className="tag tag--num" id="qNum">
                 第 {state.index + 1} / {TOTAL} 关
               </span>
+              <DifficultyBadge difficulty={q?.difficulty} />
               {fastWindowOver && !revealed ? (
                 <span className="tag tag--fast chill" id="qFast">
                   慢慢想，稳一点更重要～
@@ -183,7 +185,6 @@ export function PlayView({
             <h2 className="q-text" id="qText">
               {q?.q ?? "题目加载中…"}
             </h2>
-
             <div className="answer-stage" ref={stageRef} style={{ minHeight: stageMin || undefined }}>
               <div className="options" id="options" role="group" aria-label="答案选项" ref={optionsRef}>
                 {q?.options.map((text, i) => (
@@ -222,8 +223,7 @@ export function PlayView({
   );
 }
 
-/** 词卡答完后在浮层里重复一遍完整词条（原文是 word + 音标 + 词性 + 释义 + 出处） */
-function wordFeedback(q: { word?: unknown }, detail: string): string {
+/** 词卡答完后在浮层里重复一遍完整词条（原文是 word + 音标 + 词性 + 释义 + 出处） */function wordFeedback(q: { word?: unknown }, detail: string): string {
   const w = q.word as
     | { word: string; phonetic: string; pos: string; meaning: string }
     | undefined;

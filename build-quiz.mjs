@@ -34,6 +34,17 @@ if (!files.length) {
   process.exit(1);
 }
 
+/**
+ * 难度档位。源文件里写 `level: "easy" | "mid" | "hard"`（也认 易/中/难、1/2/3）。
+ * 没写就是 easy，写错了只在构建日志里警告并退回 easy，不阻断构建。
+ */
+const DIFF_ALIASES = {
+  easy: "easy", "易": "easy", "1": "easy",
+  mid: "mid", medium: "mid", "中": "mid", "2": "mid",
+  hard: "hard", "难": "hard", "3": "hard"
+};
+const normalizeDifficulty = (v) => DIFF_ALIASES[String(v ?? "").trim().toLowerCase()] || "easy";
+
 const categories = [];
 const questions = [];
 const seenId = new Set();
@@ -74,6 +85,11 @@ for (const file of files) {
     if (seenId.has(id)) { fail(tag, "题目 id 重复：" + id); return; }
     if (seenQ.has(text)) { fail(tag, "题干与其他题重复：" + text.slice(0, 20)); return; }
     seenId.add(id); seenQ.add(text);
+    const rawLevel = q.level;
+    if (rawLevel != null && String(rawLevel).trim() !== "" && !DIFF_ALIASES[String(rawLevel).trim().toLowerCase()]) {
+      fail(tag, `难度 level 无法识别：${JSON.stringify(rawLevel)}（只认 easy / mid / hard，或 易 / 中 / 难）`);
+      return;
+    }
     questions.push({
       id, category: cat.id,
       q: text,
@@ -82,7 +98,9 @@ for (const file of files) {
       tip: String(q.tip || "").trim(),
       src: String(q.src || "").trim(),
       // 关联到 knowledge-bank 的知识点 id（可选）；由 build-kb.mjs 校验是否存在
-      kb: Array.isArray(q.kb) ? q.kb.filter(x => typeof x === "string" && x.trim()).map(x => x.trim()) : []
+      kb: Array.isArray(q.kb) ? q.kb.filter(x => typeof x === "string" && x.trim()).map(x => x.trim()) : [],
+      // 难度：手填，缺省 easy。必写字段——前端 normalize 会再兜一次底
+      level: normalizeDifficulty(q.level)
     });
     count++;
   });
@@ -105,6 +123,8 @@ questions.sort((a, b) => (order.get(a.category) - order.get(b.category)) || a.id
 const out = { version: 1, categories, questions };
 writeFileSync(outJson, JSON.stringify(out, null, 2), "utf8");
 writeFileSync(outBundle, "window.QUIZ_BUNDLE = " + JSON.stringify(out) + ";\n", "utf8");
+const diffCount = questions.reduce((acc, q) => { acc[q.level] = (acc[q.level] || 0) + 1; return acc; }, {});
 console.log(`\n构建完成：${categories.length} 个分类 / ${questions.length} 道题`);
+console.log(`  难度分布  易 ${diffCount.easy || 0} / 中 ${diffCount.mid || 0} / 难 ${diffCount.hard || 0}`);
 console.log("  " + outJson.replace(dir + "/", ""));
 console.log("  " + outBundle.replace(dir + "/", ""));

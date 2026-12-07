@@ -6,7 +6,7 @@
  */
 
 import type { QuizCategory, QuizData, QuizQuestion } from "./types.js";
-import { isPlainObject, num, str, toStringArray } from "./utils.js";
+import { isPlainObject, num, str, toDifficulty, toStringArray } from "./utils.js";
 
 const MIN_QUESTIONS = 4;
 const OPTION_COUNT = 4;
@@ -54,6 +54,8 @@ function normalizeQuestion(raw: unknown): QuizQuestion | null {
     tip: str(raw, "tip"),
     src: str(raw, "src"),
     kb: toStringArray(raw["kb"]),
+    // 数据源里手填的 level；没填就是 "easy"
+    difficulty: toDifficulty(raw["level"]),
   };
 }
 
