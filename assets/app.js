@@ -15249,6 +15249,17 @@ function num(obj, key) {
   const v = Number(obj[key]);
   return Number.isFinite(v) ? v : 0;
 }
+function elapsedMs(ms) {
+  return Number.isFinite(ms) ? Math.max(0, Math.round(ms)) : 0;
+}
+function formatElapsed(ms) {
+  const total = elapsedMs(ms);
+  return `${Math.floor(total / 1e3)}.${String(total % 1e3).padStart(3, "0")}s`;
+}
+function spokenElapsed(ms) {
+  const total = elapsedMs(ms);
+  return `${Math.floor(total / 1e3)} 秒 ${total % 1e3} 毫秒`;
+}
 function isPlainObject(v) {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
@@ -16138,7 +16149,7 @@ function wordFeedback(q, detail) {
   if (!w) return "";
   return [w.word, w.phonetic, w.pos].filter(Boolean).join("  ") + "\n" + w.meaning + "\n" + detail;
 }
-function ResultView({ state, elapsedSec, best, isRecord, onAgain, onHome }) {
+function ResultView({ state, elapsedMs: elapsedMs2, best, isRecord, onAgain, onHome }) {
   const stars = starsFor(state);
   const rate = accuracy(state);
   const badges = badgesFor(state, TOTAL);
@@ -16176,10 +16187,7 @@ function ResultView({ state, elapsedSec, best, isRecord, onAgain, onHome }) {
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "最高连击" })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("b", { id: "statTime", children: [
-            elapsedSec,
-            "s"
-          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { id: "statTime", "aria-label": spokenElapsed(elapsedMs2), title: spokenElapsed(elapsedMs2), children: formatElapsed(elapsedMs2) }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "闯关用时" })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat", children: [
@@ -17095,7 +17103,7 @@ function App() {
   });
   const [best, setBest] = reactExports.useState(readBest);
   const [isRecord, setIsRecord] = reactExports.useState(false);
-  const [elapsed, setElapsed] = reactExports.useState(0);
+  const [elapsedMs2, setElapsedMs] = reactExports.useState(0);
   const [progress, setProgress] = reactExports.useState(() => summarize());
   const [speechText, setSpeechText] = reactExports.useState(MODE_SPEECH.quiz);
   const [bubble, setBubble] = reactExports.useState("星仔在给你加油！<br><b>仔细读题哦～</b>");
@@ -17243,7 +17251,7 @@ function App() {
   reactExports.useEffect(() => {
     if (state.view !== "result") return;
     stop();
-    setElapsed(Math.max(1, Math.round((performance.now() - state.gameStart) / 1e3)));
+    setElapsedMs(Math.max(1, Math.round(performance.now() - state.gameStart)));
     const prev = readBest();
     const record = state.score > prev;
     setIsRecord(record);
@@ -17260,7 +17268,7 @@ function App() {
     if (!deck.length) return;
     unlock();
     sfx("click");
-    setElapsed(0);
+    setElapsedMs(0);
     setIsRecord(false);
     prevLocked.current = false;
     dispatch({ type: "START", deck, now: performance.now() });
@@ -17479,7 +17487,7 @@ function App() {
         ResultView,
         {
           state,
-          elapsedSec: elapsed,
+          elapsedMs: elapsedMs2,
           best,
           isRecord,
           onAgain: startGame,
