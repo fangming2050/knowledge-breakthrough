@@ -13,6 +13,8 @@ import { Icon } from "./Icon.js";
 import { Mascot } from "./Mascot.js";
 import type { GameState, Mode } from "../state/game-state.js";
 import type { SubjectDef } from "../data/bank.js";
+import { BANK } from "../data/bank.js";
+import { bankTopicTabs } from "../lib/bank-topics.js";
 import type { Summary } from "../lib/progress.js";
 
 interface HomeViewProps {
@@ -57,10 +59,14 @@ export function HomeView({
   onOpenKb,
 }: HomeViewProps) {
   const showStages = state.mode === "words" && state.wordsReady;
+  // 语文、英语的专题来自 quiz-data；地理常识等内建科目的专题来自 bank.ts 的 topic 字段，
+  // 只要该科目登记了专题就应该显示页签，不依赖 quizReady。
   const showCategories =
     state.mode === "quiz" &&
-    (state.subject === "语文" || state.subject === "英语") &&
-    state.quizReady;
+    (state.subject === "语文" ||
+      state.subject === "英语" ||
+      bankTopicTabs(BANK, state.subject).length > 0) &&
+    (state.subject === "语文" || state.subject === "英语" ? state.quizReady : true);
 
   const goalDone = Math.min(progress.todayAnswered, DAILY_GOAL);
   const goalPct = Math.round((goalDone / DAILY_GOAL) * 100);

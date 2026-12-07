@@ -16,6 +16,7 @@ import type {
   WordQMode,
 } from "./types.js";
 import { makeQuestion } from "./make-question.js";
+import { BANK_TOPICS } from "./bank-topics.js";
 import { esc, pick, rand, shuffle, type Rng } from "./utils.js";
 
 /** 单局进度：总题数由调用方决定，数据层只负责「够不够抽」。 */
@@ -201,16 +202,32 @@ export function wordSources(
   return out;
 }
 
-/** 把内建学科题转成源题（它们本来就满足不变式，只补 key）。 */
+/** 把内建学科题转成源题（它们本来就满足不变式，只补 key）。
+ *
+ * 注意：`kb` 必须一并带过去。内建题库（如地理常识）也挂知识点，
+ * 丢了 kb 会导致答题后看不到「延伸阅读」卡片。
+ * 有 `src` 时按题库题的格式把出处放在解析前面，保持两种来源的提示框观感一致。
+ *
+ * 带 `topic` 的题会在科目名后面补上专题名（「地理常识 · 中国地理」），
+ * 否则孩子在长局里分不清自己正在刷哪个专题。
+ */
 export function bankSources(bank: readonly BankQuestion[]): SourceQuestion[] {
-  return bank.map((q) => ({
-    key: q.q,
-    s: q.s,
-    q: q.q,
-    o: q.o.slice(),
-    a: q.a,
-    tip: q.tip,
-  }));
+  const topicLabel = new Map<string, string>();
+  for (const topics of Object.values(BANK_TOPICS)) {
+    for (const t of topics) topicLabel.set(t.id, t.label);
+  }
+  return bank.map((q) => {
+    const t = q.topic ? topicLabel.get(q.topic) : "";
+    return {
+      key: q.q,
+      s: t ? `${q.s} · ${t}` : q.s,
+      q: q.q,
+      o: q.o.slice(),
+      a: q.a,
+      tip: q.src ? "<b>" + esc(q.src) + "</b><br>" + esc(q.tip) : q.tip,
+      kb: Array.isArray(q.kb) ? q.kb.slice() : [],
+    };
+  });
 }
 
 export interface MakeDeckOptions {

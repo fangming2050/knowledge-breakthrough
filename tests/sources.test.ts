@@ -206,6 +206,24 @@ describe("bankSources", () => {
     expect(out.map((s) => s.key)).toEqual(["1+1=?", "天是蓝的？"]);
     expect(out[1]?.a).toBe(1);
   });
+
+  it("带 topic 的题在科目名后补专题名，不带 topic 的保持原样", () => {
+    const out = bankSources([
+      { s: "地理常识", q: "长江注入哪个海？", o: ["东海", "渤海", "黄海", "南海"], a: 0, tip: "t", topic: "china" },
+      { s: "地理常识", q: "最大的洋？", o: ["太平洋", "大西洋", "印度洋", "北冰洋"], a: 0, tip: "t", topic: "world" },
+      { s: "数学", q: "1+1=?", o: ["2", "3", "4", "5"], a: 0, tip: "t" },
+    ]);
+    expect(out[0]?.s).toBe("地理常识 · 中国地理");
+    expect(out[1]?.s).toBe("地理常识 · 世界地理");
+    expect(out[2]?.s).toBe("数学");
+  });
+
+  it("kb 必须一路带到源题（否则答题后弹不出知识点卡片）", () => {
+    const out = bankSources([
+      { s: "地理常识", q: "有知识点的题", o: ["a", "b", "c", "d"], a: 0, tip: "t", kb: ["geo-index"] },
+    ]);
+    expect(out[0]?.kb).toEqual(["geo-index"]);
+  });
 });
 
 describe("sliceQuizBySubject", () => {

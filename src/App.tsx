@@ -24,7 +24,9 @@ import { useSpeech } from "./hooks/useSpeech.js";
 import { useFx } from "./hooks/useFx.js";
 import {
   bankSources,
+  bankTopicTabs,
   esc,
+  filterBankByTopic,
   findKbNode,
   makeDeck,
   makeQuestion,
@@ -160,7 +162,8 @@ export default function App() {
       if (state.subject === "语文") return quizSources(sliceQuizBySubject(state.quizData, "语文"), state.category);
       if (state.subject === "英语") return quizSources(sliceQuizBySubject(state.quizData, "英语"), state.category);
       if (state.subject === "all") return bank.concat(quiz);
-      return bankSources(BANK.filter((q) => q.s === state.subject));
+      // 有专题的内建科目（如地理常识）按选中专题抽题；其余科目沿用「整个科目」的老行为
+      return bankSources(filterBankByTopic(BANK, state.subject, state.category));
     };
   }, [state.mode, state.stage, state.subject, state.category, state.wordData, state.quizData, state.quizReady]);
 
@@ -178,6 +181,9 @@ export default function App() {
   }, [state.wordData]);
 
   const categoryTabs = useMemo(() => {
+    // 内建科目（如地理常识）的专题来自 bank.ts 的 topic 字段
+    const builtin = bankTopicTabs(BANK, state.subject);
+    if (builtin.length) return builtin;
     const d = sliceQuizBySubject(state.quizData, state.subject === "英语" ? "英语" : "语文");
     if (!d || !d.questions.length) return [];
     const count = (id: string) =>
@@ -595,10 +601,6 @@ export default function App() {
         <KbModal
           node={kbNode}
           data={state.kbData}
-          categoryLabel={(id) => {
-            const c = state.quizData?.categories.find((x) => x.id === id);
-            return c ? c.label : id;
-          }}
           onClose={() => setKbNode(null)}
           onNavigate={(id) => {
             const n = findKbNode(state.kbData, id);

@@ -25,13 +25,13 @@ export const KB_TYPE_LABEL: Record<string, string> = {
 interface KbModalProps {
   node: KbNode;
   data: KbData;
-  /** 分类 id → 中文名（用于「出现在这些题库」） */
-  categoryLabel: (id: string) => string;
+  /** 分类 id → 中文名（保留给调用方使用；「出现在这些题库」现在由构建期直接写入可读名） */
+  categoryLabel?: (id: string) => string;
   onClose: () => void;
   onNavigate: (id: string) => void;
 }
 
-export function KbModal({ node, data, categoryLabel, onClose, onNavigate }: KbModalProps) {
+export function KbModal({ node, data, onClose, onNavigate }: KbModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -82,9 +82,16 @@ export function KbModal({ node, data, categoryLabel, onClose, onNavigate }: KbMo
 
   const outChips = chips(node.outlinks);
   const backChips = chips(node.backlinks);
-  const usedQuestions = node.usedBy.questions.map((f) => categoryLabel(f.replace(/\.json$/i, "")));
+  // usedBy 里每道题一条、来源已是可读名（如「地理常识」），这里按来源聚合出题数：
+  // 显示「地理常识 7 题」比只列一个名字更能说明这个知识点练得够不够。
+  const countBy = (sources: string[]) => {
+    const tally = new Map<string, number>();
+    for (const s of sources) tally.set(s, (tally.get(s) ?? 0) + 1);
+    return [...tally].map(([label, n]) => (n > 1 ? `${label} ${n} 题` : label));
+  };
+  const usedQuestions = countBy(node.usedBy.questions);
   const links = node.links ?? [];
-  const usedWords = node.usedBy.words;
+  const usedWords = countBy(node.usedBy.words);
   const meta = [...node.tags];
   for (const a of node.aliases) if (!meta.includes(a)) meta.push(a);
 

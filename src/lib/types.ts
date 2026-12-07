@@ -152,6 +152,16 @@ export interface BankQuestion {
   o: string[];
   a: number;
   tip: string;
+  /** 出处标注（可选），如「地貌学 · 五种基本地形」 */
+  src?: string;
+  /**
+   * 专题归属（可选）。同一科目内可按专题再细分，如地理常识下分
+   * overview（地理总览）/ china（中国地理）/ world（世界地理）。
+   * 为空时该题在「全部专题」里出现，不属于任何具体专题。
+   */
+  topic?: string;
+  /** 关联的 knowledge-bank 知识点 id（可选）；由 build-kb.mjs 校验是否存在 */
+  kb?: string[];
 }
 
 /** 词卡的两种问法：看英文选中文 / 看中文选英文。 */

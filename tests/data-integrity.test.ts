@@ -17,6 +17,8 @@ import { renderKbBody } from "../src/lib/render-kb.js";
 import { normalizeKb, findKbNode } from "../src/lib/normalize-kb.js";
 import { normalizeWords } from "../src/lib/normalize-words.js";
 import { quizSources } from "../src/lib/sources.js";
+import { bankTopicTabs, filterBankByTopic } from "../src/lib/bank-topics.js";
+import { BANK } from "../src/data/bank.js";
 import { makeQuestion } from "../src/lib/make-question.js";
 import type { Rng } from "../src/lib/utils.js";
 
@@ -52,10 +54,82 @@ describe("真实数据规模", () => {
     expect(bad.map((q) => q.q)).toEqual([]);
   });
 
-  it("知识库 171 个节点（162 语文 + 9 英语语法，含 1 个目录页），含 100 个成语", () => {
-    expect(kb.nodes.length).toBe(171);
+  it("地理常识题库 261 题（总览 108 + 中国 72 + 世界 81），每题 4 个不重复选项", () => {
+    const geoQs = BANK.filter((q) => q.s === "地理常识");
+    expect(geoQs.length).toBe(261);
+    for (const q of geoQs) {
+      expect(q.o.length).toBe(4);
+      expect(new Set(q.o.map((o) => o.toLowerCase())).size).toBe(4);
+      expect(q.a).toBeGreaterThanOrEqual(0);
+      expect(q.a).toBeLessThan(4);
+      expect(q.tip.length).toBeGreaterThan(0);
+    }
+    // 题干不重复（内建题用题干作 key，重复会互相覆盖）
+    expect(new Set(geoQs.map((q) => q.q)).size).toBe(geoQs.length);
+  });
+
+  it("地理三专题题量与页签一致，且每题都有合法的 topic", () => {
+    const tabs = bankTopicTabs(BANK, "地理常识");
+    expect(tabs.map((t) => [t.id, t.label, t.count])).toEqual([
+      ["all", "全部专题", 261],
+      ["overview", "地理总览", 108],
+      ["china", "中国地理", 72],
+      ["world", "世界地理", 81],
+    ]);
+    // 没有题落在三个专题之外，也不能漏标 topic（否则「全部专题」会多于三份之和）
+    const geoQs = BANK.filter((q) => q.s === "地理常识");
+    const stray = geoQs.filter((q) => !q.topic || !["overview", "china", "world"].includes(q.topic));
+    expect(stray.map((q) => q.q)).toEqual([]);
+    // 每个专题单独特抽时都能凑够一局（10 题）且有余量
+    for (const t of ["overview", "china", "world"]) {
+      expect(filterBankByTopic(BANK, "地理常识", t).length).toBeGreaterThan(40);
+    }
+    // 不分专题的科目不受影响：filterBankByTopic 的 all 语义仍返回整个科目
+    expect(filterBankByTopic(BANK, "数学", "china").length).toBe(
+      BANK.filter((q) => q.s === "数学").length,
+    );
+  });
+
+  it("地理题的知识点关联全部有效，且答案下标分布不单一", () => {
+    const branchQs = BANK.filter((q) => q.s === "地理常识" && Array.isArray(q.kb) && q.kb.length > 0);
+    // 261 道地理题全部挂了知识点
+    expect(branchQs.length).toBe(261);
+    const missing = branchQs.flatMap((q) => (q.kb ?? []).filter((id) => !(id in kb.indexById)));
+    expect(missing).toEqual([]);
+    // 每个地理知识点都至少有一道题挂在上面
+    const covered = new Set(branchQs.flatMap((q) => q.kb ?? []));
+    const geoIds = kb.nodes.filter((n) => n.subject === "geography").map((n) => n.id);
+    expect(geoIds.filter((id) => !covered.has(id))).toEqual([]);
+    // 正确答案不能挤在同一个下标上（否则会被猜规律）
+    const dist = [0, 0, 0, 0];
+    for (const q of branchQs) dist[q.a] = (dist[q.a] ?? 0) + 1;
+    expect(Math.min(...dist)).toBeGreaterThan(branchQs.length * 0.1);
+  });
+
+  it("知识库 199 个节点（162 语文 + 9 英语 + 28 地理，含 2 个目录页），含 100 个成语", () => {
+    expect(kb.nodes.length).toBe(199);
     expect(kb.nodes.filter((n) => n.type === "idiom").length).toBe(100);
     expect(kb.nodes.filter((n) => n.subject === "english").length).toBe(9);
+    expect(kb.nodes.filter((n) => n.subject === "geography").length).toBe(28);
+  });
+
+  it("地理知识库覆盖五大分支，且无孤立节点、无断链", () => {
+    const geo = kb.nodes.filter((n) => n.subject === "geography");
+    const ids = geo.map((n) => n.id);
+    // 目录页 + 五个章节页
+    for (const id of ["geo-index", "geo-natural", "geo-human", "geo-region", "geo-gisci", "geo-cross"]) {
+      expect(ids).toContain(id);
+    }
+    // 非目录页节点都必须有入链（不存在写了却没人引用的孤岛）
+    const orphan = geo.filter((n) => n.id !== "geo-index" && n.backlinks.length === 0);
+    expect(orphan.map((n) => n.id)).toEqual([]);
+    // 每个节点都必须有出链（不存在只进不出的死胡同）
+    const deadEnd = geo.filter((n) => n.outlinks.length === 0);
+    expect(deadEnd.map((n) => n.id)).toEqual([]);
+    // 所有双链目标都必须真实存在
+    const broken: string[] = [];
+    for (const n of geo) for (const t of n.outlinks) if (!(t in kb.indexById)) broken.push(`${n.id}→${t}`);
+    expect(broken).toEqual([]);
   });
 
   it("词库有词、学级与分册", () => {

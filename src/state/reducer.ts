@@ -73,7 +73,10 @@ export function reducer(state: GameState, action: Action): GameState {
       return { ...state, mode: action.mode, subject: "all" };
 
     case "SET_SUBJECT":
-      return { ...state, subject: action.subject };
+      // 换科目必须把专题重置回「全部」。
+      // 专题 id 在不同科目间不通用（地理的 china 在数学里不存在），
+      // 若留着旧值，抽题池会被筛成空数组。
+      return { ...state, subject: action.subject, category: "all" };
 
     case "SET_STAGE":
       return { ...state, stage: action.stage, subject: "all" };

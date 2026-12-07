@@ -189,12 +189,17 @@ function collectKb(obj, acc) {
   for (const v of Object.values(obj)) if (v && typeof v === "object") collectKb(v, acc);
 }
 const refs = { questions: [], words: [] };
+/** 分类 id → 中文标签，用于卡片上显示「成语典故」而不是「idiom.json」 */
+const catLabel = new Map();
 for (const [dataDir, bucket] of [[join(dir, "quiz-data"), "questions"], [join(dir, "words-data"), "words"]]) {
   if (!existsSync(dataDir)) continue;
-  for (const f of readdirSync(dataDir).filter(f => f.endsWith(".json")).sort()) {
+  for (const f of readdirSync(dataDir).filter(f => f.endsWith(".json") && !f.startsWith("_")).sort()) {
     let raw;
     try { raw = JSON.parse(readFileSync(join(dataDir, f), "utf8")); }
     catch (e) { fail(f, "JSON 解析失败：" + e.message); continue; }
+    // 题库文件自带 id/label；label 用来做卡片上的可读来源名
+    const label = bucket === "questions" && raw && raw.label ? String(raw.label).trim() : "";
+    if (raw && raw.id && label) catLabel.set(String(raw.id), label);
     const ids = [];
     collectKb(raw, ids);
     for (const id of ids) {
@@ -203,10 +208,44 @@ for (const [dataDir, bucket] of [[join(dir, "quiz-data"), "questions"], [join(di
     }
   }
 }
+
+/* 内建学科题库 src/data/bank.ts 也挂 kb（如地理常识）。
+ * 它不在 quiz-data/ 里，上面那轮扫不到，这里单独补一遍，
+ * 否则知识点卡片上「出现在这些题库」会漏掉这些题。
+ *
+ * 从 bank.ts 里按题目对象抽出 { s, kb } 对：先定位每个 `{s:"...",` 起点，
+ * 截到这段对象文本，再取出 s 与 kb。不解 TS AST——这几行格式固定且由脚本生成。
+ */
+const bankFile = join(dir, "src/data/bank.ts");
+if (existsSync(bankFile)) {
+  const src = readFileSync(bankFile, "utf8");
+  // 按 `{s:` 切块，每块到下一个 `{s:` 或数组结尾
+  const chunks = src.split(/(?=\{s:)/).filter(c => c.startsWith("{s:"));
+  for (const chunk of chunks) {
+    const sM = chunk.match(/^\{s:"((?:[^"\\]|\\.)*)"/);
+    const kbM = chunk.match(/kb:\[([^\]]*)\]/);
+    if (!kbM) continue;
+    const subject = sM ? sM[1] : "内建题库";
+    const ids = [...kbM[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
+    for (const id of ids) {
+      if (!byId.has(id)) fail("src/data/bank.ts", `kb 引用了不存在的知识点：${id}`);
+      else refs.questions.push({ id, source: subject });
+    }
+  }
+}
+/* usedBy 保留「每道题一条」，不做 Set 去重。
+ * 原因：卡片上要显示「地理常识 151 题」这样的题数，去重后就只剩 1 条数不出题数。
+ * quiz-data 里同一文件的多道题会重复出现同 source，前端按 source 聚合即可。
+ * source 在这里直接转成可读名：idiom.json → 成语典故，内建题 → 科目名。
+ */
+const labelOf = (file) => {
+  const base = file.replace(/\.json$/i, "");
+  return catLabel.get(base) ?? base;
+};
 for (const n of nodes) {
   n.usedBy = {
-    questions: [...new Set(refs.questions.filter(r => r.id === n.id).map(r => r.source))],
-    words: [...new Set(refs.words.filter(r => r.id === n.id).map(r => r.source))]
+    questions: refs.questions.filter(r => r.id === n.id).map(r => labelOf(r.source)),
+    words: refs.words.filter(r => r.id === n.id).map(r => labelOf(r.source))
   };
 }
 

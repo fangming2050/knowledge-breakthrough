@@ -15,4 +15,5 @@ export * from "./normalize-quiz.js";
 export * from "./normalize-kb.js";
 export * from "./make-question.js";
 export * from "./sources.js";
+export * from "./bank-topics.js";
 export * from "./scoring.js";
