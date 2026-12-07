@@ -33,7 +33,9 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -98,7 +100,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -132,7 +134,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -167,7 +170,9 @@
       "backlinks": [],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -200,7 +205,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -233,7 +239,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -268,7 +274,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -308,7 +314,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -343,7 +350,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -376,7 +383,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -420,7 +427,9 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -453,7 +462,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -486,7 +495,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -525,7 +534,9 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -558,7 +569,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -591,7 +602,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -629,7 +640,9 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -662,7 +675,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -697,7 +710,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -734,7 +747,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -769,7 +782,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -802,7 +815,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -835,7 +848,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -876,7 +889,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -909,7 +923,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -941,7 +955,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -976,7 +990,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1045,7 +1059,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -1078,7 +1093,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1123,8 +1138,9 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json",
-          "prose.json"
+          "成语典故",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -1159,8 +1175,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json",
-          "people.json"
+          "成语典故",
+          "名人事迹"
         ],
         "words": []
       }
@@ -1222,7 +1238,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -1255,7 +1272,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -1290,7 +1308,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -1332,7 +1351,13 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故",
+          "成语典故",
+          "成语典故",
+          "成语典故",
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -1365,7 +1390,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1398,7 +1423,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1433,7 +1458,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1470,7 +1495,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1503,7 +1528,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1538,7 +1563,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1571,7 +1596,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1604,7 +1629,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1637,7 +1662,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -1679,7 +1705,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -1712,7 +1739,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1745,7 +1772,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1778,7 +1805,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -1813,7 +1841,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1847,7 +1875,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -1882,7 +1910,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1917,7 +1945,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -1960,7 +1988,10 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -1996,7 +2027,7 @@
       ],
       "usedBy": {
         "questions": [
-          "people.json"
+          "名人事迹"
         ],
         "words": []
       }
@@ -2031,7 +2062,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -2064,7 +2095,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -2108,8 +2139,9 @@
       ],
       "usedBy": {
         "questions": [
-          "people.json",
-          "poetry.json"
+          "名人事迹",
+          "古代诗词",
+          "古代诗词"
         ],
         "words": []
       }
@@ -2141,7 +2173,7 @@
       ],
       "usedBy": {
         "questions": [
-          "people.json"
+          "名人事迹"
         ],
         "words": []
       }
@@ -2174,7 +2206,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -2203,11 +2236,13 @@
         "wk-zuo-zhuan": "《左传》"
       },
       "backlinks": [
-        "wk-zuo-zhuan"
+        "wk-zuo-zhuan",
+        "geo-historical",
+        "geo-index"
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文"
         ],
         "words": []
       }
@@ -2245,7 +2280,7 @@
       ],
       "usedBy": {
         "questions": [
-          "people.json"
+          "名人事迹"
         ],
         "words": []
       }
@@ -2278,7 +2313,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -2311,7 +2346,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -2346,7 +2381,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -2382,8 +2418,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json",
-          "people.json"
+          "成语典故",
+          "名人事迹"
         ],
         "words": []
       }
@@ -2420,7 +2456,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -2464,7 +2501,11 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -2503,7 +2544,10 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -2540,7 +2584,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -2584,8 +2629,12 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json",
-          "prose.json"
+          "成语典故",
+          "成语典故",
+          "成语典故",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -2620,7 +2669,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -2654,7 +2704,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -2687,7 +2738,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -2722,7 +2774,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -2755,7 +2807,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -2796,7 +2848,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -2829,7 +2881,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -2862,7 +2914,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -2895,7 +2947,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -2937,8 +2989,9 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json",
-          "prose.json"
+          "成语典故",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -2971,7 +3024,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3013,7 +3066,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -3046,7 +3100,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3085,7 +3139,9 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -3118,7 +3174,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3155,7 +3211,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3188,7 +3244,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3221,7 +3277,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3254,7 +3310,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -3290,7 +3347,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3323,7 +3380,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3356,7 +3413,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3389,7 +3446,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3423,7 +3480,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -3458,7 +3516,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3493,7 +3551,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3528,7 +3586,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3561,7 +3619,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -3607,8 +3666,10 @@
       ],
       "usedBy": {
         "questions": [
-          "people.json",
-          "prose.json"
+          "名人事迹",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -3648,9 +3709,10 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json",
-          "poetry.json",
-          "prose.json"
+          "成语典故",
+          "古代诗词",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -3683,7 +3745,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3720,7 +3782,10 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -3764,7 +3829,10 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -3802,7 +3870,9 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -3835,7 +3905,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3868,7 +3938,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3901,7 +3971,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3934,7 +4004,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -3969,7 +4039,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4006,7 +4076,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -4039,8 +4109,9 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json",
-          "prose.json"
+          "古代诗词",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -4079,7 +4150,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -4115,7 +4186,7 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文"
         ],
         "words": []
       }
@@ -4150,7 +4221,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -4184,7 +4255,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -4217,7 +4288,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -4254,7 +4326,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4289,7 +4361,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4324,7 +4396,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4357,7 +4429,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4390,7 +4462,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4423,7 +4495,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4456,7 +4528,9 @@
       "backlinks": [],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -4497,7 +4571,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -4530,7 +4605,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4563,7 +4638,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4598,7 +4673,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4633,7 +4708,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4666,7 +4741,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -4699,7 +4775,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4732,7 +4808,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4766,7 +4842,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -4802,7 +4879,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4837,7 +4914,7 @@
       ],
       "usedBy": {
         "questions": [
-          "poetry.json"
+          "古代诗词"
         ],
         "words": []
       }
@@ -4872,7 +4949,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4905,7 +4982,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4938,7 +5015,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -4971,7 +5048,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -5004,7 +5082,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -5037,7 +5115,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -5072,7 +5150,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -5105,7 +5184,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -5153,8 +5233,11 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json",
-          "prose.json"
+          "成语典故",
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -5187,7 +5270,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -5229,7 +5312,9 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -5267,7 +5352,7 @@
       ],
       "usedBy": {
         "questions": [
-          "people.json"
+          "名人事迹"
         ],
         "words": []
       }
@@ -5302,7 +5387,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -5340,7 +5426,8 @@
       "backlinks": [],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -5382,7 +5469,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -5418,7 +5506,9 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -5456,8 +5546,9 @@
       ],
       "usedBy": {
         "questions": [
-          "people.json",
-          "prose.json"
+          "名人事迹",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -5496,7 +5587,8 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -5529,7 +5621,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -5562,7 +5654,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -5602,7 +5694,10 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故",
+          "成语典故",
+          "成语典故",
+          "成语典故"
         ],
         "words": []
       }
@@ -5635,7 +5730,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -5670,7 +5765,7 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json"
+          "成语典故"
         ],
         "words": []
       }
@@ -5707,8 +5802,8 @@
       ],
       "usedBy": {
         "questions": [
-          "idiom.json",
-          "people.json"
+          "成语典故",
+          "名人事迹"
         ],
         "words": []
       }
@@ -5749,7 +5844,9 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -5789,7 +5886,12 @@
       ],
       "usedBy": {
         "questions": [
-          "prose.json"
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文",
+          "文言文"
         ],
         "words": []
       }
@@ -5836,7 +5938,33 @@
       ],
       "usedBy": {
         "questions": [
-          "english.json"
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法"
         ],
         "words": []
       }
@@ -5924,7 +6052,40 @@
       ],
       "usedBy": {
         "questions": [
-          "english.json"
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法"
         ],
         "words": []
       }
@@ -5960,7 +6121,18 @@
       ],
       "usedBy": {
         "questions": [
-          "english.json"
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法"
         ],
         "words": []
       }
@@ -6005,7 +6177,36 @@
       ],
       "usedBy": {
         "questions": [
-          "english.json"
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法"
         ],
         "words": []
       }
@@ -6051,7 +6252,39 @@
       ],
       "usedBy": {
         "questions": [
-          "english.json"
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法"
         ],
         "words": []
       }
@@ -6090,7 +6323,35 @@
       ],
       "usedBy": {
         "questions": [
-          "english.json"
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法"
         ],
         "words": []
       }
@@ -6134,7 +6395,31 @@
       ],
       "usedBy": {
         "questions": [
-          "english.json"
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法"
         ],
         "words": []
       }
@@ -6176,7 +6461,1676 @@
       ],
       "usedBy": {
         "questions": [
-          "english.json"
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法",
+          "英语语法"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-3s",
+      "title": "3S 集成",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "地理信息技术",
+        "3S",
+        "集成应用"
+      ],
+      "aliases": [
+        "3S Integration",
+        "三S集成"
+      ],
+      "links": [],
+      "body": "**3S 集成**指把三项技术组合起来解决同一个地理问题：**RS（遥感）获取数据 → GNSS（卫星导航）提供位置 → GIS（地理信息系统）分析表达**。\n\n三项技术各自都不弱，但只有集成起来才能形成完整闭环：**看得到、定得准、算得出**。\n\n## 三者分工\n| 技术 | 角色 | 打个比方 |\n|---|---|---|\n| [[geo-rs|遥感（RS）]] | 数据获取 | 无人机/卫星「眼睛」，负责拍下来 |\n| [[geo-gnss|全球导航卫星系统（GNSS）]] | 精确定位 | 定位仪，负责「这是第几号地块」 |\n| [[geo-gis|地理信息系统（GIS）]] | 管理、分析、制图 | 大脑与画板，负责「算出来、画出来」 |\n\n> 缺一不可：只有 RS 没有定位，影像是「无主」的；只有定位没有 GIS，一堆坐标无法变成结论；只有 GIS 没有数据源，成了空工具。\n\n## 一个典型工作流：城市违法建设监测\n1. **RS** 获取两期高分辨率影像（如今年与三年前）。\n2. **GIS** 对两期影像做变化检测，提取新增建筑斑块。\n3. **GNSS** 实地核查可疑斑块，记录精确位置与照片。\n4. **GIS** 与用地规划图层叠加，筛出位于基本农田与生态红线内的违建。\n5. **制图** 输出任务清单图与统计报表，交给执法部门。\n\n## 另一个工作流：洪涝淹没评估\n1. **RS** 在汛期获取雷达影像（穿云能力强，雨天也能用）。\n2. **GIS** 用影像提取水体范围，叠加地形高程数据计算淹没深度。\n3. **GNSS** 校准地面水位站与观测点位置。\n4. **GIS** 叠加人口、道路、居民点图层，统计受影响人数与需疏散路线。\n5. **制图** 生成淹没风险图，供应急指挥使用。\n\n## 集成带来的三种能力\n- **时空一体化**：既能看空间分布，又能看时间变化（同一地点多期影像对比）。\n- **定性到定量**：从「看起来变了」到「变了多少亩、多少人受影响」。\n- **效率跃升**：人工踏勘需数月的调查，影像叠加分析可在数天内完成。\n\n## 常见误区\n- 把「3S」当成软件名：它其实是三种技术的组合，不是某款产品。\n- 以为分辨率越高越好：分辨率提高会带来数据量激增与成本上升，要按用途选择。\n- 忽略地面验证：遥感分类结果必须用实地样点检验，否则误差无法评估。\n- 忽略合规：成果图件中的国界与行政界线必须按标准绘制，公开使用需使用标准地图底图并按规定送审。\n\n## 相关知识点\n- 技术板块总述，见 [[geo-gisci|地理信息科学与技术]]。\n- 三项技术分别的细节，见 [[geo-rs|遥感（RS）]]、[[geo-gnss|全球导航卫星系统（GNSS）]]、[[geo-gis|地理信息系统（GIS）]]。\n- 灾害与生态监测的应用场景，见 [[geo-environmental|环境地理学]]。\n- 成果如何表达，见 [[geo-cartography|地图学]]。",
+      "outlinks": [
+        "geo-rs",
+        "geo-gnss",
+        "geo-gis",
+        "geo-gisci",
+        "geo-environmental",
+        "geo-cartography"
+      ],
+      "linkLabels": {
+        "geo-rs": "遥感（RS）",
+        "geo-gnss": "全球导航卫星系统（GNSS）",
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-gisci": "地理信息科学与技术",
+        "geo-environmental": "环境地理学",
+        "geo-cartography": "地图学"
+      },
+      "backlinks": [
+        "geo-gis",
+        "geo-gisci",
+        "geo-gnss",
+        "geo-historical",
+        "geo-index",
+        "geo-rs"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-gisci",
+      "title": "地理信息科学与技术",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "地理信息科学",
+        "3S",
+        "技术"
+      ],
+      "aliases": [
+        "Geographic Information Science",
+        "GIScience",
+        "地理信息技术"
+      ],
+      "links": [],
+      "body": "地理信息科学与技术（常简称 **GIScience** 或 **3S**）是运用现代技术**获取、存储、分析、管理并可视化空间数据**的一个板块。它是地理学中「工具与工程」的那一面。\n\n可以把地理学想成三层：\n- **自然地理**与**人文地理**是「问什么」（研究对象）；\n- **区域地理**是「在哪问」（研究单元）；\n- **地理信息技术**是「怎么量、怎么算、怎么画」（方法手段）。\n\n## 四个主要方向\n| 方向 | 英文缩写 | 核心任务 | 一句话 |\n|---|---|---|---|\n| [[geo-cartography|地图学]] | — | 投影、编绘与表达 | 把地球压到纸上还能看准 |\n| [[geo-gis|地理信息系统]] | GIS | 空间数据的管理、分析与建模 | 让地图会计算 |\n| [[geo-rs|遥感]] | RS | 不接触目标的对地观测 | 从天上给地球照相 |\n| [[geo-gnss|全球导航卫星系统]] | GNSS | 卫星精确定位 | 随时知道我在哪 |\n\n三者合起来就是 [[geo-3s|3S 集成]]：**RS 获取、GNSS 定位、GIS 分析**。\n\n## 空间数据的两种基本形式\n- **矢量数据**：用点、线、面表示地物。城市是点，河流和道路是线，湖泊和行政区是面。精度高、体积小，适合表示边界清晰的对象。\n- **栅格数据**：把地表切成整齐的小方格（像像素），每格存一个值。高程、温度、植被指数、卫星影像都是栅格。\n\n两种格式各有优势，实际工作中经常互相转换。\n\n## 空间数据的基本属性\n| 属性 | 含义 |\n|---|---|\n| 位置（几何） | 在哪个坐标、什么形状 |\n| 属性 | 这个地物是什么（名称、类型、数值） |\n| 时间 | 什么时段的数据 |\n| 比例尺 | 一个单位长度代表实际多长距离 |\n\n> 地理数据与普通数据的最大区别就是**多了「位置」这一维**：同一份人口数据，加上位置就能变成人口分布图，就能算出服务半径和空间公平。\n\n## 常见应用\n- **国土与规划**：用地分类、生态红线划定、城市体检。\n- **应急与防灾**：洪涝淹没模拟、地震救援路径规划、火灾蔓延预测。\n- **交通与物流**：最优路径、车辆调度、公交线网优化。\n- **农业与环境**：精准农业、作物长势监测、污染源追踪。\n- **商业与选址**：商圈分析、门店选址、客群可达性。\n- **公共健康**：疫情空间传播分析、医疗设施可达性评估。\n\n## 一项必须遵守的原则\n**地图与空间数据的表达必须合规。** 我国对地图的表示、国界线绘法、标准地图使用有明确规定：公开使用的地图必须保持国界完整与准确，中国地图必须正确表示南海诸岛、中国台湾、钓鱼岛及其附属岛屿等，不得错绘、漏绘。制作与发布地图应使用自然资源部门提供的**标准地图**作为底图，并送审后方可公开使用。\n\n## 相关知识点\n- 空间技术服务的对象，见 [[geo-natural|自然地理学]]、[[geo-human|人文地理学]]。\n- 空间数据用于区域研究，见 [[geo-region|区域地理学]]。\n- 环境监测中的应用，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-cartography",
+        "geo-gis",
+        "geo-rs",
+        "geo-gnss",
+        "geo-3s",
+        "geo-natural",
+        "geo-human",
+        "geo-region",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-cartography": "地图学",
+        "geo-gis": "地理信息系统",
+        "geo-rs": "遥感",
+        "geo-gnss": "全球导航卫星系统",
+        "geo-3s": "3S 集成",
+        "geo-natural": "自然地理学",
+        "geo-human": "人文地理学",
+        "geo-region": "区域地理学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-3s",
+        "geo-cross",
+        "geo-gis",
+        "geo-gnss",
+        "geo-index",
+        "geo-rs"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-gis",
+      "title": "地理信息系统（GIS）",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "地理信息技术",
+        "GIS",
+        "空间分析"
+      ],
+      "aliases": [
+        "GIS",
+        "Geographic Information System",
+        "地理信息系统"
+      ],
+      "links": [],
+      "body": "地理信息系统（**GIS**）是**对空间数据进行管理、分析与建模**的计算机系统。它的本质是一句话：**让地图会计算。**\n\n普通表格能算「总数、平均、占比」，GIS 还能算「距离、面积、邻接、叠加、可达范围」——这些是加上「位置」这一维后才会出现的问题。\n\n## GIS 的五个组成部分\n| 组成 | 作用 |\n|---|---|\n| 硬件 | 计算机、服务器、移动采集设备、GPS 接收机 |\n| 软件 | GIS 平台与工具（桌面、服务器、Web、移动端） |\n| 数据 | 矢量、栅格、属性表、影像、三维模型 |\n| 人员 | 分析者、开发者、决策使用者 |\n| 方法 | 数据规范、分析流程、质量与安全制度 |\n\n## 空间数据的组织方式\n- **图层（Layer）**：把同一类地物放一层，如行政区划层、道路层、水系层、人口层。多图层叠加就像一叠透明胶片。\n- **矢量结构**：点 / 线 / 面 + 属性表。城市为点，河流为线，行政区为面。\n- **栅格结构**：规则网格，每格一个值，适合连续现象（高程、温度、影像）。\n- **拓扑关系**：记录「谁和谁相邻、谁包含谁、谁与谁相连」，这是 GIS 做网络分析和邻接查询的基础。\n\n## 核心的空间分析\n| 分析 | 做什么 | 典型用途 |\n|---|---|---|\n| 叠加分析 | 把多层数据叠在一起找交集 | 把坡度图与林地叠加，找宜林地块 |\n| 缓冲区分析 | 围绕要素画一定距离的范围 | 找学校 500 米内的居民点 |\n| 网络分析 | 在路网上求最短路径、服务区 | 消防站选址与救援圈 |\n| 空间插值 | 由离散点推算连续面 | 由气象站推全市温度分布 |\n| 地形分析 | 由高程算坡度、坡向、可视域 | 选址、通视、水土流失评估 |\n| 空间统计 | 找集聚与热点 | 犯罪热点、疫情聚集区 |\n| 邻接与包含查询 | 判断空间关系 | 找出所有跨省界的河流 |\n\n## 缓冲区分析：一个具体的例子\n假设要给一所学区调整范围：\n1. 取学校点位图层；\n2. 以 800 米为半径做缓冲区；\n3. 与居民点图层叠加，统计覆盖的学龄人口；\n4. 与道路图层叠加，评估步行可达性与安全隐患（如需跨越主干道）；\n5. 输出结果图作为调整依据。\n\n整个过程就是把「距离」这个几何量变成了可比较的数据。\n\n## 从桌面 GIS 到 Web GIS\n- **桌面 GIS**：功能全、单机分析为主。\n- **Web GIS**：浏览器即可用，便于共享与协作，天地图等公共服务平台属于此类。\n- **移动 GIS 与云 GIS**：现场采集、实时回传、云端存储与并行计算。\n- **三维与实景三维**：城市三维模型、数字孪生，支持可视化规划与仿真。\n\n## 与其他技术的关系\nGIS 是分析处理的中枢：底图与更新数据来自 [[geo-rs|遥感（RS）]]，位置标签来自 [[geo-gnss|全球导航卫星系统（GNSS）]]，成果最终通过 [[geo-cartography|地图学]] 表达。三者合起来就是 [[geo-3s|3S 集成]]。\n\n## 相关知识点\n- 技术板块总述，见 [[geo-gisci|地理信息科学与技术]]。\n- 空间分析服务的对象，见 [[geo-economic|经济地理学]]、[[geo-population|人口地理学]]、[[geo-settlement|聚落地理学]]。\n- 数据表达的合规要求，见 [[geo-cartography|地图学]]。",
+      "outlinks": [
+        "geo-rs",
+        "geo-gnss",
+        "geo-cartography",
+        "geo-3s",
+        "geo-gisci",
+        "geo-economic",
+        "geo-population",
+        "geo-settlement"
+      ],
+      "linkLabels": {
+        "geo-rs": "遥感（RS）",
+        "geo-gnss": "全球导航卫星系统（GNSS）",
+        "geo-cartography": "地图学",
+        "geo-3s": "3S 集成",
+        "geo-gisci": "地理信息科学与技术",
+        "geo-economic": "经济地理学",
+        "geo-population": "人口地理学",
+        "geo-settlement": "聚落地理学"
+      },
+      "backlinks": [
+        "geo-3s",
+        "geo-cartography",
+        "geo-economic",
+        "geo-environmental",
+        "geo-gisci",
+        "geo-gnss",
+        "geo-historical",
+        "geo-human",
+        "geo-index",
+        "geo-paleo",
+        "geo-population",
+        "geo-regional",
+        "geo-rs",
+        "geo-settlement",
+        "geo-social",
+        "geo-tourism"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-index",
+      "title": "地理学知识地图",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "学科地图",
+        "目录",
+        "总览"
+      ],
+      "aliases": [
+        "地理学",
+        "Geography",
+        "地理总览"
+      ],
+      "links": [],
+      "body": "地理学是研究**地球表层**（也叫「地理环境」或「地壳表层」）的学科。它以人类赖以生存的地球表层为对象，研究这一层里**自然要素**与**人文要素**的组成、结构、分布、演变，以及它们之间的相互关系。\n\n一句话串起来：地理学既问「**这里是什么样子、为什么是这样**」（自然），也问「**人和地方怎么互相影响**」（人文），最后还要问「**怎么把空间信息量出来、画出来**」（技术）。\n\n## 两大部分、五个大板块\n- **自然地理学**——研究自然环境的组成、结构与空间分异，见 [[geo-natural|自然地理学]]。\n- **人文地理学**——研究人类活动与地理环境的关系，以及社会、经济、文化现象的空间分布，见 [[geo-human|人文地理学]]。\n- **区域地理学**——把自然与人文要素放回具体区域里综合考察与比较，见 [[geo-region|区域地理学]]。\n- **地理信息科学与技术**——用现代技术获取、存储、分析和可视化空间数据，见 [[geo-gisci|地理信息科学与技术]]。\n- **交叉与新兴分支**——与环境科学、历史学、地质学等交叉生长出来的方向，见 [[geo-cross|交叉与新兴分支]]。\n\n## 分支一览\n| 大板块 | 主要分支 | 一句话 |\n|---|---|---|\n| 自然地理学 | [[geo-geomorph|地貌学]] | 地表形态及成因 |\n| 自然地理学 | [[geo-climate|气候与气象学]] | 大气运动、天气与气候类型 |\n| 自然地理学 | [[geo-hydrology|水文地理学]] | 地表与地下水的分布和循环 |\n| 自然地理学 | [[geo-soil|土壤地理学]] | 土壤的形成与分布 |\n| 自然地理学 | [[geo-biogeo|生物地理学]] | 动植物与生态系统的空间格局 |\n| 自然地理学 | [[geo-synthesis|综合自然地理学]] | 从整体看自然地理环境与地域分异 |\n| 人文地理学 | [[geo-economic|经济地理学]] | 工农业布局、交通、商贸与区域经济 |\n| 人文地理学 | [[geo-population|人口地理学]] | 人口增长、迁移与分布 |\n| 人文地理学 | [[geo-settlement|聚落地理学]] | 城市与乡村的空间结构 |\n| 人文地理学 | [[geo-cultural|文化地理学]] | 语言、宗教、民俗的空间差异 |\n| 人文地理学 | [[geo-social|社会地理学]] | 社会群体的空间差异与空间公平 |\n| 人文地理学 | [[geo-political|政治地理学]] | 国家疆域与地缘政治 |\n| 人文地理学 | [[geo-tourism|旅游地理学]] | 旅游资源、客流与旅游开发 |\n| 区域地理学 | [[geo-regional|区域地理学]] | 按区域综合考察与比较 |\n| 技术 | [[geo-cartography|地图学]] | 地图投影、编绘与表达 |\n| 技术 | [[geo-gis|地理信息系统（GIS）]] | 空间数据的管理、分析与建模 |\n| 技术 | [[geo-rs|遥感（RS）]] | 不接触目标就能对地观测 |\n| 技术 | [[geo-gnss|全球导航卫星系统（GNSS）]] | 天上卫星给出精确位置 |\n| 技术 | [[geo-3s|3S 集成]] | 三种技术合起来解决一个问题 |\n| 交叉 | [[geo-environmental|环境地理学]] | 人地协调与可持续发展 |\n| 交叉 | [[geo-historical|历史地理学]] | 历史时期的地理面貌变迁 |\n| 交叉 | [[geo-paleo|古地理学]] | 地质历史时期的地理面貌 |\n\n## 两条主线\n> 地理学有两条看家本领：一条叫「**综合**」——把自然和人文放在一起看；一条叫「**区域**」——把问题放到具体地方去看。所有分支都长在这两条根上。\n\n- 「**空间分异**」是地理学最常用的词：同样的东西，在不同地方长得不一样。纬度不同→热量不同→气候不同→植被和土壤不同，就是一条最典型的分异链。\n- 「**格局—过程—机制**」是当代地理学的标准问法：先看清空间格局（在哪、什么样），再还原形成过程（怎么变成这样），最后解释驱动机制（为什么）。\n\n## 相关知识点\n- 地理与历史常常同框：[[cn-li-dao-yuan|郦道元]] 的《水经注》就是中国早期重要的水文与地理著作，被同时当作地理名著和山水散文集。历史进路的系统梳理见 [[geo-historical|历史地理学]]。\n- 学地理绕不开地图，从 [[geo-cartography|地图学]] 开始最顺手。",
+      "outlinks": [
+        "geo-natural",
+        "geo-human",
+        "geo-region",
+        "geo-gisci",
+        "geo-cross",
+        "geo-geomorph",
+        "geo-climate",
+        "geo-hydrology",
+        "geo-soil",
+        "geo-biogeo",
+        "geo-synthesis",
+        "geo-economic",
+        "geo-population",
+        "geo-settlement",
+        "geo-cultural",
+        "geo-social",
+        "geo-political",
+        "geo-tourism",
+        "geo-regional",
+        "geo-cartography",
+        "geo-gis",
+        "geo-rs",
+        "geo-gnss",
+        "geo-3s",
+        "geo-environmental",
+        "geo-historical",
+        "geo-paleo",
+        "cn-li-dao-yuan"
+      ],
+      "linkLabels": {
+        "geo-natural": "自然地理学",
+        "geo-human": "人文地理学",
+        "geo-region": "区域地理学",
+        "geo-gisci": "地理信息科学与技术",
+        "geo-cross": "交叉与新兴分支",
+        "geo-geomorph": "地貌学",
+        "geo-climate": "气候与气象学",
+        "geo-hydrology": "水文地理学",
+        "geo-soil": "土壤地理学",
+        "geo-biogeo": "生物地理学",
+        "geo-synthesis": "综合自然地理学",
+        "geo-economic": "经济地理学",
+        "geo-population": "人口地理学",
+        "geo-settlement": "聚落地理学",
+        "geo-cultural": "文化地理学",
+        "geo-social": "社会地理学",
+        "geo-political": "政治地理学",
+        "geo-tourism": "旅游地理学",
+        "geo-regional": "区域地理学",
+        "geo-cartography": "地图学",
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-rs": "遥感（RS）",
+        "geo-gnss": "全球导航卫星系统（GNSS）",
+        "geo-3s": "3S 集成",
+        "geo-environmental": "环境地理学",
+        "geo-historical": "历史地理学",
+        "geo-paleo": "古地理学",
+        "cn-li-dao-yuan": "郦道元"
+      },
+      "backlinks": [],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-geomorph",
+      "title": "地貌学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "自然地理学",
+        "地貌学",
+        "地形"
+      ],
+      "aliases": [
+        "Geomorphology",
+        "地形学",
+        "地貌"
+      ],
+      "links": [],
+      "body": "地貌学研究**地表的形态（地形）及其成因和演变**。它是自然地理学里最「看得见」的分支：山地、平原、盆地、丘陵、高原，这些我们一出门就能认出来的东西，都是它的研究对象。\n\n## 五种基本地形\n| 地形 | 海拔特征 | 地表特征 | 典型例子 |\n|---|---|---|---|\n| 平原 | 一般在 200 米以下 | 地面平坦、起伏很小 | 东北平原、华北平原 |\n| 丘陵 | 一般在 500 米以下 | 起伏和缓、坡度较缓 | 山东丘陵、辽东丘陵 |\n| 山地 | 一般在 500 米以上 | 起伏大、坡度陡 | 喜马拉雅山、天山 |\n| 高原 | 海拔高 | 顶面相对平坦、边缘陡峻 | 青藏高原、内蒙古高原 |\n| 盆地 | 四周高、中间低 | 中部低平、四周为山地或高原 | 四川盆地、塔里木盆地 |\n\n注意：**山地和高原都海拔高，区别在于「顶面平不平、起伏大不大」**；山地看的是「陡」，高原看的是「高而且上面平」。\n\n## 两种成因而貌完全不同\n- **内力作用**（来自地球内部）：地壳运动、板块碰撞、岩浆活动、地震，让地表「长高」或「裂开」。喜马拉雅山就是印度板块向北撞上亚欧板块挤压隆起的，至今每年还在长高几毫米。\n- **外力作用**（来自太阳能和重力）：风化、流水、风、冰川、海浪，让地表「削低」和「填平」。黄土高原千沟万壑是流水冲刷的结果，新疆的雅丹地貌是风的杰作。\n\n> 地表形态 = 内力作用「造」出来的骨架 + 外力作用「雕」出来的细节。\n\n## 常见外力地貌\n| 营力 | 典型地貌 | 看得见的例子 |\n|---|---|---|\n| 流水侵蚀 | 峡谷、瀑布、黄土高原沟壑 | 长江三峡 |\n| 流水堆积 | 冲积扇、三角洲、河漫滩 | 黄河三角洲、长江中下游平原 |\n| 风力侵蚀 | 风蚀蘑菇、雅丹 | 新疆罗布泊一带 |\n| 风力堆积 | 沙丘、黄土堆积 | 塔克拉玛干沙漠的沙丘、黄土高原的黄土来源 |\n| 冰川作用 | 「U」形谷、冰斗、角峰 | 青藏高原和高纬度山区 |\n| 海浪作用 | 海蚀崖、沙滩 | 沿海地区 |\n\n## 地貌为什么重要\n- **决定土地利用**：平原适合耕种和建城，陡坡容易发生水土流失和滑坡。\n- **决定交通线走向**：山区铁路要绕行或打隧道，成本远高于平原。\n- **塑造小气候和水系**：山地的迎风坡多雨、背风坡干燥（地形雨与雨影区）；分水岭决定河流往哪个方向流。\n- **孕育灾害**：滑坡、泥石流、崩塌都发生在特定地貌部位。\n\n## 相关知识点\n- 山脉如何改变气候，见 [[geo-climate|气候与气象学]]。\n- 地形如何决定河流走向与流域，见 [[geo-hydrology|水文地理学]]。\n- 地貌与地质历史，见 [[geo-paleo|古地理学]]。\n- 地貌如何划分区域，见 [[geo-regional|区域地理学]]。",
+      "outlinks": [
+        "geo-climate",
+        "geo-hydrology",
+        "geo-paleo",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-climate": "气候与气象学",
+        "geo-hydrology": "水文地理学",
+        "geo-paleo": "古地理学",
+        "geo-regional": "区域地理学"
+      },
+      "backlinks": [
+        "geo-biogeo",
+        "geo-cartography",
+        "geo-climate",
+        "geo-economic",
+        "geo-hydrology",
+        "geo-index",
+        "geo-natural",
+        "geo-paleo",
+        "geo-population",
+        "geo-soil",
+        "geo-tourism"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-cartography",
+      "title": "地图学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "地理信息技术",
+        "地图学",
+        "地图投影"
+      ],
+      "aliases": [
+        "Cartography",
+        "地图",
+        "地图投影"
+      ],
+      "links": [],
+      "body": "地图学研究**地图的投影、编绘与表达**，是地理学最古老的技术分支，也是所有空间信息工作的终点——不管数据多复杂，最后都要落到一张图上给人看。\n\n## 地图的基本要素\n| 要素 | 作用 |\n|---|---|\n| 比例尺 | 图上距离与实际距离的比值，表示缩小的程度 |\n| 方向（指向标） | 一般以「上北下南、左西右东」为默认，有指向标时按指向标 |\n| 图例 | 说明图中符号代表什么 |\n| 经纬网 | 确定位置与方向的骨架 |\n| 注记 | 地名、数字、说明文字 |\n\n## 比例尺：缩小多少倍\n- **数字式**：如 1:100000，表示图上 1 厘米代表实地 1 公里。\n- **线段式**：用带刻度的线段直观显示。\n- **比例尺越大**，表示的范围越小、内容越详细（如 1:10000）；**比例尺越小**，表示范围越大、内容越概略（如 1:10000000）。\n- 这是最容易记反的一点：**分母越大，比例尺越小**。\n\n> 口诀：**图幅一样大时，比例尺大 → 范围小 → 更详细；比例尺小 → 范围大 → 更概括。**\n\n## 地图投影：怎么把球面压到平面\n地球是球面，地图是平面，把球面摊平必然要变形。变形有三种：**长度变形、面积变形、角度（形状）变形**。\n\n| 投影类型 | 保住了什么、牺牲了什么 | 常见用途 |\n|---|---|---|\n| 等角投影（如墨卡托投影） | 保角度、形状正确，面积严重夸大 | 航海图、网络地图 |\n| 等积投影 | 保面积正确，形状失真 | 统计地图、面积对比 |\n| 任意投影 | 各种变形都折中 | 一般参考图、世界挂图 |\n\n- **高斯—克吕格投影**是我国国家基本比例尺地形图采用的投影，属于等角横切椭圆柱投影，在小范围内变形极小，适合分带测绘。\n- 我国**1:100 万地形图**采用**等角圆锥投影**。\n\n## 等高线地形图：把立体变平面\n- **等高线**：地图上海拔相同的点连成的线。等高线密集表示**坡陡**，稀疏表示**坡缓**。\n- **山峰**：等高线闭合、数值由外向内增大。\n- **盆地**：等高线闭合、数值由外向内减小。\n- **山脊**：等高线向海拔低处凸出（分水线）。\n- **山谷**：等高线向海拔高处凸出（集水线，可能发育河流）。\n- **鞍部**：两个山峰之间的低处。\n- **陡崖**：多条等高线重叠在一起。\n\n> 判读口诀：**凸低为脊，凸高为谷**。这是读等高线最有用的一句。\n\n## 地图表达的原则\n- **科学**：投影与比例尺选择要符合用途，统计图要标明数据来源与年份。\n- **准确**：国界线、行政界线必须按国家标准绘制。\n- **清晰**：符号、颜色、注记层次分明。常用蓝色表示水域、绿色表示平原植被、棕黄色表示高原山地。\n- **合规**：公开使用的地图应使用**标准地图**底图，中国地图必须完整、准确地表示国界与南海诸岛、中国台湾、钓鱼岛及其附属岛屿等，不得错绘漏绘，并按规定送审。\n\n## 从纸质到数字地图\n纸质地图 → 电子地图 → 网络地图 → 三维与实景地图，形态在变，但「**投影、比例尺、符号、图例**」这四件事没变。今天的导航地图缩放时能自动切换层级，背后就是**多比例尺数据分层**的思想。\n\n## 相关知识点\n- 地图是 GIS 的表达终端，见 [[geo-gis|地理信息系统（GIS）]]。\n- 影像底图从哪里来，见 [[geo-rs|遥感（RS）]]。\n- 定位与坐标系统，见 [[geo-gnss|全球导航卫星系统（GNSS）]]。\n- 地貌类型的判读，见 [[geo-geomorph|地貌学]]。\n- 国界与疆域表达，见 [[geo-political|政治地理学]]。",
+      "outlinks": [
+        "geo-gis",
+        "geo-rs",
+        "geo-gnss",
+        "geo-geomorph",
+        "geo-political"
+      ],
+      "linkLabels": {
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-rs": "遥感（RS）",
+        "geo-gnss": "全球导航卫星系统（GNSS）",
+        "geo-geomorph": "地貌学",
+        "geo-political": "政治地理学"
+      },
+      "backlinks": [
+        "geo-3s",
+        "geo-gis",
+        "geo-gisci",
+        "geo-gnss",
+        "geo-index",
+        "geo-political",
+        "geo-population",
+        "geo-region",
+        "geo-rs",
+        "geo-settlement"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-paleo",
+      "title": "古地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "交叉分支",
+        "古地理",
+        "地质历史"
+      ],
+      "aliases": [
+        "Palaeogeography",
+        "Paleogeography",
+        "古地理"
+      ],
+      "links": [],
+      "body": "古地理学研究**地质历史时期的地理面貌**——那时还没有人类，甚至还没有今天的海陆格局。它要回答的问题是：**几千万年、几亿年前，地球上哪里是海、哪里是陆、哪里是山，气候怎样？**\n\n> 时间尺度一定要分清：[[geo-historical|历史地理学]] 研究的是**有文字记载以来**的几千年，古地理学研究的是**地质历史时期**的几十万到几亿年。中间那段没有文字但有人类活动的时期（如旧石器时代），则更多依赖考古学。\n\n## 我们脚下的大陆会移动\n**板块构造学说**是古地理学的理论基石：\n\n- 地球的岩石圈被分成若干巨大的板块，漂浮在具有塑性的软流圈上缓慢移动，速度大致与指甲生长相近（每年几厘米）。\n- 板块相互**碰撞**会隆起山脉（喜马拉雅山由印度板块与亚欧板块碰撞形成）；相互**张裂**会形成裂谷与新的海洋；相互**错动**会引发地震。\n- **两亿多年前**，今天的大陆曾连成一个巨大的陆块（泛大陆，也称联合古陆），周围是统一的古海洋。后来它破裂、漂移，逐渐形成今天七大洲四大洋的格局。\n- 这解释了为什么南美洲东岸与非洲西岸的海岸线能拼合，为什么相隔大洋的大陆上会有相近的古生物化石。\n\n## 古地理的重建方法\n| 方法 | 原理 |\n|---|---|\n| 岩相分析 | 不同沉积环境留下不同岩石：石灰岩多指示温暖浅海，煤层指示湿热沼泽，红色砂岩指示干旱环境 |\n| 化石与古生物 | 生物对环境的适应性固定，化石组合可以反推当时的气候与水深 |\n| 古地磁 | 岩石记录的古磁场方向可推断当时所处的纬度与板块位置 |\n| 同位素与地球化学 | 氧同位素等指标可重建古温度 |\n| 沉积地层对比 | 通过地层序列确定海陆变化的时间顺序 |\n\n## 几个关键事实\n- **青藏高原**曾是古海洋（特提斯海）所在，今天的高原上仍能找到海洋生物化石，这就是「沧海桑田」的地质证据。\n- **冰期与间冰期**交替出现：末次冰期时海平面大幅下降，大陆架露出成为「陆桥」，人类与动物可以徒步跨越今天的海峡。\n- **煤与石油**的分布与古地理密切相关：煤层形成于古代湿热沼泽，石油多赋存于古代海洋与湖泊的沉积盆地中。\n\n## 古地理的现实意义\n- **找矿找油**：油气、煤炭、盐类、磷矿的分布受古地理格局控制，重建古地理是资源勘探的重要依据。\n- **认识生物演化**：大陆的联结与分离决定了物种的扩散与隔离，是生物地理格局形成的根源，见 [[geo-biogeo|生物地理学]]。\n- **理解现代地貌**：山脉、盆地的形成与分布必须放到板块运动的长河中解释，见 [[geo-geomorph|地貌学]]。\n- **应对气候变化**：古气候记录提供了比现代观测长得多的参照，用于检验气候模型的可靠性。\n\n## 相关知识点\n- 长时段环境演变的一个侧面，见 [[geo-environmental|环境地理学]]。\n- 没有人类但有文字以前的历史地理，见 [[geo-historical|历史地理学]]。\n- 化石与地层的发现，与 [[geo-soil|土壤地理学]] 中母质、成土过程相关联。\n- 大尺度地形数据与重建成果的表达，见 [[geo-gis|地理信息系统（GIS）]]。",
+      "outlinks": [
+        "geo-historical",
+        "geo-biogeo",
+        "geo-geomorph",
+        "geo-environmental",
+        "geo-soil",
+        "geo-gis"
+      ],
+      "linkLabels": {
+        "geo-historical": "历史地理学",
+        "geo-biogeo": "生物地理学",
+        "geo-geomorph": "地貌学",
+        "geo-environmental": "环境地理学",
+        "geo-soil": "土壤地理学",
+        "geo-gis": "地理信息系统（GIS）"
+      },
+      "backlinks": [
+        "geo-cross",
+        "geo-geomorph",
+        "geo-historical",
+        "geo-index"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-environmental",
+      "title": "环境地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "交叉分支",
+        "环境地理",
+        "可持续发展"
+      ],
+      "aliases": [
+        "Environmental Geography",
+        "环境地理",
+        "人地关系"
+      ],
+      "links": [],
+      "body": "环境地理学**关注人地协调、环境演变、污染防治与可持续发展**。它是自然地理与人文地理的交汇点——研究人类活动怎样改变自然环境，自然环境的变化又怎样反过来影响人类。\n\n## 核心命题：人地协调\n人地关系有两条走向完全不同的路径：\n\n| 路径 | 表现 | 后果 |\n|---|---|---|\n| 掠夺式开发 | 过度开垦、超采地下水、乱排污水 | 生态退化、资源枯竭、灾害频发 |\n| 协调共生 | 保护优先、循环利用、绿色发展 | 生态改善、长期收益稳定 |\n\n**可持续发展**的定义：既满足当代人的需要，又不对后代人满足其需要的能力构成危害。它有三个支柱——**经济发展、社会公平、环境保护**，缺一不可。\n\n## 主要环境问题\n| 问题 | 成因 | 主要后果 |\n|---|---|---|\n| 大气污染 | 燃煤、工业排放、机动车尾气 | 影响健康、形成酸雨、能见度下降 |\n| 水体污染 | 工业废水、农业面源、生活污水 | 水质下降、水生态破坏、饮用水安全 |\n| 土壤污染与退化 | 重金属、农药化肥过量、水土流失 | 耕地质量下降、食物链风险 |\n| 土地荒漠化与石漠化 | 植被破坏、过度放牧、陡坡开垦 | 土地丧失生产力 |\n| 生物多样性减少 | 生境破碎化、过度捕猎、外来物种入侵 | 生态系统稳定性下降 |\n| 城市热岛与噪声 | 硬化地面、建筑密集、交通量 | 能耗上升、居住舒适度下降 |\n| 气候变化 | 温室气体排放 | 冰川退缩、海平面上升、极端天气增多 |\n\n## 环境问题的空间属性\n环境问题不是平均分布的，它有明确的空间规律——这正是地理学能贡献的地方：\n\n- **跨区域传递**：酸雨、沙尘、水污染会随风和水跨行政区传播，因此需要区域联防联控。\n- **上游与下游**：上游排污、下游受害，形成典型的「**外部性**」问题，必须靠流域协同治理。\n- **城市与乡村**：污染源与受害区常不重合，环境负担在空间上的不公平需要专门关注。\n- **敏感区更脆弱**：生态脆弱区（干旱区、高寒区、喀斯特区）承载力低，一旦破坏极难恢复。\n\n## 应对路径\n- **源头减量**：调整能源与产业结构，推行清洁生产。\n- **过程治理**：污水分流处理、大气多污染物协同控制、固体废物分类与资源化。\n- **空间管控**：划定**生态保护红线**、永久基本农田、城镇开发边界「三条控制线」，把保护落实到图斑上。\n- **生态修复**：退耕还林还草、防沙治沙、矿山修复、湿地恢复。\n- **制度与监测**：排污许可、生态补偿、环境监测网络与卫星遥感监测。\n\n> 「三条控制线」是环境地理学最典型的**空间化治理工具**：它把抽象的环保目标，变成了地图上可以核算、可以执法的一根根边界线。\n\n## 与地理学其他板块的联系\n- 环境要素的机理，来自 [[geo-natural|自然地理学]] 的各分支。\n- 环境负担的空间不公平，见 [[geo-social|社会地理学]]。\n- 监测手段，来自 [[geo-rs|遥感（RS）]] 与 [[geo-gis|地理信息系统（GIS）]]。\n- 时间维度的环境演变，见 [[geo-historical|历史地理学]]。\n- 环境目标如何写进区域规划，见 [[geo-region|区域地理学]]。",
+      "outlinks": [
+        "geo-natural",
+        "geo-social",
+        "geo-rs",
+        "geo-gis",
+        "geo-historical",
+        "geo-region"
+      ],
+      "linkLabels": {
+        "geo-natural": "自然地理学",
+        "geo-social": "社会地理学",
+        "geo-rs": "遥感（RS）",
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-historical": "历史地理学",
+        "geo-region": "区域地理学"
+      },
+      "backlinks": [
+        "geo-3s",
+        "geo-biogeo",
+        "geo-climate",
+        "geo-cross",
+        "geo-gisci",
+        "geo-hydrology",
+        "geo-index",
+        "geo-natural",
+        "geo-paleo",
+        "geo-political",
+        "geo-rs",
+        "geo-settlement",
+        "geo-soil",
+        "geo-synthesis"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-cross",
+      "title": "交叉与新兴分支",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "交叉学科",
+        "新兴分支"
+      ],
+      "aliases": [
+        "Cross-disciplinary Geography",
+        "地理学交叉学科"
+      ],
+      "links": [],
+      "body": "地理学天生就是一门「交叉」的学科——它研究对象是地球表层，而地球表层上发生的事，从来不会只属于一个学科。这一板块介绍由地理学与环境科学、历史学、地质学等交叉生长出来的三个方向。\n\n## 三个分支\n| 分支 | 交叉对象 | 关心什么 |\n|---|---|---|\n| [[geo-environmental|环境地理学]] | 环境科学、生态学 | 人地协调、环境演变、污染防治与可持续发展 |\n| [[geo-historical|历史地理学]] | 历史学、考古学 | 历史时期的地理面貌及其变迁 |\n| [[geo-paleo|古地理学]] | 地质学、古生物学 | 地质历史时期的地理面貌 |\n\n## 三者的时间尺度完全不同\n这是最容易混淆的地方，用时间跨度一排就清楚了：\n\n| 分支 | 时间尺度 | 研究例子 |\n|---|---|---|\n| 环境地理学 | 当代，几十年到几百年 | 近 30 年城市热岛强度变化 |\n| 历史地理学 | 人类有文字记载的历史时期，数千年 | 黄河下游河道在历史上的改道 |\n| 古地理学 | 地质历史时期，数十万到数亿年 | 两亿多年前泛大陆的破裂与漂移 |\n\n> 记忆方式：**环境看现在、历史看有人的过去、古地理看没有人的远古**。\n\n## 为什么地理学必须交叉\n- **环境问题的成因是复合的**：雾霾既有气象条件，也有产业结构、能源结构和交通结构，单一学科说不清。\n- **今天的格局是历史积累的**：城市的选址、水系的变化、方言的分布，都要回到历史中才能解释。\n- **地球的形状是地质过程塑造的**：山脉、盆地、海陆轮廓的由来，要问地质历史。\n\n## 与其他板块的关系\n- 三个分支的自然基础都来自 [[geo-natural|自然地理学]]。\n- 人类活动的影响评估属于 [[geo-human|人文地理学]] 与自然地理的交汇。\n- 长时段变化与区域差异的研究，离不开 [[geo-region|区域地理学]] 的框架。\n- 监测与重建的技术手段，依赖 [[geo-gisci|地理信息科学与技术]]。",
+      "outlinks": [
+        "geo-environmental",
+        "geo-historical",
+        "geo-paleo",
+        "geo-natural",
+        "geo-human",
+        "geo-region",
+        "geo-gisci"
+      ],
+      "linkLabels": {
+        "geo-environmental": "环境地理学",
+        "geo-historical": "历史地理学",
+        "geo-paleo": "古地理学",
+        "geo-natural": "自然地理学",
+        "geo-human": "人文地理学",
+        "geo-region": "区域地理学",
+        "geo-gisci": "地理信息科学与技术"
+      },
+      "backlinks": [
+        "geo-index"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-economic",
+      "title": "经济地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "人文地理学",
+        "经济地理",
+        "产业布局"
+      ],
+      "aliases": [
+        "Economic Geography",
+        "经济地理",
+        "产业布局"
+      ],
+      "links": [],
+      "body": "经济地理学研究**工农业布局、交通运输、商贸与区域经济发展**的空间规律。核心问题是：**生产活动为什么分布在这里，而不是那里？**\n\n## 区位选择：为什么建在这里\n影响产业区位的因素主要有五类：\n\n| 因素 | 含义 | 例子 |\n|---|---|---|\n| 原料与能源 | 靠近大宗、易损耗的原料地 | 早期钢铁厂靠近煤铁产区 |\n| 市场 | 靠近消费者，减少运输成本 | 饮料厂、面包厂广泛布点 |\n| 交通 | 便于原料运入、产品运出 | 沿海港口城市成为工业重镇 |\n| 劳动力 | 数量、价格与技能水平 | 劳动密集型产业向劳动力丰富地区转移 |\n| 政策与技术 | 税收、用地、产业园、技术条件 | 高新技术开发区、自贸区 |\n\n> 一个规律：**原料损耗大、产品重量轻的产业趋向原料地（如制糖）；产品体积重量大或易腐的产业趋向市场（如啤酒、水泥）；技术密集型产业趋向人才与信息密集区（如芯片设计）**。\n\n## 农业区位：自然条件与市场共同决定\n- **自然条件**：热量、水分、地形、土壤决定「能不能种、能种什么」。\n- **社会经济条件**：市场需求、交通、技术水平、政策决定「种了卖给谁、划不划算」。\n- **农业地域类型**：水稻种植业、大牧场放牧业、商品谷物农业、混合农业、乳畜业、园艺业等，各对应不同的自然与市场组合。\n- **城市化带动农业转型**：大城市周边出现蔬菜、花卉、水产等「城郊农业」，追求的是**距离近、周转快**而不是产量高。\n\n## 工业与产业集聚\n同类或相关产业聚集在同一地区，能共享基础设施、供应商、劳动力和信息，产生**集聚效益**。这就是产业集群（如电子产业园区）存在的原因。但过度集聚会造成地价上涨、拥堵和污染，于是出现**产业扩散**——把部分环节转移到成本更低的地区。\n\n## 交通运输与商贸\n- **五种运输方式**各有所长：铁路运量大、适合长距离大宗；公路灵活、适合短途；水运最便宜但慢；航空最快但贵；管道专门运油气。\n- **交通枢纽**（港口、机场、铁路枢纽）往往成长为大城市和大市场。\n- **贸易格局**：原料出口与制成品进口的分工，体现区域经济地位差异；全球产业链把设计、制造、销售分布在不同国家。\n\n## 区域经济发展\n- **增长极理论**：优先发展条件好的中心城市，再带动周边。\n- **梯度转移**：产业从发达地区向欠发达地区逐级转移。\n- **区域协调**：我国实施西部大开发、东北振兴、中部崛起、东部率先发展等战略，目的就是缩小区域差距。\n\n## 相关知识点\n- 产业布局的自然条件基础，见 [[geo-climate|气候与气象学]] 与 [[geo-geomorph|地貌学]]。\n- 城市与人口的分布，见 [[geo-settlement|聚落地理学]]、[[geo-population|人口地理学]]。\n- 分析产业空间分布的技术手段，见 [[geo-gis|地理信息系统（GIS）]]。",
+      "outlinks": [
+        "geo-climate",
+        "geo-geomorph",
+        "geo-settlement",
+        "geo-population",
+        "geo-gis"
+      ],
+      "linkLabels": {
+        "geo-climate": "气候与气象学",
+        "geo-geomorph": "地貌学",
+        "geo-settlement": "聚落地理学",
+        "geo-population": "人口地理学",
+        "geo-gis": "地理信息系统（GIS）"
+      },
+      "backlinks": [
+        "geo-gis",
+        "geo-human",
+        "geo-index",
+        "geo-region",
+        "geo-settlement"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-settlement",
+      "title": "聚落地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "人文地理学",
+        "聚落",
+        "城市化",
+        "城市"
+      ],
+      "aliases": [
+        "Settlement Geography",
+        "聚落地理",
+        "城市地理"
+      ],
+      "links": [],
+      "body": "聚落地理学研究**人类聚居地的形成、形态、功能与空间结构**，包括乡村和城市两种基本形态。\n\n**聚落**是人类居住和活动的场所，是人文地理最直观的「点状」要素。它与人口地理学常被合称「人口与聚落地理学」。\n\n## 乡村与城市的区别\n| 对比项 | 乡村（村落） | 城市 |\n|---|---|---|\n| 主要职能 | 农业生产为主 | 工业、服务业为主 |\n| 人口密度 | 低 | 高 |\n| 用地类型 | 耕地、林地、宅基地 | 居住、商业、工业、绿地 |\n| 空间形态 | 分散、成团或沿河成带状 | 集中、连片、层圈扩展 |\n\n## 城市的内部空间结构\n城市内部不是均质的，而是按功能分成若干**功能区**：\n\n| 功能区 | 位置特征 | 特点 |\n|---|---|---|\n| 商业区 | 多位于市中心、交通干道交汇处 | 地价最高、高楼密集、昼夜人口差大 |\n| 住宅区 | 分布最广，分高级与普通住宅区 | 占据城市用地的最大比例 |\n| 工业区 | 多在城市外围、靠近交通线 | 占地大、有污染，需与住宅区分离 |\n| 文教与行政区 | 位置因规划而定 | 学校、政府机关、科研机构集中 |\n\n形成这种结构的核心机制是**地租**：越靠近市中心、交通越便利，地租越高，只有付租能力最强的商业活动能占据核心。\n\n## 三种经典的空间增长模式\n- **同心圆模式**：以中心商业区为核心，向外一圈圈扩展。\n- **扇形模式**：沿交通线呈扇形伸展，扇形之间可能是不同性质的用地。\n- **多核心模式**：城市不只有一个中心，而是形成多个功能核心（如老城中心 + 新城中心 + 工业园中心）。\n\n## 城市化\n- **含义**：人口向城市集聚、城市地域扩大、城市生活方式扩散。\n- **动力**：乡村劳动力过剩（推力）+ 城市就业与公共服务吸引（拉力）+ 工业化支撑。\n- **标志**：城镇化率（城镇人口占总人口比重）上升。\n- **问题**：交通拥堵、住房紧张、环境污染、就业压力、热岛效应，统称「城市病」。\n- **应对**：建设卫星城与新城、发展公共交通、划定生态绿地、推进城市更新与棚改。\n\n## 城市与乡村的关系\n城市需要乡村提供农产品、生态空间和休闲资源；乡村需要城市提供就业、教育、医疗与市场。二者不是对立而是依存。当代更强调**城乡融合**，让公共服务和基础设施向乡村延伸。\n\n## 相关知识点\n- 人口在城市与乡村间的流动，见 [[geo-population|人口地理学]]。\n- 城市功能区的经济机制，见 [[geo-economic|经济地理学]]。\n- 城市空间数据的建模与制图，见 [[geo-gis|地理信息系统（GIS）]]、[[geo-cartography|地图学]]。\n- 城市病与环境治理，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-population",
+        "geo-economic",
+        "geo-gis",
+        "geo-cartography",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-population": "人口地理学",
+        "geo-economic": "经济地理学",
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-cartography": "地图学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-economic",
+        "geo-gis",
+        "geo-human",
+        "geo-index",
+        "geo-population",
+        "geo-regional",
+        "geo-social"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-historical",
+      "title": "历史地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "交叉分支",
+        "历史地理",
+        "变迁"
+      ],
+      "aliases": [
+        "Historical Geography",
+        "历史地理"
+      ],
+      "links": [],
+      "body": "历史地理学**研究历史时期（人类有文字记载以来的时期）地理面貌及其变迁**。它不是「历史 + 地理」的简单拼盘，而是用地理学的方法，研究**过去某一个时点的空间格局**，以及**这个格局如何演变到今天**。\n\n> 一句话：历史地理学研究的是「**过去的地理**」，不是「地理的历史」。研究对象是空间，方法是地理，材料来自历史文献与考古。\n\n## 四个主要研究方向\n| 方向 | 研究内容 | 例子 |\n|---|---|---|\n| 历史自然地理 | 河流、湖泊、海岸、气候、植被的变迁 | 黄河下游历史上的多次改道 |\n| 历史人文地理 | 人口、城镇、农业、交通的变迁 | 古代都城位置的选择与迁移 |\n| 历史地图与沿革地理 | 政区沿革、疆域变化、地名演变 | 历代行政区划的层级与边界变化 |\n| 历史地理文献研究 | 整理与解读地理古籍 | 《水经注》《徐霞客游记》等 |\n\n## 常用研究方法\n- **文献考据**：从史书、地方志、游记、奏折、契约中提取地理信息，这是最主要的材料来源。\n- **地图比对**：把古地图与现代地图叠加，找出河道、湖岸、城址的变化。\n- **地名学分析**：地名是「历史的地理化石」。含「埠」「渡」「桥」的地名暗示曾经的水运条件，含「屯」「营」的地名多与军事屯驻有关。\n- **考古与地层证据**：遗址分布、文化层、孢粉分析可以重建古代植被与气候。\n- **现代技术辅助**：用 [[geo-rs|遥感（RS）]] 识别古河道与古城遗址的痕迹，用 [[geo-gis|地理信息系统（GIS）]] 做历史地图的数字化与叠加分析。\n\n## 三个经典案例\n1. **黄河改道**：黄河下游在历史上有过多次大规模改道，每次都带来洪灾、改变水系，并迫使城镇迁移。研究黄河变迁必须结合史书中的决口记录、河工档案与现代地形数据。\n2. **中国古都的选择**：长安（今陕西西安）、洛阳、北京等古都的选址，综合考虑了地形防御、水运粮道、腹地农业和区域控制，是历史政治地理的经典题目。\n3. **湖泊的萎缩**：许多古代著名的湖泊（如古代的大野泽等）因泥沙淤积和围垦而消失或缩小，把古今地图叠加就能清楚看到变迁。\n\n## 中国历史地理学的重要奠基\n中国历史地理学有深厚的本土传统。**谭其骧**主编的《中国历史地图集》系统整理了历代疆域与政区，是这一领域的奠基性成果。《禹贡》《水经注》等古籍则是研究早期地理面貌的重要文献。\n\n> 阅读古代地理文献时要注意：古人用的地名、水系名称与今天不同，必须先做「**古今地名对照**」，否则很容易张冠李戴。\n\n## 为什么历史地理重要\n- **解释当下的格局**：今天的城市体系、行政区划、方言分布，都是历史累积的结果。\n- **服务现实决策**：城市规划中的历史街区保护、河流治理中的历史洪水参照、地名管理，都要用到历史地理。\n- **防止误读**：不理解历史上的自然环境，就会把自然变迁误判为人为破坏，或反过来。\n\n## 相关知识点\n- 河流与湖泊变迁的机制，见 [[geo-hydrology|水文地理学]]。\n- 区域的历史地理特征，见 [[geo-region|区域地理学]]。\n- 更长时间尺度的变化，见 [[geo-paleo|古地理学]]。\n- 早期重要的地理文献作者，见 [[cn-li-dao-yuan|郦道元]]。\n- 技术辅助手段，见 [[geo-3s|3S 集成]]。",
+      "outlinks": [
+        "geo-rs",
+        "geo-gis",
+        "geo-hydrology",
+        "geo-region",
+        "geo-paleo",
+        "cn-li-dao-yuan",
+        "geo-3s"
+      ],
+      "linkLabels": {
+        "geo-rs": "遥感（RS）",
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-hydrology": "水文地理学",
+        "geo-region": "区域地理学",
+        "geo-paleo": "古地理学",
+        "cn-li-dao-yuan": "郦道元",
+        "geo-3s": "3S 集成"
+      },
+      "backlinks": [
+        "geo-cross",
+        "geo-environmental",
+        "geo-index",
+        "geo-paleo",
+        "geo-region"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-tourism",
+      "title": "旅游地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "人文地理学",
+        "旅游地理",
+        "旅游资源"
+      ],
+      "aliases": [
+        "Tourism Geography",
+        "旅游地理",
+        "旅游资源"
+      ],
+      "links": [],
+      "body": "旅游地理学研究**旅游资源的分布、客流规律与旅游开发的区域效应**。它站在地理学的角度问：**人们为什么去那里旅游，去了之后发生了什么？**\n\n## 旅游资源的两大类\n| 类型 | 内容 | 例子 |\n|---|---|---|\n| 自然旅游资源 | 山水、气候、生物、特殊地貌 | 桂林山水、黄山、九寨沟、喀斯特与丹霞地貌 |\n| 人文旅游资源 | 古迹、民俗、宗教、城市景观、现代工程 | 故宫、敦煌莫高窟、丽江古城、三峡大坝 |\n\n资源的**独特性**越强、**组合**越好、**可达性**越高，吸引力越大。三样缺一，开发价值都会打折。\n\n## 旅游资源的评价维度\n| 维度 | 要问的问题 |\n|---|---|\n| 观赏性（美学价值） | 好不好看、有没有代表性景观？ |\n| 科学价值 | 有没有地质、生物、考古方面的独特意义？ |\n| 历史文化价值 | 有没有不可替代的历史文化内涵？ |\n| 集群状况 | 附近还有没有别的景点可以一起玩？ |\n| 地域组合 | 不同类型的景点能否形成互补？ |\n| 环境容量 | 一次能承载多少人而不被破坏？ |\n\n## 客流规律：为什么有的地方挤爆、有的地方空荡\n- **季节性**：海滨、山地、冰雪旅游有明显的旺季与淡季；节假日集中出行造成「峰谷差」。\n- **距离衰减**：客源地越远，来的游客越少；本地和周边游客构成近程市场的主力。\n- **交通指向**：高铁、机场的通达性直接决定客流规模，「高铁一通，游客倍增」是常见现象。\n- **旺季超载**：超过环境容量会导致景观破坏、体验下降，因此需要**预约限流**与**错峰引导**。\n\n## 旅游开发的双面效应\n| 正面 | 负面 |\n|---|---|\n| 带动就业和收入，促进地方经济 | 旺季拥挤、垃圾与污水增加 |\n| 促进传统文化保护与复兴 | 过度商业化使民俗表演化、失真 |\n| 改善交通与公共设施 | 景观被过度开发、生态受损 |\n| 提升地方知名度 | 房价与物价上涨，挤压本地居民生活 |\n\n> 所以旅游地理强调**可持续旅游**：在「保护—开发—受益」之间找平衡，核心手段是**环境容量控制**与**社区参与**，让当地居民也能从旅游中受益。\n\n## 旅游规划的基本思路\n1. **资源调查**：有哪些资源、什么等级、分布如何。\n2. **市场分析**：客源从哪来、偏好什么、什么季节来。\n3. **容量测算**：生态与设施能承载多少。\n4. **线路设计**：把景点按交通与时间合理串联。\n5. **配套建设**：交通、住宿、标识、厕所、应急设施。\n6. **监测调整**：定期评估资源与游客满意度，动态优化。\n\n## 相关知识点\n- 自然景观的地貌成因，见 [[geo-geomorph|地貌学]]。\n- 气候对旅游季节的影响，见 [[geo-climate|气候与气象学]]。\n- 民俗与文化遗产，见 [[geo-cultural|文化地理学]]。\n- 旅游流的空间分析，见 [[geo-gis|地理信息系统（GIS）]]。",
+      "outlinks": [
+        "geo-geomorph",
+        "geo-climate",
+        "geo-cultural",
+        "geo-gis"
+      ],
+      "linkLabels": {
+        "geo-geomorph": "地貌学",
+        "geo-climate": "气候与气象学",
+        "geo-cultural": "文化地理学",
+        "geo-gis": "地理信息系统（GIS）"
+      },
+      "backlinks": [
+        "geo-cultural",
+        "geo-human",
+        "geo-index"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-climate",
+      "title": "气候与气象学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "自然地理学",
+        "气候",
+        "气象",
+        "大气"
+      ],
+      "aliases": [
+        "Climatology",
+        "Meteorology",
+        "气候学",
+        "气象学"
+      ],
+      "links": [],
+      "body": "气候与气象学研究**大气的运动、天气现象与气候类型的分布**。它其实是两个词：\n\n- **气象**：某一时刻或短时间内的大气状态，比如「今天下午有雷阵雨」。\n- **气候**：一个地方**多年**的天气平均状况，比如「昆明四季如春」。\n\n区别一句话记住：**天气是「今天怎么样」，气候是「常年怎么样」**。二者时间尺度差得很远——短时天气变化属于气象学，长期规律属于气候学。\n\n## 五个基本气候带\n| 气候带 | 主要气候类型 | 典型特征 | 代表地区 |\n|---|---|---|---|\n| 热带 | 热带雨林气候、热带草原气候、热带沙漠气候、热带季风气候 | 全年高温，降水差异大 | 亚马孙平原、撒哈拉沙漠 |\n| 亚热带 | 亚热带季风气候、地中海气候 | 夏热冬温，季风或夏干冬雨 | 我国长江中下游、地中海沿岸 |\n| 温带 | 温带季风气候、温带海洋性气候、温带大陆性气候 | 四季分明，年温差大 | 我国华北、西欧、中亚 |\n| 寒带 | 苔原气候、冰原气候 | 终年寒冷，生长季极短 | 北冰洋沿岸、南极大陆 |\n| 干旱区 | 温带大陆性干旱气候、热带沙漠气候 | 降水稀少，蒸发旺盛 | 我国西北内陆 |\n\n## 影响气候的四大因素\n| 因素 | 作用方式 | 例子 |\n|---|---|---|\n| 纬度位置 | 决定太阳高度和热量 | 赤道终年炎热，两极终年寒冷 |\n| 海陆位置 | 影响水汽和气温年较差 | 同纬度的西欧温和湿润、中亚干旱 |\n| 地形 | 影响气温和降水分布 | 青藏高原海拔高、气温低；山地迎风坡多雨 |\n| 洋流 | 暖流增温增湿，寒流降温减湿 | 西欧受北大西洋暖流影响，冬季不冻 |\n\n## 天气与气团\n- **气团**：水平方向上温度、湿度比较均匀的一大团空气。冷气团和暖气团相遇的地方会形成**锋面**，锋面附近常有云雨。\n- **台风（热带气旋）**：在热带洋面生成，中心气压低、四周风狂雨暴，会给沿海带来风雨灾害，但也能缓解伏旱。\n- **季风**：因海陆热力差异，风向随季节显著反转。我国东部夏季吹来自海洋的偏南风（多雨），冬季吹来自内陆的偏北风（干冷）。\n- **秦岭—淮河一线**是中国重要的气候分界：以北是温带季风气候、冬季封冻，以南是亚热带季风气候、冬季不封冻。\n\n## 为什么气候重要\n气候决定了一个地方能种什么、几熟、能不能住人：水稻需要高温多雨，小麦更耐旱耐寒；干旱区必须靠灌溉农业。城市选址、建筑朝向、供暖区划分，全都以此为依据。\n\n## 相关知识点\n- 山脉与海洋如何塑造气候，见 [[geo-geomorph|地貌学]]。\n- 降水如何变成河流，见 [[geo-hydrology|水文地理学]]。\n- 气候是土壤与植被形成的第一推动力，见 [[geo-soil|土壤地理学]] 与 [[geo-biogeo|生物地理学]]。\n- 气候变化与人类活动，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-geomorph",
+        "geo-hydrology",
+        "geo-soil",
+        "geo-biogeo",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-geomorph": "地貌学",
+        "geo-hydrology": "水文地理学",
+        "geo-soil": "土壤地理学",
+        "geo-biogeo": "生物地理学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-biogeo",
+        "geo-economic",
+        "geo-geomorph",
+        "geo-hydrology",
+        "geo-index",
+        "geo-natural",
+        "geo-population",
+        "geo-soil",
+        "geo-tourism"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-region",
+      "title": "区域地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "区域地理学",
+        "分支学科",
+        "区域"
+      ],
+      "aliases": [
+        "Regional Geography",
+        "区域地理",
+        "区域研究"
+      ],
+      "links": [],
+      "body": "区域地理学**侧重对特定区域的自然与人文要素进行综合考察与比较，探究区域的独特性与联系**。它是地理学里最古老、也最「接地气」的板块——我们学的「中国地理」「世界地理」，都是区域地理。\n\n## 「区域」是什么意思\n**区域**是地球表层的一个空间单元，在自然、人文或管理上具有相对一致性。它不是天然存在的，而是人**划出来的**，因此划分目的不同，区域边界就不同。\n\n| 区域类型 | 划分依据 | 例子 |\n|---|---|---|\n| 自然区域 | 地形、气候、水文 | 长江流域、黄土高原、青藏高原 |\n| 行政区域 | 国家治理需要 | 省、市、县、乡 |\n| 经济区域 | 产业联系与经济联系 | 长江三角洲、粤港澳大湾区 |\n| 文化区域 | 语言、民俗 | 吴语区、客家文化区 |\n\n> 区域有四个基本属性：**层次性**（可大可小、层层嵌套）、**整体性**（内部要素相关联）、**差异性**（区域之间有区别）、**开放性**（不是封闭的，有物质与人员流动）。\n\n## 区域地理的两个核心动作\n1. **综合考察**：不只是罗列「有什么」，而是找出自然与人文要素之间的**因果链条**。\n   - 例如：青藏高原海拔高 → 气温低、空气稀薄 → 热量不足、生长期短 → 以高寒牧业为主 → 聚落沿河谷分布、人口稀少。\n2. **区域比较**：把两个或多个区域放在一起，找出**共性与差异**，从而看清各自的独特性。\n   - 例如：同样是沿海，长江三角洲与珠江三角洲在腹地纵深、产业结构和城市体系上差异明显。\n\n## 区域分析的常用框架\n| 维度 | 要问的问题 |\n|---|---|\n| 位置 | 在哪个纬度、临不临海、周边是谁？ |\n| 自然条件 | 地形、气候、水文、土壤、植被怎样？ |\n| 资源禀赋 | 土地、水、矿产、能源、生物资源如何？ |\n| 人口与城市 | 人有多少、集中在哪、城市体系怎样？ |\n| 产业与经济 | 主导产业是什么、在全国中的地位如何？ |\n| 交通与联系 | 靠什么与外界联系、枢纽在哪里？ |\n| 问题与对策 | 面临什么瓶颈、下一步往哪走？ |\n\n## 为什么要做区域地理\n- **服务国家与地方决策**：区域规划、主体功能区划、国土空间规划都以区域研究为底本。\n- **理解差异、尊重差异**：不同区域的条件不同，不能照搬同一套发展模式。\n- **认识自己的家乡**：区域地理最能回答「我住的地方为什么是这样」。\n\n## 中国综合地理的宏观格局\n- **地势三级阶梯**：青藏高原为第一级，内蒙古高原—黄土高原—云贵高原及四川盆地为第二级，东部平原丘陵为第三级，西高东低、呈阶梯状下降。\n- **南北分异**：以秦岭—淮河为界，分为北方与南方两大自然地理区，在水热条件、作物制度、民居形态上差异显著。\n- **东西分异**：从东向西由森林过渡到草原再到荒漠，体现经度地带性。\n- **四大地理区域**：北方地区、南方地区、西北地区、青藏地区，是中学地理最基本的区域划分。\n\n## 相关知识点\n- 区域的整体性与分异规律，见 [[geo-synthesis|综合自然地理学]]。\n- 区域经济的布局与差距，见 [[geo-economic|经济地理学]]。\n- 区域的自然基底，见 [[geo-natural|自然地理学]]。\n- 区域的历史变迁，见 [[geo-historical|历史地理学]]。\n- 制图表达区域特征，见 [[geo-cartography|地图学]]。",
+      "outlinks": [
+        "geo-synthesis",
+        "geo-economic",
+        "geo-natural",
+        "geo-historical",
+        "geo-cartography"
+      ],
+      "linkLabels": {
+        "geo-synthesis": "综合自然地理学",
+        "geo-economic": "经济地理学",
+        "geo-natural": "自然地理学",
+        "geo-historical": "历史地理学",
+        "geo-cartography": "地图学"
+      },
+      "backlinks": [
+        "geo-cross",
+        "geo-environmental",
+        "geo-gisci",
+        "geo-historical",
+        "geo-index",
+        "geo-regional"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-regional",
+      "title": "区域地理学（案例与方法）",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "区域地理",
+        "区域比较",
+        "案例"
+      ],
+      "aliases": [
+        "Regional Method",
+        "区域分析"
+      ],
+      "links": [],
+      "body": "这个页面承接 [[geo-region|区域地理学]]，把「综合考察」与「区域比较」两个动作落到**具体案例**上，用于练习如何读一个区域、如何比较两个区域。\n\n## 案例一：长江三角洲\n- **位置**：长江入海口，濒临东海，是长江黄金水道的出海门户。\n- **自然**：地势低平、水网密布，亚热带季风气候，夏季高温多雨、冬季温和少雨。\n- **人口与城市**：城镇化率高，城市密集，上海为中心，南京、杭州、苏州、宁波等构成多中心体系。\n- **产业**：先进制造、金融、航运、科创并重，产业链完整。\n- **问题**：土地资源紧张、生态环境压力大、产业同质竞争。\n- **方向**：一体化发展，强化分工协作与生态共保。\n\n## 案例二：塔里木盆地\n- **位置**：新疆南部，深处内陆，距海遥远。\n- **自然**：极端干旱，温带大陆性干旱气候，盆地中心是塔克拉玛干沙漠，边缘山地有冰雪融水形成的绿洲。\n- **水文**：塔里木河是我国最长的内流河，靠高山冰雪融水补给，夏季水量大、冬季易断流。\n- **人口与产业**：人口沿绿洲分布，绿洲农业以棉花、瓜果为主，石油天然气资源丰富。\n- **问题**：水资源约束强、荒漠化风险、生态脆弱。\n- **方向**：以水定地、节水农业、生态输水与防沙治沙。\n\n## 区域比较：把两地把在一张表里\n| 对比项 | 长江三角洲 | 塔里木盆地 |\n|---|---|---|\n| 气候 | 亚热带季风，湿润 | 温带大陆性干旱，极干燥 |\n| 水源 | 降水与河网，充足 | 冰雪融水，依赖绿洲 |\n| 人口密度 | 高 | 低，沿绿洲集中 |\n| 主导产业 | 制造、金融、航运、科创 | 绿洲农业、能源 |\n| 主要限制 | 土地与生态环境压力 | 水资源极度短缺 |\n| 发展关键词 | 一体化、高质量 | 节水、生态保护 |\n\n> 比较的意义不是「谁更好」，而是看清**各自的约束条件不同，发展路径就不能相同**。\n\n## 读一个区域的五步法\n1. **定位**：先在地图上确定经纬度、海陆位置、周边邻接。\n2. **拆要素**：地形 → 气候 → 水文 → 土壤植被，逐层铺开。\n3. **找联系**：自然要素之间如何作用，人文要素如何适应自然。\n4. **看格局**：人口、城市、产业在空间上怎样分布，为什么这样分布。\n5. **提问题与对策**：这个区域的核心矛盾是什么，可行的出路在哪里。\n\n## 相关知识点\n- 区域的概念与分析方法，见 [[geo-region|区域地理学]]。\n- 绿洲与荒漠化的机制，见 [[geo-hydrology|水文地理学]]、[[geo-soil|土壤地理学]]。\n- 长三角的城市体系，见 [[geo-settlement|聚落地理学]]。\n- 区域数据在哪里、怎么分析，见 [[geo-gis|地理信息系统（GIS）]]。",
+      "outlinks": [
+        "geo-region",
+        "geo-hydrology",
+        "geo-soil",
+        "geo-settlement",
+        "geo-gis"
+      ],
+      "linkLabels": {
+        "geo-region": "区域地理学",
+        "geo-hydrology": "水文地理学",
+        "geo-soil": "土壤地理学",
+        "geo-settlement": "聚落地理学",
+        "geo-gis": "地理信息系统（GIS）"
+      },
+      "backlinks": [
+        "geo-cultural",
+        "geo-geomorph",
+        "geo-human",
+        "geo-hydrology",
+        "geo-index",
+        "geo-political",
+        "geo-synthesis"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-gnss",
+      "title": "全球导航卫星系统（GNSS）",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "地理信息技术",
+        "GNSS",
+        "定位"
+      ],
+      "aliases": [
+        "GNSS",
+        "GPS",
+        "北斗",
+        "导航卫星",
+        "全球定位系统"
+      ],
+      "links": [],
+      "body": "**全球导航卫星系统（GNSS）** 是所有卫星导航定位系统的统称，用于**在任意时间、任意地点给出精确的三维位置与时间**。\n\n## GNSS 包括哪些系统\n| 系统 | 所属国家/地区 | 说明 |\n|---|---|---|\n| GPS | 美国 | 最早建成并全球使用，所以日常口语常把定位叫「用 GPS」 |\n| 北斗卫星导航系统（BDS） | 中国 | 我国自主建设、独立运行的全球卫星导航系统，已建成并向全球提供服务，还具备短报文通信能力 |\n| GLONASS | 俄罗斯 | 全球覆盖 |\n| Galileo | 欧盟 | 全球覆盖 |\n\n> **GNSS 是总称，GPS 只是其中一家。** 说「GNSS 定位」比说「GPS 定位」更准确。\n\n## 定位原理：三球交会\n1. 卫星持续广播信号，其中包含自己的位置和发送时刻。\n2. 接收机测出信号传播时间，乘以光速得到到卫星的距离。\n3. 一颗卫星定一个球面，两颗定一条圆弧，**三颗定出空间一点**。\n4. 实际上还需要第 4 颗卫星来校正接收机时钟误差，所以常需锁定至少 4 颗卫星。\n\n> 难点在于时钟：卫星上的原子钟极准，而接收机的手表很便宜，差一点点时间就会造成巨大距离误差，因此要用第 4 颗卫星「补时间」。\n\n## 精度等级\n| 类型 | 典型精度 | 使用方式 |\n|---|---|---|\n| 单点定位 | 米级到十几米 | 手机导航、共享单车 |\n| 差分定位（DGPS） | 亚米级到米级 | 需要基准站改正 |\n| 实时动态差分（RTK） | 厘米级 | 测绘、施工放样、精准农业 |\n| 后处理高精度 | 厘米级甚至毫米级 | 地壳形变监测、大坝变形监测 |\n\n## 主要应用\n- **导航与出行**：车载导航、手机地图、共享出行、无人机与自动驾驶。\n- **测绘与工程**：控制测量、施工放样、管线与地籍测量。\n- **大地测量与地球科学**：监测板块运动、地面沉降、海平面变化。\n- **精准农业**：农机自动驾驶与变量施肥。\n- **应急救援**：求救定位、通信与指挥调度（北斗具备短报文通信能力，在无地面信号的地区仍能发消息）。\n- **授时**：为电网、通信网、金融系统提供统一时间基准。\n\n## 为什么 GNSS 对地理学如此关键\n地理学的所有数据都要有**坐标**才能进地图、才能做空间分析。GNSS 让「**每一个观测点都可以被精确定位并记录下来**」，是野外调查、遥感地面验证、GIS 数据更新的基础设施。\n\nGNSS 与地图的结合还带来一个重要概念：**坐标系**。同一个点的经纬度在不同坐标系统下数值不同，我国常用的有 2000 国家大地坐标系（CGCS2000）等，实际工作中必须声明所用坐标系，否则会出现几十米到上百米的错位。\n\n## 与其他技术的关系\nGNSS 提供**位置**，[[geo-rs|遥感（RS）]] 提供**影像与光谱数据**，[[geo-gis|地理信息系统（GIS）]] 负责**管理、分析与制图**，三者合称 [[geo-3s|3S 集成]]。\n\n## 相关知识点\n- 技术板块总述，见 [[geo-gisci|地理信息科学与技术]]。\n- 定位坐标如何画出地图，见 [[geo-cartography|地图学]]。\n- 定位数据支撑野外地理调查，见 [[geo-natural|自然地理学]]。",
+      "outlinks": [
+        "geo-rs",
+        "geo-gis",
+        "geo-3s",
+        "geo-gisci",
+        "geo-cartography",
+        "geo-natural"
+      ],
+      "linkLabels": {
+        "geo-rs": "遥感（RS）",
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-3s": "3S 集成",
+        "geo-gisci": "地理信息科学与技术",
+        "geo-cartography": "地图学",
+        "geo-natural": "自然地理学"
+      },
+      "backlinks": [
+        "geo-3s",
+        "geo-cartography",
+        "geo-gis",
+        "geo-gisci",
+        "geo-index",
+        "geo-rs"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-population",
+      "title": "人口地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "人文地理学",
+        "人口",
+        "人口迁移"
+      ],
+      "aliases": [
+        "Population Geography",
+        "人口地理",
+        "人口分布"
+      ],
+      "links": [],
+      "body": "人口地理学研究**人口的数量、结构、增长与迁移在地球表层的分布规律**。它与聚落地理学常被合称「人口与聚落地理学」。\n\n## 人口分布为什么极不均匀\n全球人口高度集中在少数地区，主要原因有四：\n\n| 原因 | 说明 | 例子 |\n|---|---|---|\n| 地形 | 平原、河谷更易居住和耕作 | 长江中下游平原、恒河平原人口稠密 |\n| 气候 | 过冷、过热、过干都不宜居 | 撒哈拉、南极、西伯利亚人迹罕至 |\n| 水源 | 水是生存和生产的前提 | 河流沿岸与绿洲集中分布 |\n| 经济与历史 | 产业与城市吸引人口集聚 | 沿海城市带、大都市圈 |\n\n**人口密度** = 人口数 ÷ 面积（人/平方千米），是最直观的分布指标。\n\n## 人口增长与人口转变\n- **自然增长**由出生率与死亡率共同决定：出生率减死亡率就是**自然增长率**。\n- **人口转变模式**通常经历「高出生高死亡 → 高出生低死亡 → 低出生低死亡」三个阶段。目前多数发达国家处于第三阶段，部分发展中国家仍处在第二到第三阶段之间。\n- **人口年龄结构**决定社会负担：少儿与老年人口比例高、劳动年龄人口比例低时，抚养负担重。\n- **人口红利**：劳动年龄人口占比高、负担轻的时期，有利于经济快速增长；红利期过后需要靠提高生产率来接续。\n\n## 人口迁移：推拉理论\n- **推力**（迁出地的不利因素）：就业机会少、收入低、环境恶化、灾害。\n- **拉力**（迁入地的有利因素）：就业机会多、收入高、教育医疗条件好。\n- **中间障碍**：距离、交通成本、语言与制度限制。\n\n迁移的方向规律通常是：**乡村 → 城市**（城镇化）、**欠发达地区 → 发达地区**、**内陆 → 沿海**。\n\n## 我国人口的基本特征\n- **总量大**：长期是世界上人口最多的国家之一。\n- **分布不均**：以 [[geo-human|黑河—腾冲线]] 为界，东密西疏。\n- **城镇化持续推进**：大量人口由乡村迁入城市，城市群成为人口主要承载空间。\n- **老龄化加深**：老年人口比重上升，养老、医疗、劳动力供给成为重要议题。\n- **流动人口规模大**：农民工跨区域流动是改革开放以来最显著的人口现象之一。\n\n## 相关知识点\n- 人口集中的地区也是聚落密集的地区，见 [[geo-settlement|聚落地理学]]。\n- 人口分布的自然基础，见 [[geo-climate|气候与气象学]]、[[geo-geomorph|地貌学]]。\n- 用地图展示人口分布，见 [[geo-cartography|地图学]]、[[geo-gis|地理信息系统（GIS）]]。\n- 人口与社会差异的关系，见 [[geo-social|社会地理学]]。",
+      "outlinks": [
+        "geo-human",
+        "geo-settlement",
+        "geo-climate",
+        "geo-geomorph",
+        "geo-cartography",
+        "geo-gis",
+        "geo-social"
+      ],
+      "linkLabels": {
+        "geo-human": "黑河—腾冲线",
+        "geo-settlement": "聚落地理学",
+        "geo-climate": "气候与气象学",
+        "geo-geomorph": "地貌学",
+        "geo-cartography": "地图学",
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-social": "社会地理学"
+      },
+      "backlinks": [
+        "geo-economic",
+        "geo-gis",
+        "geo-human",
+        "geo-index",
+        "geo-settlement",
+        "geo-social"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-human",
+      "title": "人文地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "人文地理学",
+        "分支学科"
+      ],
+      "aliases": [
+        "Human Geography",
+        "人文地理"
+      ],
+      "links": [],
+      "body": "人文地理学研究**人类活动与地理环境的关系**，以及**社会、经济、文化现象的空间分布**。它问的是「人在哪里、为什么在那里、在那里做了什么，又如何改变了那里」。\n\n一句话对比：自然地理研究「地」，人文地理研究「人与地」。\n\n## 主要分支\n| 分支 | 研究对象 | 典型问题 |\n|---|---|---|\n| [[geo-economic|经济地理学]] | 工农业布局、交通、商贸、区域经济 | 钢铁厂为什么建在港口？高铁怎样改变城市？ |\n| [[geo-population|人口地理学]] | 人口增长、迁移与分布 | 为什么人口集中在东部沿海？ |\n| [[geo-settlement|聚落地理学]] | 城市与乡村的空间结构 | 城市为什么有「市中心—郊区」的圈层？ |\n| [[geo-cultural|文化地理学]] | 语言、宗教、民俗的空间差异 | 方言区是怎么划出来的？ |\n| [[geo-social|社会地理学]] | 社会群体的空间差异与空间公平 | 不同收入群体的居住区为何分隔？ |\n| [[geo-political|政治地理学]] | 国家疆域与地缘政治 | 国界怎么划？海峡为什么重要？ |\n| [[geo-tourism|旅游地理学]] | 旅游资源、客流与旅游开发 | 为什么景区旺季挤爆、淡季空荡？ |\n\n## 人地关系：一条演进的主线\n| 阶段 | 人地关系 | 典型表现 |\n|---|---|---|\n| 采集渔猎时代 | 依赖、敬畏自然 | 逐水草而居，环境决定性强 |\n| 农业社会 | 改造自然，初步出现矛盾 | 开垦荒地、灌溉农田，局部水土流失 |\n| 工业社会 | 大规模征服自然，矛盾激化 | 资源过度开采、污染严重、生态退化 |\n| 当代 | 追求协调共生 | 可持续发展、生态文明 |\n\n> 地理学把这叫**人地关系地域系统**：人与地在特定区域里相互作用，形成一个不可分割的系统。\n\n## 人文地理的空间概念\n- **区位**：一个事物为什么选在这个位置（市场、原料、交通、政策都影响区位选择）。\n- **空间结构**：点（城市、工厂）、线（铁路、河流）、面（农田、功能区）如何组合。\n- **空间相互作用**：两地之间的货物、人口、信息流动，距离越远、流动越少（距离衰减）。\n- **核心—边缘**：发达的核心区与相对落后的边缘区之间存在支配与依赖关系。\n\n## 中国人口分布的一条分界线\n**黑河—腾冲线（胡焕庸线）**：从黑龙江黑河到云南腾冲画一条线，线以东约占国土面积 43%，却居住着绝大部分人口。它揭示了我国人口分布「东密西疏」的基本格局，与地形、气候、经济格局高度吻合。\n\n## 相关知识点\n- 人文活动的自然基础，见 [[geo-natural|自然地理学]]。\n- 把人文要素放回具体区域，见 [[geo-regional|区域地理学]]。\n- 人类活动的空间数据如何管理分析，见 [[geo-gis|地理信息系统（GIS）]]。",
+      "outlinks": [
+        "geo-economic",
+        "geo-population",
+        "geo-settlement",
+        "geo-cultural",
+        "geo-social",
+        "geo-political",
+        "geo-tourism",
+        "geo-natural",
+        "geo-regional",
+        "geo-gis"
+      ],
+      "linkLabels": {
+        "geo-economic": "经济地理学",
+        "geo-population": "人口地理学",
+        "geo-settlement": "聚落地理学",
+        "geo-cultural": "文化地理学",
+        "geo-social": "社会地理学",
+        "geo-political": "政治地理学",
+        "geo-tourism": "旅游地理学",
+        "geo-natural": "自然地理学",
+        "geo-regional": "区域地理学",
+        "geo-gis": "地理信息系统（GIS）"
+      },
+      "backlinks": [
+        "geo-cross",
+        "geo-gisci",
+        "geo-index",
+        "geo-natural",
+        "geo-population"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-social",
+      "title": "社会地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "人文地理学",
+        "社会地理",
+        "空间公平"
+      ],
+      "aliases": [
+        "Social Geography",
+        "社会地理",
+        "空间公平"
+      ],
+      "links": [],
+      "body": "社会地理学研究**社会群体、社会关系与社会问题在空间上的表现**，关注不同人群在地理空间中的分布差异、隔离与公平。它与文化地理学、政治地理学常被合称「文化、社会与政治地理学」。\n\n一句话区分：文化地理看「文化在哪」，社会地理看「谁在哪、是否公平」。\n\n## 核心概念一：社会空间与居住分异\n- **社会空间**是承载社会关系的空间，小区、街区、通勤圈都是社会空间。\n- **居住分异**：不同收入、职业、族群的人口在居住空间上相对集中、彼此分隔。\n  - 高档住宅区常位于环境好、视野佳的区位，普通住宅区则集中于地价较低的外围或老旧城区。\n  - 分异过度会削弱社会交往、加剧机会不平等，因此**混合居住**（保障房与商品房配建）成为常见政策方向。\n\n## 核心概念二：空间公平与公共服务可达性\n- **可达性**：居民到学校、医院、公园、地铁站的方便程度，用时间或距离衡量。\n- **空间公平**：公共服务设施在空间上的分布是否让不同群体都能公平享用。\n  - 优质学校、三甲医院往往集中在中心城区，郊区和乡村居民的通勤成本更高，属于可达性劣势。\n  - 无障碍设施（坡道、盲道、电梯）的有无，直接影响老年人、残障人士的空间权利。\n\n## 核心概念三：社会问题的空间视角\n| 社会问题 | 空间表现 | 地理对策 |\n|---|---|---|\n| 老龄化 | 老城区老年人口集中，乡村空心化 | 就近配置养老与医疗设施、适老化改造 |\n| 教育资源不均 | 学区房价格高企、校际差距大 | 集团化办学、教师轮岗、多校划片 |\n| 通勤压力 | 职住分离、早晚高峰拥堵 | 发展轨道交通、增加职住平衡的就业节点 |\n| 住房问题 | 房价上涨、租赁住房不足 | 增加保障性住房供给、完善租赁市场 |\n| 公共卫生 | 医疗资源分布不均、应急半径大 | 分级诊疗、完善基层医疗与应急体系 |\n\n## 核心概念四：社区与地方依恋\n- **社区**是城市社会空间的基本单元，社区凝聚力影响治安、互助与公共事务参与。\n- **地方依恋**是居民对居住地的情感联结，是社区参与和共同维护的动机来源。\n- 老城更新中若只做「拆旧建新」，容易破坏原有社会网络，因此**保留原住民、微改造**的方式越来越受重视。\n\n## 相关知识点\n- 人口分布与迁移，见 [[geo-population|人口地理学]]。\n- 城市功能结构与居住区分布，见 [[geo-settlement|聚落地理学]]。\n- 文化差异的成因，见 [[geo-cultural|文化地理学]]。\n- 用空间数据分析可达性，见 [[geo-gis|地理信息系统（GIS）]]。",
+      "outlinks": [
+        "geo-population",
+        "geo-settlement",
+        "geo-cultural",
+        "geo-gis"
+      ],
+      "linkLabels": {
+        "geo-population": "人口地理学",
+        "geo-settlement": "聚落地理学",
+        "geo-cultural": "文化地理学",
+        "geo-gis": "地理信息系统（GIS）"
+      },
+      "backlinks": [
+        "geo-cultural",
+        "geo-environmental",
+        "geo-human",
+        "geo-index",
+        "geo-population"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-biogeo",
+      "title": "生物地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "自然地理学",
+        "生物地理",
+        "生态系统"
+      ],
+      "aliases": [
+        "Biogeography",
+        "生物地理",
+        "植被地理"
+      ],
+      "links": [],
+      "body": "生物地理学研究**动植物、生态系统的空间格局**，也就是「什么生物长在哪里、为什么长在那里」。它与土壤地理学常被合称「土壤与生物地理学」。\n\n## 水平地带性：从赤道到两极\n热量和水分随纬度变化，植被和动物也跟着变。以北半球大陆为例，自南向北依次出现：\n\n| 植被带 | 气候背景 | 特征 |\n|---|---|---|\n| 热带雨林 | 终年高温多雨 | 常绿、层次复杂、物种极丰富 |\n| 亚热带常绿阔叶林 | 亚热带季风气候 | 终年常绿、叶片革质 |\n| 温带落叶阔叶林 | 温带季风或海洋性气候 | 夏季枝繁叶茂、冬季落叶 |\n| 亚寒带针叶林 | 冬季严寒漫长 | 针叶、耐寒，成片分布 |\n| 温带草原 | 半湿润到半干旱 | 草本为主，是重要牧区 |\n| 荒漠 | 干旱 | 植被稀疏，植物耐旱 |\n| 苔原 | 寒带 | 苔藓地衣为主，无乔木 |\n\n## 垂直地带性：从山脚到山顶\n**海拔每升高 100 米，气温约下降 0.6℃**，所以一座高山从山脚到山顶，植被会像从低纬走向高纬一样依次更替。赤道附近的高山（如非洲乞力马扎罗山）能在一座山上看到从雨林到冰川的完整序列。\n\n> 口诀：**纬度决定水平带，海拔决定垂直带**。山地垂直带谱的复杂程度，取决于这座山所在纬度与相对高度。\n\n## 生物多样性为什么分布不均\n- **热带雨林**物种最丰富：热量高、水分足、生境稳定、演化时间长。\n- **岛屿**常有独特物种：与大陆长期隔离，生物独立演化，如澳大利亚的有袋类动物。\n- 生物多样性热点地区往往也面临最大的破坏压力，保护与开发矛盾突出。\n\n## 生态系统服务\n生态系统不只「好看」，它给人类提供了实际服务：森林涵养水源、防风固沙；湿地净化水质、调蓄洪水；草原保持水土；植物固碳释氧、调节气候。破坏植被的后果是连锁的——砍掉山区森林，水土流失加剧、河流含沙量上升、下游洪涝风险增加。\n\n## 相关知识点\n- 气候是植被带形成的第一推动力，见 [[geo-climate|气候与气象学]]。\n- 土壤条件决定植被长势，见 [[geo-soil|土壤地理学]]。\n- 山脉造成的垂直分异，见 [[geo-geomorph|地貌学]]。\n- 生态保护与生态修复，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-climate",
+        "geo-soil",
+        "geo-geomorph",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-climate": "气候与气象学",
+        "geo-soil": "土壤地理学",
+        "geo-geomorph": "地貌学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-climate",
+        "geo-index",
+        "geo-natural",
+        "geo-paleo",
+        "geo-rs",
+        "geo-soil"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-hydrology",
+      "title": "水文地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "自然地理学",
+        "水文",
+        "河流",
+        "水循环"
+      ],
+      "aliases": [
+        "Hydrology",
+        "水文地理",
+        "水文学"
+      ],
+      "links": [],
+      "body": "水文地理学研究**地表水与地下水的分布、循环及特征**。水是自然环境里最活跃的要素——它随地形流动、随气温相变、随降水补给，把地貌、气候、土壤、生物全串在一起。\n\n## 水循环：地理学里最重要的循环之一\n- **海陆间循环**：海洋水蒸发 → 水汽输送到陆地上空 → 降水 → 地表径流或地下径流 → 回到海洋。这是**最重要的循环**，它让陆地上的淡水资源不断更新。\n- **陆地内循环**：陆地上的水蒸发后又降回陆地，水量小，主要发生在内陆地区。\n- **海上内循环**：海洋蒸发又降回海洋，水量最大，但与陆地淡水关系最小。\n\n> 人类活动主要影响的是**地表径流**这一段：修水库蓄水、跨流域调水、抽取地下水、城市化让地面不透水。\n\n## 河流：水系与流域\n| 概念 | 含义 |\n|---|---|\n| 水系 | 一条干流加上所有支流构成的水网 |\n| 流域 | 河流集水的整个区域，边界叫**分水岭** |\n| 外流河 | 最终注入海洋的河流，如长江、黄河、珠江 |\n| 内流河 | 最终注入内陆湖泊或消失在沙漠中的河流，如塔里木河 |\n| 汛期 | 河水明显上涨的时段，多由雨季或融雪造成 |\n| 含沙量 | 单位水体携带泥沙的多少，黄河以含沙量极高闻名 |\n\n- **长江**是我国第一长河，全长约 6300 公里，自西向东在上海附近注入东海。\n- **黄河**含沙量居世界大河前列，泥沙主要来自黄土高原的水土流失，下游因泥沙淤积成为「地上河」。\n- **塔里木河**是我国最长的内流河，靠高山冰雪融水补给，夏季水量最大、冬季常断流。\n\n## 地下水\n- 埋藏在地表以下岩土孔隙中的水叫**地下水**，靠降水下渗补给。\n- 埋藏较浅、能被植物利用的**潜水**最易受污染；埋藏深的**承压水**不易污染，但补给慢、一旦抽干难以恢复。\n- **过量开采**地下水的后果：地下水位下降、地面沉降、沿海地区海水入侵。\n\n## 湖泊与湿地\n湖泊是天然的蓄水池，能调节河流径流、改善小气候。湿地被称为「地球之肾」，有净化水质、蓄洪防旱、维护生物多样性的作用。\n\n## 相关知识点\n- 河流的侵蚀与堆积塑造地貌，见 [[geo-geomorph|地貌学]]。\n- 降水是水循环的主要补给来源，见 [[geo-climate|气候与气象学]]。\n- 水资源短缺与水污染治理，见 [[geo-environmental|环境地理学]]。\n- 流域作为区域研究的单元，见 [[geo-regional|区域地理学]]。",
+      "outlinks": [
+        "geo-geomorph",
+        "geo-climate",
+        "geo-environmental",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-geomorph": "地貌学",
+        "geo-climate": "气候与气象学",
+        "geo-environmental": "环境地理学",
+        "geo-regional": "区域地理学"
+      },
+      "backlinks": [
+        "geo-climate",
+        "geo-geomorph",
+        "geo-historical",
+        "geo-index",
+        "geo-natural",
+        "geo-regional",
+        "geo-soil"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-soil",
+      "title": "土壤地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "自然地理学",
+        "土壤",
+        "土地"
+      ],
+      "aliases": [
+        "Soil Geography",
+        "土壤地理",
+        "土壤学"
+      ],
+      "links": [],
+      "body": "土壤地理学研究**土壤的形成、分布及其空间规律**。土壤是岩石经过长期风化、再被生物改造而成的疏松表层，是植物扎根的地方，也是几乎所有陆地生命的粮仓。\n\n## 土壤是怎么形成的\n五大成土因素：**母质、气候、生物、地形、时间**（合称「五大成土因素」），再加上人类活动的影响。\n\n- **母质**：岩石风化物，决定土壤最初的矿物成分和颗粒粗细。\n- **气候**：热量和水分决定风化速度与淋溶强度，是最重要的外部条件。\n- **生物**：植物、动物、微生物提供有机质，是土壤区别于岩石的关键。**没有生物就没有土壤**。\n- **地形**：影响排水和物质搬运，坡度陡的地方土层薄、易流失。\n- **时间**：土壤发育很慢，形成 1 厘米厚的土层往往需要成百上千年。\n\n## 土壤的剖面分层\n从地面往下挖一个坑，通常能看到这样的层次：\n\n| 层次 | 名称 | 特征 |\n|---|---|---|\n| 最上 | 枯枝落叶层 | 地表未分解的植物残体 |\n| 上层 | 腐殖质层 | 颜色深、有机质丰富，最肥沃 |\n| 中层 | 淋溶层 | 可溶物质被水带向下层，颜色较浅 |\n| 下层 | 淀积层 | 承接上层淋洗下来的物质，质地紧实 |\n| 底部 | 母质层 | 未完全风化的岩石碎屑 |\n\n## 我国主要土壤类型与分布\n| 土壤名称 | 主要分布 | 特点与农业价值 |\n|---|---|---|\n| 黑土 | 东北平原 | 有机质含量高、土质疏松，被称为「耕地中的大熊猫」 |\n| 黄土 | 黄土高原 | 土质疏松、垂直节理发育，易被流水侵蚀形成沟壑 |\n| 红壤 | 长江以南丘陵 | 高温多雨淋溶强，呈酸性、较黏重，需改良 |\n| 紫色土 | 四川盆地 | 由紫色砂页岩风化而成，矿质养分较丰富 |\n| 水稻土 | 南方水田区 | 长期淹水耕作形成，是人类活动改造土壤的典型 |\n| 盐碱土 | 西北、华北干旱半干旱区 | 蒸发旺盛、盐分在地表聚集，抑制作物生长 |\n\n## 土壤是「可更新但很脆弱」的资源\n- 形成极慢、流失极快：一场暴雨可能冲走几十年积累的表土，因此**水土流失**是重大生态问题。\n- 黄土高原的水土流失使黄河含沙量极高，治理措施包括植树种草、修筑梯田、打坝淤地。\n- 土壤污染（重金属、农药、化肥过量）会沿食物链传递，治理成本远高于预防成本。\n\n## 相关知识点\n- 气候与地形是成土的两大外部条件，见 [[geo-climate|气候与气象学]]、[[geo-geomorph|地貌学]]。\n- 流水侵蚀与黄土高原沟壑地貌，见 [[geo-hydrology|水文地理学]]。\n- 土壤决定植被类型，见 [[geo-biogeo|生物地理学]]。\n- 耕地保护与土地退化治理，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-climate",
+        "geo-geomorph",
+        "geo-hydrology",
+        "geo-biogeo",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-climate": "气候与气象学",
+        "geo-geomorph": "地貌学",
+        "geo-hydrology": "水文地理学",
+        "geo-biogeo": "生物地理学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-biogeo",
+        "geo-climate",
+        "geo-index",
+        "geo-natural",
+        "geo-paleo",
+        "geo-regional"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-cultural",
+      "title": "文化地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "人文地理学",
+        "文化地理",
+        "语言",
+        "宗教"
+      ],
+      "aliases": [
+        "Cultural Geography",
+        "文化地理",
+        "语言地理",
+        "宗教地理"
+      ],
+      "links": [],
+      "body": "文化地理学研究**语言、宗教、民俗等文化现象的空间分布与区域差异**。它关心的是：文化在什么地方长成什么样子，又是怎样随人群流动而扩散、融合、变异的。\n\n## 文化区：文化现象的空间分区\n**文化区**是文化特征相对一致的地理区域。划分依据可以是语言、宗教、饮食、建筑、服饰和生产方式。\n\n- 中国的**方言区**就是典型的文化区：北方方言、吴方言、湘方言、赣方言、客家方言、闽方言、粤方言等，其边界往往与地形（山脉、河流）和历史行政区划高度吻合。\n- 文化区之间常有**过渡带**，不是一刀切的分界线。方言在相邻地区往往能逐渐听懂，越走越远才完全不同。\n\n## 文化扩散：文化怎样传播\n| 类型 | 含义 | 例子 |\n|---|---|---|\n| 扩展扩散 | 从源地向外一圈圈传开，密度递减 | 一种饮食习惯从发源地向四周流传 |\n| 迁移扩散 | 随人群迁移整块搬到新地方 | 移民把家乡的语言、饮食带到外地 |\n\n## 语言与地理\n- 语言分布受**地形阻隔**和**历史迁徙**双重影响：山区容易形成「十里不同音」，平原地区语言较统一。\n- 语言也会「死亡」：使用人数过少、代际传承中断就会消失，因此语言保护是文化保护的重要内容。\n- 地名是语言的「活化石」：「哈尔滨」「齐齐哈尔」保留了当地民族语言的痕迹。\n\n## 宗教与地理\n- 宗教有发源地、扩散路线和分布区：佛教源于古印度、基督教源于西亚、伊斯兰教源于阿拉伯半岛。\n- 宗教建筑景观（寺庙、教堂、清真寺）是识别文化区的重要标志。\n- 宗教习俗影响生活方式与聚落形态，如某些地区饮食禁忌、节庆时间、建筑朝向。\n\n## 民俗与生活景观\n民居最能反映「人如何适应自然」：黄土高原的窑洞利用黄土的直立性保暖避风；南方湿热地区的干栏式建筑架空通风防潮；北方草原的蒙古包便于拆装转场游牧。**民居形式差异，本质是人对当地自然条件的不同适应**。\n\n## 文化与地方认同\n- **地方感**：人对某个地方的情感依附，「家乡」就是最典型的地方认同。\n- **文化全球化与本土化**：连锁快餐、流行音乐全球扩散，同时各地也出现「本土文化复兴」的对冲。\n- 文化景观的保护（历史街区、传统村落）已成为城镇化中必须面对的课题。\n\n## 相关知识点\n- 民居对自然条件的适应，见 [[geo-natural|自然地理学]]。\n- 文化差异与群体关系，见 [[geo-social|社会地理学]]。\n- 传统村落的区域特征，见 [[geo-regional|区域地理学]]。\n- 文化遗产型旅游资源，见 [[geo-tourism|旅游地理学]]。",
+      "outlinks": [
+        "geo-natural",
+        "geo-social",
+        "geo-regional",
+        "geo-tourism"
+      ],
+      "linkLabels": {
+        "geo-natural": "自然地理学",
+        "geo-social": "社会地理学",
+        "geo-regional": "区域地理学",
+        "geo-tourism": "旅游地理学"
+      },
+      "backlinks": [
+        "geo-human",
+        "geo-index",
+        "geo-social",
+        "geo-tourism"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-rs",
+      "title": "遥感（RS）",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "地理信息技术",
+        "遥感",
+        "对地观测"
+      ],
+      "aliases": [
+        "RS",
+        "Remote Sensing",
+        "遥感技术"
+      ],
+      "links": [],
+      "body": "**遥感（RS）** 是**不直接接触目标，通过探测目标反射或辐射的电磁波来获取其信息**的技术。说白了：**从远处给地球照相，并且能读出照片里每一块是什么。**\n\n## 遥感的完整链条\n| 环节 | 内容 |\n|---|---|\n| 太阳（或人工辐射源） | 提供能量 |\n| 大气 | 电磁波要穿过大气，会被吸收与散射 |\n| 目标物 | 不同物体反射/辐射不同波段的电磁波，这就是「地物光谱特征」 |\n| 传感器 | 搭载在卫星、飞机、无人机上，记录电磁波 |\n| 数据处理 | 校正、增强、分类、反演 |\n| 应用 | 制图、监测、评估、预警 |\n\n> 关键原理：**不同地物对不同波段的反射率不同**。健康植被在近红外波段反射很强，水在近红外几乎全吸收。这样就能靠光谱把「水、植被、裸土、建筑」区分开。\n\n## 遥感的分类\n| 分类角度 | 类型 |\n|---|---|\n| 平台高度 | 航天遥感（卫星）、航空遥感（飞机）、近地遥感（无人机、地面传感） |\n| 能量来源 | 主动遥感（自己发射再接收，如雷达）、被动遥感（接收太阳或地物自身辐射） |\n| 波段 | 可见光、红外、热红外、微波 |\n| 分辨率 | 空间分辨率（多小能看清）、时间分辨率（多久重访一次）、光谱分辨率（能分多细的波段） |\n\n**空间分辨率**是很多人最容易记混的概念：它指的是**一个像素对应的地面尺寸**，数值越小越精细。1 米分辨率意味着每个像素代表地面上 1 米 × 1 米的区块。\n\n## 常见遥感指数与应用\n| 指标或应用 | 用途 |\n|---|---|\n| 归一化植被指数（NDVI） | 反映植被覆盖与长势，用于监测旱情、估产 |\n| 水体指数 | 提取湖泊、河流、洪涝淹没范围 |\n| 地表温度反演 | 研究城市热岛、监测火点 |\n| 土地利用分类 | 分出耕地、林地、水域、建设用地 |\n| 变化检测 | 用同一地区两期影像对比，找出新增建设用地、森林减少 |\n\n## 遥感的独特优势\n- **覆盖广**：一张卫星影像可以覆盖成千上万平方公里，比人工测量快得多。\n- **周期短**：卫星按固定周期重访，能持续监测动态变化。\n- **不受地面限制**：高山、沙漠、极地、海洋都可以观测。\n- **可回到过去**：历史影像可以追溯几十年前的状况，这是地面调查做不到的。\n\n## 遥感的局限与误差来源\n- **受云雨影响**：光学遥感在多云多雨地区可用影像大幅减少，因此微波（雷达）遥感白天夜晚、云中雨中都可用。\n- **分辨率与覆盖面难以兼得**：分辨率越高，单幅覆盖范围越小。\n- **需要地面验证**：影像分类的精度必须用实地样点检验，即「地面真值」核查。\n\n## 与其他技术的关系\nRS 提供**数据与影像**，[[geo-gnss|全球导航卫星系统（GNSS）]] 为影像和实地调查点提供**精确位置**，[[geo-gis|地理信息系统（GIS）]] 负责**存储、分析与制图**。三者合称 [[geo-3s|3S 集成]]，遥感是其中「获取」的一环。\n\n## 相关知识点\n- 技术板块总述，见 [[geo-gisci|地理信息科学与技术]]。\n- 植被与地表覆盖类型，见 [[geo-biogeo|生物地理学]]。\n- 土地利用变化与生态监测，见 [[geo-environmental|环境地理学]]。\n- 监测成果的地图表达，见 [[geo-cartography|地图学]]。",
+      "outlinks": [
+        "geo-gnss",
+        "geo-gis",
+        "geo-3s",
+        "geo-gisci",
+        "geo-biogeo",
+        "geo-environmental",
+        "geo-cartography"
+      ],
+      "linkLabels": {
+        "geo-gnss": "全球导航卫星系统（GNSS）",
+        "geo-gis": "地理信息系统（GIS）",
+        "geo-3s": "3S 集成",
+        "geo-gisci": "地理信息科学与技术",
+        "geo-biogeo": "生物地理学",
+        "geo-environmental": "环境地理学",
+        "geo-cartography": "地图学"
+      },
+      "backlinks": [
+        "geo-3s",
+        "geo-cartography",
+        "geo-environmental",
+        "geo-gis",
+        "geo-gisci",
+        "geo-gnss",
+        "geo-historical",
+        "geo-index"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-political",
+      "title": "政治地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "人文地理学",
+        "政治地理",
+        "地缘政治",
+        "疆域"
+      ],
+      "aliases": [
+        "Political Geography",
+        "政治地理",
+        "地缘政治"
+      ],
+      "links": [],
+      "body": "政治地理学研究**国家疆域、边界、行政区划与国际地缘格局的空间规律**，关注政治活动如何被地理位置塑造，又如何反过来改变地理空间。\n\n## 国家构成的基本要素\n一般认为国家需要四个要素：**领土、人口、政权、主权**。其中**领土与主权**是政治地理最关心的部分。\n\n| 概念 | 含义 |\n|---|---|\n| 领土 | 国家主权管辖下的陆地、水域、底土与领空 |\n| 领海 | 从领海基线向外延伸的海洋带，属于国家领土的一部分 |\n| 毗连区 | 领海之外、可行使部分管制权的海域 |\n| 专属经济区 | 领海之外、对自然资源有主权权利的海域 |\n| 大陆架 | 陆地自然延伸的浅海海底区域 |\n\n> 海洋权益的核心是「**界线 → 权利 → 管辖**」：一条线划在哪里，决定了这片海里谁有权捕鱼、开采和执法。我国对南海诸岛及其附近海域拥有无可争辩的主权。钓鱼岛及其附属岛屿是中国固有领土，中国台湾是中国的一部分。\n\n## 边界与边界类型\n- **自然边界**：以山脉、河流、湖泊为界，如以河为界时通常以主航道中心线或河流中心线为界。\n- **人为边界**：按经纬线或协议划定，如许多非洲国家的边界是殖民时期按经纬线划出的，导致同一民族被分隔在不同国家。\n- **争议边界**：各国对界线位置存在分歧，需要通过谈判、协商和平解决。\n\n## 地缘政治：位置就是力量\n**地缘政治**研究地理位置、资源分布、通道控制如何影响国家实力与国际关系。\n\n- **海权与陆权**：早期理论强调控制海洋通道与控制大陆心脏地带的战略差异。\n- **咽喉要道**：马六甲海峡、苏伊士运河、巴拿马运河、霍尔木兹海峡等，因控制全球物流与能源运输而具有特殊战略价值。\n- **一带一路**：以陆上经济走廊与海上通道为骨架，强调互联互通与基础设施合作，是当代重要的地缘经济实践。\n\n## 行政区划\n行政区划是国家为便于治理而进行的分级划分，遵循便于管理、经济联系、历史沿革、民族分布等原则。我国现行基本层级为**省（自治区、直辖市）— 市（地区、自治州）— 县（区、旗）— 乡（镇、街道）**，并设有特别行政区。\n\n## 疆域意识的当代意义\n- **国土空间规划**：把生态保护、农业发展、城镇建设、安全屏障在一张图上划定，是政治地理思路在治理中的应用。\n- **主权意识**：国家版图上每一段界线、每一个岛屿都是国家主权的体现，地图绘制必须严格符合国家有关规定。\n\n## 相关知识点\n- 地图绘制与国界表达必须规范，见 [[geo-cartography|地图学]]。\n- 区域比较与国家间差异，见 [[geo-regional|区域地理学]]。\n- 边疆自然条件与资源，见 [[geo-natural|自然地理学]]。\n- 国际合作与可持续发展，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-cartography",
+        "geo-regional",
+        "geo-natural",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-cartography": "地图学",
+        "geo-regional": "区域地理学",
+        "geo-natural": "自然地理学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-cartography",
+        "geo-human",
+        "geo-index"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-natural",
+      "title": "自然地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "自然地理学",
+        "分支学科"
+      ],
+      "aliases": [
+        "Physical Geography",
+        "自然地理"
+      ],
+      "links": [],
+      "body": "自然地理学研究**地球表层自然环境的组成、结构和空间分异规律**。它关心的对象是「非人类造出来的」那部分地表：地形、大气、水、土壤、植被和动物。\n\n关键词是「**空间分异**」——同样的自然要素，为什么在这里是这样、在那里又是那样。气候为什么从赤道向两极越来越冷？土壤为什么在草原上又厚又黑、在雨林里反而很薄？这些都是自然地理要回答的问题。\n\n## 主要分支\n| 分支 | 研究对象 | 典型问题 |\n|---|---|---|\n| [[geo-geomorph|地貌学]] | 地表形态及成因 | 这座山是怎么隆起来的？这条河谷为什么这么深？ |\n| [[geo-climate|气候与气象学]] | 大气运动、天气与气候类型 | 为什么昆明四季如春？台风怎么生成？ |\n| [[geo-hydrology|水文地理学]] | 地表水与地下水的分布和循环 | 长江一年有多少水入海？地下水会不会被抽干？ |\n| [[geo-soil|土壤地理学]] | 土壤的形成与分布 | 东北的黑土为什么这么肥？ |\n| [[geo-biogeo|生物地理学]] | 动植物、生态系统的空间格局 | 为什么澳大利亚有很多独有的动物？ |\n| [[geo-synthesis|综合自然地理学]] | 整体上的自然环境与地域分异 | 一个地方的自然条件该怎样整体评价？ |\n\n## 各要素不是孤立的\n自然地理的六大要素（地貌、气候、水文、土壤、植被、动物）互相咬合，动一个就会牵动一片：\n\n- **气候 → 水文**：降水多的地区河网密、水量大；降水少的地区多内流河、时令河。\n- **气候 + 地貌 → 土壤**：湿润区淋溶作用强，土壤偏酸、易贫瘠；干旱区蒸发旺盛，土壤容易积盐形成盐碱土。\n- **气候 + 土壤 → 植被**：热量和水分决定植被类型，土壤再决定它能长多好。\n- **地貌 → 气候**：秦岭东西横亘，挡住南下的冷空气，于是有了「秦岭—淮河」这条中国最重要的南北分界线。\n\n## 相关知识点\n- 把要素整合成「整体」的视角，见 [[geo-synthesis|综合自然地理学]]。\n- 自然要素打底、人类在其上活动，这两层合起来才是完整的地理，见 [[geo-human|人文地理学]]。\n- 自然环境的演变与人类影响，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-geomorph",
+        "geo-climate",
+        "geo-hydrology",
+        "geo-soil",
+        "geo-biogeo",
+        "geo-synthesis",
+        "geo-human",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-geomorph": "地貌学",
+        "geo-climate": "气候与气象学",
+        "geo-hydrology": "水文地理学",
+        "geo-soil": "土壤地理学",
+        "geo-biogeo": "生物地理学",
+        "geo-synthesis": "综合自然地理学",
+        "geo-human": "人文地理学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-cross",
+        "geo-cultural",
+        "geo-environmental",
+        "geo-gisci",
+        "geo-gnss",
+        "geo-human",
+        "geo-index",
+        "geo-political",
+        "geo-region",
+        "geo-synthesis"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-synthesis",
+      "title": "综合自然地理学",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "自然地理学",
+        "综合",
+        "地域分异"
+      ],
+      "aliases": [
+        "Integrated Physical Geography",
+        "综合自然地理",
+        "自然地理综合"
+      ],
+      "links": [],
+      "body": "综合自然地理学**从整体上研究自然地理环境的综合特征与地域分异**。它不单独盯某一要素，而是把地貌、气候、水文、土壤、生物放在一起，看作一个有结构、有功能的**整体**。\n\n## 核心概念一：自然地理环境是一个整体\n各要素之间存在**物质迁移与能量转化**的链条，改变一环会引发连锁反应：\n\n> 例如：植被被破坏 → 地表径流增大、下渗减少 → 土壤被冲刷、土层变薄 → 保水能力进一步下降 → 更难恢复植被。这个恶性循环就是土地荒漠化、石漠化的常见机制。\n\n这种「一个要素变化引起其他要素乃至整体变化」的性质，叫**整体性**。\n\n## 核心概念二：地域分异规律\n自然地理环境在空间上规律性地变化，主要有两种尺度：\n\n| 分异规律 | 成因 | 表现 |\n|---|---|---|\n| **纬度地带性** | 热量随纬度变化 | 从赤道到两极的雨林—阔叶林—针叶林—苔原带 |\n| **经度地带性** | 水分随距海远近变化 | 我国北方从东向西：森林—草原—荒漠 |\n| **垂直地带性** | 海拔引起水热变化 | 一座山上从山脚到山顶的植被更替 |\n| **非地带性** | 地形、洋流、海陆分布等局部因素 | 南美西海岸的荒漠、东非高原的热带草原 |\n\n> 前三种合称**地带性规律**，是「大尺度、有章可循」的分异；非地带性是「局部打破规律」的例外，最考验分析能力。\n\n## 核心概念三：自然区划\n综合自然地理的落地成果是**自然区划**——把国土按自然条件的相似性和差异性一级级划分下去（如温度带 → 干湿地区 → 自然地带 → 自然区）。中国综合自然区划是这方面影响最大的成果之一。\n\n区划的三条原则：**发生统一性**（同一区域有共同的发育历史）、**相对一致性**（区内自然条件相近）、**区域共轭性**（空间上连成一片、不飞地）。\n\n## 综合视角有什么用\n- **评价自然条件**：判断一个地方适合种什么、能承载多少人口。\n- **预测连锁反应**：大型工程（水库、调水、开矿）会怎样改变整个系统。\n- **划定生态红线**：哪些区域必须保护、哪些可以开发。\n\n## 相关知识点\n- 各要素的单独研究，见 [[geo-natural|自然地理学]] 下的各分支。\n- 区划的思路与区域研究相通，见 [[geo-regional|区域地理学]]。\n- 人地关系与可持续发展，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-natural",
+        "geo-regional",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-natural": "自然地理学",
+        "geo-regional": "区域地理学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-index",
+        "geo-natural",
+        "geo-region"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
         ],
         "words": []
       }
@@ -6353,6 +8307,34 @@
     "en-yn-question": 167,
     "en-pres-be": 168,
     "en-wh-what": 169,
-    "en-wh-where": 170
+    "en-wh-where": 170,
+    "geo-3s": 171,
+    "geo-gisci": 172,
+    "geo-gis": 173,
+    "geo-index": 174,
+    "geo-geomorph": 175,
+    "geo-cartography": 176,
+    "geo-paleo": 177,
+    "geo-environmental": 178,
+    "geo-cross": 179,
+    "geo-economic": 180,
+    "geo-settlement": 181,
+    "geo-historical": 182,
+    "geo-tourism": 183,
+    "geo-climate": 184,
+    "geo-region": 185,
+    "geo-regional": 186,
+    "geo-gnss": 187,
+    "geo-population": 188,
+    "geo-human": 189,
+    "geo-social": 190,
+    "geo-biogeo": 191,
+    "geo-hydrology": 192,
+    "geo-soil": 193,
+    "geo-cultural": 194,
+    "geo-rs": 195,
+    "geo-political": 196,
+    "geo-natural": 197,
+    "geo-synthesis": 198
   }
 }
