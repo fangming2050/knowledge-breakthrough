@@ -37,6 +37,8 @@ interface HomeViewProps {
   onPokeMascot: () => void;
   /** 知识卡册（暂未开放，点击给提示） */
   onOpenKb: () => void;
+  /** 点最近 7 天的某一天，查看当天做题记录 */
+  onPickDay: (day: string) => void;
 }
 
 const DAILY_GOAL = 10;
@@ -57,6 +59,7 @@ export function HomeView({
   onStart,
   onPokeMascot,
   onOpenKb,
+  onPickDay,
 }: HomeViewProps) {
   const showStages = state.mode === "words" && state.wordsReady;
   // 语文、英语的专题来自 quiz-data；地理常识等内建科目的专题来自 bank.ts 的 topic 字段，
@@ -332,19 +335,22 @@ export function HomeView({
             <span className="stat-num">{progress.maxCombo}</span>
           </div>
 
-          <div className="week-wrap" aria-label="最近 7 天答题量">
+          <div className="week-wrap" aria-label="最近 7 天答题量，点柱子看当天记录">
             <span className="stat-label">最近 7 天</span>
             <div className="week-chart">
               <div className="week-bars">
                 {progress.week.map((d) => (
-                  <span
+                  <button
                     key={d.key}
+                    type="button"
                     className={"week-bar" + (d.isToday ? " is-today" : "") + (d.answered ? "" : " is-empty")}
-                    title={`${d.key}：${d.answered} 题`}
+                    title={`${d.key}：${d.answered} 题（点击查看当天记录）`}
+                    aria-label={`${d.key}，答题 ${d.answered} 题，点击查看当天记录`}
+                    onClick={() => onPickDay(d.key)}
                     style={{ height: Math.max(12, Math.round((d.answered / weekMax) * 34)) + "px" }}
                   >
                     <i className="sr-only">{d.answered} 题</i>
-                  </span>
+                  </button>
                 ))}
               </div>
               <div className="week-days" aria-hidden="true">

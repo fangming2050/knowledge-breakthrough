@@ -16,6 +16,7 @@ import { PlayView } from "./components/PlayView.js";
 import { ResultView } from "./components/ResultView.js";
 import { KbModal } from "./components/KbModal.js";
 import { SentenceView } from "./components/SentenceView.js";
+import { DayRecordsModal } from "./components/DayRecordsModal.js";
 import { reducer } from "./state/reducer.js";
 import { initialState, TOTAL, WORD_QMODE } from "./state/game-state.js";
 import type { Mode } from "./state/game-state.js";
@@ -42,8 +43,9 @@ import {
 import type { KbNode, RunQuestion, SourceQuestion, Word } from "./lib/types.js";
 import { recordRound, summarize } from "./lib/progress.js";
 import type { Summary } from "./lib/progress.js";
-import { getAnswers, saveAnswer } from "./lib/answer-db.js";
-import { emptyAnswerStats, summarizeAnswers } from "./lib/answer-stats.js";
+import { getAnswers, saveAnswer, uuid } from "./lib/answer-db.js";
+import type { AnswerRecord } from "./lib/answer-db.js";
+import { emptyAnswerStats, roundsForDay, summarizeAnswers } from "./lib/answer-stats.js";
 import type { AnswerStats } from "./lib/answer-stats.js";
 
 /* ---------- 本地存储（file:// 下 localStorage 可能抛错，全部 try 包住） ---------- */
@@ -117,6 +119,10 @@ export default function App() {
   const [progress, setProgress] = useState(() => summarize());
   /** 按 userId 从 IndexedDB 明细聚合出的统计（首页 / 结果页共用） */
   const [answerStats, setAnswerStats] = useState<AnswerStats>(emptyAnswerStats);
+  /** 原始明细（弹窗按天聚合用），与 answerStats 同批读取 */
+  const [answerRecords, setAnswerRecords] = useState<AnswerRecord[]>([]);
+  /** 图表里点中的日期（YYYY-MM-DD），非空则打开当天记录弹窗 */
+  const [pickedDay, setPickedDay] = useState<string | null>(null);
   const [speechText, setSpeechText] = useState(MODE_SPEECH.quiz);
   const [bubble, setBubble] = useState("星仔在给你加油！<br><b>仔细读题哦～</b>");
   const [feedbackTitle, setFeedbackTitle] = useState("");
@@ -136,6 +142,7 @@ export default function App() {
   /** 从 IndexedDB 明细重算统计（挂载时、每次写入后调用） */
   const refreshStats = useCallback(async () => {
     const rows = await getAnswers();
+    setAnswerRecords(rows);
     setAnswerStats(summarizeAnswers(rows));
   }, []);
 
@@ -320,6 +327,7 @@ export default function App() {
       result: ok ? "correct" : "wrong",
       durationMs: state.lastDurationMs,
       score: state.lastGain,
+      roundId: state.roundId,
     }).then(refreshStats);
   }, [
     state.answered,
@@ -360,7 +368,7 @@ export default function App() {
     setElapsedMs(0);
     setIsRecord(false);
     prevLocked.current = false;
-    dispatch({ type: "START", deck, now: performance.now() });
+    dispatch({ type: "START", deck, now: performance.now(), roundId: uuid() });
     setBubble("星仔在给你加油！<br><b>仔细读题哦～</b>");
   };
 
@@ -591,6 +599,10 @@ export default function App() {
             sfx("click");
             setSpeechText("知识卡册还在<strong>赶路</strong>，<br>先去闯关收集它吧！");
           }}
+          onPickDay={(day) => {
+            sfx("click");
+            setPickedDay(day);
+          }}
         />
         )}
 
@@ -697,6 +709,14 @@ export default function App() {
             const n = findKbNode(state.kbData, id);
             if (n) setKbNode(n);
           }}
+        />
+      ) : null}
+
+      {pickedDay ? (
+        <DayRecordsModal
+          day={pickedDay}
+          rounds={roundsForDay(answerRecords, pickedDay)}
+          onClose={() => setPickedDay(null)}
         />
       ) : null}
     </>

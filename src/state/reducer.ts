@@ -34,7 +34,7 @@ export type Action =
   | { type: "SET_CATEGORY"; category: string }
   | { type: "SET_MUTED"; muted: boolean }
   | { type: "SET_MOOD"; mood: GameState["mood"] }
-  | { type: "START"; deck: RunQuestion[]; now: number }
+  | { type: "START"; deck: RunQuestion[]; now: number; roundId: string }
   | { type: "CHOOSE"; choice: number; now: number }
   | { type: "NEXT"; now: number }
   | { type: "REPLACE_CURRENT"; question: RunQuestion; now: number }
@@ -113,6 +113,7 @@ export function reducer(state: GameState, action: Action): GameState {
         lastFast: false,
         qStart: action.now,
         lastDurationMs: 0,
+        roundId: action.roundId,
         gameStart: action.now,
         mood: "think",
       };

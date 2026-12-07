@@ -114,3 +114,94 @@ export function summarizeAnswers(records: AnswerRecord[], now: Date = new Date()
 export function emptyAnswerStats(now: Date = new Date()): AnswerStats {
   return summarizeAnswers([], now);
 }
+
+/* ==================== 按局的做题记录（弹窗用） ==================== */
+
+/** 一条「局记录」：某一天里的一局答题，供弹窗列表展示 */
+export interface RoundRecord {
+  /** 局 id（历史数据无 roundId 时按时间邻近合成） */
+  roundId: string;
+  /** 学科 */
+  subject: string;
+  /** 专题；"all" 视作无专题 */
+  topic: string;
+  /** 答对题数 */
+  correct: number;
+  /** 本局总题数 */
+  total: number;
+  /** 本局累计答题耗时（毫秒） */
+  durationMs: number;
+  /** 本局完成时间（最后一题的时间戳） */
+  completedAt: number;
+}
+
+/**
+ * 把明细按局聚合成一条条做题记录。
+ *
+ * - 新数据有 roundId：严格按 roundId 分组，跨题、跨学科都不会串局。
+ * - 历史数据没有 roundId：按「同一学科 + 同一专题 + 相邻两题间隔 ≤ 30 分钟」
+ *   近似切局，避免把不同时间的答题混成一条；合成 id 形如 `legacy:{时间戳}`。
+ *
+ * 结果按完成时间从新到旧排序（最近的局排在最前）。
+ */
+export function groupRounds(records: AnswerRecord[]): RoundRecord[] {
+  const valid = records
+    .filter((r) => Number.isFinite(r.timestamp) && r.timestamp > 0)
+    .slice()
+    .sort((a, b) => a.timestamp - b.timestamp);
+
+  // 有 roundId 的：按 id 收进 Map，位置不连续也不会拆成两组
+  const byId = new Map<string, AnswerRecord[]>();
+  // 无 roundId 的历史数据：按「同学科 + 同专题 + 相邻 ≤ 30 分钟」切局
+  const legacy: { key: string; rows: AnswerRecord[] }[] = [];
+  let currentLegacy: { key: string; rows: AnswerRecord[] } | null = null;
+
+  for (const r of valid) {
+    const explicit = typeof r.roundId === "string" && r.roundId.length > 0 ? r.roundId : null;
+    if (explicit) {
+      const bucket = byId.get(explicit) ?? [];
+      bucket.push(r);
+      byId.set(explicit, bucket);
+      currentLegacy = null; // 遇到新数据，断开历史数据的连续段
+      continue;
+    }
+    const last = currentLegacy?.rows[currentLegacy.rows.length - 1];
+    const close =
+      last !== undefined &&
+      last.subject === r.subject &&
+      last.topic === r.topic &&
+      r.timestamp - last.timestamp <= 30 * 60 * 1000;
+    if (close && currentLegacy) {
+      currentLegacy.rows.push(r);
+    } else {
+      currentLegacy = { key: `legacy:${r.timestamp}`, rows: [r] };
+      legacy.push(currentLegacy);
+    }
+  }
+
+  const all: { id: string; rows: AnswerRecord[] }[] = [
+    ...[...byId].map(([id, rows]) => ({ id, rows })),
+    ...legacy.map((g) => ({ id: g.key, rows: g.rows })),
+  ];
+
+  return all
+    .map((g) => {
+      const first = g.rows[0]!;
+      const last = g.rows[g.rows.length - 1]!;
+      return {
+        roundId: g.id,
+        subject: first.subject,
+        topic: first.topic,
+        correct: g.rows.filter(isCorrect).length,
+        total: g.rows.length,
+        durationMs: g.rows.reduce((sum, r) => sum + Math.max(0, Number(r.durationMs) || 0), 0),
+        completedAt: last.timestamp,
+      };
+    })
+    .sort((a, b) => b.completedAt - a.completedAt);
+}
+
+/** 取某一天（本地日期键）的局记录，按完成时间从新到旧 */
+export function roundsForDay(records: AnswerRecord[], day: string): RoundRecord[] {
+  return groupRounds(records).filter((r) => dayKey(new Date(r.completedAt)) === day);
+}

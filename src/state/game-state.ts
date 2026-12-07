@@ -43,6 +43,8 @@ export interface GameState {
   qStart: number;
   /** 本题作答耗时（毫秒），CHOOSE 时定格，供答题明细落库使用 */
   lastDurationMs: number;
+  /** 本局 id，开局时生成，同一局所有明细共用（弹窗按局聚合用） */
+  roundId: string;
   gameStart: number;
 
   nodeStates: NodeState[];
@@ -86,6 +88,7 @@ export function initialState(): GameState {
     eliminated: [],
     qStart: 0,
     lastDurationMs: 0,
+    roundId: "",
     gameStart: 0,
 
     nodeStates: [],

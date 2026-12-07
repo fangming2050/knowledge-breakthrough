@@ -36,13 +36,18 @@ export interface AnswerRecord {
   score: number;
   /** 答题完成的时间戳（毫秒，Date.now()） */
   timestamp: number;
+  /**
+   * 所属局 id（开局时生成，同一局所有题共用）。
+   * 可选：早于该字段的记录没有此值，聚合时按时间邻近兜底分组。
+   */
+  roundId?: string;
 }
 
 /** 写入一条记录时的输入（userId / answerId / timestamp 由本模块补全） */
 export type NewAnswerInput = Pick<
   AnswerRecord,
   "subject" | "topic" | "result" | "durationMs" | "score"
-> & { timestamp?: number };
+> & { timestamp?: number; roundId?: string };
 
 const DB_NAME = "star-quiz-db";
 const DB_VERSION = 1;
@@ -134,6 +139,7 @@ export async function saveAnswer(input: NewAnswerInput): Promise<void> {
     durationMs: Math.max(0, Math.round(input.durationMs)),
     score: Math.max(0, Math.round(input.score)),
     timestamp: input.timestamp ?? Date.now(),
+    roundId: input.roundId,
   };
   try {
     await new Promise<void>((resolve) => {

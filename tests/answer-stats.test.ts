@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summarizeAnswers } from "../src/lib/answer-stats.js";
+import { groupRounds, roundsForDay, summarizeAnswers } from "../src/lib/answer-stats.js";
 import type { AnswerRecord } from "../src/lib/answer-db.js";
 
 /** 造一条记录：日期用本地时区，避开 UTC 跨天错位 */
@@ -86,5 +86,69 @@ describe("summarizeAnswers", () => {
     const bad = { ...rec("2026-12-07", "correct"), timestamp: Number.NaN };
     const s = summarizeAnswers([bad, rec("2026-12-07", "correct")], now);
     expect(s.todayAnswered).toBe(1);
+  });
+});
+
+describe("groupRounds / roundsForDay", () => {
+  /** 造一条带 roundId 的记录，时间用当天不同分钟 */
+  function inRound(roundId: string, minute: number, result: "correct" | "wrong", subject = "语文"): AnswerRecord {
+    return {
+      ...rec("2026-12-07", result, `12:${String(minute).padStart(2, "0")}:00`),
+      roundId,
+      subject,
+      durationMs: 3000,
+    };
+  }
+
+  it("同一局的多道题聚成一条，正确数 / 总数 / 耗时 / 完成时间正确", () => {
+    const rounds = groupRounds([
+      inRound("r1", 1, "correct"),
+      inRound("r1", 2, "wrong"),
+      inRound("r1", 3, "correct"),
+    ]);
+    expect(rounds).toHaveLength(1);
+    expect(rounds[0]).toMatchObject({ roundId: "r1", subject: "语文", correct: 2, total: 3, durationMs: 9000 });
+    expect(rounds[0]!.completedAt).toBe(new Date("2026-12-07T12:03:00").getTime());
+  });
+
+  it("两局分开聚合，按完成时间从新到旧", () => {
+    const rounds = groupRounds([
+      inRound("r1", 1, "correct"),
+      inRound("r2", 20, "wrong"),
+      inRound("r1", 2, "correct"),
+    ]);
+    expect(rounds).toHaveLength(2);
+    expect(rounds[0]!.roundId).toBe("r2");
+    expect(rounds[1]!.roundId).toBe("r1");
+    expect(rounds[1]!.correct).toBe(2);
+  });
+
+  it("历史无 roundId 的记录：时间邻近且同学科同专题合并成一局", () => {
+    const rounds = groupRounds([
+      rec("2026-12-07", "correct", "12:00:00"),
+      rec("2026-12-07", "wrong", "12:01:00", 0),
+    ]);
+    expect(rounds).toHaveLength(1);
+    expect(rounds[0]!.total).toBe(2);
+    expect(rounds[0]!.correct).toBe(1);
+  });
+
+  it("历史无 roundId 的记录：间隔超过 30 分钟或学科不同则切局", () => {
+    const rounds = groupRounds([
+      rec("2026-12-07", "correct", "12:00:00"),
+      rec("2026-12-07", "correct", "13:00:00"),
+      { ...rec("2026-12-07", "correct", "13:01:00"), subject: "数学" },
+    ]);
+    expect(rounds).toHaveLength(3);
+  });
+
+  it("roundsForDay 只取指定日期的局", () => {
+    const rows = [
+      inRound("r1", 1, "correct"),
+      { ...inRound("r2", 2, "correct"), ...rec("2026-12-06", "correct") },
+    ];
+    expect(roundsForDay(rows, "2026-12-07")).toHaveLength(1);
+    expect(roundsForDay(rows, "2026-12-06")).toHaveLength(1);
+    expect(roundsForDay(rows, "2026-12-05")).toHaveLength(0);
   });
 });
