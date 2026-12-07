@@ -78,9 +78,10 @@ export function normalizeQuiz(raw: unknown): QuizData {
   const seen = new Set<string>();
   const questions: QuizQuestion[] = [];
   for (const item of raw["questions"]) {
+    // 缺 id 时用序号补，但不能与已有 id 撞车（沿用本文件的历史行为）
+    const missingId = !(isPlainObject(item) && str(item, "id"));
     const parsed = normalizeQuestion(item);
     if (!parsed) continue;
-    // 缺 id 时用序号补，但不能与已有 id 撞车
     let id = parsed.id;
     if (!id) {
       let n = seen.size;
@@ -89,6 +90,11 @@ export function normalizeQuiz(raw: unknown): QuizData {
     }
     if (seen.has(id)) continue;
     seen.add(id);
+    // xlsx 工作流（raw-quiz-bank/）要求 id 稳定，经 Excel 编辑的题库一律显式带 id，
+    // 静默补号会让缺 id 的题悄悄混进题库，这里直接报错。
+    if (missingId) {
+      throw new Error(`题库存在缺 id 的题目：「${parsed.q.slice(0, 24)}」`);
+    }
     questions.push({ ...parsed, id });
   }
 

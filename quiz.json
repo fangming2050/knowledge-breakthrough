@@ -44,7 +44,7 @@
   ],
   "questions": [
     {
-      "id": "poetry-01",
+      "id": "poetry_001",
       "category": "poetry",
       "q": "「床前明月光」的下一句是什么？",
       "o": [
@@ -63,7 +63,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-02",
+      "id": "poetry_002",
       "category": "poetry",
       "q": "「春眠不觉晓，处处闻啼鸟」的作者是谁？",
       "o": [
@@ -82,7 +82,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-03",
+      "id": "poetry_003",
       "category": "poetry",
       "q": "「飞流直下三千尺」主要用了哪种修辞手法？",
       "o": [
@@ -101,7 +101,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-04",
+      "id": "poetry_004",
       "category": "poetry",
       "q": "「白日依山尽，黄河入海流」的下一句是什么？",
       "o": [
@@ -120,7 +120,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-05",
+      "id": "poetry_005",
       "category": "poetry",
       "q": "「谁言寸草心，报得三春晖」表达的是哪种感情？",
       "o": [
@@ -138,7 +138,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-06",
+      "id": "poetry_006",
       "category": "poetry",
       "q": "「接天莲叶无穷碧，映日荷花别样红」写的是哪个季节？",
       "o": [
@@ -156,7 +156,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-07",
+      "id": "poetry_007",
       "category": "poetry",
       "q": "「独在异乡为异客，每逢佳节倍思亲」中的「佳节」指哪个节日？",
       "o": [
@@ -174,7 +174,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-08",
+      "id": "poetry_008",
       "category": "poetry",
       "q": "「海内存知己，天涯若比邻」的作者是谁？",
       "o": [
@@ -192,7 +192,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-09",
+      "id": "poetry_009",
       "category": "poetry",
       "q": "「不识庐山真面目，只缘身在此山中」告诉我们什么道理？",
       "o": [
@@ -210,7 +210,7 @@
       "level": "easy"
     },
     {
-      "id": "poetry-10",
+      "id": "poetry_010",
       "category": "poetry",
       "q": "「千门万户曈曈日，总把新桃换旧符」写的是哪个节日？",
       "o": [
@@ -228,7 +228,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-01",
+      "id": "prose_001",
       "category": "prose",
       "q": "「三人行，必有我师焉」出自哪本书？",
       "o": [
@@ -247,7 +247,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-02",
+      "id": "prose_002",
       "category": "prose",
       "q": "「学而时习之，不亦说乎」中的「说」是什么意思？",
       "o": [
@@ -266,7 +266,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-03",
+      "id": "prose_003",
       "category": "prose",
       "q": "《陋室铭》的作者是谁？",
       "o": [
@@ -285,7 +285,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-04",
+      "id": "prose_004",
       "category": "prose",
       "q": "「出淤泥而不染，濯清涟而不妖」赞美的是什么？",
       "o": [
@@ -304,7 +304,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-05",
+      "id": "prose_005",
       "category": "prose",
       "q": "「先天下之忧而忧，后天下之乐而乐」出自哪篇文章？",
       "o": [
@@ -323,7 +323,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-06",
+      "id": "prose_006",
       "category": "prose",
       "q": "「一鼓作气，再而衰，三而竭」出自哪部史书？",
       "o": [
@@ -342,7 +342,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-07",
+      "id": "prose_007",
       "category": "prose",
       "q": "《桃花源记》的作者是谁？",
       "o": [
@@ -361,7 +361,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-08",
+      "id": "prose_008",
       "category": "prose",
       "q": "「温故而知新，可以为师矣」是谁的言论？",
       "o": [
@@ -380,7 +380,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-09",
+      "id": "prose_009",
       "category": "prose",
       "q": "「醉翁之意不在酒，在乎山水之间也」的作者是谁？",
       "o": [
@@ -399,7 +399,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-10",
+      "id": "prose_010",
       "category": "prose",
       "q": "《三峡》中「两岸连山，略无阙处」描写的是哪条江两岸的景象？",
       "o": [
@@ -417,7 +417,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-11",
+      "id": "prose_011",
       "category": "prose",
       "q": "《陋室铭》中「斯是陋室，惟吾德馨」的「馨」是什么意思？",
       "o": [
@@ -436,7 +436,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-12",
+      "id": "prose_012",
       "category": "prose",
       "q": "《陋室铭》结尾引用了孔子的哪句话？",
       "o": [
@@ -455,7 +455,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-13",
+      "id": "prose_013",
       "category": "prose",
       "q": "古代文体「铭」通常是刻在哪里、用来做什么的？",
       "o": [
@@ -473,7 +473,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-14",
+      "id": "prose_014",
       "category": "prose",
       "q": "《爱莲说》中，周敦颐用「牡丹」比喻哪一类人？",
       "o": [
@@ -492,7 +492,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-15",
+      "id": "prose_015",
       "category": "prose",
       "q": "《爱莲说》的作者是谁？",
       "o": [
@@ -511,7 +511,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-16",
+      "id": "prose_016",
       "category": "prose",
       "q": "成语「世外桃源」出自哪篇文章？",
       "o": [
@@ -530,7 +530,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-17",
+      "id": "prose_017",
       "category": "prose",
       "q": "《桃花源记》里，桃花源中人的祖先为什么来到这里？",
       "o": [
@@ -548,7 +548,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-18",
+      "id": "prose_018",
       "category": "prose",
       "q": "渔人离开桃花源后，再去找时结果怎样？",
       "o": [
@@ -566,7 +566,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-19",
+      "id": "prose_019",
       "category": "prose",
       "q": "《五柳先生传》其实是谁为自己写的传记？",
       "o": [
@@ -585,7 +585,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-20",
+      "id": "prose_020",
       "category": "prose",
       "q": "「好读书，不求甚解」的正确理解是什么？",
       "o": [
@@ -603,7 +603,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-21",
+      "id": "prose_021",
       "category": "prose",
       "q": "「五柳先生」这个号是怎么来的？",
       "o": [
@@ -622,7 +622,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-22",
+      "id": "prose_022",
       "category": "prose",
       "q": "《小石城山记》是「永州八记」中的哪一篇？",
       "o": [
@@ -641,7 +641,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-23",
+      "id": "prose_023",
       "category": "prose",
       "q": "《小石城山记》的作者是谁？",
       "o": [
@@ -660,7 +660,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-24",
+      "id": "prose_024",
       "category": "prose",
       "q": "曹刿认为鲁国可以作战的根本条件是什么？",
       "o": [
@@ -679,7 +679,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-25",
+      "id": "prose_025",
       "category": "prose",
       "q": "齐军败退后，曹刿为什么不马上追击？",
       "o": [
@@ -697,7 +697,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-26",
+      "id": "prose_026",
       "category": "prose",
       "q": "《烛之武退秦师》中，烛之武说服的是哪位国君？",
       "o": [
@@ -716,7 +716,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-27",
+      "id": "prose_027",
       "category": "prose",
       "q": "「夜缒而出」中的「缒」是什么意思？",
       "o": [
@@ -734,7 +734,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-28",
+      "id": "prose_028",
       "category": "prose",
       "q": "「民，神之主也」这句名言是谁说的？",
       "o": [
@@ -753,7 +753,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-29",
+      "id": "prose_029",
       "category": "prose",
       "q": "楚国大夫斗伯比给楚武王献的是什么计策？",
       "o": [
@@ -771,7 +771,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-30",
+      "id": "prose_030",
       "category": "prose",
       "q": "《郑庄公戒饬守臣》中「戒饬」是什么意思？",
       "o": [
@@ -790,7 +790,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-31",
+      "id": "prose_031",
       "category": "prose",
       "q": "《左传》借「君子」之口称赞郑庄公做事怎样？",
       "o": [
@@ -808,7 +808,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-32",
+      "id": "prose_032",
       "category": "prose",
       "q": "《齐桓下拜受胙》中「胙」指的是什么？",
       "o": [
@@ -827,7 +827,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-33",
+      "id": "prose_033",
       "category": "prose",
       "q": "齐桓公坚持「下拜」受胙，体现了他什么态度？",
       "o": [
@@ -845,7 +845,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-34",
+      "id": "prose_034",
       "category": "prose",
       "q": "《出师表》是诸葛亮写给谁的奏章？",
       "o": [
@@ -864,7 +864,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-35",
+      "id": "prose_035",
       "category": "prose",
       "q": "「亲贤臣，远小人，此先汉所以兴隆也」出自哪篇文章？",
       "o": [
@@ -882,7 +882,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-36",
+      "id": "prose_036",
       "category": "prose",
       "q": "《出师表》的作者是谁？",
       "o": [
@@ -901,7 +901,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-37",
+      "id": "prose_037",
       "category": "prose",
       "q": "《陈情表》的作者是谁？",
       "o": [
@@ -920,7 +920,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-38",
+      "id": "prose_038",
       "category": "prose",
       "q": "成语「茕茕孑立，形影相吊」出自哪篇文章？",
       "o": [
@@ -938,7 +938,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-39",
+      "id": "prose_039",
       "category": "prose",
       "q": "李密写《陈情表》主要是为了什么？",
       "o": [
@@ -957,7 +957,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-40",
+      "id": "prose_040",
       "category": "prose",
       "q": "「孰知赋敛之毒有甚是蛇者乎」是什么意思？",
       "o": [
@@ -976,7 +976,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-41",
+      "id": "prose_041",
       "category": "prose",
       "q": "《捕蛇者说》的作者是谁？",
       "o": [
@@ -995,7 +995,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-42",
+      "id": "prose_042",
       "category": "prose",
       "q": "郭橐驼种树的秘诀是什么？",
       "o": [
@@ -1014,7 +1014,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-43",
+      "id": "prose_043",
       "category": "prose",
       "q": "「吾问养树，得养人术」中的「养人术」指什么？",
       "o": [
@@ -1032,7 +1032,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-44",
+      "id": "prose_044",
       "category": "prose",
       "q": "《待漏院记》中，作者对比了哪三种宰相？",
       "o": [
@@ -1051,7 +1051,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-45",
+      "id": "prose_045",
       "category": "prose",
       "q": "《待漏院记》中「待漏」是什么意思？",
       "o": [
@@ -1069,7 +1069,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-46",
+      "id": "prose_046",
       "category": "prose",
       "q": "「落霞与孤鹜齐飞，秋水共长天一色」出自哪篇文章？",
       "o": [
@@ -1088,7 +1088,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-47",
+      "id": "prose_047",
       "category": "prose",
       "q": "《滕王阁序》的作者是谁？",
       "o": [
@@ -1107,7 +1107,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-48",
+      "id": "prose_048",
       "category": "prose",
       "q": "滕王阁与哪两座楼并称「江南三大名楼」？",
       "o": [
@@ -1126,7 +1126,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-49",
+      "id": "prose_049",
       "category": "prose",
       "q": "范仲淹写《岳阳楼记》时，人在哪里？",
       "o": [
@@ -1145,7 +1145,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-50",
+      "id": "prose_050",
       "category": "prose",
       "q": "「不以物喜，不以己悲」是什么意思？",
       "o": [
@@ -1163,7 +1163,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-51",
+      "id": "prose_051",
       "category": "prose",
       "q": "欧阳修在《醉翁亭记》中自号什么？",
       "o": [
@@ -1182,7 +1182,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-52",
+      "id": "prose_052",
       "category": "prose",
       "q": "《醉翁亭记》表达的核心思想是什么？",
       "o": [
@@ -1200,7 +1200,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-53",
+      "id": "prose_053",
       "category": "prose",
       "q": "《前赤壁赋》的作者是谁？",
       "o": [
@@ -1219,7 +1219,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-54",
+      "id": "prose_054",
       "category": "prose",
       "q": "「寄蜉蝣于天地，渺沧海之一粟」表达了什么感受？",
       "o": [
@@ -1237,7 +1237,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-55",
+      "id": "prose_055",
       "category": "prose",
       "q": "苏轼写《前赤壁赋》时被贬到哪里？",
       "o": [
@@ -1256,7 +1256,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-56",
+      "id": "prose_056",
       "category": "prose",
       "q": "「人固有一死，或重于泰山，或轻于鸿毛」出自哪篇文章？",
       "o": [
@@ -1275,7 +1275,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-57",
+      "id": "prose_057",
       "category": "prose",
       "q": "《报任安书》的作者是谁？",
       "o": [
@@ -1294,7 +1294,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-58",
+      "id": "prose_058",
       "category": "prose",
       "q": "「究天人之际，通古今之变，成一家之言」是谁的著书志向？",
       "o": [
@@ -1313,7 +1313,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-59",
+      "id": "prose_059",
       "category": "prose",
       "q": "《古文观止》是谁编选的？",
       "o": [
@@ -1331,7 +1331,7 @@
       "level": "easy"
     },
     {
-      "id": "prose-60",
+      "id": "prose_060",
       "category": "prose",
       "q": "《古文观止》大约收录了多少篇古文？",
       "o": [
@@ -1349,7 +1349,7 @@
       "level": "easy"
     },
     {
-      "id": "people-01",
+      "id": "people_001",
       "category": "people",
       "q": "「卧薪尝胆」讲的是哪位越国君主的故事？",
       "o": [
@@ -1367,7 +1367,7 @@
       "level": "easy"
     },
     {
-      "id": "people-02",
+      "id": "people_002",
       "category": "people",
       "q": "「完璧归赵」中把和氏璧完好送回赵国的是谁？",
       "o": [
@@ -1385,7 +1385,7 @@
       "level": "easy"
     },
     {
-      "id": "people-03",
+      "id": "people_003",
       "category": "people",
       "q": "「三顾茅庐」中，刘备三次拜访的是谁？",
       "o": [
@@ -1403,7 +1403,7 @@
       "level": "easy"
     },
     {
-      "id": "people-04",
+      "id": "people_004",
       "category": "people",
       "q": "「铁杵磨成针」的故事里，老婆婆磨铁棒是为了说明什么？",
       "o": [
@@ -1421,7 +1421,7 @@
       "level": "easy"
     },
     {
-      "id": "people-05",
+      "id": "people_005",
       "category": "people",
       "q": "「凿壁偷光」讲的是谁刻苦读书的故事？",
       "o": [
@@ -1439,7 +1439,7 @@
       "level": "easy"
     },
     {
-      "id": "people-06",
+      "id": "people_006",
       "category": "people",
       "q": "《史记》的作者是谁？",
       "o": [
@@ -1457,7 +1457,7 @@
       "level": "easy"
     },
     {
-      "id": "people-07",
+      "id": "people_007",
       "category": "people",
       "q": "「闻鸡起舞」讲的是谁和祖逖一起勤奋练剑的故事？",
       "o": [
@@ -1475,7 +1475,7 @@
       "level": "easy"
     },
     {
-      "id": "people-08",
+      "id": "people_008",
       "category": "people",
       "q": "「负荆请罪」中，背着荆条向蔺相如请罪的是谁？",
       "o": [
@@ -1493,7 +1493,7 @@
       "level": "easy"
     },
     {
-      "id": "people-09",
+      "id": "people_009",
       "category": "people",
       "q": "战国时期，修建都江堰水利工程的是谁？",
       "o": [
@@ -1511,7 +1511,7 @@
       "level": "easy"
     },
     {
-      "id": "people-10",
+      "id": "people_010",
       "category": "people",
       "q": "「纸上谈兵」讲的是哪位只会空谈、不会实战的将领？",
       "o": [
@@ -1529,7 +1529,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-01",
+      "id": "idiom_001",
       "category": "idiom",
       "q": "成语「守株待兔」出自哪本书？",
       "o": [
@@ -1548,7 +1548,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-02",
+      "id": "idiom_002",
       "category": "idiom",
       "q": "「画蛇添足」告诉我们什么道理？",
       "o": [
@@ -1567,7 +1567,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-03",
+      "id": "idiom_003",
       "category": "idiom",
       "q": "成语「亡羊补牢」中的「牢」指的是什么？",
       "o": [
@@ -1586,7 +1586,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-04",
+      "id": "idiom_004",
       "category": "idiom",
       "q": "「掩耳盗铃」中的人捂住自己耳朵，结果怎样？",
       "o": [
@@ -1605,7 +1605,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-05",
+      "id": "idiom_005",
       "category": "idiom",
       "q": "「自相矛盾」这个成语讲的是卖什么东西的人？",
       "o": [
@@ -1624,7 +1624,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-06",
+      "id": "idiom_006",
       "category": "idiom",
       "q": "「刻舟求剑」的人找不到剑，是因为什么？",
       "o": [
@@ -1643,7 +1643,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-07",
+      "id": "idiom_007",
       "category": "idiom",
       "q": "「井底之蛙」比喻什么样的人？",
       "o": [
@@ -1662,7 +1662,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-08",
+      "id": "idiom_008",
       "category": "idiom",
       "q": "成语「狐假虎威」中，狐狸借的是谁的威风？",
       "o": [
@@ -1681,7 +1681,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-09",
+      "id": "idiom_009",
       "category": "idiom",
       "q": "「滥竽充数」中不会吹竽的人混在乐队里，后来为什么逃走了？",
       "o": [
@@ -1700,7 +1700,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-10",
+      "id": "idiom_010",
       "category": "idiom",
       "q": "「叶公好龙」比喻什么？",
       "o": [
@@ -1719,188 +1719,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-100",
-      "category": "idiom",
-      "q": "「一帆风顺」的本义是什么？",
-      "o": [
-        "骑着马跑得快",
-        "天气一直晴朗",
-        "一下子做成大事",
-        "船挂满帆，顺风行驶"
-      ],
-      "a": 3,
-      "tip": "现在多用来祝人顺利，也常说「不会总是一帆风顺」。",
-      "src": "祝人顺利的成语",
-      "kb": [
-        "cy-yi-fan-feng-shun"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-101",
-      "category": "idiom",
-      "q": "「事半功倍」的意思是？",
-      "o": [
-        "做一半就放弃",
-        "用的力气特别大",
-        "费力小，收效大",
-        "费了力却没效果"
-      ],
-      "a": 2,
-      "tip": "花一半力气，得加倍成效；先列提纲再写作文就是这样。",
-      "src": "《孟子·公孙丑上》",
-      "kb": [
-        "cy-shi-ban-gong-bei"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-102",
-      "category": "idiom",
-      "q": "「一劳永逸」中的「逸」是什么意思？",
-      "o": [
-        "特殊、异常",
-        "安逸、省事",
-        "逃跑、逃走",
-        "安静、沉默"
-      ],
-      "a": 1,
-      "tip": "「逸」读 yì；辛苦一次，往后省事。",
-      "src": "谈做事方法的成语",
-      "kb": [
-        "cy-yi-lao-yong-yi"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-103",
-      "category": "idiom",
-      "q": "「千方百计」中「方」「计」指什么？",
-      "o": [
-        "办法、计策",
-        "方向、指南针",
-        "数学方法、计算题",
-        "药方、日记"
-      ],
-      "a": 0,
-      "tip": "「千」「百」是虚指，表示想尽一切办法。",
-      "src": "谈做事方法的成语",
-      "kb": [
-        "cy-qian-fang-bai-ji"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-104",
-      "category": "idiom",
-      "q": "「全力以赴」中「赴」的意思是？",
-      "o": [
-        "赴约、请客",
-        "覆盖、盖上",
-        "付出金钱",
-        "投入、前往"
-      ],
-      "a": 3,
-      "tip": "「赴」是把力量投进去；决赛那天全班都全力以赴。",
-      "src": "谈做事态度的成语",
-      "kb": [
-        "cy-quan-li-yi-fu"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-105",
-      "category": "idiom",
-      "q": "「雷厉风行」形容什么？",
-      "o": [
-        "风把火越吹越旺",
-        "打雷时风特别大",
-        "行动迅猛、办事果断",
-        "雷雨天气恶劣"
-      ],
-      "a": 2,
-      "tip": "像雷一样猛、像风一样快；夸人不拖沓。",
-      "src": "夸人办事果断的成语",
-      "kb": [
-        "cy-lei-li-feng-xing"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-106",
-      "category": "idiom",
-      "q": "「不约而同」中的「约」是什么意思？",
-      "o": [
-        "大约、大概",
-        "事先商量",
-        "约定时间迟到了",
-        "节约、节省"
-      ],
-      "a": 1,
-      "tip": "没商量过却做了一样的事。",
-      "src": "形容默契的成语",
-      "kb": [
-        "cy-bu-yue-er-tong"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-107",
-      "category": "idiom",
-      "q": "「无边无际」中「际」的意思是？",
-      "o": [
-        "边界、边际",
-        "季节",
-        "交织、交错",
-        "一整块田地"
-      ],
-      "a": 0,
-      "tip": "写大海、草原、天空这类看不到边的事物。",
-      "src": "形容广阔的成语",
-      "kb": [
-        "cy-wu-bian-wu-ji"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-108",
-      "category": "idiom",
-      "q": "「数不胜数」和下面哪个成语都形容数量极多？",
-      "o": [
-        "美不胜收",
-        "无边无际",
-        "车水马龙",
-        "漫山遍野"
-      ],
-      "a": 3,
-      "tip": "「胜」读 shèng，是「尽」；数都数不完。",
-      "src": "形容数量多的成语",
-      "kb": [
-        "cy-shu-bu-sheng-shu",
-        "cy-man-shan-bian-ye"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-109",
-      "category": "idiom",
-      "q": "「成群结队」多用来描写什么？",
-      "o": [
-        "时间排得满满",
-        "字写得工整",
-        "人或动物聚成一群群、一队队",
-        "文具摆放整齐"
-      ],
-      "a": 2,
-      "tip": "放学铃一响，同学们成群结队地走出校门。",
-      "src": "形容聚集的成语",
-      "kb": [
-        "cy-cheng-qun-jie-dui"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-11",
+      "id": "idiom_011",
       "category": "idiom",
       "q": "「专心致志」是什么意思？",
       "o": [
@@ -1918,26 +1737,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-110",
-      "category": "idiom",
-      "q": "「有始有终」和下面哪个成语意思正好相反？",
-      "o": [
-        "精卫填海",
-        "半途而废",
-        "全力以赴",
-        "熟能生巧"
-      ],
-      "a": 1,
-      "tip": "有开头也有收尾；到再晚也要把最后一粒珠子粘好。",
-      "src": "谈做事态度的成语",
-      "kb": [
-        "cy-you-shi-you-zhong",
-        "cy-ban-tu-er-fei"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "idiom-12",
+      "id": "idiom_012",
       "category": "idiom",
       "q": "形容一个人「孜孜不倦」，是夸他什么？",
       "o": [
@@ -1955,7 +1755,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-13",
+      "id": "idiom_013",
       "category": "idiom",
       "q": "「温故知新」强调的是什么？",
       "o": [
@@ -1974,7 +1774,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-14",
+      "id": "idiom_014",
       "category": "idiom",
       "q": "老师讲了一道例题，小林马上会做后面几道变式题，这叫？",
       "o": [
@@ -1993,7 +1793,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-15",
+      "id": "idiom_015",
       "category": "idiom",
       "q": "「不耻下问」中的「耻」是什么意思？",
       "o": [
@@ -2012,7 +1812,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-16",
+      "id": "idiom_016",
       "category": "idiom",
       "q": "学跳绳先练单摇，再练双摇，一步一步来，这叫？",
       "o": [
@@ -2030,7 +1830,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-17",
+      "id": "idiom_017",
       "category": "idiom",
       "q": "「日积月累」的意思是？",
       "o": [
@@ -2049,7 +1849,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-18",
+      "id": "idiom_018",
       "category": "idiom",
       "q": "「水滴石穿」告诉我们什么道理？",
       "o": [
@@ -2067,7 +1867,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-19",
+      "id": "idiom_019",
       "category": "idiom",
       "q": "口算练得多了，一眼就能报出答案，这是？",
       "o": [
@@ -2086,7 +1886,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-20",
+      "id": "idiom_020",
       "category": "idiom",
       "q": "「百折不回」的意思是？",
       "o": [
@@ -2104,7 +1904,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-21",
+      "id": "idiom_021",
       "category": "idiom",
       "q": "刚学两个月钢琴就说不学了，这叫？",
       "o": [
@@ -2123,7 +1923,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-22",
+      "id": "idiom_022",
       "category": "idiom",
       "q": "「浅尝辄止」的意思是？",
       "o": [
@@ -2141,7 +1941,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-23",
+      "id": "idiom_023",
       "category": "idiom",
       "q": "读书不做分析、整篇笼统地接受，就像把枣整个吞下去，这个比喻是？",
       "o": [
@@ -2159,7 +1959,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-24",
+      "id": "idiom_024",
       "category": "idiom",
       "q": "下了十年棋的外公还说每盘都有新东西可学，因为？",
       "o": [
@@ -2177,7 +1977,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-25",
+      "id": "idiom_025",
       "category": "idiom",
       "q": "每天早起背古诗，最终比赛夺冠，真是？",
       "o": [
@@ -2195,7 +1995,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-26",
+      "id": "idiom_026",
       "category": "idiom",
       "q": "买下漂亮的木盒，却把里面的珍珠还给卖家，这叫？",
       "o": [
@@ -2214,7 +2014,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-27",
+      "id": "idiom_027",
       "category": "idiom",
       "q": "东施学西施皱眉，反而更难看。这比喻？",
       "o": [
@@ -2233,7 +2033,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-28",
+      "id": "idiom_028",
       "category": "idiom",
       "q": "去邯郸学人家走路，最后连自己原来怎么走都忘了。这比喻？",
       "o": [
@@ -2252,7 +2052,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-29",
+      "id": "idiom_029",
       "category": "idiom",
       "q": "把禾苗一棵棵拔高想帮它长，苗却枯死了。这比喻？",
       "o": [
@@ -2270,7 +2070,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-30",
+      "id": "idiom_030",
       "category": "idiom",
       "q": "把杯子里的弓影看成蛇，吓得生了病。这比喻？",
       "o": [
@@ -2288,7 +2088,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-31",
+      "id": "idiom_031",
       "category": "idiom",
       "q": "郑国人宁可相信量好的尺码，也不相信自己的脚。这比喻？",
       "o": [
@@ -2307,7 +2107,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-32",
+      "id": "idiom_032",
       "category": "idiom",
       "q": "精卫鸟天天衔着木石去填大海。这比喻？",
       "o": [
@@ -2325,7 +2125,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-33",
+      "id": "idiom_033",
       "category": "idiom",
       "q": "愚公带着全家一筐一筐挖山，子子孙孙不停。这比喻？",
       "o": [
@@ -2343,7 +2143,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-34",
+      "id": "idiom_034",
       "category": "idiom",
       "q": "摸到象腿的说像柱子，摸到象耳的说像扇子。这比喻？",
       "o": [
@@ -2361,7 +2161,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-35",
+      "id": "idiom_035",
       "category": "idiom",
       "q": "对牛弹高雅的曲子，牛只顾低头吃草。这比喻？",
       "o": [
@@ -2379,7 +2179,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-36",
+      "id": "idiom_036",
       "category": "idiom",
       "q": "行军缺水，曹操说前面有大梅林，士兵想到酸梅就不渴了。这比喻？",
       "o": [
@@ -2397,7 +2197,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-37",
+      "id": "idiom_037",
       "category": "idiom",
       "q": "给墙上画的龙点上眼睛，龙就飞走了。这比喻？",
       "o": [
@@ -2415,7 +2215,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-38",
+      "id": "idiom_038",
       "category": "idiom",
       "q": "「闻鸡起舞」讲的是谁的故事？",
       "o": [
@@ -2434,7 +2234,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-39",
+      "id": "idiom_039",
       "category": "idiom",
       "q": "「卧薪尝胆」的主人公是谁？",
       "o": [
@@ -2453,7 +2253,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-40",
+      "id": "idiom_040",
       "category": "idiom",
       "q": "画竹子之前，心里先有完整的竹子，这叫？",
       "o": [
@@ -2472,7 +2272,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-41",
+      "id": "idiom_041",
       "category": "idiom",
       "q": "「买椟还珠」提醒我们什么？",
       "o": [
@@ -2491,7 +2291,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-42",
+      "id": "idiom_042",
       "category": "idiom",
       "q": "「邯郸学步」提醒我们什么？",
       "o": [
@@ -2510,7 +2310,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-43",
+      "id": "idiom_043",
       "category": "idiom",
       "q": "「揠苗助长」提醒我们什么？",
       "o": [
@@ -2528,7 +2328,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-44",
+      "id": "idiom_044",
       "category": "idiom",
       "q": "「杯弓蛇影」告诉我们遇到害怕的事该怎么办？",
       "o": [
@@ -2546,7 +2346,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-45",
+      "id": "idiom_045",
       "category": "idiom",
       "q": "「郑人买履」里的郑国人错在哪里？",
       "o": [
@@ -2565,7 +2365,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-46",
+      "id": "idiom_046",
       "category": "idiom",
       "q": "精卫填海体现出一种什么精神？",
       "o": [
@@ -2583,7 +2383,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-47",
+      "id": "idiom_047",
       "category": "idiom",
       "q": "愚公移山的故事说明了什么？",
       "o": [
@@ -2601,7 +2401,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-48",
+      "id": "idiom_048",
       "category": "idiom",
       "q": "「盲人摸象」提醒我们认识事物时要？",
       "o": [
@@ -2619,7 +2419,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-49",
+      "id": "idiom_049",
       "category": "idiom",
       "q": "「对牛弹琴」主要提醒我们什么？",
       "o": [
@@ -2637,7 +2437,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-50",
+      "id": "idiom_050",
       "category": "idiom",
       "q": "下面哪种情况最像「望梅止渴」？",
       "o": [
@@ -2655,7 +2455,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-51",
+      "id": "idiom_051",
       "category": "idiom",
       "q": "「春暖花开」描写的是哪个季节？",
       "o": [
@@ -2673,7 +2473,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-52",
+      "id": "idiom_052",
       "category": "idiom",
       "q": "「春意盎然」中的「盎然」是什么意思？",
       "o": [
@@ -2691,7 +2491,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-53",
+      "id": "idiom_053",
       "category": "idiom",
       "q": "「草长莺飞」写的是哪个季节的江南景色？",
       "o": [
@@ -2709,7 +2509,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-54",
+      "id": "idiom_054",
       "category": "idiom",
       "q": "湖边（　　），倒映在水里像一幅画。",
       "o": [
@@ -2727,7 +2527,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-55",
+      "id": "idiom_055",
       "category": "idiom",
       "q": "「骄阳似火」描写的是哪个季节？",
       "o": [
@@ -2745,7 +2545,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-56",
+      "id": "idiom_056",
       "category": "idiom",
       "q": "「挥汗如雨」形容什么？",
       "o": [
@@ -2763,7 +2563,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-57",
+      "id": "idiom_057",
       "category": "idiom",
       "q": "「天朗气清」出自哪篇名作？",
       "o": [
@@ -2781,7 +2581,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-58",
+      "id": "idiom_058",
       "category": "idiom",
       "q": "「秋高气爽」描写的是哪个季节？",
       "o": [
@@ -2799,7 +2599,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-59",
+      "id": "idiom_059",
       "category": "idiom",
       "q": "「银装素裹」描写的是什么景象？",
       "o": [
@@ -2817,7 +2617,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-60",
+      "id": "idiom_060",
       "category": "idiom",
       "q": "「鹅毛大雪」是形容雪怎样？",
       "o": [
@@ -2835,7 +2635,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-61",
+      "id": "idiom_061",
       "category": "idiom",
       "q": "晚会上（　　）的灯笼把操场照得像白天。",
       "o": [
@@ -2853,7 +2653,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-62",
+      "id": "idiom_062",
       "category": "idiom",
       "q": "「五彩缤纷」形容什么？",
       "o": [
@@ -2871,7 +2671,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-63",
+      "id": "idiom_063",
       "category": "idiom",
       "q": "「山明水秀」也常写作哪一个成语？",
       "o": [
@@ -2889,7 +2689,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-64",
+      "id": "idiom_064",
       "category": "idiom",
       "q": "站在亭子里远望，（　　）尽收眼底。",
       "o": [
@@ -2909,7 +2709,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-65",
+      "id": "idiom_065",
       "category": "idiom",
       "q": "「波光粼粼」中的「粼粼」形容什么？",
       "o": [
@@ -2927,7 +2727,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-66",
+      "id": "idiom_066",
       "category": "idiom",
       "q": "「一碧如洗」的「如洗」是说？",
       "o": [
@@ -2945,7 +2745,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-67",
+      "id": "idiom_067",
       "category": "idiom",
       "q": "「漫山遍野」中的「漫」是什么意思？",
       "o": [
@@ -2963,7 +2763,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-68",
+      "id": "idiom_068",
       "category": "idiom",
       "q": "「车水马龙」形容什么场景？",
       "o": [
@@ -2981,7 +2781,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-69",
+      "id": "idiom_069",
       "category": "idiom",
       "q": "「灯火辉煌」形容什么？",
       "o": [
@@ -2999,7 +2799,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-70",
+      "id": "idiom_070",
       "category": "idiom",
       "q": "「美不胜收」中的「胜」是什么意思？",
       "o": [
@@ -3017,7 +2817,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-71",
+      "id": "idiom_071",
       "category": "idiom",
       "q": "「哄堂大笑」的使用条件是？",
       "o": [
@@ -3035,7 +2835,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-72",
+      "id": "idiom_072",
       "category": "idiom",
       "q": "「手舞足蹈」形容什么？",
       "o": [
@@ -3053,7 +2853,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-73",
+      "id": "idiom_073",
       "category": "idiom",
       "q": "「小心翼翼」中的「翼翼」是什么意思？",
       "o": [
@@ -3071,7 +2871,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-74",
+      "id": "idiom_074",
       "category": "idiom",
       "q": "「天真无邪」多用来形容谁？",
       "o": [
@@ -3089,7 +2889,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-75",
+      "id": "idiom_075",
       "category": "idiom",
       "q": "这本《昆虫记》他越读越有趣，读得（　　），连吃饭都忘了。",
       "o": [
@@ -3107,7 +2907,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-76",
+      "id": "idiom_076",
       "category": "idiom",
       "q": "「跃跃欲试」写的是哪种状态？",
       "o": [
@@ -3125,7 +2925,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-77",
+      "id": "idiom_077",
       "category": "idiom",
       "q": "「恋恋不舍」形容什么心情？",
       "o": [
@@ -3143,7 +2943,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-78",
+      "id": "idiom_078",
       "category": "idiom",
       "q": "「翩翩起舞」中的「翩翩」形容什么？",
       "o": [
@@ -3161,7 +2961,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-79",
+      "id": "idiom_079",
       "category": "idiom",
       "q": "「栩栩如生」多用来夸什么？",
       "o": [
@@ -3180,7 +2980,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-80",
+      "id": "idiom_080",
       "category": "idiom",
       "q": "把孙悟空讲得（　　），同学们听得入了神。",
       "o": [
@@ -3199,7 +2999,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-81",
+      "id": "idiom_081",
       "category": "idiom",
       "q": "「欢声雷动」把什么比作雷声？",
       "o": [
@@ -3217,7 +3017,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-82",
+      "id": "idiom_082",
       "category": "idiom",
       "q": "「欣喜若狂」中的「若狂」是什么意思？",
       "o": [
@@ -3235,7 +3035,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-83",
+      "id": "idiom_083",
       "category": "idiom",
       "q": "比赛输了，他（　　）地坐在台阶上，谁叫都不理。",
       "o": [
@@ -3253,7 +3053,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-84",
+      "id": "idiom_084",
       "category": "idiom",
       "q": "魔术师三秒就复原了魔方，大家全都（　　），半天没人出声。",
       "o": [
@@ -3271,7 +3071,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-85",
+      "id": "idiom_085",
       "category": "idiom",
       "q": "「眉开眼笑」是通过什么来写高兴的？",
       "o": [
@@ -3290,7 +3090,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-86",
+      "id": "idiom_086",
       "category": "idiom",
       "q": "「怒气冲冲」形容什么？",
       "o": [
@@ -3308,7 +3108,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-87",
+      "id": "idiom_087",
       "category": "idiom",
       "q": "「助人为乐」中「为乐」的意思是？",
       "o": [
@@ -3326,7 +3126,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-88",
+      "id": "idiom_088",
       "category": "idiom",
       "q": "「拾金不昧」中的「昧」是什么意思？",
       "o": [
@@ -3344,7 +3144,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-89",
+      "id": "idiom_089",
       "category": "idiom",
       "q": "「诚实守信」中的「信」指什么？",
       "o": [
@@ -3362,7 +3162,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-90",
+      "id": "idiom_090",
       "category": "idiom",
       "q": "火警演练里班长（　　），带着大家有序下楼。",
       "o": [
@@ -3381,7 +3181,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-91",
+      "id": "idiom_091",
       "category": "idiom",
       "q": "「从容不迫」中的「迫」是什么意思？",
       "o": [
@@ -3400,7 +3200,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-92",
+      "id": "idiom_092",
       "category": "idiom",
       "q": "「生龙活虎」形容什么？",
       "o": [
@@ -3418,7 +3218,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-93",
+      "id": "idiom_093",
       "category": "idiom",
       "q": "「聪明伶俐」中「伶俐」的意思是？",
       "o": [
@@ -3436,7 +3236,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-94",
+      "id": "idiom_094",
       "category": "idiom",
       "q": "「冰雪聪明」是用什么来比喻聪明？",
       "o": [
@@ -3454,7 +3254,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-95",
+      "id": "idiom_095",
       "category": "idiom",
       "q": "「同舟共济」中的「济」是什么意思？",
       "o": [
@@ -3472,7 +3272,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-96",
+      "id": "idiom_096",
       "category": "idiom",
       "q": "「光阴似箭」形容什么？",
       "o": [
@@ -3491,7 +3291,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-97",
+      "id": "idiom_097",
       "category": "idiom",
       "q": "「日月如梭」中的「梭」是什么？",
       "o": [
@@ -3510,7 +3310,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-98",
+      "id": "idiom_098",
       "category": "idiom",
       "q": "「一举两得」的意思是？",
       "o": [
@@ -3528,7 +3328,7 @@
       "level": "easy"
     },
     {
-      "id": "idiom-99",
+      "id": "idiom_099",
       "category": "idiom",
       "q": "「两全其美」强调什么？",
       "o": [
@@ -3547,7 +3347,207 @@
       "level": "easy"
     },
     {
-      "id": "english-01",
+      "id": "idiom_100",
+      "category": "idiom",
+      "q": "「一帆风顺」的本义是什么？",
+      "o": [
+        "骑着马跑得快",
+        "天气一直晴朗",
+        "一下子做成大事",
+        "船挂满帆，顺风行驶"
+      ],
+      "a": 3,
+      "tip": "现在多用来祝人顺利，也常说「不会总是一帆风顺」。",
+      "src": "祝人顺利的成语",
+      "kb": [
+        "cy-yi-fan-feng-shun"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_101",
+      "category": "idiom",
+      "q": "「事半功倍」的意思是？",
+      "o": [
+        "做一半就放弃",
+        "用的力气特别大",
+        "费力小，收效大",
+        "费了力却没效果"
+      ],
+      "a": 2,
+      "tip": "花一半力气，得加倍成效；先列提纲再写作文就是这样。",
+      "src": "《孟子·公孙丑上》",
+      "kb": [
+        "cy-shi-ban-gong-bei"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_102",
+      "category": "idiom",
+      "q": "「一劳永逸」中的「逸」是什么意思？",
+      "o": [
+        "特殊、异常",
+        "安逸、省事",
+        "逃跑、逃走",
+        "安静、沉默"
+      ],
+      "a": 1,
+      "tip": "「逸」读 yì；辛苦一次，往后省事。",
+      "src": "谈做事方法的成语",
+      "kb": [
+        "cy-yi-lao-yong-yi"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_103",
+      "category": "idiom",
+      "q": "「千方百计」中「方」「计」指什么？",
+      "o": [
+        "办法、计策",
+        "方向、指南针",
+        "数学方法、计算题",
+        "药方、日记"
+      ],
+      "a": 0,
+      "tip": "「千」「百」是虚指，表示想尽一切办法。",
+      "src": "谈做事方法的成语",
+      "kb": [
+        "cy-qian-fang-bai-ji"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_104",
+      "category": "idiom",
+      "q": "「全力以赴」中「赴」的意思是？",
+      "o": [
+        "赴约、请客",
+        "覆盖、盖上",
+        "付出金钱",
+        "投入、前往"
+      ],
+      "a": 3,
+      "tip": "「赴」是把力量投进去；决赛那天全班都全力以赴。",
+      "src": "谈做事态度的成语",
+      "kb": [
+        "cy-quan-li-yi-fu"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_105",
+      "category": "idiom",
+      "q": "「雷厉风行」形容什么？",
+      "o": [
+        "风把火越吹越旺",
+        "打雷时风特别大",
+        "行动迅猛、办事果断",
+        "雷雨天气恶劣"
+      ],
+      "a": 2,
+      "tip": "像雷一样猛、像风一样快；夸人不拖沓。",
+      "src": "夸人办事果断的成语",
+      "kb": [
+        "cy-lei-li-feng-xing"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_106",
+      "category": "idiom",
+      "q": "「不约而同」中的「约」是什么意思？",
+      "o": [
+        "大约、大概",
+        "事先商量",
+        "约定时间迟到了",
+        "节约、节省"
+      ],
+      "a": 1,
+      "tip": "没商量过却做了一样的事。",
+      "src": "形容默契的成语",
+      "kb": [
+        "cy-bu-yue-er-tong"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_107",
+      "category": "idiom",
+      "q": "「无边无际」中「际」的意思是？",
+      "o": [
+        "边界、边际",
+        "季节",
+        "交织、交错",
+        "一整块田地"
+      ],
+      "a": 0,
+      "tip": "写大海、草原、天空这类看不到边的事物。",
+      "src": "形容广阔的成语",
+      "kb": [
+        "cy-wu-bian-wu-ji"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_108",
+      "category": "idiom",
+      "q": "「数不胜数」和下面哪个成语都形容数量极多？",
+      "o": [
+        "美不胜收",
+        "无边无际",
+        "车水马龙",
+        "漫山遍野"
+      ],
+      "a": 3,
+      "tip": "「胜」读 shèng，是「尽」；数都数不完。",
+      "src": "形容数量多的成语",
+      "kb": [
+        "cy-shu-bu-sheng-shu",
+        "cy-man-shan-bian-ye"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_109",
+      "category": "idiom",
+      "q": "「成群结队」多用来描写什么？",
+      "o": [
+        "时间排得满满",
+        "字写得工整",
+        "人或动物聚成一群群、一队队",
+        "文具摆放整齐"
+      ],
+      "a": 2,
+      "tip": "放学铃一响，同学们成群结队地走出校门。",
+      "src": "形容聚集的成语",
+      "kb": [
+        "cy-cheng-qun-jie-dui"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "idiom_110",
+      "category": "idiom",
+      "q": "「有始有终」和下面哪个成语意思正好相反？",
+      "o": [
+        "精卫填海",
+        "半途而废",
+        "全力以赴",
+        "熟能生巧"
+      ],
+      "a": 1,
+      "tip": "有开头也有收尾；到再晚也要把最后一粒珠子粘好。",
+      "src": "谈做事态度的成语",
+      "kb": [
+        "cy-you-shi-you-zhong",
+        "cy-ban-tu-er-fei"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_001",
       "category": "english",
       "q": "I ___ a student. （我是学生）",
       "o": [
@@ -3565,7 +3565,7 @@
       "level": "easy"
     },
     {
-      "id": "english-02",
+      "id": "en_002",
       "category": "english",
       "q": "She ___ my English teacher.",
       "o": [
@@ -3583,7 +3583,7 @@
       "level": "easy"
     },
     {
-      "id": "english-03",
+      "id": "en_003",
       "category": "english",
       "q": "They ___ my classmates.",
       "o": [
@@ -3601,7 +3601,7 @@
       "level": "easy"
     },
     {
-      "id": "english-04",
+      "id": "en_004",
       "category": "english",
       "q": "You ___ very kind to me.",
       "o": [
@@ -3619,7 +3619,7 @@
       "level": "easy"
     },
     {
-      "id": "english-05",
+      "id": "en_005",
       "category": "english",
       "q": "Tom and Amy ___ good friends.",
       "o": [
@@ -3637,7 +3637,7 @@
       "level": "easy"
     },
     {
-      "id": "english-06",
+      "id": "en_006",
       "category": "english",
       "q": "My sister ___ a nurse. She works in a hospital.",
       "o": [
@@ -3655,7 +3655,7 @@
       "level": "easy"
     },
     {
-      "id": "english-07",
+      "id": "en_007",
       "category": "english",
       "q": "It ___ sunny today.",
       "o": [
@@ -3673,7 +3673,7 @@
       "level": "easy"
     },
     {
-      "id": "english-08",
+      "id": "en_008",
       "category": "english",
       "q": "My shoes ___ under the bed.",
       "o": [
@@ -3691,7 +3691,7 @@
       "level": "easy"
     },
     {
-      "id": "english-09",
+      "id": "en_009",
       "category": "english",
       "q": "The cat ___ on the chair now.",
       "o": [
@@ -3709,7 +3709,7 @@
       "level": "easy"
     },
     {
-      "id": "english-10",
+      "id": "en_010",
       "category": "english",
       "q": "I ___ ten years old.",
       "o": [
@@ -3727,187 +3727,7 @@
       "level": "easy"
     },
     {
-      "id": "english-100",
-      "category": "english",
-      "q": "I ___ play football, but I can play basketball.",
-      "o": [
-        "don't",
-        "am not",
-        "doesn't",
-        "can't"
-      ],
-      "a": 3,
-      "tip": "「不会……但会……」用 can't ... but ... can ...",
-      "src": "情态动词 can · 对比",
-      "kb": [
-        "en-modal-can"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-101",
-      "category": "english",
-      "q": "Which is right? （哪句语法正确？）",
-      "o": [
-        "Can you to swim?",
-        "Can you swimming?",
-        "Can you swim?",
-        "You can swim?"
-      ],
-      "a": 2,
-      "tip": "Can + 主语 + 动词原形 + ? 不用 to，也不用 -ing。",
-      "src": "情态动词 can · 疑问结构",
-      "kb": [
-        "en-modal-can"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-102",
-      "category": "english",
-      "q": "Tomorrow is Saturday. I ___ visit my grandparents.",
-      "o": [
-        "am",
-        "do",
-        "will",
-        "can"
-      ],
-      "a": 2,
-      "tip": "明天要发生的事用一般将来时 will + 动词原形：I will visit...",
-      "src": "一般将来时 · will",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-103",
-      "category": "english",
-      "q": "「明天会下雨。」用英语怎么说？",
-      "o": [
-        "It rains tomorrow.",
-        "It will rains tomorrow.",
-        "It is rain tomorrow.",
-        "It will rain tomorrow."
-      ],
-      "a": 3,
-      "tip": "will 后面接动词原形 rain，不能说 will rains。",
-      "src": "一般将来时 · will",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-104",
-      "category": "english",
-      "q": "「我们下周去北京。」用英语怎么说？",
-      "o": [
-        "We go to Beijing next week.",
-        "We going to Beijing next week.",
-        "We are going to Beijing next week.",
-        "We are go to Beijing next week."
-      ],
-      "a": 2,
-      "tip": "表示计划好的事，用 be going to + 动词原形：We are going to ...",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-105",
-      "category": "english",
-      "q": "She ___ going to buy a new dress.",
-      "o": [
-        "are",
-        "am",
-        "be",
-        "is"
-      ],
-      "a": 3,
-      "tip": "be going to 里的 be 要随主语变：she → is。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-106",
-      "category": "english",
-      "q": "They ___ going to play basketball after school.",
-      "o": [
-        "is",
-        "are",
-        "am",
-        "be"
-      ],
-      "a": 1,
-      "tip": "they 是复数，用 are going to。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-107",
-      "category": "english",
-      "q": "— What are you going to do tomorrow? — I ___ going to visit the museum.",
-      "o": [
-        "is",
-        "are",
-        "am",
-        "be"
-      ],
-      "a": 2,
-      "tip": "主语是 I，be 动词用 am。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-108",
-      "category": "english",
-      "q": "Which is wrong? （关于一般将来时的 be 动词，哪句是错的？）",
-      "o": [
-        "I am going to swim.",
-        "He is going to swim.",
-        "They is going to swim.",
-        "We are going to swim."
-      ],
-      "a": 2,
-      "tip": "they 后面要用 are，不能说 They is going to swim.",
-      "src": "一般将来时 · be 一致",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-109",
-      "category": "english",
-      "q": "「你打算怎么去？」用英语怎么说？",
-      "o": [
-        "How do you going to go?",
-        "How you are going to go?",
-        "What are you going to go?",
-        "How are you going to go?"
-      ],
-      "a": 3,
-      "tip": "How 问方式，「be going to + 动词」结构不变：How are you going to go?",
-      "src": "一般将来时 · How 问方式",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-11",
+      "id": "en_011",
       "category": "english",
       "q": "We ___ in the same class.",
       "o": [
@@ -3925,187 +3745,7 @@
       "level": "easy"
     },
     {
-      "id": "english-110",
-      "category": "english",
-      "q": "I'm going to ___ a picnic on Sunday.",
-      "o": [
-        "having",
-        "has",
-        "have",
-        "to have"
-      ],
-      "a": 2,
-      "tip": "be going to 后面永远接动词原形 have。",
-      "src": "四年级下 · 周末计划",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-111",
-      "category": "english",
-      "q": "— Are you going to the park? — Yes, ___.",
-      "o": [
-        "I do",
-        "I will",
-        "you are",
-        "I am"
-      ],
-      "a": 3,
-      "tip": "Are you going to...? 的肯定回答是 Yes, I am.",
-      "src": "一般将来时 · 回答",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-112",
-      "category": "english",
-      "q": "「这个周末你打算做什么？」用英语怎么说？",
-      "o": [
-        "What do you going to do this weekend?",
-        "What are you go to do this weekend?",
-        "What are you going to do this weekend?",
-        "What you are going to do this weekend?"
-      ],
-      "a": 2,
-      "tip": "What 问内容，are 提到 you 前面，going to 后面接 do 原形。",
-      "src": "四年级下 · 周末计划",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-113",
-      "category": "english",
-      "q": "Tonight I ___ going to watch TV with my family.",
-      "o": [
-        "is",
-        "are",
-        "be",
-        "am"
-      ],
-      "a": 3,
-      "tip": "主语 I 用 am，时间 tonight 提示将来。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-114",
-      "category": "english",
-      "q": "Which is right? （哪句表将来且语法正确？）",
-      "o": [
-        "She is going to sings.",
-        "She is going to sing.",
-        "She going to sing.",
-        "She is go to sing."
-      ],
-      "a": 1,
-      "tip": "going to 后面用动词原形 sing，be 动词也不能丢。",
-      "src": "一般将来时 · going to 后接原形",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-115",
-      "category": "english",
-      "q": "下次见到朋友，可以说：「明天见！」用英语怎么说？",
-      "o": [
-        "See you yesterday!",
-        "See you every day!",
-        "See you tomorrow!",
-        "See you now!"
-      ],
-      "a": 2,
-      "tip": "tomorrow（明天）表示将来，See you tomorrow! 是最常用的告别语。",
-      "src": "将来时间表达",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-116",
-      "category": "english",
-      "q": "Look at the clouds! It ___ rain soon.",
-      "o": [
-        "is",
-        "does",
-        "am going to",
-        "is going to"
-      ],
-      "a": 3,
-      "tip": "根据迹象预测将要发生的事，用 is going to。",
-      "src": "一般将来时 · 预测",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-117",
-      "category": "english",
-      "q": "「我打算当一名医生。」用英语怎么说？",
-      "o": [
-        "I'm go to be a doctor.",
-        "I'm going to a doctor.",
-        "I'm going to be a doctor.",
-        "I going to be a doctor."
-      ],
-      "a": 2,
-      "tip": "be going to + be + 职业：I'm going to be a doctor.",
-      "src": "四年级上 Unit 6 · 职业愿望",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-118",
-      "category": "english",
-      "q": "We ___ going to have a party next Friday.",
-      "o": [
-        "is",
-        "am",
-        "be",
-        "are"
-      ],
-      "a": 3,
-      "tip": "we 用 are，next Friday 表示将来。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-119",
-      "category": "english",
-      "q": "Which word shows the future? （哪个词表示将来？）",
-      "o": [
-        "yesterday",
-        "last week",
-        "tomorrow",
-        "now"
-      ],
-      "a": 2,
-      "tip": "tomorrow（明天）、next week（下周）、this evening（今晚）都表示将来。",
-      "src": "将来时间标志词",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-12",
+      "id": "en_012",
       "category": "english",
       "q": "My mother ___ a doctor.",
       "o": [
@@ -4123,189 +3763,7 @@
       "level": "easy"
     },
     {
-      "id": "english-120",
-      "category": "english",
-      "q": "「你会帮我吗？」常用的将来求助说法是：",
-      "o": [
-        "Do you help me?",
-        "Are you help me?",
-        "Can you helping me?",
-        "Will you help me?"
-      ],
-      "a": 3,
-      "tip": "Will you...? 表示请求或询问将来，will 提到主语前。",
-      "src": "一般将来时 · will 疑问句",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-121",
-      "category": "english",
-      "q": "— Where are you going to go this summer? — I'm going to ___ to Sanya.",
-      "o": [
-        "going",
-        "goes",
-        "go",
-        "went"
-      ],
-      "a": 2,
-      "tip": "going to 后面接动词原形 go，go to + 地点。",
-      "src": "一般将来时 · 地点",
-      "kb": [
-        "en-future-be-going-to",
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-122",
-      "category": "english",
-      "q": "「下一个假期我打算去海边。」用英语怎么说？",
-      "o": [
-        "I go to the beach next holiday.",
-        "I'm going to the beach next holiday go.",
-        "I'm go to the beach next holiday.",
-        "I'm going to go to the beach next holiday."
-      ],
-      "a": 3,
-      "tip": "be going to + go to the beach，表示计划好的事。",
-      "src": "四年级下 · 假期计划",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-123",
-      "category": "english",
-      "q": "Which is right? （哪句表将来？）",
-      "o": [
-        "I will visits my aunt next week.",
-        "I will visited my aunt next week.",
-        "I will visit my aunt next week.",
-        "I will to visit my aunt next week."
-      ],
-      "a": 2,
-      "tip": "will 不随主语变化，后面只接动词原形，不加 -s、-ed 或 to。",
-      "src": "一般将来时 · will",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-124",
-      "category": "english",
-      "q": "She ___ going to help her mother cook dinner.",
-      "o": [
-        "are",
-        "am",
-        "does",
-        "is"
-      ],
-      "a": 3,
-      "tip": "she 用 is going to；does 不能和 going to 搭配。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-125",
-      "category": "english",
-      "q": "I'm going to go to bed ___ nine o'clock.",
-      "o": [
-        "on",
-        "in",
-        "at",
-        "of"
-      ],
-      "a": 2,
-      "tip": "具体几点钟前用 at：at nine o'clock。",
-      "src": "时间介词 at",
-      "kb": [
-        "en-future-be-going-to",
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-126",
-      "category": "english",
-      "q": "「他今晚打算做作业。」用英语怎么说？",
-      "o": [
-        "He is going to does his homework tonight.",
-        "He going to do his homework tonight.",
-        "He is go to do his homework tonight.",
-        "He is going to do his homework tonight."
-      ],
-      "a": 3,
-      "tip": "He is going to + 动词原形 do；tonight 表示今晚。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-127",
-      "category": "english",
-      "q": "— What are you going to be? — ___",
-      "o": [
-        "I'm a teacher.",
-        "I will be teacher.",
-        "I'm going to be a teacher.",
-        "I going to be a teacher."
-      ],
-      "a": 2,
-      "tip": "回答问题要完整：「I'm going to be a teacher.」职业名词前要加 a。",
-      "src": "四年级上 Unit 6 · 职业愿望",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-128",
-      "category": "english",
-      "q": "The film ___ at seven o'clock this evening.",
-      "o": [
-        "is start",
-        "going to start",
-        "start",
-        "is going to start"
-      ],
-      "a": 3,
-      "tip": "将要开始的安排用 is going to + start，is 不能丢。",
-      "src": "一般将来时 · 日程",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-129",
-      "category": "english",
-      "q": "Which is right about 「be going to」? （关于 be going to，哪句对？）",
-      "o": [
-        "be going to 后面接动词 -ing",
-        "be going to 后面接动词过去式",
-        "be 动词要随主语变化",
-        "be 动词永远用 is"
-      ],
-      "a": 2,
-      "tip": "be（am / is / are）随主语变化，going to 后接动词原形。",
-      "src": "一般将来时 · 结构",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-13",
+      "id": "en_013",
       "category": "english",
       "q": "「我不喜欢苹果。」用英语怎么说？",
       "o": [
@@ -4323,190 +3781,7 @@
       "level": "easy"
     },
     {
-      "id": "english-130",
-      "category": "english",
-      "q": "That ___ my new English book.",
-      "o": [
-        "am",
-        "is",
-        "are",
-        "be"
-      ],
-      "a": 1,
-      "tip": "that 指一样东西，是单数，用 is。",
-      "src": "一般现在时 · be 动词",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-131",
-      "category": "english",
-      "q": "These ___ my socks.",
-      "o": [
-        "am",
-        "is",
-        "are",
-        "be"
-      ],
-      "a": 2,
-      "tip": "these（这些）指复数，用 are。",
-      "src": "一般现在时 · be 动词",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-132",
-      "category": "english",
-      "q": "「Amy 和 Sarah 是好朋友。」用英语怎么说？",
-      "o": [
-        "Amy and Sarah is good friends.",
-        "Amy and Sarah are good friends.",
-        "Amy and Sarah am good friends.",
-        "Amy and Sarah be good friends."
-      ],
-      "a": 1,
-      "tip": "两个人一起作主语，等于复数，用 are。",
-      "src": "一般现在时 · 并列主语",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-133",
-      "category": "english",
-      "q": "— ___ you from Canada? — No, I'm from Australia.",
-      "o": [
-        "Am",
-        "Is",
-        "Are",
-        "Do"
-      ],
-      "a": 2,
-      "tip": "you 后面用 are，疑问句把 are 提前：Are you from Canada?",
-      "src": "一般现在时 · be 疑问句",
-      "kb": [
-        "en-pres-be",
-        "en-yn-question"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-134",
-      "category": "english",
-      "q": "Which is right? （哪句 be 动词用对了？）",
-      "o": [
-        "My parents is teachers.",
-        "My parents are teachers.",
-        "My parents am teachers.",
-        "My parents be teachers."
-      ],
-      "a": 1,
-      "tip": "parents（父母）是两个人，用 are。",
-      "src": "一般现在时 · be 动词",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-135",
-      "category": "english",
-      "q": "「我的书桌上有一台电脑。」用英语怎么说？",
-      "o": [
-        "There are a computer on my desk.",
-        "There is a computer in my desk.",
-        "There have a computer on my desk.",
-        "There is a computer on my desk."
-      ],
-      "a": 3,
-      "tip": "「某处有某物」用 There is / are；单数 a computer 用 is，桌面用 on。",
-      "src": "There be 句型",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-136",
-      "category": "english",
-      "q": "「桌上的钥匙在哪儿？」— ___ on the table.",
-      "o": [
-        "It's",
-        "They're",
-        "There is",
-        "Is"
-      ],
-      "a": 1,
-      "tip": "keys 是复数，回答要用 They're。",
-      "src": "一般现在时 · be 动词",
-      "kb": [
-        "en-pres-be",
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-137",
-      "category": "english",
-      "q": "It ___ cold outside today.",
-      "o": [
-        "am",
-        "is",
-        "are",
-        "be"
-      ],
-      "a": 1,
-      "tip": "说天气用 it，单数用 is：It is cold.",
-      "src": "四年级下 Unit 3 · 天气",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-138",
-      "category": "english",
-      "q": "Which is wrong? （哪句 be 动词用错了？）",
-      "o": [
-        "I am happy.",
-        "You are happy.",
-        "The baby is happy.",
-        "The babies is happy."
-      ],
-      "a": 3,
-      "tip": "babies 是复数，要用 are：The babies are happy.",
-      "src": "一般现在时 · be 动词",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-139",
-      "category": "english",
-      "q": "「他们在家吗？」用英语怎么说？",
-      "o": [
-        "Do they at home?",
-        "Is they at home?",
-        "Are they at home?",
-        "They are at home?"
-      ],
-      "a": 2,
-      "tip": "they 用 are，疑问句把 are 提到前面：Are they at home?",
-      "src": "一般现在时 · be 疑问句",
-      "kb": [
-        "en-pres-be",
-        "en-yn-question"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-14",
+      "id": "en_014",
       "category": "english",
       "q": "He ___ football after school every day.",
       "o": [
@@ -4524,187 +3799,7 @@
       "level": "easy"
     },
     {
-      "id": "english-140",
-      "category": "english",
-      "q": "— How ___ you today? — I'm fine, thank you.",
-      "o": [
-        "am",
-        "is",
-        "are",
-        "do"
-      ],
-      "a": 2,
-      "tip": "问候语 How are you? 中 you 后面用 are。",
-      "src": "How are you?",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-141",
-      "category": "english",
-      "q": "「我的钢笔在书包里。」用英语怎么说？",
-      "o": [
-        "My pen are in my schoolbag.",
-        "My pen is my schoolbag.",
-        "My pen in my schoolbag.",
-        "My pen is in my schoolbag."
-      ],
-      "a": 3,
-      "tip": "pen 是单数用 is；句子必须有 be 动词，in 表示「在……里」。",
-      "src": "一般现在时 · be 动词",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-142",
-      "category": "english",
-      "q": "My name ___ Lily.",
-      "o": [
-        "am",
-        "is",
-        "are",
-        "be"
-      ],
-      "a": 1,
-      "tip": "My name 是第三人称单数，用 is。",
-      "src": "一般现在时 · be 动词",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-143",
-      "category": "english",
-      "q": "「今天很热。」用英语怎么说？",
-      "o": [
-        "It are hot today.",
-        "There is hot today.",
-        "It is hot today.",
-        "Is hot today."
-      ],
-      "a": 2,
-      "tip": "说天气用 It is + 天气词：It is hot today.",
-      "src": "四年级下 Unit 3 · 天气",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-144",
-      "category": "english",
-      "q": "His hair ___ short and black.",
-      "o": [
-        "am",
-        "is",
-        "are",
-        "be"
-      ],
-      "a": 1,
-      "tip": "hair 在英语里是不可数名词，看作单数，用 is。",
-      "src": "四年级上 Unit 2 · 外貌",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-145",
-      "category": "english",
-      "q": "I ___ a happy girl. Amy ___ a quiet girl.",
-      "o": [
-        "is, am",
-        "are, is",
-        "am, are",
-        "am, is"
-      ],
-      "a": 3,
-      "tip": "I 用 am，Amy（第三人称单数）用 is。",
-      "src": "一般现在时 · be 动词",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-146",
-      "category": "english",
-      "q": "「这些不是我的书。」用英语怎么说？",
-      "o": [
-        "These not my books.",
-        "These aren't my books.",
-        "These isn't my books.",
-        "These don't my books."
-      ],
-      "a": 1,
-      "tip": "be 动词的否定在 are 后加 not，缩写 aren't：These aren't my books.",
-      "src": "一般现在时 · be 否定句",
-      "kb": [
-        "en-pres-be"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-147",
-      "category": "english",
-      "q": "Which is right? （哪句陈述句是对的？）",
-      "o": [
-        "My mother like cooking.",
-        "My mother likes cooking.",
-        "My mother likes cook.",
-        "My mother like cook."
-      ],
-      "a": 1,
-      "tip": "My mother 是第三人称单数，用 likes；like 后面接动名词 cooking 更自然。",
-      "src": "一般现在时 · 第三人称单数",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-148",
-      "category": "english",
-      "q": "「我们经常一起玩。」用英语怎么说？",
-      "o": [
-        "We often plays together.",
-        "We often playing together.",
-        "We often play together.",
-        "We are often play together."
-      ],
-      "a": 2,
-      "tip": "主语 we 用动词原形；often（经常）是频度副词，说明是习惯性动作。",
-      "src": "一般现在时 · 频度副词",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-149",
-      "category": "english",
-      "q": "My cat ___ milk every morning.",
-      "o": [
-        "drink",
-        "drinks",
-        "drinking",
-        "drank"
-      ],
-      "a": 1,
-      "tip": "My cat 是第三人称单数，用 drinks。",
-      "src": "一般现在时 · 第三人称单数",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-15",
+      "id": "en_015",
       "category": "english",
       "q": "Which is right? （哪句是对的？）",
       "o": [
@@ -4722,189 +3817,7 @@
       "level": "easy"
     },
     {
-      "id": "english-150",
-      "category": "english",
-      "q": "「他通常骑车上学。」用英语怎么说？",
-      "o": [
-        "He usually go to school by bike.",
-        "He usually goes to school by bike.",
-        "He usually going to school by bike.",
-        "He is usually go to school by bike."
-      ],
-      "a": 1,
-      "tip": "usually 表示「通常」，是一般现在时的标志；he 后面动词加 -s。",
-      "src": "一般现在时 · 习惯",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-151",
-      "category": "english",
-      "q": "___ Tom and Jim like computer games?",
-      "o": [
-        "Does",
-        "Is",
-        "Are",
-        "Do"
-      ],
-      "a": 3,
-      "tip": "Tom and Jim 是两个人（复数），助动词用 Do。",
-      "src": "一般现在时 · 疑问句",
-      "kb": [
-        "en-pres-simple",
-        "en-yn-question"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-152",
-      "category": "english",
-      "q": "— ___ she ___ to music every day? — Yes, she does.",
-      "o": [
-        "Does, listens",
-        "Do, listen",
-        "Does, listen",
-        "Is, listen"
-      ],
-      "a": 2,
-      "tip": "第三人称单数疑问句用 Does + 动词原形，所以是 Does she listen...?",
-      "src": "一般现在时 · 疑问句",
-      "kb": [
-        "en-pres-simple",
-        "en-yn-question"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-153",
-      "category": "english",
-      "q": "「我的爸爸在农场工作。」用英语怎么说？",
-      "o": [
-        "My father work on a farm.",
-        "My father works on a farm.",
-        "My father working on a farm.",
-        "My father is work on a farm."
-      ],
-      "a": 1,
-      "tip": "My father 是第三人称单数，用 works；on a farm 表示「在农场」。",
-      "src": "四年级上 Unit 6 · 职业",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-154",
-      "category": "english",
-      "q": "Which is right? （哪句 we 的否定句是对的？）",
-      "o": [
-        "We don't plays football here.",
-        "We don't play football here.",
-        "We doesn't play football here.",
-        "We aren't play football here."
-      ],
-      "a": 1,
-      "tip": "主语 we 用 don't，don't 后面接动词原形 play。",
-      "src": "一般现在时 · 否定句",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-155",
-      "category": "english",
-      "q": "The library ___ at nine every morning.",
-      "o": [
-        "open",
-        "opens",
-        "opening",
-        "is open"
-      ],
-      "a": 1,
-      "tip": "The library 是单数，动词用 opens。is open 是「开着的」，这里说的是开门时间。",
-      "src": "一般现在时 · 第三人称单数",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-156",
-      "category": "english",
-      "q": "「她不喜欢吃胡萝卜。」用英语怎么说？",
-      "o": [
-        "She don't like carrots.",
-        "She doesn't like carrots.",
-        "She doesn't likes carrots.",
-        "She not like carrots."
-      ],
-      "a": 1,
-      "tip": "第三人称单数否定用 doesn't，后接原形 like。",
-      "src": "一般现在时 · 否定句",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-157",
-      "category": "english",
-      "q": "I ___ my teeth twice a day.",
-      "o": [
-        "brushes",
-        "brushing",
-        "to brush",
-        "brush"
-      ],
-      "a": 3,
-      "tip": "主语 I 用原形 brush；twice a day 表示频率，是一般现在时的标志。",
-      "src": "一般现在时 · 习惯",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-158",
-      "category": "english",
-      "q": "Which is wrong? （哪句第三人称单数写错了？）",
-      "o": [
-        "He plays football.",
-        "She goes home.",
-        "It flys in the sky.",
-        "My sister watches TV."
-      ],
-      "a": 2,
-      "tip": "辅音字母 + y 结尾时，要把 y 变 i 再加 es：fly → flies。",
-      "src": "一般现在时 · 第三人称单数变化",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-159",
-      "category": "english",
-      "q": "「我们每天下午有体育课。」用英语怎么说？",
-      "o": [
-        "We has PE class every afternoon.",
-        "We having PE class every afternoon.",
-        "We have PE class every afternoon.",
-        "We are have PE class every afternoon."
-      ],
-      "a": 2,
-      "tip": "主语 we 用原形 have；every afternoon 表示每天都这样。",
-      "src": "四年级下 Unit 2 · 课程",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-16",
+      "id": "en_016",
       "category": "english",
       "q": "My brother ___ TV in the living room every evening.",
       "o": [
@@ -4922,189 +3835,7 @@
       "level": "easy"
     },
     {
-      "id": "english-160",
-      "category": "english",
-      "q": "My cousin ___ English very much.",
-      "o": [
-        "like",
-        "likes",
-        "liking",
-        "to like"
-      ],
-      "a": 1,
-      "tip": "My cousin 是第三人称单数，用 likes。",
-      "src": "一般现在时 · 第三人称单数",
-      "kb": [
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-161",
-      "category": "english",
-      "q": "「你妈妈在哪儿工作？」用英语怎么说？",
-      "o": [
-        "Where your mother works?",
-        "Where do your mother work?",
-        "Where does your mother works?",
-        "Where does your mother work?"
-      ],
-      "a": 3,
-      "tip": "Where + does + 主语 + 动词原形：Where does your mother work? 用 does 后动词还原。",
-      "src": "特殊疑问句 · Where + does",
-      "kb": [
-        "en-wh-where",
-        "en-pres-simple"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-162",
-      "category": "english",
-      "q": "「你们星期几上音乐课？」用英语怎么说？",
-      "o": [
-        "What day you have music class?",
-        "What day are you have music class?",
-        "What day do you have music class?",
-        "What day does you have music class?"
-      ],
-      "a": 2,
-      "tip": "问星期几用 What day；主语 you 用 do 构成疑问句。",
-      "src": "四年级下 Unit 2 · 课程表",
-      "kb": [
-        "en-wh-what"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-163",
-      "category": "english",
-      "q": "「早餐你吃什么？」用英语怎么说？",
-      "o": [
-        "What you have for breakfast?",
-        "What are you have for breakfast?",
-        "What does you have for breakfast?",
-        "What do you have for breakfast?"
-      ],
-      "a": 3,
-      "tip": "问内容用 What，you 前面用 do：「What do you have for breakfast?」",
-      "src": "四年级上 Unit 5 · 三餐",
-      "kb": [
-        "en-wh-what"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-164",
-      "category": "english",
-      "q": "Which is right for asking a place? （问地点，哪句对？）",
-      "o": [
-        "Where does she live?",
-        "Where she lives?",
-        "Where do she live?",
-        "Where is she live?"
-      ],
-      "a": 0,
-      "tip": "she 是第三人称单数，用 does，后面 live 用原形。",
-      "src": "Where + does",
-      "kb": [
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-165",
-      "category": "english",
-      "q": "— What ___ your father do? — He is a driver.",
-      "o": [
-        "do",
-        "does",
-        "is",
-        "are"
-      ],
-      "a": 1,
-      "tip": "What does ... do? 是问职业的固定句式，主语单数用 does。",
-      "src": "四年级上 Unit 6 · 职业",
-      "kb": [
-        "en-wh-what"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-166",
-      "category": "english",
-      "q": "— Where ___ the keys? — They're on the table.",
-      "o": [
-        "is",
-        "are",
-        "am",
-        "does"
-      ],
-      "a": 1,
-      "tip": "keys 是复数，用 Where are the keys?",
-      "src": "Where + be 动词",
-      "kb": [
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-167",
-      "category": "english",
-      "q": "「书架上有什么？」用英语怎么说？",
-      "o": [
-        "What are on the shelf?",
-        "Where is the shelf?",
-        "What is on the shelf?",
-        "What on the shelf?"
-      ],
-      "a": 2,
-      "tip": "问「某处有什么」用 What is on ...? 这里 What 作主语，is 紧跟其后。",
-      "src": "What 问物",
-      "kb": [
-        "en-wh-what"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-168",
-      "category": "english",
-      "q": "— What ___ you going to do tonight? — I'm going to read a book.",
-      "o": [
-        "do",
-        "are",
-        "is",
-        "does"
-      ],
-      "a": 1,
-      "tip": "be going to 的疑问句把 are 提到 you 前面，不能加 do。",
-      "src": "将来时 · What 问句",
-      "kb": [
-        "en-wh-what",
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-169",
-      "category": "english",
-      "q": "「他在哪儿？在教室里。」用英语怎么说？",
-      "o": [
-        "Where is he? — He in the classroom.",
-        "What is he? — He is in the classroom.",
-        "Where he is? — In the classroom.",
-        "Where is he? — He is in the classroom."
-      ],
-      "a": 3,
-      "tip": "问 Where is he? 回答需要完整的 be 动词：He is in the classroom.",
-      "src": "Where 问答",
-      "kb": [
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-17",
+      "id": "en_017",
       "category": "english",
       "q": "Lily ___ her homework in the study.",
       "o": [
@@ -5122,190 +3853,7 @@
       "level": "easy"
     },
     {
-      "id": "english-170",
-      "category": "english",
-      "q": "Which is wrong? （问 where 的句子哪句错？）",
-      "o": [
-        "Where are my books?",
-        "Where is your hat?",
-        "Where are you from?",
-        "Where do you from?"
-      ],
-      "a": 3,
-      "tip": "be from 是「来自」，疑问句要有 be 动词：Where are you from?",
-      "src": "Where 结构",
-      "kb": [
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-171",
-      "category": "english",
-      "q": "— Where is the art room? — It's next to the ___.",
-      "o": [
-        "in library",
-        "the library to",
-        "library",
-        "libraries to"
-      ],
-      "a": 2,
-      "tip": "next to 后面直接接名词，不需要 in 或 to。",
-      "src": "四年级下 Unit 1 · 学校场所",
-      "kb": [
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-172",
-      "category": "english",
-      "q": "「你这周末打算去哪儿？」用英语怎么说？",
-      "o": [
-        "Where do you going to go this weekend?",
-        "Where you are going this weekend?",
-        "What are you going this weekend?",
-        "Where are you going to go this weekend?"
-      ],
-      "a": 3,
-      "tip": "Where + are + you + going to go：疑问语序要把 are 提前。",
-      "src": "将来时 · Where 问句",
-      "kb": [
-        "en-wh-where",
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-173",
-      "category": "english",
-      "q": "— What's the weather like today? — ___",
-      "o": [
-        "It's sunny day.",
-        "It sunny.",
-        "It's sunny.",
-        "Yes, it is."
-      ],
-      "a": 2,
-      "tip": "回答天气用 It's + 天气形容词：It's sunny.",
-      "src": "四年级下 Unit 3 · 天气",
-      "kb": [
-        "en-wh-what"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-174",
-      "category": "english",
-      "q": "「你的书包是什么颜色？」用英语怎么说？",
-      "o": [
-        "What colour are your schoolbag?",
-        "Where colour is your schoolbag?",
-        "What is colour your schoolbag?",
-        "What colour is your schoolbag?"
-      ],
-      "a": 3,
-      "tip": "结构是 What colour is + 单数名词：What colour is your schoolbag?",
-      "src": "What + 名词",
-      "kb": [
-        "en-wh-what"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-175",
-      "category": "english",
-      "q": "— What's your father going to be? — ___",
-      "o": [
-        "A doctor.",
-        "Yes, I am.",
-        "I am a doctor now.",
-        "I'm going to be a doctor."
-      ],
-      "a": 3,
-      "tip": "问题问的是打算，所以要答 I'm going to be a doctor. 完整回答最稳妥。",
-      "src": "四年级上 Unit 6 · 职业愿望",
-      "kb": [
-        "en-wh-what",
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-176",
-      "category": "english",
-      "q": "「你的英语老师是谁？」用英语怎么说？",
-      "o": [
-        "What is your English teacher?",
-        "Where is your English teacher?",
-        "Who is your English teacher?",
-        "Who your English teacher?"
-      ],
-      "a": 2,
-      "tip": "问「谁」用 Who；疑问词后接 be 动词加主语。",
-      "src": "Who 问人",
-      "kb": [
-        "en-wh-what",
-        "en-yn-question"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-177",
-      "category": "english",
-      "q": "— Where ___ your schoolbag? — It's under the desk.",
-      "o": [
-        "are",
-        "do",
-        "does",
-        "is"
-      ],
-      "a": 3,
-      "tip": "schoolbag 是单数，用 is。",
-      "src": "Where + be 动词",
-      "kb": [
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-178",
-      "category": "english",
-      "q": "「你们学校有图书馆吗？」用英语怎么说？",
-      "o": [
-        "Are there a library in your school?",
-        "Is there a library in your school?",
-        "There is a library in your school?",
-        "Has a library in your school?"
-      ],
-      "a": 1,
-      "tip": "There be 句型的疑问句把 is 提前：Is there a library...?",
-      "src": "There be 疑问句",
-      "kb": [
-        "en-yn-question"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-179",
-      "category": "english",
-      "q": "— Do you have any brothers? — No, ___.",
-      "o": [
-        "I'm not",
-        "I haven't",
-        "I don't",
-        "I doesn't"
-      ],
-      "a": 2,
-      "tip": "Do you...? 的否定回答是 No, I don't.",
-      "src": "一般疑问句 · do 回答",
-      "kb": [
-        "en-yn-question"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-18",
+      "id": "en_018",
       "category": "english",
       "q": "___ your father go to work by car?",
       "o": [
@@ -5324,187 +3872,7 @@
       "level": "easy"
     },
     {
-      "id": "english-180",
-      "category": "english",
-      "q": "— Does Anna like singing? — ___.",
-      "o": [
-        "Yes, she do.",
-        "Yes, she is.",
-        "Yes, she likes.",
-        "Yes, she does."
-      ],
-      "a": 3,
-      "tip": "Does 问就用 does 答；Yes, she does. 不能改成 Yes, she likes.",
-      "src": "一般疑问句 · does 回答",
-      "kb": [
-        "en-yn-question"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-181",
-      "category": "english",
-      "q": "「你会打篮球吗？」用英语怎么说？",
-      "o": [
-        "Do you can play basketball?",
-        "Can you play basketball?",
-        "Can you plays basketball?",
-        "Are you play basketball?"
-      ],
-      "a": 1,
-      "tip": "Can + 主语 + 动词原形：Can you play basketball?",
-      "src": "情态动词 can · 疑问句",
-      "kb": [
-        "en-modal-can"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-182",
-      "category": "english",
-      "q": "— Can I go now, Miss White? — ___",
-      "o": [
-        "Yes, I can.",
-        "Yes, you do.",
-        "Yes, you can.",
-        "No, you don't."
-      ],
-      "a": 2,
-      "tip": "Can I...? 请求许可，肯定回答 Yes, you can.（主语要换成 you）",
-      "src": "情态动词 can · 许可",
-      "kb": [
-        "en-modal-can"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-183",
-      "category": "english",
-      "q": "Which is right? （哪句 can 用法对？）",
-      "o": [
-        "She can to sing.",
-        "She can singing.",
-        "She can sing.",
-        "She cans sing."
-      ],
-      "a": 2,
-      "tip": "can + 动词原形，can 不加 -s，后面也不加 to 或 -ing。",
-      "src": "情态动词 can · 规则",
-      "kb": [
-        "en-modal-can"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-184",
-      "category": "english",
-      "q": "「我的小狗会跑得很快。」用英语怎么说？",
-      "o": [
-        "My dog can runs very fast.",
-        "My dog can to run very fast.",
-        "My dog cans run very fast.",
-        "My dog can run very fast."
-      ],
-      "a": 3,
-      "tip": "can 后面用原形 run；主语是单数，can 也不变。",
-      "src": "情态动词 can · 能力",
-      "kb": [
-        "en-modal-can"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-185",
-      "category": "english",
-      "q": "— Can your grandma use a computer? — No, she ___.",
-      "o": [
-        "doesn't",
-        "can't",
-        "isn't",
-        "don't"
-      ],
-      "a": 1,
-      "tip": "Can 问 → 否定回答用 can't。",
-      "src": "情态动词 can · 否定回答",
-      "kb": [
-        "en-modal-can"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-186",
-      "category": "english",
-      "q": "We ___ swim in the river. It's dangerous.",
-      "o": [
-        "don't",
-        "aren't",
-        "can't",
-        "doesn't"
-      ],
-      "a": 2,
-      "tip": "「不能」用 can't；这里是安全意识提醒：不能到河里游泳。",
-      "src": "情态动词 can · 禁止",
-      "kb": [
-        "en-modal-can"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-187",
-      "category": "english",
-      "q": "「She will come back ___ two days.」空白处填什么？",
-      "o": [
-        "on",
-        "at",
-        "of",
-        "in"
-      ],
-      "a": 3,
-      "tip": "「两天后」用 in two days，in 加一段时间表示「以后」。",
-      "src": "将来时间表达",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-188",
-      "category": "english",
-      "q": "Next Sunday my family ___ going to have a picnic.",
-      "o": [
-        "are",
-        "is",
-        "am",
-        "be"
-      ],
-      "a": 1,
-      "tip": "my family 在这里看作一个整体，用 is going to。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-189",
-      "category": "english",
-      "q": "「我将永远记得你。」用英语怎么说？",
-      "o": [
-        "I will always remembers you.",
-        "I always will remembering you.",
-        "I will always remember you.",
-        "I will to always remember you."
-      ],
-      "a": 2,
-      "tip": "will + 副词 always + 动词原形 remember：I will always remember you.",
-      "src": "一般将来时 · will",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-19",
+      "id": "en_019",
       "category": "english",
       "q": "「我每天七点起床。」用英语怎么说？",
       "o": [
@@ -5522,188 +3890,7 @@
       "level": "easy"
     },
     {
-      "id": "english-190",
-      "category": "english",
-      "q": "— Will you play with me tomorrow? — ___.",
-      "o": [
-        "Sure, I do.",
-        "Sure, I am.",
-        "Sure, I can.",
-        "Sure, I will."
-      ],
-      "a": 3,
-      "tip": "Will you...? 的回答用 will：Sure, I will. / Yes, I will.",
-      "src": "一般将来时 · will 回答",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-191",
-      "category": "english",
-      "q": "Which is right? （哪句是正确的一般将来时？）",
-      "o": [
-        "I am going to visit my uncle next Saturday.",
-        "I am going to visited my uncle next Saturday.",
-        "I am going visit my uncle next Saturday.",
-        "I go to visit my uncle next Saturday."
-      ],
-      "a": 0,
-      "tip": "be going to + 动词原形 visit；be 动词不能丢，next Saturday 提示将来。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-192",
-      "category": "english",
-      "q": "I'm going to ___ my room this afternoon.",
-      "o": [
-        "cleans",
-        "clean",
-        "cleaned",
-        "cleaning"
-      ],
-      "a": 1,
-      "tip": "going to 后接动词原形 clean。",
-      "src": "四年级上 Unit 1 · 打扫卫生",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-193",
-      "category": "english",
-      "q": "「明天是我的生日。」用英语怎么说？",
-      "o": [
-        "Tomorrow are my birthday.",
-        "Tomorrow my birthday is.",
-        "Tomorrow is my birthday.",
-        "Tomorrow will my birthday."
-      ],
-      "a": 2,
-      "tip": "表示将来某天的安排，可以用一般现在时的 Tomorrow is ... 这种固定说法。",
-      "src": "一般将来时 · 表达",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-194",
-      "category": "english",
-      "q": "— What are you going to buy? — I ___ going to buy some fruit.",
-      "o": [
-        "is",
-        "are",
-        "will",
-        "am"
-      ],
-      "a": 3,
-      "tip": "主语 I 用 am going to。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-195",
-      "category": "english",
-      "q": "「我打算帮你。」用英语怎么说？",
-      "o": [
-        "I'm going to helps you.",
-        "I'm going to help you.",
-        "I go to help you.",
-        "I'm going help you."
-      ],
-      "a": 1,
-      "tip": "be going to + 动词原形 help。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-196",
-      "category": "english",
-      "q": "What ___ you going to do after school?",
-      "o": [
-        "do",
-        "is",
-        "are",
-        "does"
-      ],
-      "a": 2,
-      "tip": "you 前面用 are：What are you going to do...?",
-      "src": "一般将来时 · 疑问句",
-      "kb": [
-        "en-future-be-going-to",
-        "en-wh-what"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-197",
-      "category": "english",
-      "q": "「看！天要下雪了。」用英语怎么说？",
-      "o": [
-        "Look! It going to snow.",
-        "Look! It's go to snow.",
-        "Look! It snows going.",
-        "Look! It's going to snow."
-      ],
-      "a": 3,
-      "tip": "根据现在看到的迹象预测，用 It's going to snow.",
-      "src": "一般将来时 · 预测天气",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-198",
-      "category": "english",
-      "q": "They are going to ___ a new school next year.",
-      "o": [
-        "has",
-        "have",
-        "having",
-        "had"
-      ],
-      "a": 1,
-      "tip": "going to 后面一律用动词原形 have。",
-      "src": "一般将来时 · be going to",
-      "kb": [
-        "en-future-be-going-to"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-199",
-      "category": "english",
-      "q": "Which is right about 「next week」? （关于 next week，哪句对？）",
-      "o": [
-        "next week 表示将来",
-        "next week 表示过去",
-        "next week 表示每天早上",
-        "next week 表示现在"
-      ],
-      "a": 0,
-      "tip": "next（下一个）+ 时间，表示将来的时间，常和 will / be going to 一起用。",
-      "src": "将来时间标志词",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-20",
+      "id": "en_020",
       "category": "english",
       "q": "The sun ___ in the east.",
       "o": [
@@ -5721,44 +3908,7 @@
       "level": "easy"
     },
     {
-      "id": "english-200",
-      "category": "english",
-      "q": "「你明天会来吗？」用英语怎么说？",
-      "o": [
-        "Do you come tomorrow?",
-        "Are you come tomorrow?",
-        "Will you come tomorrow?",
-        "Will you comes tomorrow?"
-      ],
-      "a": 2,
-      "tip": "Will 提到主语前面，后面用动词原形 come。",
-      "src": "一般将来时 · will 疑问句",
-      "kb": [
-        "en-future-will"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-201",
-      "category": "english",
-      "q": "— Where are you going to go this summer? — I'm going to go to ___.",
-      "o": [
-        "beijing to",
-        "in Beijing to",
-        "Beijing of",
-        "Beijing"
-      ],
-      "a": 3,
-      "tip": "go to + 地名，地名首字母要大写：go to Beijing。",
-      "src": "四年级下 · 假期计划",
-      "kb": [
-        "en-future-be-going-to",
-        "en-wh-where"
-      ],
-      "level": "easy"
-    },
-    {
-      "id": "english-21",
+      "id": "en_021",
       "category": "english",
       "q": "We ___ English class on Mondays.",
       "o": [
@@ -5776,7 +3926,7 @@
       "level": "easy"
     },
     {
-      "id": "english-22",
+      "id": "en_022",
       "category": "english",
       "q": "Which is wrong? （关于第三人称单数，哪句是错的？）",
       "o": [
@@ -5794,7 +3944,7 @@
       "level": "easy"
     },
     {
-      "id": "english-23",
+      "id": "en_023",
       "category": "english",
       "q": "My aunt ___ noodles for breakfast.",
       "o": [
@@ -5812,7 +3962,7 @@
       "level": "easy"
     },
     {
-      "id": "english-24",
+      "id": "en_024",
       "category": "english",
       "q": "The children ___ in the playground at four o'clock.",
       "o": [
@@ -5830,7 +3980,7 @@
       "level": "easy"
     },
     {
-      "id": "english-25",
+      "id": "en_025",
       "category": "english",
       "q": "「他每天晚上读书。」用英语怎么说？",
       "o": [
@@ -5848,7 +3998,7 @@
       "level": "easy"
     },
     {
-      "id": "english-26",
+      "id": "en_026",
       "category": "english",
       "q": "Which is right? （哪句否定句是对的？）",
       "o": [
@@ -5866,7 +4016,7 @@
       "level": "easy"
     },
     {
-      "id": "english-27",
+      "id": "en_027",
       "category": "english",
       "q": "「你的书包里有什么？」用英语怎么说？",
       "o": [
@@ -5884,7 +4034,7 @@
       "level": "easy"
     },
     {
-      "id": "english-28",
+      "id": "en_028",
       "category": "english",
       "q": "___ is your English teacher? — Miss White.",
       "o": [
@@ -5902,7 +4052,7 @@
       "level": "easy"
     },
     {
-      "id": "english-29",
+      "id": "en_029",
       "category": "english",
       "q": "Which is right for a colour? （问颜色应该用哪句？）",
       "o": [
@@ -5920,7 +4070,7 @@
       "level": "easy"
     },
     {
-      "id": "english-30",
+      "id": "en_030",
       "category": "english",
       "q": "— ___ is that? — It's a picture of my family.",
       "o": [
@@ -5938,7 +4088,7 @@
       "level": "easy"
     },
     {
-      "id": "english-31",
+      "id": "en_031",
       "category": "english",
       "q": "「你的名字叫什么？」用英语怎么说？",
       "o": [
@@ -5956,7 +4106,7 @@
       "level": "easy"
     },
     {
-      "id": "english-32",
+      "id": "en_032",
       "category": "english",
       "q": "— ___ are these? — They're green beans.",
       "o": [
@@ -5974,7 +4124,7 @@
       "level": "easy"
     },
     {
-      "id": "english-33",
+      "id": "en_033",
       "category": "english",
       "q": "Which is right? （问对方要什么，哪句对？）",
       "o": [
@@ -5992,7 +4142,7 @@
       "level": "easy"
     },
     {
-      "id": "english-34",
+      "id": "en_034",
       "category": "english",
       "q": "— ___ is it? — It's a storybook.",
       "o": [
@@ -6010,7 +4160,7 @@
       "level": "easy"
     },
     {
-      "id": "english-35",
+      "id": "en_035",
       "category": "english",
       "q": "— ___ do you have on Mondays? — I have Chinese and maths.",
       "o": [
@@ -6028,7 +4178,7 @@
       "level": "easy"
     },
     {
-      "id": "english-36",
+      "id": "en_036",
       "category": "english",
       "q": "「你午饭吃什么？」用英语怎么说？",
       "o": [
@@ -6046,7 +4196,7 @@
       "level": "easy"
     },
     {
-      "id": "english-37",
+      "id": "en_037",
       "category": "english",
       "q": "— What's this? — ___ a fan.",
       "o": [
@@ -6064,7 +4214,7 @@
       "level": "easy"
     },
     {
-      "id": "english-38",
+      "id": "en_038",
       "category": "english",
       "q": "— What are those? — ___ carrots.",
       "o": [
@@ -6082,7 +4232,7 @@
       "level": "easy"
     },
     {
-      "id": "english-39",
+      "id": "en_039",
       "category": "english",
       "q": "— ___ does your mother do? — She is a nurse.",
       "o": [
@@ -6100,7 +4250,7 @@
       "level": "easy"
     },
     {
-      "id": "english-40",
+      "id": "en_040",
       "category": "english",
       "q": "「你想要什么颜色？」用英语怎么说？",
       "o": [
@@ -6118,7 +4268,7 @@
       "level": "easy"
     },
     {
-      "id": "english-41",
+      "id": "en_041",
       "category": "english",
       "q": "— ___ is under the desk? — A ball.",
       "o": [
@@ -6136,7 +4286,7 @@
       "level": "easy"
     },
     {
-      "id": "english-42",
+      "id": "en_042",
       "category": "english",
       "q": "— ___ is the library? — It's on the second floor.",
       "o": [
@@ -6154,7 +4304,7 @@
       "level": "easy"
     },
     {
-      "id": "english-43",
+      "id": "en_043",
       "category": "english",
       "q": "「我的美术书在哪里？」用英语怎么说？",
       "o": [
@@ -6172,7 +4322,7 @@
       "level": "easy"
     },
     {
-      "id": "english-44",
+      "id": "en_044",
       "category": "english",
       "q": "— Where ___ my shoes? — They're under the bed.",
       "o": [
@@ -6190,7 +4340,7 @@
       "level": "easy"
     },
     {
-      "id": "english-45",
+      "id": "en_045",
       "category": "english",
       "q": "— Where is the cat? — It's ___ the box.",
       "o": [
@@ -6208,7 +4358,7 @@
       "level": "easy"
     },
     {
-      "id": "english-46",
+      "id": "en_046",
       "category": "english",
       "q": "「它挨着老师办公室。」用英语怎么说？",
       "o": [
@@ -6226,7 +4376,7 @@
       "level": "easy"
     },
     {
-      "id": "english-47",
+      "id": "en_047",
       "category": "english",
       "q": "— ___ are you from? — I'm from China.",
       "o": [
@@ -6244,7 +4394,7 @@
       "level": "easy"
     },
     {
-      "id": "english-48",
+      "id": "en_048",
       "category": "english",
       "q": "— Where is the computer room? — It's ___ the first floor.",
       "o": [
@@ -6262,7 +4412,7 @@
       "level": "easy"
     },
     {
-      "id": "english-49",
+      "id": "en_049",
       "category": "english",
       "q": "「我的眼镜在哪里？」用英语怎么说？",
       "o": [
@@ -6280,7 +4430,7 @@
       "level": "easy"
     },
     {
-      "id": "english-50",
+      "id": "en_050",
       "category": "english",
       "q": "Which is right? （哪句问地点问得对？）",
       "o": [
@@ -6298,7 +4448,7 @@
       "level": "easy"
     },
     {
-      "id": "english-51",
+      "id": "en_051",
       "category": "english",
       "q": "— ___ is my English book? — It's in your schoolbag.",
       "o": [
@@ -6316,7 +4466,7 @@
       "level": "easy"
     },
     {
-      "id": "english-52",
+      "id": "en_052",
       "category": "english",
       "q": "「他们现在在哪儿？」用英语怎么说？",
       "o": [
@@ -6334,7 +4484,7 @@
       "level": "easy"
     },
     {
-      "id": "english-53",
+      "id": "en_053",
       "category": "english",
       "q": "— ___ is the ball? — It's under the chair.",
       "o": [
@@ -6352,7 +4502,7 @@
       "level": "easy"
     },
     {
-      "id": "english-54",
+      "id": "en_054",
       "category": "english",
       "q": "— Where is the teachers' office? — It's ___ the second floor.",
       "o": [
@@ -6370,7 +4520,7 @@
       "level": "easy"
     },
     {
-      "id": "english-55",
+      "id": "en_055",
       "category": "english",
       "q": "「我的帽子在哪儿？」用英语怎么说？",
       "o": [
@@ -6388,7 +4538,7 @@
       "level": "easy"
     },
     {
-      "id": "english-56",
+      "id": "en_056",
       "category": "english",
       "q": "Which is wrong? （哪句是错的？）",
       "o": [
@@ -6406,7 +4556,7 @@
       "level": "easy"
     },
     {
-      "id": "english-57",
+      "id": "en_057",
       "category": "english",
       "q": "— ___ do you have lunch? — At school.",
       "o": [
@@ -6424,7 +4574,7 @@
       "level": "easy"
     },
     {
-      "id": "english-58",
+      "id": "en_058",
       "category": "english",
       "q": "「图书馆在哪儿？在一层。」用英语怎么说？",
       "o": [
@@ -6442,7 +4592,7 @@
       "level": "easy"
     },
     {
-      "id": "english-59",
+      "id": "en_059",
       "category": "english",
       "q": "— Is she your aunt? — Yes, ___.",
       "o": [
@@ -6460,7 +4610,7 @@
       "level": "easy"
     },
     {
-      "id": "english-60",
+      "id": "en_060",
       "category": "english",
       "q": "— Are you a student? — No, ___.",
       "o": [
@@ -6478,7 +4628,7 @@
       "level": "easy"
     },
     {
-      "id": "english-61",
+      "id": "en_061",
       "category": "english",
       "q": "— Do you like English? — Yes, ___.",
       "o": [
@@ -6496,7 +4646,7 @@
       "level": "easy"
     },
     {
-      "id": "english-62",
+      "id": "en_062",
       "category": "english",
       "q": "— Does he play basketball? — No, ___.",
       "o": [
@@ -6514,7 +4664,7 @@
       "level": "easy"
     },
     {
-      "id": "english-63",
+      "id": "en_063",
       "category": "english",
       "q": "「这是你的书包吗？」用英语怎么说？",
       "o": [
@@ -6532,7 +4682,7 @@
       "level": "easy"
     },
     {
-      "id": "english-64",
+      "id": "en_064",
       "category": "english",
       "q": "___ your sister like music?",
       "o": [
@@ -6550,7 +4700,7 @@
       "level": "easy"
     },
     {
-      "id": "english-65",
+      "id": "en_065",
       "category": "english",
       "q": "— Can you swim? — Yes, ___.",
       "o": [
@@ -6569,7 +4719,7 @@
       "level": "easy"
     },
     {
-      "id": "english-66",
+      "id": "en_066",
       "category": "english",
       "q": "— Is there a library in your school? — Yes, ___ is.",
       "o": [
@@ -6587,7 +4737,7 @@
       "level": "easy"
     },
     {
-      "id": "english-67",
+      "id": "en_067",
       "category": "english",
       "q": "Which is a right yes/no answer? （哪句是正确的一般疑问句回答？）",
       "o": [
@@ -6605,7 +4755,7 @@
       "level": "easy"
     },
     {
-      "id": "english-68",
+      "id": "en_068",
       "category": "english",
       "q": "— Are these your socks? — No, ___.",
       "o": [
@@ -6623,7 +4773,7 @@
       "level": "easy"
     },
     {
-      "id": "english-69",
+      "id": "en_069",
       "category": "english",
       "q": "Which is right? （哪句一般疑问句是对的？）",
       "o": [
@@ -6641,7 +4791,7 @@
       "level": "easy"
     },
     {
-      "id": "english-70",
+      "id": "en_070",
       "category": "english",
       "q": "「她正在读书吗？」用英语怎么说？",
       "o": [
@@ -6659,7 +4809,7 @@
       "level": "easy"
     },
     {
-      "id": "english-71",
+      "id": "en_071",
       "category": "english",
       "q": "— ___ you have a new bike? — Yes, I do.",
       "o": [
@@ -6677,7 +4827,7 @@
       "level": "easy"
     },
     {
-      "id": "english-72",
+      "id": "en_072",
       "category": "english",
       "q": "— Does your mother like apples? — No, ___.",
       "o": [
@@ -6695,7 +4845,7 @@
       "level": "easy"
     },
     {
-      "id": "english-73",
+      "id": "en_073",
       "category": "english",
       "q": "Which is right for asking about a person? （问「那是谁」，哪句对？）",
       "o": [
@@ -6713,7 +4863,7 @@
       "level": "easy"
     },
     {
-      "id": "english-74",
+      "id": "en_074",
       "category": "english",
       "q": "— Are you from China? — Yes, ___.",
       "o": [
@@ -6731,7 +4881,7 @@
       "level": "easy"
     },
     {
-      "id": "english-75",
+      "id": "en_075",
       "category": "english",
       "q": "— Can Wang Ling dance? — Yes, ___.",
       "o": [
@@ -6750,7 +4900,7 @@
       "level": "easy"
     },
     {
-      "id": "english-76",
+      "id": "en_076",
       "category": "english",
       "q": "— Do they live near the school? — Yes, ___.",
       "o": [
@@ -6768,7 +4918,7 @@
       "level": "easy"
     },
     {
-      "id": "english-77",
+      "id": "en_077",
       "category": "english",
       "q": "「你妈妈喜欢苹果吗？」用英语怎么说？",
       "o": [
@@ -6786,7 +4936,7 @@
       "level": "easy"
     },
     {
-      "id": "english-78",
+      "id": "en_078",
       "category": "english",
       "q": "— Is this your pencil? — No, it isn't. It's ___ pencil.",
       "o": [
@@ -6804,7 +4954,7 @@
       "level": "easy"
     },
     {
-      "id": "english-79",
+      "id": "en_079",
       "category": "english",
       "q": "「那是你的外套吗？」用英语怎么说？",
       "o": [
@@ -6822,7 +4972,7 @@
       "level": "easy"
     },
     {
-      "id": "english-80",
+      "id": "en_080",
       "category": "english",
       "q": "Which is wrong? （哪句一般疑问句是错的？）",
       "o": [
@@ -6840,7 +4990,7 @@
       "level": "easy"
     },
     {
-      "id": "english-81",
+      "id": "en_081",
       "category": "english",
       "q": "— Are those your books? — Yes, ___.",
       "o": [
@@ -6858,7 +5008,7 @@
       "level": "easy"
     },
     {
-      "id": "english-82",
+      "id": "en_082",
       "category": "english",
       "q": "「他来自英国吗？」用英语怎么说？",
       "o": [
@@ -6877,7 +5027,7 @@
       "level": "easy"
     },
     {
-      "id": "english-83",
+      "id": "en_083",
       "category": "english",
       "q": "I ___ swim, but I can't dance.",
       "o": [
@@ -6895,7 +5045,7 @@
       "level": "easy"
     },
     {
-      "id": "english-84",
+      "id": "en_084",
       "category": "english",
       "q": "She ___ sing English songs very well.",
       "o": [
@@ -6913,7 +5063,7 @@
       "level": "easy"
     },
     {
-      "id": "english-85",
+      "id": "en_085",
       "category": "english",
       "q": "「我会游泳。」用英语怎么说？",
       "o": [
@@ -6931,7 +5081,7 @@
       "level": "easy"
     },
     {
-      "id": "english-86",
+      "id": "en_086",
       "category": "english",
       "q": "「我不会弹钢琴。」用英语怎么说？",
       "o": [
@@ -6949,7 +5099,7 @@
       "level": "easy"
     },
     {
-      "id": "english-87",
+      "id": "en_087",
       "category": "english",
       "q": "Which is right? （哪句是否定句？）",
       "o": [
@@ -6967,7 +5117,7 @@
       "level": "easy"
     },
     {
-      "id": "english-88",
+      "id": "en_088",
       "category": "english",
       "q": "My father ___ cook noodles. He is a good cook.",
       "o": [
@@ -6985,7 +5135,7 @@
       "level": "easy"
     },
     {
-      "id": "english-89",
+      "id": "en_089",
       "category": "english",
       "q": "— Can you jump high? — Yes, I can. ___ you?",
       "o": [
@@ -7003,7 +5153,7 @@
       "level": "easy"
     },
     {
-      "id": "english-90",
+      "id": "en_090",
       "category": "english",
       "q": "Which is wrong? （关于 can 的用法，哪句是错的？）",
       "o": [
@@ -7021,7 +5171,7 @@
       "level": "easy"
     },
     {
-      "id": "english-91",
+      "id": "en_091",
       "category": "english",
       "q": "「你会说英语吗？」用英语怎么说？",
       "o": [
@@ -7039,7 +5189,7 @@
       "level": "easy"
     },
     {
-      "id": "english-92",
+      "id": "en_092",
       "category": "english",
       "q": "— Can your sister dance? — No, she ___.",
       "o": [
@@ -7057,7 +5207,7 @@
       "level": "easy"
     },
     {
-      "id": "english-93",
+      "id": "en_093",
       "category": "english",
       "q": "I can ___ the guitar, but I can't ___ it well.",
       "o": [
@@ -7075,7 +5225,7 @@
       "level": "easy"
     },
     {
-      "id": "english-94",
+      "id": "en_094",
       "category": "english",
       "q": "Which is right? （哪句是错的？）",
       "o": [
@@ -7093,7 +5243,7 @@
       "level": "easy"
     },
     {
-      "id": "english-95",
+      "id": "en_095",
       "category": "english",
       "q": "The baby ___ walk now. She is only one year old.",
       "o": [
@@ -7111,7 +5261,7 @@
       "level": "easy"
     },
     {
-      "id": "english-96",
+      "id": "en_096",
       "category": "english",
       "q": "「我能帮你吗？」用英语怎么说？",
       "o": [
@@ -7129,7 +5279,7 @@
       "level": "easy"
     },
     {
-      "id": "english-97",
+      "id": "en_097",
       "category": "english",
       "q": "Which is right about 「can」? （关于 can，哪句对？）",
       "o": [
@@ -7147,7 +5297,7 @@
       "level": "easy"
     },
     {
-      "id": "english-98",
+      "id": "en_098",
       "category": "english",
       "q": "My grandparents ___ use the computer now.",
       "o": [
@@ -7165,7 +5315,7 @@
       "level": "easy"
     },
     {
-      "id": "english-99",
+      "id": "en_099",
       "category": "english",
       "q": "— Can I have some noodles? — ___. Here you are.",
       "o": [
@@ -7179,6 +5329,1856 @@
       "src": "情态动词 can · 许可",
       "kb": [
         "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_100",
+      "category": "english",
+      "q": "I ___ play football, but I can play basketball.",
+      "o": [
+        "don't",
+        "am not",
+        "doesn't",
+        "can't"
+      ],
+      "a": 3,
+      "tip": "「不会……但会……」用 can't ... but ... can ...",
+      "src": "情态动词 can · 对比",
+      "kb": [
+        "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_101",
+      "category": "english",
+      "q": "Which is right? （哪句语法正确？）",
+      "o": [
+        "Can you to swim?",
+        "Can you swimming?",
+        "Can you swim?",
+        "You can swim?"
+      ],
+      "a": 2,
+      "tip": "Can + 主语 + 动词原形 + ? 不用 to，也不用 -ing。",
+      "src": "情态动词 can · 疑问结构",
+      "kb": [
+        "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_102",
+      "category": "english",
+      "q": "Tomorrow is Saturday. I ___ visit my grandparents.",
+      "o": [
+        "am",
+        "do",
+        "will",
+        "can"
+      ],
+      "a": 2,
+      "tip": "明天要发生的事用一般将来时 will + 动词原形：I will visit...",
+      "src": "一般将来时 · will",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_103",
+      "category": "english",
+      "q": "「明天会下雨。」用英语怎么说？",
+      "o": [
+        "It rains tomorrow.",
+        "It will rains tomorrow.",
+        "It is rain tomorrow.",
+        "It will rain tomorrow."
+      ],
+      "a": 3,
+      "tip": "will 后面接动词原形 rain，不能说 will rains。",
+      "src": "一般将来时 · will",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_104",
+      "category": "english",
+      "q": "「我们下周去北京。」用英语怎么说？",
+      "o": [
+        "We go to Beijing next week.",
+        "We going to Beijing next week.",
+        "We are going to Beijing next week.",
+        "We are go to Beijing next week."
+      ],
+      "a": 2,
+      "tip": "表示计划好的事，用 be going to + 动词原形：We are going to ...",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_105",
+      "category": "english",
+      "q": "She ___ going to buy a new dress.",
+      "o": [
+        "are",
+        "am",
+        "be",
+        "is"
+      ],
+      "a": 3,
+      "tip": "be going to 里的 be 要随主语变：she → is。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_106",
+      "category": "english",
+      "q": "They ___ going to play basketball after school.",
+      "o": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "a": 1,
+      "tip": "they 是复数，用 are going to。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_107",
+      "category": "english",
+      "q": "— What are you going to do tomorrow? — I ___ going to visit the museum.",
+      "o": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "a": 2,
+      "tip": "主语是 I，be 动词用 am。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_108",
+      "category": "english",
+      "q": "Which is wrong? （关于一般将来时的 be 动词，哪句是错的？）",
+      "o": [
+        "I am going to swim.",
+        "He is going to swim.",
+        "They is going to swim.",
+        "We are going to swim."
+      ],
+      "a": 2,
+      "tip": "they 后面要用 are，不能说 They is going to swim.",
+      "src": "一般将来时 · be 一致",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_109",
+      "category": "english",
+      "q": "「你打算怎么去？」用英语怎么说？",
+      "o": [
+        "How do you going to go?",
+        "How you are going to go?",
+        "What are you going to go?",
+        "How are you going to go?"
+      ],
+      "a": 3,
+      "tip": "How 问方式，「be going to + 动词」结构不变：How are you going to go?",
+      "src": "一般将来时 · How 问方式",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_110",
+      "category": "english",
+      "q": "I'm going to ___ a picnic on Sunday.",
+      "o": [
+        "having",
+        "has",
+        "have",
+        "to have"
+      ],
+      "a": 2,
+      "tip": "be going to 后面永远接动词原形 have。",
+      "src": "四年级下 · 周末计划",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_111",
+      "category": "english",
+      "q": "— Are you going to the park? — Yes, ___.",
+      "o": [
+        "I do",
+        "I will",
+        "you are",
+        "I am"
+      ],
+      "a": 3,
+      "tip": "Are you going to...? 的肯定回答是 Yes, I am.",
+      "src": "一般将来时 · 回答",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_112",
+      "category": "english",
+      "q": "「这个周末你打算做什么？」用英语怎么说？",
+      "o": [
+        "What do you going to do this weekend?",
+        "What are you go to do this weekend?",
+        "What are you going to do this weekend?",
+        "What you are going to do this weekend?"
+      ],
+      "a": 2,
+      "tip": "What 问内容，are 提到 you 前面，going to 后面接 do 原形。",
+      "src": "四年级下 · 周末计划",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_113",
+      "category": "english",
+      "q": "Tonight I ___ going to watch TV with my family.",
+      "o": [
+        "is",
+        "are",
+        "be",
+        "am"
+      ],
+      "a": 3,
+      "tip": "主语 I 用 am，时间 tonight 提示将来。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_114",
+      "category": "english",
+      "q": "Which is right? （哪句表将来且语法正确？）",
+      "o": [
+        "She is going to sings.",
+        "She is going to sing.",
+        "She going to sing.",
+        "She is go to sing."
+      ],
+      "a": 1,
+      "tip": "going to 后面用动词原形 sing，be 动词也不能丢。",
+      "src": "一般将来时 · going to 后接原形",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_115",
+      "category": "english",
+      "q": "下次见到朋友，可以说：「明天见！」用英语怎么说？",
+      "o": [
+        "See you yesterday!",
+        "See you every day!",
+        "See you tomorrow!",
+        "See you now!"
+      ],
+      "a": 2,
+      "tip": "tomorrow（明天）表示将来，See you tomorrow! 是最常用的告别语。",
+      "src": "将来时间表达",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_116",
+      "category": "english",
+      "q": "Look at the clouds! It ___ rain soon.",
+      "o": [
+        "is",
+        "does",
+        "am going to",
+        "is going to"
+      ],
+      "a": 3,
+      "tip": "根据迹象预测将要发生的事，用 is going to。",
+      "src": "一般将来时 · 预测",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_117",
+      "category": "english",
+      "q": "「我打算当一名医生。」用英语怎么说？",
+      "o": [
+        "I'm go to be a doctor.",
+        "I'm going to a doctor.",
+        "I'm going to be a doctor.",
+        "I going to be a doctor."
+      ],
+      "a": 2,
+      "tip": "be going to + be + 职业：I'm going to be a doctor.",
+      "src": "四年级上 Unit 6 · 职业愿望",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_118",
+      "category": "english",
+      "q": "We ___ going to have a party next Friday.",
+      "o": [
+        "is",
+        "am",
+        "be",
+        "are"
+      ],
+      "a": 3,
+      "tip": "we 用 are，next Friday 表示将来。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_119",
+      "category": "english",
+      "q": "Which word shows the future? （哪个词表示将来？）",
+      "o": [
+        "yesterday",
+        "last week",
+        "tomorrow",
+        "now"
+      ],
+      "a": 2,
+      "tip": "tomorrow（明天）、next week（下周）、this evening（今晚）都表示将来。",
+      "src": "将来时间标志词",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_120",
+      "category": "english",
+      "q": "「你会帮我吗？」常用的将来求助说法是：",
+      "o": [
+        "Do you help me?",
+        "Are you help me?",
+        "Can you helping me?",
+        "Will you help me?"
+      ],
+      "a": 3,
+      "tip": "Will you...? 表示请求或询问将来，will 提到主语前。",
+      "src": "一般将来时 · will 疑问句",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_121",
+      "category": "english",
+      "q": "— Where are you going to go this summer? — I'm going to ___ to Sanya.",
+      "o": [
+        "going",
+        "goes",
+        "go",
+        "went"
+      ],
+      "a": 2,
+      "tip": "going to 后面接动词原形 go，go to + 地点。",
+      "src": "一般将来时 · 地点",
+      "kb": [
+        "en-future-be-going-to",
+        "en-wh-where"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_122",
+      "category": "english",
+      "q": "「下一个假期我打算去海边。」用英语怎么说？",
+      "o": [
+        "I go to the beach next holiday.",
+        "I'm going to the beach next holiday go.",
+        "I'm go to the beach next holiday.",
+        "I'm going to go to the beach next holiday."
+      ],
+      "a": 3,
+      "tip": "be going to + go to the beach，表示计划好的事。",
+      "src": "四年级下 · 假期计划",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_123",
+      "category": "english",
+      "q": "Which is right? （哪句表将来？）",
+      "o": [
+        "I will visits my aunt next week.",
+        "I will visited my aunt next week.",
+        "I will visit my aunt next week.",
+        "I will to visit my aunt next week."
+      ],
+      "a": 2,
+      "tip": "will 不随主语变化，后面只接动词原形，不加 -s、-ed 或 to。",
+      "src": "一般将来时 · will",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_124",
+      "category": "english",
+      "q": "She ___ going to help her mother cook dinner.",
+      "o": [
+        "are",
+        "am",
+        "does",
+        "is"
+      ],
+      "a": 3,
+      "tip": "she 用 is going to；does 不能和 going to 搭配。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_125",
+      "category": "english",
+      "q": "I'm going to go to bed ___ nine o'clock.",
+      "o": [
+        "on",
+        "in",
+        "at",
+        "of"
+      ],
+      "a": 2,
+      "tip": "具体几点钟前用 at：at nine o'clock。",
+      "src": "时间介词 at",
+      "kb": [
+        "en-future-be-going-to",
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_126",
+      "category": "english",
+      "q": "「他今晚打算做作业。」用英语怎么说？",
+      "o": [
+        "He is going to does his homework tonight.",
+        "He going to do his homework tonight.",
+        "He is go to do his homework tonight.",
+        "He is going to do his homework tonight."
+      ],
+      "a": 3,
+      "tip": "He is going to + 动词原形 do；tonight 表示今晚。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_127",
+      "category": "english",
+      "q": "— What are you going to be? — ___",
+      "o": [
+        "I'm a teacher.",
+        "I will be teacher.",
+        "I'm going to be a teacher.",
+        "I going to be a teacher."
+      ],
+      "a": 2,
+      "tip": "回答问题要完整：「I'm going to be a teacher.」职业名词前要加 a。",
+      "src": "四年级上 Unit 6 · 职业愿望",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_128",
+      "category": "english",
+      "q": "The film ___ at seven o'clock this evening.",
+      "o": [
+        "is start",
+        "going to start",
+        "start",
+        "is going to start"
+      ],
+      "a": 3,
+      "tip": "将要开始的安排用 is going to + start，is 不能丢。",
+      "src": "一般将来时 · 日程",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_129",
+      "category": "english",
+      "q": "Which is right about 「be going to」? （关于 be going to，哪句对？）",
+      "o": [
+        "be going to 后面接动词 -ing",
+        "be going to 后面接动词过去式",
+        "be 动词要随主语变化",
+        "be 动词永远用 is"
+      ],
+      "a": 2,
+      "tip": "be（am / is / are）随主语变化，going to 后接动词原形。",
+      "src": "一般将来时 · 结构",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_130",
+      "category": "english",
+      "q": "That ___ my new English book.",
+      "o": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "a": 1,
+      "tip": "that 指一样东西，是单数，用 is。",
+      "src": "一般现在时 · be 动词",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_131",
+      "category": "english",
+      "q": "These ___ my socks.",
+      "o": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "a": 2,
+      "tip": "these（这些）指复数，用 are。",
+      "src": "一般现在时 · be 动词",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_132",
+      "category": "english",
+      "q": "「Amy 和 Sarah 是好朋友。」用英语怎么说？",
+      "o": [
+        "Amy and Sarah is good friends.",
+        "Amy and Sarah are good friends.",
+        "Amy and Sarah am good friends.",
+        "Amy and Sarah be good friends."
+      ],
+      "a": 1,
+      "tip": "两个人一起作主语，等于复数，用 are。",
+      "src": "一般现在时 · 并列主语",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_133",
+      "category": "english",
+      "q": "— ___ you from Canada? — No, I'm from Australia.",
+      "o": [
+        "Am",
+        "Is",
+        "Are",
+        "Do"
+      ],
+      "a": 2,
+      "tip": "you 后面用 are，疑问句把 are 提前：Are you from Canada?",
+      "src": "一般现在时 · be 疑问句",
+      "kb": [
+        "en-pres-be",
+        "en-yn-question"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_134",
+      "category": "english",
+      "q": "Which is right? （哪句 be 动词用对了？）",
+      "o": [
+        "My parents is teachers.",
+        "My parents are teachers.",
+        "My parents am teachers.",
+        "My parents be teachers."
+      ],
+      "a": 1,
+      "tip": "parents（父母）是两个人，用 are。",
+      "src": "一般现在时 · be 动词",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_135",
+      "category": "english",
+      "q": "「我的书桌上有一台电脑。」用英语怎么说？",
+      "o": [
+        "There are a computer on my desk.",
+        "There is a computer in my desk.",
+        "There have a computer on my desk.",
+        "There is a computer on my desk."
+      ],
+      "a": 3,
+      "tip": "「某处有某物」用 There is / are；单数 a computer 用 is，桌面用 on。",
+      "src": "There be 句型",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_136",
+      "category": "english",
+      "q": "「桌上的钥匙在哪儿？」— ___ on the table.",
+      "o": [
+        "It's",
+        "They're",
+        "There is",
+        "Is"
+      ],
+      "a": 1,
+      "tip": "keys 是复数，回答要用 They're。",
+      "src": "一般现在时 · be 动词",
+      "kb": [
+        "en-pres-be",
+        "en-wh-where"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_137",
+      "category": "english",
+      "q": "It ___ cold outside today.",
+      "o": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "a": 1,
+      "tip": "说天气用 it，单数用 is：It is cold.",
+      "src": "四年级下 Unit 3 · 天气",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_138",
+      "category": "english",
+      "q": "Which is wrong? （哪句 be 动词用错了？）",
+      "o": [
+        "I am happy.",
+        "You are happy.",
+        "The baby is happy.",
+        "The babies is happy."
+      ],
+      "a": 3,
+      "tip": "babies 是复数，要用 are：The babies are happy.",
+      "src": "一般现在时 · be 动词",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_139",
+      "category": "english",
+      "q": "「他们在家吗？」用英语怎么说？",
+      "o": [
+        "Do they at home?",
+        "Is they at home?",
+        "Are they at home?",
+        "They are at home?"
+      ],
+      "a": 2,
+      "tip": "they 用 are，疑问句把 are 提到前面：Are they at home?",
+      "src": "一般现在时 · be 疑问句",
+      "kb": [
+        "en-pres-be",
+        "en-yn-question"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_140",
+      "category": "english",
+      "q": "— How ___ you today? — I'm fine, thank you.",
+      "o": [
+        "am",
+        "is",
+        "are",
+        "do"
+      ],
+      "a": 2,
+      "tip": "问候语 How are you? 中 you 后面用 are。",
+      "src": "How are you?",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_141",
+      "category": "english",
+      "q": "「我的钢笔在书包里。」用英语怎么说？",
+      "o": [
+        "My pen are in my schoolbag.",
+        "My pen is my schoolbag.",
+        "My pen in my schoolbag.",
+        "My pen is in my schoolbag."
+      ],
+      "a": 3,
+      "tip": "pen 是单数用 is；句子必须有 be 动词，in 表示「在……里」。",
+      "src": "一般现在时 · be 动词",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_142",
+      "category": "english",
+      "q": "My name ___ Lily.",
+      "o": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "a": 1,
+      "tip": "My name 是第三人称单数，用 is。",
+      "src": "一般现在时 · be 动词",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_143",
+      "category": "english",
+      "q": "「今天很热。」用英语怎么说？",
+      "o": [
+        "It are hot today.",
+        "There is hot today.",
+        "It is hot today.",
+        "Is hot today."
+      ],
+      "a": 2,
+      "tip": "说天气用 It is + 天气词：It is hot today.",
+      "src": "四年级下 Unit 3 · 天气",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_144",
+      "category": "english",
+      "q": "His hair ___ short and black.",
+      "o": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "a": 1,
+      "tip": "hair 在英语里是不可数名词，看作单数，用 is。",
+      "src": "四年级上 Unit 2 · 外貌",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_145",
+      "category": "english",
+      "q": "I ___ a happy girl. Amy ___ a quiet girl.",
+      "o": [
+        "is, am",
+        "are, is",
+        "am, are",
+        "am, is"
+      ],
+      "a": 3,
+      "tip": "I 用 am，Amy（第三人称单数）用 is。",
+      "src": "一般现在时 · be 动词",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_146",
+      "category": "english",
+      "q": "「这些不是我的书。」用英语怎么说？",
+      "o": [
+        "These not my books.",
+        "These aren't my books.",
+        "These isn't my books.",
+        "These don't my books."
+      ],
+      "a": 1,
+      "tip": "be 动词的否定在 are 后加 not，缩写 aren't：These aren't my books.",
+      "src": "一般现在时 · be 否定句",
+      "kb": [
+        "en-pres-be"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_147",
+      "category": "english",
+      "q": "Which is right? （哪句陈述句是对的？）",
+      "o": [
+        "My mother like cooking.",
+        "My mother likes cooking.",
+        "My mother likes cook.",
+        "My mother like cook."
+      ],
+      "a": 1,
+      "tip": "My mother 是第三人称单数，用 likes；like 后面接动名词 cooking 更自然。",
+      "src": "一般现在时 · 第三人称单数",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_148",
+      "category": "english",
+      "q": "「我们经常一起玩。」用英语怎么说？",
+      "o": [
+        "We often plays together.",
+        "We often playing together.",
+        "We often play together.",
+        "We are often play together."
+      ],
+      "a": 2,
+      "tip": "主语 we 用动词原形；often（经常）是频度副词，说明是习惯性动作。",
+      "src": "一般现在时 · 频度副词",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_149",
+      "category": "english",
+      "q": "My cat ___ milk every morning.",
+      "o": [
+        "drink",
+        "drinks",
+        "drinking",
+        "drank"
+      ],
+      "a": 1,
+      "tip": "My cat 是第三人称单数，用 drinks。",
+      "src": "一般现在时 · 第三人称单数",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_150",
+      "category": "english",
+      "q": "「他通常骑车上学。」用英语怎么说？",
+      "o": [
+        "He usually go to school by bike.",
+        "He usually goes to school by bike.",
+        "He usually going to school by bike.",
+        "He is usually go to school by bike."
+      ],
+      "a": 1,
+      "tip": "usually 表示「通常」，是一般现在时的标志；he 后面动词加 -s。",
+      "src": "一般现在时 · 习惯",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_151",
+      "category": "english",
+      "q": "___ Tom and Jim like computer games?",
+      "o": [
+        "Does",
+        "Is",
+        "Are",
+        "Do"
+      ],
+      "a": 3,
+      "tip": "Tom and Jim 是两个人（复数），助动词用 Do。",
+      "src": "一般现在时 · 疑问句",
+      "kb": [
+        "en-pres-simple",
+        "en-yn-question"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_152",
+      "category": "english",
+      "q": "— ___ she ___ to music every day? — Yes, she does.",
+      "o": [
+        "Does, listens",
+        "Do, listen",
+        "Does, listen",
+        "Is, listen"
+      ],
+      "a": 2,
+      "tip": "第三人称单数疑问句用 Does + 动词原形，所以是 Does she listen...?",
+      "src": "一般现在时 · 疑问句",
+      "kb": [
+        "en-pres-simple",
+        "en-yn-question"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_153",
+      "category": "english",
+      "q": "「我的爸爸在农场工作。」用英语怎么说？",
+      "o": [
+        "My father work on a farm.",
+        "My father works on a farm.",
+        "My father working on a farm.",
+        "My father is work on a farm."
+      ],
+      "a": 1,
+      "tip": "My father 是第三人称单数，用 works；on a farm 表示「在农场」。",
+      "src": "四年级上 Unit 6 · 职业",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_154",
+      "category": "english",
+      "q": "Which is right? （哪句 we 的否定句是对的？）",
+      "o": [
+        "We don't plays football here.",
+        "We don't play football here.",
+        "We doesn't play football here.",
+        "We aren't play football here."
+      ],
+      "a": 1,
+      "tip": "主语 we 用 don't，don't 后面接动词原形 play。",
+      "src": "一般现在时 · 否定句",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_155",
+      "category": "english",
+      "q": "The library ___ at nine every morning.",
+      "o": [
+        "open",
+        "opens",
+        "opening",
+        "is open"
+      ],
+      "a": 1,
+      "tip": "The library 是单数，动词用 opens。is open 是「开着的」，这里说的是开门时间。",
+      "src": "一般现在时 · 第三人称单数",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_156",
+      "category": "english",
+      "q": "「她不喜欢吃胡萝卜。」用英语怎么说？",
+      "o": [
+        "She don't like carrots.",
+        "She doesn't like carrots.",
+        "She doesn't likes carrots.",
+        "She not like carrots."
+      ],
+      "a": 1,
+      "tip": "第三人称单数否定用 doesn't，后接原形 like。",
+      "src": "一般现在时 · 否定句",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_157",
+      "category": "english",
+      "q": "I ___ my teeth twice a day.",
+      "o": [
+        "brushes",
+        "brushing",
+        "to brush",
+        "brush"
+      ],
+      "a": 3,
+      "tip": "主语 I 用原形 brush；twice a day 表示频率，是一般现在时的标志。",
+      "src": "一般现在时 · 习惯",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_158",
+      "category": "english",
+      "q": "Which is wrong? （哪句第三人称单数写错了？）",
+      "o": [
+        "He plays football.",
+        "She goes home.",
+        "It flys in the sky.",
+        "My sister watches TV."
+      ],
+      "a": 2,
+      "tip": "辅音字母 + y 结尾时，要把 y 变 i 再加 es：fly → flies。",
+      "src": "一般现在时 · 第三人称单数变化",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_159",
+      "category": "english",
+      "q": "「我们每天下午有体育课。」用英语怎么说？",
+      "o": [
+        "We has PE class every afternoon.",
+        "We having PE class every afternoon.",
+        "We have PE class every afternoon.",
+        "We are have PE class every afternoon."
+      ],
+      "a": 2,
+      "tip": "主语 we 用原形 have；every afternoon 表示每天都这样。",
+      "src": "四年级下 Unit 2 · 课程",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_160",
+      "category": "english",
+      "q": "My cousin ___ English very much.",
+      "o": [
+        "like",
+        "likes",
+        "liking",
+        "to like"
+      ],
+      "a": 1,
+      "tip": "My cousin 是第三人称单数，用 likes。",
+      "src": "一般现在时 · 第三人称单数",
+      "kb": [
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_161",
+      "category": "english",
+      "q": "「你妈妈在哪儿工作？」用英语怎么说？",
+      "o": [
+        "Where your mother works?",
+        "Where do your mother work?",
+        "Where does your mother works?",
+        "Where does your mother work?"
+      ],
+      "a": 3,
+      "tip": "Where + does + 主语 + 动词原形：Where does your mother work? 用 does 后动词还原。",
+      "src": "特殊疑问句 · Where + does",
+      "kb": [
+        "en-wh-where",
+        "en-pres-simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_162",
+      "category": "english",
+      "q": "「你们星期几上音乐课？」用英语怎么说？",
+      "o": [
+        "What day you have music class?",
+        "What day are you have music class?",
+        "What day do you have music class?",
+        "What day does you have music class?"
+      ],
+      "a": 2,
+      "tip": "问星期几用 What day；主语 you 用 do 构成疑问句。",
+      "src": "四年级下 Unit 2 · 课程表",
+      "kb": [
+        "en-wh-what"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_163",
+      "category": "english",
+      "q": "「早餐你吃什么？」用英语怎么说？",
+      "o": [
+        "What you have for breakfast?",
+        "What are you have for breakfast?",
+        "What does you have for breakfast?",
+        "What do you have for breakfast?"
+      ],
+      "a": 3,
+      "tip": "问内容用 What，you 前面用 do：「What do you have for breakfast?」",
+      "src": "四年级上 Unit 5 · 三餐",
+      "kb": [
+        "en-wh-what"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_164",
+      "category": "english",
+      "q": "Which is right for asking a place? （问地点，哪句对？）",
+      "o": [
+        "Where does she live?",
+        "Where she lives?",
+        "Where do she live?",
+        "Where is she live?"
+      ],
+      "a": 0,
+      "tip": "she 是第三人称单数，用 does，后面 live 用原形。",
+      "src": "Where + does",
+      "kb": [
+        "en-wh-where"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_165",
+      "category": "english",
+      "q": "— What ___ your father do? — He is a driver.",
+      "o": [
+        "do",
+        "does",
+        "is",
+        "are"
+      ],
+      "a": 1,
+      "tip": "What does ... do? 是问职业的固定句式，主语单数用 does。",
+      "src": "四年级上 Unit 6 · 职业",
+      "kb": [
+        "en-wh-what"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_166",
+      "category": "english",
+      "q": "— Where ___ the keys? — They're on the table.",
+      "o": [
+        "is",
+        "are",
+        "am",
+        "does"
+      ],
+      "a": 1,
+      "tip": "keys 是复数，用 Where are the keys?",
+      "src": "Where + be 动词",
+      "kb": [
+        "en-wh-where"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_167",
+      "category": "english",
+      "q": "「书架上有什么？」用英语怎么说？",
+      "o": [
+        "What are on the shelf?",
+        "Where is the shelf?",
+        "What is on the shelf?",
+        "What on the shelf?"
+      ],
+      "a": 2,
+      "tip": "问「某处有什么」用 What is on ...? 这里 What 作主语，is 紧跟其后。",
+      "src": "What 问物",
+      "kb": [
+        "en-wh-what"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_168",
+      "category": "english",
+      "q": "— What ___ you going to do tonight? — I'm going to read a book.",
+      "o": [
+        "do",
+        "are",
+        "is",
+        "does"
+      ],
+      "a": 1,
+      "tip": "be going to 的疑问句把 are 提到 you 前面，不能加 do。",
+      "src": "将来时 · What 问句",
+      "kb": [
+        "en-wh-what",
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_169",
+      "category": "english",
+      "q": "「他在哪儿？在教室里。」用英语怎么说？",
+      "o": [
+        "Where is he? — He in the classroom.",
+        "What is he? — He is in the classroom.",
+        "Where he is? — In the classroom.",
+        "Where is he? — He is in the classroom."
+      ],
+      "a": 3,
+      "tip": "问 Where is he? 回答需要完整的 be 动词：He is in the classroom.",
+      "src": "Where 问答",
+      "kb": [
+        "en-wh-where"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_170",
+      "category": "english",
+      "q": "Which is wrong? （问 where 的句子哪句错？）",
+      "o": [
+        "Where are my books?",
+        "Where is your hat?",
+        "Where are you from?",
+        "Where do you from?"
+      ],
+      "a": 3,
+      "tip": "be from 是「来自」，疑问句要有 be 动词：Where are you from?",
+      "src": "Where 结构",
+      "kb": [
+        "en-wh-where"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_171",
+      "category": "english",
+      "q": "— Where is the art room? — It's next to the ___.",
+      "o": [
+        "in library",
+        "the library to",
+        "library",
+        "libraries to"
+      ],
+      "a": 2,
+      "tip": "next to 后面直接接名词，不需要 in 或 to。",
+      "src": "四年级下 Unit 1 · 学校场所",
+      "kb": [
+        "en-wh-where"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_172",
+      "category": "english",
+      "q": "「你这周末打算去哪儿？」用英语怎么说？",
+      "o": [
+        "Where do you going to go this weekend?",
+        "Where you are going this weekend?",
+        "What are you going this weekend?",
+        "Where are you going to go this weekend?"
+      ],
+      "a": 3,
+      "tip": "Where + are + you + going to go：疑问语序要把 are 提前。",
+      "src": "将来时 · Where 问句",
+      "kb": [
+        "en-wh-where",
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_173",
+      "category": "english",
+      "q": "— What's the weather like today? — ___",
+      "o": [
+        "It's sunny day.",
+        "It sunny.",
+        "It's sunny.",
+        "Yes, it is."
+      ],
+      "a": 2,
+      "tip": "回答天气用 It's + 天气形容词：It's sunny.",
+      "src": "四年级下 Unit 3 · 天气",
+      "kb": [
+        "en-wh-what"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_174",
+      "category": "english",
+      "q": "「你的书包是什么颜色？」用英语怎么说？",
+      "o": [
+        "What colour are your schoolbag?",
+        "Where colour is your schoolbag?",
+        "What is colour your schoolbag?",
+        "What colour is your schoolbag?"
+      ],
+      "a": 3,
+      "tip": "结构是 What colour is + 单数名词：What colour is your schoolbag?",
+      "src": "What + 名词",
+      "kb": [
+        "en-wh-what"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_175",
+      "category": "english",
+      "q": "— What's your father going to be? — ___",
+      "o": [
+        "A doctor.",
+        "Yes, I am.",
+        "I am a doctor now.",
+        "I'm going to be a doctor."
+      ],
+      "a": 3,
+      "tip": "问题问的是打算，所以要答 I'm going to be a doctor. 完整回答最稳妥。",
+      "src": "四年级上 Unit 6 · 职业愿望",
+      "kb": [
+        "en-wh-what",
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_176",
+      "category": "english",
+      "q": "「你的英语老师是谁？」用英语怎么说？",
+      "o": [
+        "What is your English teacher?",
+        "Where is your English teacher?",
+        "Who is your English teacher?",
+        "Who your English teacher?"
+      ],
+      "a": 2,
+      "tip": "问「谁」用 Who；疑问词后接 be 动词加主语。",
+      "src": "Who 问人",
+      "kb": [
+        "en-wh-what",
+        "en-yn-question"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_177",
+      "category": "english",
+      "q": "— Where ___ your schoolbag? — It's under the desk.",
+      "o": [
+        "are",
+        "do",
+        "does",
+        "is"
+      ],
+      "a": 3,
+      "tip": "schoolbag 是单数，用 is。",
+      "src": "Where + be 动词",
+      "kb": [
+        "en-wh-where"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_178",
+      "category": "english",
+      "q": "「你们学校有图书馆吗？」用英语怎么说？",
+      "o": [
+        "Are there a library in your school?",
+        "Is there a library in your school?",
+        "There is a library in your school?",
+        "Has a library in your school?"
+      ],
+      "a": 1,
+      "tip": "There be 句型的疑问句把 is 提前：Is there a library...?",
+      "src": "There be 疑问句",
+      "kb": [
+        "en-yn-question"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_179",
+      "category": "english",
+      "q": "— Do you have any brothers? — No, ___.",
+      "o": [
+        "I'm not",
+        "I haven't",
+        "I don't",
+        "I doesn't"
+      ],
+      "a": 2,
+      "tip": "Do you...? 的否定回答是 No, I don't.",
+      "src": "一般疑问句 · do 回答",
+      "kb": [
+        "en-yn-question"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_180",
+      "category": "english",
+      "q": "— Does Anna like singing? — ___.",
+      "o": [
+        "Yes, she do.",
+        "Yes, she is.",
+        "Yes, she likes.",
+        "Yes, she does."
+      ],
+      "a": 3,
+      "tip": "Does 问就用 does 答；Yes, she does. 不能改成 Yes, she likes.",
+      "src": "一般疑问句 · does 回答",
+      "kb": [
+        "en-yn-question"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_181",
+      "category": "english",
+      "q": "「你会打篮球吗？」用英语怎么说？",
+      "o": [
+        "Do you can play basketball?",
+        "Can you play basketball?",
+        "Can you plays basketball?",
+        "Are you play basketball?"
+      ],
+      "a": 1,
+      "tip": "Can + 主语 + 动词原形：Can you play basketball?",
+      "src": "情态动词 can · 疑问句",
+      "kb": [
+        "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_182",
+      "category": "english",
+      "q": "— Can I go now, Miss White? — ___",
+      "o": [
+        "Yes, I can.",
+        "Yes, you do.",
+        "Yes, you can.",
+        "No, you don't."
+      ],
+      "a": 2,
+      "tip": "Can I...? 请求许可，肯定回答 Yes, you can.（主语要换成 you）",
+      "src": "情态动词 can · 许可",
+      "kb": [
+        "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_183",
+      "category": "english",
+      "q": "Which is right? （哪句 can 用法对？）",
+      "o": [
+        "She can to sing.",
+        "She can singing.",
+        "She can sing.",
+        "She cans sing."
+      ],
+      "a": 2,
+      "tip": "can + 动词原形，can 不加 -s，后面也不加 to 或 -ing。",
+      "src": "情态动词 can · 规则",
+      "kb": [
+        "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_184",
+      "category": "english",
+      "q": "「我的小狗会跑得很快。」用英语怎么说？",
+      "o": [
+        "My dog can runs very fast.",
+        "My dog can to run very fast.",
+        "My dog cans run very fast.",
+        "My dog can run very fast."
+      ],
+      "a": 3,
+      "tip": "can 后面用原形 run；主语是单数，can 也不变。",
+      "src": "情态动词 can · 能力",
+      "kb": [
+        "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_185",
+      "category": "english",
+      "q": "— Can your grandma use a computer? — No, she ___.",
+      "o": [
+        "doesn't",
+        "can't",
+        "isn't",
+        "don't"
+      ],
+      "a": 1,
+      "tip": "Can 问 → 否定回答用 can't。",
+      "src": "情态动词 can · 否定回答",
+      "kb": [
+        "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_186",
+      "category": "english",
+      "q": "We ___ swim in the river. It's dangerous.",
+      "o": [
+        "don't",
+        "aren't",
+        "can't",
+        "doesn't"
+      ],
+      "a": 2,
+      "tip": "「不能」用 can't；这里是安全意识提醒：不能到河里游泳。",
+      "src": "情态动词 can · 禁止",
+      "kb": [
+        "en-modal-can"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_187",
+      "category": "english",
+      "q": "「She will come back ___ two days.」空白处填什么？",
+      "o": [
+        "on",
+        "at",
+        "of",
+        "in"
+      ],
+      "a": 3,
+      "tip": "「两天后」用 in two days，in 加一段时间表示「以后」。",
+      "src": "将来时间表达",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_188",
+      "category": "english",
+      "q": "Next Sunday my family ___ going to have a picnic.",
+      "o": [
+        "are",
+        "is",
+        "am",
+        "be"
+      ],
+      "a": 1,
+      "tip": "my family 在这里看作一个整体，用 is going to。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_189",
+      "category": "english",
+      "q": "「我将永远记得你。」用英语怎么说？",
+      "o": [
+        "I will always remembers you.",
+        "I always will remembering you.",
+        "I will always remember you.",
+        "I will to always remember you."
+      ],
+      "a": 2,
+      "tip": "will + 副词 always + 动词原形 remember：I will always remember you.",
+      "src": "一般将来时 · will",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_190",
+      "category": "english",
+      "q": "— Will you play with me tomorrow? — ___.",
+      "o": [
+        "Sure, I do.",
+        "Sure, I am.",
+        "Sure, I can.",
+        "Sure, I will."
+      ],
+      "a": 3,
+      "tip": "Will you...? 的回答用 will：Sure, I will. / Yes, I will.",
+      "src": "一般将来时 · will 回答",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_191",
+      "category": "english",
+      "q": "Which is right? （哪句是正确的一般将来时？）",
+      "o": [
+        "I am going to visit my uncle next Saturday.",
+        "I am going to visited my uncle next Saturday.",
+        "I am going visit my uncle next Saturday.",
+        "I go to visit my uncle next Saturday."
+      ],
+      "a": 0,
+      "tip": "be going to + 动词原形 visit；be 动词不能丢，next Saturday 提示将来。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_192",
+      "category": "english",
+      "q": "I'm going to ___ my room this afternoon.",
+      "o": [
+        "cleans",
+        "clean",
+        "cleaned",
+        "cleaning"
+      ],
+      "a": 1,
+      "tip": "going to 后接动词原形 clean。",
+      "src": "四年级上 Unit 1 · 打扫卫生",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_193",
+      "category": "english",
+      "q": "「明天是我的生日。」用英语怎么说？",
+      "o": [
+        "Tomorrow are my birthday.",
+        "Tomorrow my birthday is.",
+        "Tomorrow is my birthday.",
+        "Tomorrow will my birthday."
+      ],
+      "a": 2,
+      "tip": "表示将来某天的安排，可以用一般现在时的 Tomorrow is ... 这种固定说法。",
+      "src": "一般将来时 · 表达",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_194",
+      "category": "english",
+      "q": "— What are you going to buy? — I ___ going to buy some fruit.",
+      "o": [
+        "is",
+        "are",
+        "will",
+        "am"
+      ],
+      "a": 3,
+      "tip": "主语 I 用 am going to。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_195",
+      "category": "english",
+      "q": "「我打算帮你。」用英语怎么说？",
+      "o": [
+        "I'm going to helps you.",
+        "I'm going to help you.",
+        "I go to help you.",
+        "I'm going help you."
+      ],
+      "a": 1,
+      "tip": "be going to + 动词原形 help。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_196",
+      "category": "english",
+      "q": "What ___ you going to do after school?",
+      "o": [
+        "do",
+        "is",
+        "are",
+        "does"
+      ],
+      "a": 2,
+      "tip": "you 前面用 are：What are you going to do...?",
+      "src": "一般将来时 · 疑问句",
+      "kb": [
+        "en-future-be-going-to",
+        "en-wh-what"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_197",
+      "category": "english",
+      "q": "「看！天要下雪了。」用英语怎么说？",
+      "o": [
+        "Look! It going to snow.",
+        "Look! It's go to snow.",
+        "Look! It snows going.",
+        "Look! It's going to snow."
+      ],
+      "a": 3,
+      "tip": "根据现在看到的迹象预测，用 It's going to snow.",
+      "src": "一般将来时 · 预测天气",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_198",
+      "category": "english",
+      "q": "They are going to ___ a new school next year.",
+      "o": [
+        "has",
+        "have",
+        "having",
+        "had"
+      ],
+      "a": 1,
+      "tip": "going to 后面一律用动词原形 have。",
+      "src": "一般将来时 · be going to",
+      "kb": [
+        "en-future-be-going-to"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_199",
+      "category": "english",
+      "q": "Which is right about 「next week」? （关于 next week，哪句对？）",
+      "o": [
+        "next week 表示将来",
+        "next week 表示过去",
+        "next week 表示每天早上",
+        "next week 表示现在"
+      ],
+      "a": 0,
+      "tip": "next（下一个）+ 时间，表示将来的时间，常和 will / be going to 一起用。",
+      "src": "将来时间标志词",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_200",
+      "category": "english",
+      "q": "「你明天会来吗？」用英语怎么说？",
+      "o": [
+        "Do you come tomorrow?",
+        "Are you come tomorrow?",
+        "Will you come tomorrow?",
+        "Will you comes tomorrow?"
+      ],
+      "a": 2,
+      "tip": "Will 提到主语前面，后面用动词原形 come。",
+      "src": "一般将来时 · will 疑问句",
+      "kb": [
+        "en-future-will"
+      ],
+      "level": "easy"
+    },
+    {
+      "id": "en_201",
+      "category": "english",
+      "q": "— Where are you going to go this summer? — I'm going to go to ___.",
+      "o": [
+        "beijing to",
+        "in Beijing to",
+        "Beijing of",
+        "Beijing"
+      ],
+      "a": 3,
+      "tip": "go to + 地名，地名首字母要大写：go to Beijing。",
+      "src": "四年级下 · 假期计划",
+      "kb": [
+        "en-future-be-going-to",
+        "en-wh-where"
       ],
       "level": "easy"
     }
