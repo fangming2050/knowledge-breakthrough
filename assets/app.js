@@ -15993,7 +15993,8 @@ function PlayView({
     const h = optionsRef.current?.offsetHeight ?? 0;
     setOptionHeight(h);
     requestAnimationFrame(() => {
-      setStageMin(fbRef.current?.getBoundingClientRect().height ?? 0);
+      const fb = fbRef.current?.querySelector(".feedback");
+      setStageMin(fb?.getBoundingClientRect().height ?? 0);
     });
   }, [revealed, state.index]);
   const optionState = (i) => {
@@ -16133,7 +16134,7 @@ function PlayView({
                   onOpenKb,
                   onNext,
                   isLast,
-                  minHeight: optionHeight
+                  minHeight: optionHeight ? optionHeight + 16 : 0
                 }
               ) : null })
             ] })
