@@ -1,0 +1,213 @@
+/* ================= 句子跟读（实验版） =================
+   复用题卡的贴纸/纸片质感，但这一页不答题，所以没有选项和 HUD。 */
+.sent-view .wrap {
+  max-width: 900px;
+}
+
+.sent-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.sent-title {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 8px 0 8px;
+}
+
+.sent-head p {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.sent-back {
+  flex: none;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--card);
+  box-shadow: var(--sh-sm);
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform var(--d1) var(--e-quart), box-shadow var(--d1);
+}
+.sent-back:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.sent-back:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--sh-press);
+}
+
+.sent-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh);
+  padding: clamp(22px, 3vw, 38px);
+}
+.sent-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sky-soft) 0 22px,
+    var(--mint-soft) 22px 44px,
+    var(--sun-soft) 44px 66px,
+    var(--coral-soft) 66px 88px
+  );
+  border-bottom: 3px solid var(--ink);
+}
+
+.sent-en {
+  font-family: var(--font-num);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: 0.3px;
+  margin: 8px 0 28px;
+  word-break: break-word;
+}
+
+.sent-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sent-speak,
+.sent-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-sm);
+  padding: 10px 17px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform var(--d1) var(--e-quart), box-shadow var(--d1), background var(--d1);
+}
+.sent-speak {
+  background: var(--sky-soft);
+}
+.sent-speak--slow {
+  background: var(--sun-soft);
+}
+.sent-toggle {
+  background: var(--card);
+  font-size: 13px;
+}
+.sent-speak:hover,
+.sent-toggle:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.sent-speak:active,
+.sent-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--sh-press);
+}
+.sent-speak.speaking {
+  background: var(--mint-soft);
+}
+
+.sent-cn {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.6;
+  background: var(--sky-soft);
+  border: 2.5px dashed var(--ink-3);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  margin: 0 0 14px;
+}
+
+.sent-note {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin: 0 0 4px;
+}
+.sent-status {
+  min-height: 1.7em;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--coral-deep);
+  margin: 0 0 12px;
+}
+
+.sent-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 2.5px dashed var(--dot);
+  padding-top: 16px;
+}
+.sent-nav button {
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  box-shadow: var(--sh-sm);
+  padding: 9px 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sent-nav button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.sent-nav button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sent-keys {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin: 16px 0 0;
+}
+.sent-empty {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+@media (max-width: 620px) {
+  .sent-head {
+    flex-direction: column;
+  }
+  .sent-en {
+    font-size: 27px;
+  }
+  .sent-actions > button {
+    flex: 1 1 42%;
+    justify-content: center;
+  }
+}

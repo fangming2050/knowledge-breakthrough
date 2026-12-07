@@ -15,9 +15,12 @@ import { HomeView } from "./components/HomeView.js";
 import { PlayView } from "./components/PlayView.js";
 import { ResultView } from "./components/ResultView.js";
 import { KbModal } from "./components/KbModal.js";
+import { SentenceView } from "./components/SentenceView.js";
 import { reducer } from "./state/reducer.js";
 import { initialState, TOTAL, WORD_QMODE } from "./state/game-state.js";
+import type { Mode } from "./state/game-state.js";
 import { BANK, SUBJECTS } from "./data/bank.js";
+import { SENTENCES } from "./data/sentences.js";
 import { loadKnowledge, loadQuiz, loadWords } from "./data/load.js";
 import { useSfx } from "./hooks/useSfx.js";
 import { useSpeech } from "./hooks/useSpeech.js";
@@ -85,13 +88,15 @@ const ENCOURAGE = [
   "8 秒内答完还有闪电加分，但想清楚更重要～",
   "你已经比昨天的自己更厉害啦！",
 ];
-const MODE_HINT: Record<"quiz" | "words", string> = {
+const MODE_HINT: Record<Mode, string> = {
   quiz: "五大板块混着来，答对收星星～",
   words: "按学级 / 教材分册背单词，答完翻开释义与出处～",
+  sentences: "点小喇叭听整句，再切慢速跟着读～",
 };
-const MODE_SPEECH: Record<"quiz" | "words", string> = {
+const MODE_SPEECH: Record<Mode, string> = {
   quiz: "嗨！我是星仔，<br>一起出发吧～",
   words: "一起背单词吧！<br><b>点小喇叭能听发音～</b>",
+  sentences: "一起读句子吧！<br><b>慢速一点更好跟哦～</b>",
 };
 
 export default function App() {
@@ -378,6 +383,9 @@ export default function App() {
     }
   };
 
+  /** 句子跟读复用词卡的朗读通道，只是把整句语速放慢一档 */
+  const speakSentence = (text: string, slow: boolean) => speak(text, state.muted, slow ? 0.68 : 0.92);
+
   const pokeMascot = () => {
     setSpeechText(pick(ENCOURAGE) ?? ENCOURAGE[0]!);
     sfx("click");
@@ -396,6 +404,8 @@ export default function App() {
       }
 
       if (state.view === "home") {
+        // 句子跟读页自己处理 R / 方向键，别让 Enter 误触发上一局的闯关
+        if (state.mode === "sentences") return;
         if (k === "enter" && !(document.activeElement instanceof HTMLButtonElement)) {
           e.preventDefault();
           startGame();
@@ -465,6 +475,20 @@ export default function App() {
       <TopBar best={best} muted={state.muted} onToggleMute={toggleMute} />
 
       <main>
+        {state.mode === "sentences" ? (
+          <SentenceView
+            sentences={SENTENCES}
+            speak={speakSentence}
+            onStop={stop}
+            speaking={speaking}
+            onBack={() => {
+              sfx("click");
+              stop();
+              dispatch({ type: "SET_MODE", mode: "quiz" });
+              setSpeechText(MODE_SPEECH.quiz);
+            }}
+          />
+        ) : (
         <HomeView
           state={state}
           speech={speechText}
@@ -477,6 +501,7 @@ export default function App() {
           totals={{
             quiz: state.quizData?.questions.length ?? 0,
             words: state.wordData?.words.length ?? 0,
+            sentences: SENTENCES.length,
             kb: state.kbData?.nodes.length ?? 0,
           }}
           onSwitchMode={(m) => {
@@ -503,6 +528,7 @@ export default function App() {
             setSpeechText("知识卡册还在<strong>赶路</strong>，<br>先去闯关收集它吧！");
           }}
         />
+        )}
 
         {state.deck.length ? (
           <PlayView

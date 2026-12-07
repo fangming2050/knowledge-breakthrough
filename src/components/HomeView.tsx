@@ -28,7 +28,7 @@ interface HomeViewProps {
   /** 今日学习记录（真实累计） */
   progress: Summary;
   /** 各玩法可选内容规模，用于卡片副标题 */
-  totals: { quiz: number; words: number; kb: number };
+  totals: { quiz: number; words: number; sentences: number; kb: number };
   onSwitchMode: (m: Mode) => void;
   onPickStage: (id: string) => void;
   onPickCategory: (id: string) => void;
@@ -164,6 +164,26 @@ export function HomeView({
             <span className="mc-sub">按册背单词，能听发音</span>
             <span className="mc-foot">
               <b>{totals.words.toLocaleString("en-US")}</b> 个单词
+            </span>
+            <span className="mc-check" aria-hidden="true">
+              <Icon id="i-check" size={16} />
+            </span>
+          </button>
+
+          <button
+            className="mode-card mode-card--sentences"
+            type="button"
+            role="tab"
+            aria-selected={state.mode === "sentences"}
+            onClick={() => onSwitchMode("sentences")}
+          >
+            <span className="mc-icon">
+              <Icon id="i-volume" size={26} />
+            </span>
+            <span className="mc-title">句子跟读</span>
+            <span className="mc-sub">英语整句朗读，慢速跟着说</span>
+            <span className="mc-foot">
+              <b>{totals.sentences}</b> 个句子
             </span>
             <span className="mc-check" aria-hidden="true">
               <Icon id="i-check" size={16} />
@@ -353,5 +373,7 @@ export function HomeView({
 }
 
 function modeHintFor(mode: Mode): string {
-  return mode === "words" ? "按学级或主题挑一组词" : "五大板块任你挑";
+  if (mode === "words") return "按学级或主题挑一组词";
+  if (mode === "sentences") return "先听整句，再慢速跟读";
+  return "五大板块任你挑";
 }

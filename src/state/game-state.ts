@@ -9,7 +9,8 @@ import type { Mood } from "../components/Mascot.js";
 import { INITIAL_HINTS, INITIAL_LIVES, INITIAL_SKIPS } from "../lib/scoring.js";
 
 export type View = "home" | "play" | "result";
-export type Mode = "quiz" | "words";
+/** 句子跟读不进答题流程，只是首页的一个英语练习专题 */
+export type Mode = "quiz" | "words" | "sentences";
 export type NodeState = "ok" | "no";
 
 /** 词卡题型：只改这一处即可切换问法（与原版 WORD_QMODE 对应）。 */

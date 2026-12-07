@@ -95,6 +95,19 @@ export interface WordData {
   books: Book[];
 }
 
+/* ============================ 英语句子跟读 ============================ */
+
+/** 一条跟读句子（实验阶段先内置两条，后续可迁到 JSON / 表格）。 */
+export interface Sentence {
+  id: string;
+  /** 要朗读的英文，保留句末标点以便语音引擎处理语调 */
+  en: string;
+  /** 中文意思，默认折叠，点「看中文」才出现 */
+  cn: string;
+  /** 用法提示，显示在句子卡片底部 */
+  note: string;
+}
+
 /* ============================ 语文题库 ============================ */
 
 export interface QuizCategory {

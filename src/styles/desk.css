@@ -193,7 +193,7 @@
 
 .mode-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -254,6 +254,10 @@
   background: var(--mint-soft);
 }
 
+.mode-card--sentences[aria-selected="true"] {
+  background: var(--coral-soft);
+}
+
 .mc-icon {
   display: grid;
   place-items: center;
@@ -272,6 +276,10 @@
 
 .mode-card--words .mc-icon {
   background: var(--mint-soft);
+}
+
+.mode-card--sentences .mc-icon {
+  background: var(--coral-soft);
 }
 
 .mode-card--kb .mc-icon {
@@ -683,19 +691,9 @@
 }
 
 @media (max-width: 860px) {
+  /* 四张玩法卡排成 2×2；知识卡册不再跨列，避免多出一行 */
   .mode-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* 第三张（知识卡册）跨两列，宽度不被压缩 */
-  .mode-cards .mode-card--kb {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .mode-cards .mode-card--kb .mc-icon {
-    margin-bottom: 0;
-    margin-right: 4px;
   }
   .stats-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -761,16 +759,6 @@
   }
   .mode-cards {
     grid-template-columns: 1fr;
-  }
-  /* 手机上三张卡都纵向排列。此前只给知识卡册写了 row，
-     结果图标、标题、副标题全挤成一行，文字被压扁。 */
-  .mode-cards .mode-card--kb {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .mode-cards .mode-card--kb .mc-icon {
-    margin-right: 0;
-    margin-bottom: 4px;
   }
   .opt-row {
     flex-direction: column;

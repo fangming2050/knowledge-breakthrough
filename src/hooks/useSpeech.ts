@@ -1,6 +1,9 @@
 /**
  * 英文朗读：浏览器原生 Web Speech API。
  *
+ * 词卡读单词、句子跟读读整句都走这里，区别只在 rate：
+ * 单词沿用 0.9，整句可传入更慢的语速给孩子跟读。
+ *
  * 原版踩过的坑这里原样保留：
  *   - 只写 u.lang="en-US" 不够，中文系统会拿中文引擎逐字母拼读 → 必须显式挑 voice
  *   - voices 列表异步加载，要监听 voiceschanged 再挑一次
@@ -8,6 +11,9 @@
  *   - Chrome 在 cancel() 后同一帧 speak() 有时静音 → 延到下一帧
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+
+/** 朗读结果；调用方据此给静音 / 无语音的提示 */
+export type SpeakResult = "ok" | "muted" | "unsupported" | "no-voice";
 
 const NOVELTY =
   /compact|eloquence|novelty|bad news|good news|bahh|albert|zarvox|trinoids|whisper|cellos|deranged|bubbles/;
@@ -87,11 +93,11 @@ export function useSpeech() {
   }, []);
 
   /**
-   * 朗读一个单词。
-   * @returns "ok" | "muted" | "unsupported" | "no-voice"
+   * 朗读一段英文：单词用默认 0.9，整句跟读可传更慢的 rate。
+   * 句尾的 ? . ! 原样保留，语音引擎会据此处理语调。
    */
   const speak = useCallback(
-    (raw: string, muted: boolean): "ok" | "muted" | "unsupported" | "no-voice" => {
+    (raw: string, muted: boolean, rate = 0.9): SpeakResult => {
       if (!raw) return "unsupported";
       if (muted) return "muted";
       if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
@@ -111,7 +117,8 @@ export function useSpeech() {
         } else {
           u.lang = "en-US";
         }
-        u.rate = 0.9;
+        // 别让调用方传进来的极端值把语音引擎搞坏（Chrome 建议 0.1~10，给孩子用 0.5~1.2 足够）
+        u.rate = Math.min(1.2, Math.max(0.4, rate));
         u.pitch = 1;
         u.volume = 1;
         const seq = ++seqRef.current;
