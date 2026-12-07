@@ -59,7 +59,8 @@
       "kb": [
         "cn-li-bai",
         "wk-jing-ye-si"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-02",
@@ -77,7 +78,8 @@
       "kb": [
         "cn-meng-hao-ran",
         "wk-chun-xiao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-03",
@@ -95,7 +97,8 @@
       "kb": [
         "cn-li-bai",
         "wk-wang-lu-shan-pu-bu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-04",
@@ -113,7 +116,8 @@
       "kb": [
         "cn-wang-zhi-huan",
         "wk-deng-guan-que-lou"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-05",
@@ -130,7 +134,8 @@
       "src": "《游子吟》· 孟郊",
       "kb": [
         "cn-meng-jiao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-06",
@@ -147,7 +152,8 @@
       "src": "《晓出净慈寺送林子方》· 杨万里",
       "kb": [
         "cn-yang-wan-li"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-07",
@@ -164,7 +170,8 @@
       "src": "《九月九日忆山东兄弟》· 王维",
       "kb": [
         "cn-wang-wei"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-08",
@@ -181,7 +188,8 @@
       "src": "《送杜少府之任蜀州》· 王勃",
       "kb": [
         "cn-wang-bo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-09",
@@ -198,7 +206,8 @@
       "src": "《题西林壁》· 苏轼",
       "kb": [
         "cn-su-shi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "poetry-10",
@@ -215,7 +224,8 @@
       "src": "《元日》· 王安石",
       "kb": [
         "cn-wang-an-shi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-01",
@@ -233,7 +243,8 @@
       "kb": [
         "wk-lun-yu",
         "cn-kong-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-02",
@@ -251,7 +262,8 @@
       "kb": [
         "wk-lun-yu",
         "cn-kong-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-03",
@@ -269,7 +281,8 @@
       "kb": [
         "cn-liu-yu-xi",
         "wk-lou-shi-ming"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-04",
@@ -287,7 +300,8 @@
       "kb": [
         "cn-zhou-dun-yi",
         "wk-ai-lian-shuo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-05",
@@ -305,7 +319,8 @@
       "kb": [
         "cn-fan-zhong-yan",
         "wk-yue-yang-lou-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-06",
@@ -323,7 +338,8 @@
       "kb": [
         "wk-zuo-zhuan",
         "wk-cao-gui-lun-zhan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-07",
@@ -341,7 +357,8 @@
       "kb": [
         "cn-tao-yuan-ming",
         "wk-tao-hua-yuan-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-08",
@@ -359,7 +376,8 @@
       "kb": [
         "wk-lun-yu",
         "cn-kong-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-09",
@@ -377,7 +395,8 @@
       "kb": [
         "cn-ou-yang-xiu",
         "wk-zui-weng-ting-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-10",
@@ -394,7 +413,8 @@
       "src": "《水经注·三峡》· 郦道元",
       "kb": [
         "cn-li-dao-yuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-11",
@@ -412,7 +432,8 @@
       "kb": [
         "wk-lou-shi-ming",
         "cn-liu-yu-xi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-12",
@@ -430,7 +451,8 @@
       "kb": [
         "wk-lou-shi-ming",
         "cn-kong-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-13",
@@ -447,7 +469,8 @@
       "src": "文体知识·铭",
       "kb": [
         "wk-lou-shi-ming"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-14",
@@ -465,7 +488,8 @@
       "kb": [
         "wk-ai-lian-shuo",
         "cn-zhou-dun-yi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-15",
@@ -483,7 +507,8 @@
       "kb": [
         "wk-ai-lian-shuo",
         "cn-zhou-dun-yi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-16",
@@ -501,7 +526,8 @@
       "kb": [
         "wk-tao-hua-yuan-ji",
         "cn-tao-yuan-ming"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-17",
@@ -518,7 +544,8 @@
       "src": "《桃花源记》· 陶渊明",
       "kb": [
         "wk-tao-hua-yuan-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-18",
@@ -535,7 +562,8 @@
       "src": "《桃花源记》· 陶渊明",
       "kb": [
         "wk-tao-hua-yuan-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-19",
@@ -553,7 +581,8 @@
       "kb": [
         "wk-wu-liu-xian-sheng-zhuan",
         "cn-tao-yuan-ming"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-20",
@@ -570,7 +599,8 @@
       "src": "《五柳先生传》· 陶渊明",
       "kb": [
         "wk-wu-liu-xian-sheng-zhuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-21",
@@ -588,7 +618,8 @@
       "kb": [
         "wk-wu-liu-xian-sheng-zhuan",
         "cn-tao-yuan-ming"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-22",
@@ -606,7 +637,8 @@
       "kb": [
         "wk-xiao-shi-cheng-shan-ji",
         "cn-liu-zong-yuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-23",
@@ -624,7 +656,8 @@
       "kb": [
         "wk-xiao-shi-cheng-shan-ji",
         "cn-liu-zong-yuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-24",
@@ -642,7 +675,8 @@
       "kb": [
         "wk-cao-gui-lun-zhan",
         "wk-zuo-zhuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-25",
@@ -659,7 +693,8 @@
       "src": "《左传·曹刿论战》",
       "kb": [
         "wk-cao-gui-lun-zhan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-26",
@@ -677,7 +712,8 @@
       "kb": [
         "wk-zhu-zhi-wu-tui-qin-shi",
         "wk-zuo-zhuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-27",
@@ -694,7 +730,8 @@
       "src": "《左传·烛之武退秦师》",
       "kb": [
         "wk-zhu-zhi-wu-tui-qin-shi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-28",
@@ -712,7 +749,8 @@
       "kb": [
         "wk-ji-liang-jian-zhui-chu-shi",
         "wk-zuo-zhuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-29",
@@ -729,7 +767,8 @@
       "src": "《左传·季梁谏追楚师》",
       "kb": [
         "wk-ji-liang-jian-zhui-chu-shi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-30",
@@ -747,7 +786,8 @@
       "kb": [
         "wk-zheng-zhuang-gong-jie-chi-shou-chen",
         "wk-zuo-zhuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-31",
@@ -764,7 +804,8 @@
       "src": "《左传·隐公十一年》",
       "kb": [
         "wk-zheng-zhuang-gong-jie-chi-shou-chen"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-32",
@@ -782,7 +823,8 @@
       "kb": [
         "wk-qi-huan-xia-bai-shou-zuo",
         "wk-zuo-zhuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-33",
@@ -799,7 +841,8 @@
       "src": "《左传·僖公九年》",
       "kb": [
         "wk-qi-huan-xia-bai-shou-zuo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-34",
@@ -817,7 +860,8 @@
       "kb": [
         "wk-chu-shi-biao",
         "cn-zhu-ge-liang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-35",
@@ -834,7 +878,8 @@
       "src": "《出师表》· 诸葛亮",
       "kb": [
         "wk-chu-shi-biao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-36",
@@ -852,7 +897,8 @@
       "kb": [
         "wk-chu-shi-biao",
         "cn-zhu-ge-liang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-37",
@@ -870,7 +916,8 @@
       "kb": [
         "wk-chen-qing-biao",
         "cn-li-mi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-38",
@@ -887,7 +934,8 @@
       "src": "《陈情表》· 李密",
       "kb": [
         "wk-chen-qing-biao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-39",
@@ -905,7 +953,8 @@
       "kb": [
         "wk-chen-qing-biao",
         "cn-li-mi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-40",
@@ -923,7 +972,8 @@
       "kb": [
         "wk-bu-she-zhe-shuo",
         "cn-liu-zong-yuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-41",
@@ -941,7 +991,8 @@
       "kb": [
         "wk-bu-she-zhe-shuo",
         "cn-liu-zong-yuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-42",
@@ -959,7 +1010,8 @@
       "kb": [
         "wk-zhong-shu-guo-tuo-tuo-zhuan",
         "cn-liu-zong-yuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-43",
@@ -976,7 +1028,8 @@
       "src": "《种树郭橐驼传》· 柳宗元",
       "kb": [
         "wk-zhong-shu-guo-tuo-tuo-zhuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-44",
@@ -994,7 +1047,8 @@
       "kb": [
         "wk-dai-lou-yuan-ji",
         "cn-wang-yu-cheng"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-45",
@@ -1011,7 +1065,8 @@
       "src": "《待漏院记》· 王禹偁",
       "kb": [
         "wk-dai-lou-yuan-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-46",
@@ -1029,7 +1084,8 @@
       "kb": [
         "wk-teng-wang-ge-xu",
         "cn-wang-bo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-47",
@@ -1047,7 +1103,8 @@
       "kb": [
         "wk-teng-wang-ge-xu",
         "cn-wang-bo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-48",
@@ -1065,7 +1122,8 @@
       "kb": [
         "wk-teng-wang-ge-xu",
         "wk-yue-yang-lou-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-49",
@@ -1083,7 +1141,8 @@
       "kb": [
         "wk-yue-yang-lou-ji",
         "cn-fan-zhong-yan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-50",
@@ -1100,7 +1159,8 @@
       "src": "《岳阳楼记》· 范仲淹",
       "kb": [
         "wk-yue-yang-lou-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-51",
@@ -1118,7 +1178,8 @@
       "kb": [
         "wk-zui-weng-ting-ji",
         "cn-ou-yang-xiu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-52",
@@ -1135,7 +1196,8 @@
       "src": "《醉翁亭记》· 欧阳修",
       "kb": [
         "wk-zui-weng-ting-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-53",
@@ -1153,7 +1215,8 @@
       "kb": [
         "wk-qian-chi-bi-fu",
         "cn-su-shi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-54",
@@ -1170,7 +1233,8 @@
       "src": "《前赤壁赋》· 苏轼",
       "kb": [
         "wk-qian-chi-bi-fu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-55",
@@ -1188,7 +1252,8 @@
       "kb": [
         "wk-qian-chi-bi-fu",
         "cn-su-shi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-56",
@@ -1206,7 +1271,8 @@
       "kb": [
         "wk-bao-ren-an-shu",
         "cn-si-ma-qian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-57",
@@ -1224,7 +1290,8 @@
       "kb": [
         "wk-bao-ren-an-shu",
         "cn-si-ma-qian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-58",
@@ -1242,7 +1309,8 @@
       "kb": [
         "wk-bao-ren-an-shu",
         "cn-si-ma-qian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-59",
@@ -1259,7 +1327,8 @@
       "src": "《古文观止》· 清代",
       "kb": [
         "wk-gu-wen-guan-zhi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "prose-60",
@@ -1276,7 +1345,8 @@
       "src": "《古文观止》· 清代",
       "kb": [
         "wk-gu-wen-guan-zhi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-01",
@@ -1293,7 +1363,8 @@
       "src": "越王勾践",
       "kb": [
         "cn-gou-jian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-02",
@@ -1310,7 +1381,8 @@
       "src": "蔺相如",
       "kb": [
         "cn-lin-xiang-ru"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-03",
@@ -1327,7 +1399,8 @@
       "src": "诸葛亮",
       "kb": [
         "cn-zhu-ge-liang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-04",
@@ -1344,7 +1417,8 @@
       "src": "李白求学",
       "kb": [
         "cn-li-bai"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-05",
@@ -1361,7 +1435,8 @@
       "src": "匡衡",
       "kb": [
         "cn-kuang-heng"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-06",
@@ -1378,7 +1453,8 @@
       "src": "司马迁",
       "kb": [
         "cn-si-ma-qian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-07",
@@ -1395,7 +1471,8 @@
       "src": "祖逖与刘琨",
       "kb": [
         "cn-zu-ti"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-08",
@@ -1412,7 +1489,8 @@
       "src": "廉颇与蔺相如",
       "kb": [
         "cn-lian-po"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-09",
@@ -1429,7 +1507,8 @@
       "src": "李冰",
       "kb": [
         "cn-li-bing"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "people-10",
@@ -1446,7 +1525,8 @@
       "src": "赵括",
       "kb": [
         "cn-zhao-kuo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-01",
@@ -1464,7 +1544,8 @@
       "kb": [
         "wk-han-fei-zi",
         "cy-shou-zhu-dai-tu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-02",
@@ -1482,7 +1563,8 @@
       "kb": [
         "wk-zhan-guo-ce",
         "cy-hua-she-tian-zu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-03",
@@ -1500,7 +1582,8 @@
       "kb": [
         "wk-zhan-guo-ce",
         "cy-wang-yang-bu-lao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-04",
@@ -1518,7 +1601,8 @@
       "kb": [
         "wk-lv-shi-chun-qiu",
         "cy-yan-er-dao-ling"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-05",
@@ -1536,7 +1620,8 @@
       "kb": [
         "wk-han-fei-zi",
         "cy-zi-xiang-mao-dun"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-06",
@@ -1554,7 +1639,8 @@
       "kb": [
         "wk-lv-shi-chun-qiu",
         "cy-ke-zhou-qiu-jian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-07",
@@ -1572,7 +1658,8 @@
       "kb": [
         "wk-zhuang-zi",
         "cy-jing-di-zhi-wa"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-08",
@@ -1590,7 +1677,8 @@
       "kb": [
         "wk-zhan-guo-ce",
         "cy-hu-jia-hu-wei"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-09",
@@ -1608,7 +1696,8 @@
       "kb": [
         "wk-han-fei-zi",
         "cy-lan-yu-chong-shu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-10",
@@ -1626,7 +1715,8 @@
       "kb": [
         "wk-xin-xu",
         "cy-ye-gong-hao-long"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-100",
@@ -1643,7 +1733,8 @@
       "src": "祝人顺利的成语",
       "kb": [
         "cy-yi-fan-feng-shun"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-101",
@@ -1660,7 +1751,8 @@
       "src": "《孟子·公孙丑上》",
       "kb": [
         "cy-shi-ban-gong-bei"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-102",
@@ -1677,7 +1769,8 @@
       "src": "谈做事方法的成语",
       "kb": [
         "cy-yi-lao-yong-yi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-103",
@@ -1694,7 +1787,8 @@
       "src": "谈做事方法的成语",
       "kb": [
         "cy-qian-fang-bai-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-104",
@@ -1711,7 +1805,8 @@
       "src": "谈做事态度的成语",
       "kb": [
         "cy-quan-li-yi-fu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-105",
@@ -1728,7 +1823,8 @@
       "src": "夸人办事果断的成语",
       "kb": [
         "cy-lei-li-feng-xing"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-106",
@@ -1745,7 +1841,8 @@
       "src": "形容默契的成语",
       "kb": [
         "cy-bu-yue-er-tong"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-107",
@@ -1762,7 +1859,8 @@
       "src": "形容广阔的成语",
       "kb": [
         "cy-wu-bian-wu-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-108",
@@ -1780,7 +1878,8 @@
       "kb": [
         "cy-shu-bu-sheng-shu",
         "cy-man-shan-bian-ye"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-109",
@@ -1797,7 +1896,8 @@
       "src": "形容聚集的成语",
       "kb": [
         "cy-cheng-qun-jie-dui"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-11",
@@ -1814,7 +1914,8 @@
       "src": "《孟子·告子上》",
       "kb": [
         "cy-zhuan-xin-zhi-zhi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-110",
@@ -1832,7 +1933,8 @@
       "kb": [
         "cy-you-shi-you-zhong",
         "cy-ban-tu-er-fei"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-12",
@@ -1849,7 +1951,8 @@
       "src": "谈勤奋学习的成语",
       "kb": [
         "cy-zi-zi-bu-juan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-13",
@@ -1867,7 +1970,8 @@
       "kb": [
         "cy-wen-gu-zhi-xin",
         "wk-lun-yu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-14",
@@ -1885,7 +1989,8 @@
       "kb": [
         "cy-ju-yi-fan-san",
         "wk-lun-yu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-15",
@@ -1903,7 +2008,8 @@
       "kb": [
         "cy-bu-chi-xia-wen",
         "wk-lun-yu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-16",
@@ -1920,7 +2026,8 @@
       "src": "谈学习方法的成语",
       "kb": [
         "cy-xun-xu-jian-jin"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-17",
@@ -1938,7 +2045,8 @@
       "kb": [
         "cy-ri-ji-yue-lei",
         "cy-shui-di-shi-chuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-18",
@@ -1955,7 +2063,8 @@
       "src": "宋·罗大经《鹤林玉露》",
       "kb": [
         "cy-shui-di-shi-chuan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-19",
@@ -1973,7 +2082,8 @@
       "kb": [
         "cy-shu-neng-sheng-qiao",
         "cn-ou-yang-xiu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-20",
@@ -1990,7 +2100,8 @@
       "src": "谈意志的成语",
       "kb": [
         "cy-bai-zhe-bu-hui"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-21",
@@ -2008,7 +2119,8 @@
       "kb": [
         "cy-ban-tu-er-fei",
         "cy-you-shi-you-zhong"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-22",
@@ -2025,7 +2137,8 @@
       "src": "谈学习态度的成语",
       "kb": [
         "cy-qian-chang-zhe-zhi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-23",
@@ -2042,7 +2155,8 @@
       "src": "谈读书方法的成语",
       "kb": [
         "cy-hu-lun-tun-zao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-24",
@@ -2059,7 +2173,8 @@
       "src": "谈学习的成语",
       "kb": [
         "cy-xue-wu-zhi-jing"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-25",
@@ -2076,7 +2191,8 @@
       "src": "勉励勤奋的常用语",
       "kb": [
         "cy-tian-dao-chou-qin"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-26",
@@ -2094,7 +2210,8 @@
       "kb": [
         "cy-mai-du-huan-zhu",
         "wk-han-fei-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-27",
@@ -2112,7 +2229,8 @@
       "kb": [
         "cy-dong-shi-xiao-pin",
         "wk-zhuang-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-28",
@@ -2130,7 +2248,8 @@
       "kb": [
         "cy-han-dan-xue-bu",
         "wk-zhuang-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-29",
@@ -2147,7 +2266,8 @@
       "src": "《孟子·公孙丑上》",
       "kb": [
         "cy-ya-miao-zhu-zhang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-30",
@@ -2164,7 +2284,8 @@
       "src": "《晋书·乐广传》",
       "kb": [
         "cy-bei-gong-she-ying"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-31",
@@ -2182,7 +2303,8 @@
       "kb": [
         "cy-zheng-ren-mai-lv",
         "wk-han-fei-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-32",
@@ -2199,7 +2321,8 @@
       "src": "《山海经·北山经》",
       "kb": [
         "cy-jing-wei-tian-hai"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-33",
@@ -2216,7 +2339,8 @@
       "src": "《列子·汤问》",
       "kb": [
         "cy-yu-gong-yi-shan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-34",
@@ -2233,7 +2357,8 @@
       "src": "佛经《大般涅槃经》",
       "kb": [
         "cy-mang-ren-mo-xiang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-35",
@@ -2250,7 +2375,8 @@
       "src": "汉·牟融《理惑论》",
       "kb": [
         "cy-dui-niu-tan-qin"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-36",
@@ -2267,7 +2393,8 @@
       "src": "《世说新语·假谲》",
       "kb": [
         "cy-wang-mei-zhi-ke"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-37",
@@ -2284,7 +2411,8 @@
       "src": "唐·张彦远《历代名画记》",
       "kb": [
         "cy-hua-long-dian-jing"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-38",
@@ -2302,7 +2430,8 @@
       "kb": [
         "cy-wen-ji-qi-wu",
         "cn-zu-ti"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-39",
@@ -2320,7 +2449,8 @@
       "kb": [
         "cy-wo-xin-chang-dan",
         "cn-gou-jian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-40",
@@ -2338,7 +2468,8 @@
       "kb": [
         "cy-xiong-you-cheng-zhu",
         "cn-su-shi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-41",
@@ -2356,7 +2487,8 @@
       "kb": [
         "cy-mai-du-huan-zhu",
         "wk-han-fei-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-42",
@@ -2374,7 +2506,8 @@
       "kb": [
         "cy-han-dan-xue-bu",
         "wk-zhuang-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-43",
@@ -2391,7 +2524,8 @@
       "src": "《孟子·公孙丑上》",
       "kb": [
         "cy-ya-miao-zhu-zhang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-44",
@@ -2408,7 +2542,8 @@
       "src": "《晋书·乐广传》",
       "kb": [
         "cy-bei-gong-she-ying"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-45",
@@ -2426,7 +2561,8 @@
       "kb": [
         "cy-zheng-ren-mai-lv",
         "wk-han-fei-zi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-46",
@@ -2443,7 +2579,8 @@
       "src": "《山海经·北山经》",
       "kb": [
         "cy-jing-wei-tian-hai"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-47",
@@ -2460,7 +2597,8 @@
       "src": "《列子·汤问》",
       "kb": [
         "cy-yu-gong-yi-shan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-48",
@@ -2477,7 +2615,8 @@
       "src": "佛经《大般涅槃经》",
       "kb": [
         "cy-mang-ren-mo-xiang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-49",
@@ -2494,7 +2633,8 @@
       "src": "汉·牟融《理惑论》",
       "kb": [
         "cy-dui-niu-tan-qin"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-50",
@@ -2511,7 +2651,8 @@
       "src": "《世说新语·假谲》",
       "kb": [
         "cy-wang-mei-zhi-ke"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-51",
@@ -2528,7 +2669,8 @@
       "src": "描写春天的成语",
       "kb": [
         "cy-chun-nuan-hua-kai"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-52",
@@ -2545,7 +2687,8 @@
       "src": "描写春天的成语",
       "kb": [
         "cy-chun-yi-ang-ran"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-53",
@@ -2562,7 +2705,8 @@
       "src": "南朝梁·丘迟《与陈伯之书》",
       "kb": [
         "cy-cao-zhang-ying-fei"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-54",
@@ -2579,7 +2723,8 @@
       "src": "描写春天的成语",
       "kb": [
         "cy-tao-hong-liu-lv"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-55",
@@ -2596,7 +2741,8 @@
       "src": "描写夏天的成语",
       "kb": [
         "cy-jiao-yang-si-huo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-56",
@@ -2613,7 +2759,8 @@
       "src": "《战国策·齐策一》",
       "kb": [
         "cy-hui-han-ru-yu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-57",
@@ -2630,7 +2777,8 @@
       "src": "晋·王羲之《兰亭集序》",
       "kb": [
         "cy-tian-lang-qi-qing"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-58",
@@ -2647,7 +2795,8 @@
       "src": "描写秋天的成语",
       "kb": [
         "cy-qiu-gao-qi-shuang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-59",
@@ -2664,7 +2813,8 @@
       "src": "描写雪景的成语",
       "kb": [
         "cy-yin-zhuang-su-guo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-60",
@@ -2681,7 +2831,8 @@
       "src": "描写雪景的成语",
       "kb": [
         "cy-e-mao-da-xue"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-61",
@@ -2698,7 +2849,8 @@
       "src": "描写色彩的成语",
       "kb": [
         "cy-wu-guang-shi-se"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-62",
@@ -2715,7 +2867,8 @@
       "src": "描写色彩的成语",
       "kb": [
         "cy-wu-cai-bin-fen"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-63",
@@ -2732,7 +2885,8 @@
       "src": "描写风景的成语",
       "kb": [
         "cy-shan-ming-shui-xiu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-64",
@@ -2751,7 +2905,8 @@
         "cy-hu-guang-shan-se",
         "wk-yue-yang-lou-ji",
         "cn-fan-zhong-yan"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-65",
@@ -2768,7 +2923,8 @@
       "src": "描写水面的成语",
       "kb": [
         "cy-bo-guang-lin-lin"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-66",
@@ -2785,7 +2941,8 @@
       "src": "描写天空的成语",
       "kb": [
         "cy-yi-bi-ru-xi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-67",
@@ -2802,7 +2959,8 @@
       "src": "形容数量多的成语",
       "kb": [
         "cy-man-shan-bian-ye"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-68",
@@ -2819,7 +2977,8 @@
       "src": "《后汉书·明德马皇后纪》",
       "kb": [
         "cy-che-shui-ma-long"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-69",
@@ -2836,7 +2995,8 @@
       "src": "描写夜景的成语",
       "kb": [
         "cy-deng-huo-hui-huang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-70",
@@ -2853,7 +3013,8 @@
       "src": "夸美好事物的成语",
       "kb": [
         "cy-mei-bu-sheng-shou"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-71",
@@ -2870,7 +3031,8 @@
       "src": "描写人物神态的成语",
       "kb": [
         "cy-hong-tang-da-xiao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-72",
@@ -2887,7 +3049,8 @@
       "src": "描写人物动作的成语",
       "kb": [
         "cy-shou-wu-zu-dao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-73",
@@ -2904,7 +3067,8 @@
       "src": "《诗经·大雅》",
       "kb": [
         "cy-xiao-xin-yi-yi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-74",
@@ -2921,7 +3085,8 @@
       "src": "描写人物品质的成语",
       "kb": [
         "cy-tian-zhen-wu-xie"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-75",
@@ -2938,7 +3103,8 @@
       "src": "描写人物神态的成语",
       "kb": [
         "cy-jin-jin-you-wei"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-76",
@@ -2955,7 +3121,8 @@
       "src": "描写人物心理的成语",
       "kb": [
         "cy-yue-yue-yu-shi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-77",
@@ -2972,7 +3139,8 @@
       "src": "描写离别心情的成语",
       "kb": [
         "cy-lian-lian-bu-she"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-78",
@@ -2989,7 +3157,8 @@
       "src": "描写人物动作的成语",
       "kb": [
         "cy-pian-pian-qi-wu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-79",
@@ -3007,7 +3176,8 @@
       "kb": [
         "cy-xu-xu-ru-sheng",
         "cy-huo-ling-huo-xian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-80",
@@ -3025,7 +3195,8 @@
       "kb": [
         "cy-huo-ling-huo-xian",
         "cy-xu-xu-ru-sheng"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-81",
@@ -3042,7 +3213,8 @@
       "src": "描写热闹场面的成语",
       "kb": [
         "cy-huan-sheng-lei-dong"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-82",
@@ -3059,7 +3231,8 @@
       "src": "描写人物神态的成语",
       "kb": [
         "cy-xin-xi-ruo-kuang"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-83",
@@ -3076,7 +3249,8 @@
       "src": "描写人物神态的成语",
       "kb": [
         "cy-chui-tou-sang-qi"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-84",
@@ -3093,7 +3267,8 @@
       "src": "描写人物神态的成语",
       "kb": [
         "cy-mu-deng-kou-dai"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-85",
@@ -3111,7 +3286,8 @@
       "kb": [
         "cy-mei-kai-yan-xiao",
         "cy-shou-wu-zu-dao"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-86",
@@ -3128,7 +3304,8 @@
       "src": "描写人物神态的成语",
       "kb": [
         "cy-nu-qi-chong-chong"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-87",
@@ -3145,7 +3322,8 @@
       "src": "描写人物品质的成语",
       "kb": [
         "cy-zhu-ren-wei-le"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-88",
@@ -3162,7 +3340,8 @@
       "src": "描写人物品质的成语",
       "kb": [
         "cy-shi-jin-bu-mei"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-89",
@@ -3179,7 +3358,8 @@
       "src": "描写人物品质的成语",
       "kb": [
         "cy-cheng-shi-shou-xin"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-90",
@@ -3197,7 +3377,8 @@
       "kb": [
         "cy-lin-wei-bu-ju",
         "cn-lin-xiang-ru"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-91",
@@ -3215,7 +3396,8 @@
       "kb": [
         "cy-cong-rong-bu-po",
         "cy-lin-wei-bu-ju"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-92",
@@ -3232,7 +3414,8 @@
       "src": "描写人物神态的成语",
       "kb": [
         "cy-sheng-long-huo-hu"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-93",
@@ -3249,7 +3432,8 @@
       "src": "夸孩子机灵的成语",
       "kb": [
         "cy-cong-ming-ling-li"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-94",
@@ -3266,7 +3450,8 @@
       "src": "夸人聪慧的成语",
       "kb": [
         "cy-bing-xue-cong-ming"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-95",
@@ -3283,7 +3468,8 @@
       "src": "《孙子·九地》",
       "kb": [
         "cy-tong-zhou-gong-ji"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-96",
@@ -3301,7 +3487,8 @@
       "kb": [
         "cy-guang-yin-si-jian",
         "cy-ri-yue-ru-suo"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-97",
@@ -3319,7 +3506,8 @@
       "kb": [
         "cy-ri-yue-ru-suo",
         "cy-guang-yin-si-jian"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-98",
@@ -3336,7 +3524,8 @@
       "src": "谈做事方法的成语",
       "kb": [
         "cy-yi-ju-liang-de"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "idiom-99",
@@ -3354,7 +3543,8 @@
       "kb": [
         "cy-liang-quan-qi-mei",
         "cy-yi-ju-liang-de"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-01",
@@ -3371,7 +3561,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-02",
@@ -3388,7 +3579,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-03",
@@ -3405,7 +3597,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-04",
@@ -3422,7 +3615,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-05",
@@ -3439,7 +3633,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-06",
@@ -3456,7 +3651,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-07",
@@ -3473,7 +3669,8 @@
       "src": "四年级下 Unit 3 · 天气",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-08",
@@ -3490,7 +3687,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-09",
@@ -3507,7 +3705,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-10",
@@ -3524,7 +3723,8 @@
       "src": "四年级上 Unit 2 · 描述人",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-100",
@@ -3541,7 +3741,8 @@
       "src": "情态动词 can · 对比",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-101",
@@ -3558,7 +3759,8 @@
       "src": "情态动词 can · 疑问结构",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-102",
@@ -3575,7 +3777,8 @@
       "src": "一般将来时 · will",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-103",
@@ -3592,7 +3795,8 @@
       "src": "一般将来时 · will",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-104",
@@ -3609,7 +3813,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-105",
@@ -3626,7 +3831,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-106",
@@ -3643,7 +3849,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-107",
@@ -3660,7 +3867,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-108",
@@ -3677,7 +3885,8 @@
       "src": "一般将来时 · be 一致",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-109",
@@ -3694,7 +3903,8 @@
       "src": "一般将来时 · How 问方式",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-11",
@@ -3711,7 +3921,8 @@
       "src": "四年级下 Unit 1 · 学校场所",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-110",
@@ -3728,7 +3939,8 @@
       "src": "四年级下 · 周末计划",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-111",
@@ -3745,7 +3957,8 @@
       "src": "一般将来时 · 回答",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-112",
@@ -3762,7 +3975,8 @@
       "src": "四年级下 · 周末计划",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-113",
@@ -3779,7 +3993,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-114",
@@ -3796,7 +4011,8 @@
       "src": "一般将来时 · going to 后接原形",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-115",
@@ -3813,7 +4029,8 @@
       "src": "将来时间表达",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-116",
@@ -3830,7 +4047,8 @@
       "src": "一般将来时 · 预测",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-117",
@@ -3847,7 +4065,8 @@
       "src": "四年级上 Unit 6 · 职业愿望",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-118",
@@ -3864,7 +4083,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-119",
@@ -3881,7 +4101,8 @@
       "src": "将来时间标志词",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-12",
@@ -3898,7 +4119,8 @@
       "src": "四年级上 Unit 6 · 职业",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-120",
@@ -3915,7 +4137,8 @@
       "src": "一般将来时 · will 疑问句",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-121",
@@ -3933,7 +4156,8 @@
       "kb": [
         "en-future-be-going-to",
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-122",
@@ -3950,7 +4174,8 @@
       "src": "四年级下 · 假期计划",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-123",
@@ -3967,7 +4192,8 @@
       "src": "一般将来时 · will",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-124",
@@ -3984,7 +4210,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-125",
@@ -4002,7 +4229,8 @@
       "kb": [
         "en-future-be-going-to",
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-126",
@@ -4019,7 +4247,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-127",
@@ -4036,7 +4265,8 @@
       "src": "四年级上 Unit 6 · 职业愿望",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-128",
@@ -4053,7 +4283,8 @@
       "src": "一般将来时 · 日程",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-129",
@@ -4070,7 +4301,8 @@
       "src": "一般将来时 · 结构",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-13",
@@ -4087,7 +4319,8 @@
       "src": "一般现在时 · 否定句",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-130",
@@ -4104,7 +4337,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-131",
@@ -4121,7 +4355,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-132",
@@ -4138,7 +4373,8 @@
       "src": "一般现在时 · 并列主语",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-133",
@@ -4156,7 +4392,8 @@
       "kb": [
         "en-pres-be",
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-134",
@@ -4173,7 +4410,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-135",
@@ -4190,7 +4428,8 @@
       "src": "There be 句型",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-136",
@@ -4208,7 +4447,8 @@
       "kb": [
         "en-pres-be",
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-137",
@@ -4225,7 +4465,8 @@
       "src": "四年级下 Unit 3 · 天气",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-138",
@@ -4242,7 +4483,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-139",
@@ -4260,7 +4502,8 @@
       "kb": [
         "en-pres-be",
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-14",
@@ -4277,7 +4520,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-140",
@@ -4294,7 +4538,8 @@
       "src": "How are you?",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-141",
@@ -4311,7 +4556,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-142",
@@ -4328,7 +4574,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-143",
@@ -4345,7 +4592,8 @@
       "src": "四年级下 Unit 3 · 天气",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-144",
@@ -4362,7 +4610,8 @@
       "src": "四年级上 Unit 2 · 外貌",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-145",
@@ -4379,7 +4628,8 @@
       "src": "一般现在时 · be 动词",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-146",
@@ -4396,7 +4646,8 @@
       "src": "一般现在时 · be 否定句",
       "kb": [
         "en-pres-be"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-147",
@@ -4413,7 +4664,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-148",
@@ -4430,7 +4682,8 @@
       "src": "一般现在时 · 频度副词",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-149",
@@ -4447,7 +4700,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-15",
@@ -4464,7 +4718,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-150",
@@ -4481,7 +4736,8 @@
       "src": "一般现在时 · 习惯",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-151",
@@ -4499,7 +4755,8 @@
       "kb": [
         "en-pres-simple",
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-152",
@@ -4517,7 +4774,8 @@
       "kb": [
         "en-pres-simple",
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-153",
@@ -4534,7 +4792,8 @@
       "src": "四年级上 Unit 6 · 职业",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-154",
@@ -4551,7 +4810,8 @@
       "src": "一般现在时 · 否定句",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-155",
@@ -4568,7 +4828,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-156",
@@ -4585,7 +4846,8 @@
       "src": "一般现在时 · 否定句",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-157",
@@ -4602,7 +4864,8 @@
       "src": "一般现在时 · 习惯",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-158",
@@ -4619,7 +4882,8 @@
       "src": "一般现在时 · 第三人称单数变化",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-159",
@@ -4636,7 +4900,8 @@
       "src": "四年级下 Unit 2 · 课程",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-16",
@@ -4653,7 +4918,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-160",
@@ -4670,7 +4936,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-161",
@@ -4688,7 +4955,8 @@
       "kb": [
         "en-wh-where",
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-162",
@@ -4705,7 +4973,8 @@
       "src": "四年级下 Unit 2 · 课程表",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-163",
@@ -4722,7 +4991,8 @@
       "src": "四年级上 Unit 5 · 三餐",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-164",
@@ -4739,7 +5009,8 @@
       "src": "Where + does",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-165",
@@ -4756,7 +5027,8 @@
       "src": "四年级上 Unit 6 · 职业",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-166",
@@ -4773,7 +5045,8 @@
       "src": "Where + be 动词",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-167",
@@ -4790,7 +5063,8 @@
       "src": "What 问物",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-168",
@@ -4808,7 +5082,8 @@
       "kb": [
         "en-wh-what",
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-169",
@@ -4825,7 +5100,8 @@
       "src": "Where 问答",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-17",
@@ -4842,7 +5118,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-170",
@@ -4859,7 +5136,8 @@
       "src": "Where 结构",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-171",
@@ -4876,7 +5154,8 @@
       "src": "四年级下 Unit 1 · 学校场所",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-172",
@@ -4894,7 +5173,8 @@
       "kb": [
         "en-wh-where",
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-173",
@@ -4911,7 +5191,8 @@
       "src": "四年级下 Unit 3 · 天气",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-174",
@@ -4928,7 +5209,8 @@
       "src": "What + 名词",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-175",
@@ -4946,7 +5228,8 @@
       "kb": [
         "en-wh-what",
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-176",
@@ -4964,7 +5247,8 @@
       "kb": [
         "en-wh-what",
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-177",
@@ -4981,7 +5265,8 @@
       "src": "Where + be 动词",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-178",
@@ -4998,7 +5283,8 @@
       "src": "There be 疑问句",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-179",
@@ -5015,7 +5301,8 @@
       "src": "一般疑问句 · do 回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-18",
@@ -5033,7 +5320,8 @@
       "kb": [
         "en-pres-simple",
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-180",
@@ -5050,7 +5338,8 @@
       "src": "一般疑问句 · does 回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-181",
@@ -5067,7 +5356,8 @@
       "src": "情态动词 can · 疑问句",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-182",
@@ -5084,7 +5374,8 @@
       "src": "情态动词 can · 许可",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-183",
@@ -5101,7 +5392,8 @@
       "src": "情态动词 can · 规则",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-184",
@@ -5118,7 +5410,8 @@
       "src": "情态动词 can · 能力",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-185",
@@ -5135,7 +5428,8 @@
       "src": "情态动词 can · 否定回答",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-186",
@@ -5152,7 +5446,8 @@
       "src": "情态动词 can · 禁止",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-187",
@@ -5169,7 +5464,8 @@
       "src": "将来时间表达",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-188",
@@ -5186,7 +5482,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-189",
@@ -5203,7 +5500,8 @@
       "src": "一般将来时 · will",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-19",
@@ -5220,7 +5518,8 @@
       "src": "四年级下 Unit 1 · 作息",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-190",
@@ -5237,7 +5536,8 @@
       "src": "一般将来时 · will 回答",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-191",
@@ -5254,7 +5554,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-192",
@@ -5271,7 +5572,8 @@
       "src": "四年级上 Unit 1 · 打扫卫生",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-193",
@@ -5288,7 +5590,8 @@
       "src": "一般将来时 · 表达",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-194",
@@ -5305,7 +5608,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-195",
@@ -5322,7 +5626,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-196",
@@ -5340,7 +5645,8 @@
       "kb": [
         "en-future-be-going-to",
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-197",
@@ -5357,7 +5663,8 @@
       "src": "一般将来时 · 预测天气",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-198",
@@ -5374,7 +5681,8 @@
       "src": "一般将来时 · be going to",
       "kb": [
         "en-future-be-going-to"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-199",
@@ -5391,7 +5699,8 @@
       "src": "将来时间标志词",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-20",
@@ -5408,7 +5717,8 @@
       "src": "一般现在时 · 客观事实",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-200",
@@ -5425,7 +5735,8 @@
       "src": "一般将来时 · will 疑问句",
       "kb": [
         "en-future-will"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-201",
@@ -5443,7 +5754,8 @@
       "kb": [
         "en-future-be-going-to",
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-21",
@@ -5460,7 +5772,8 @@
       "src": "四年级下 Unit 2 · 课程表",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-22",
@@ -5477,7 +5790,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-23",
@@ -5494,7 +5808,8 @@
       "src": "四年级上 Unit 5 · 饮食",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-24",
@@ -5511,7 +5826,8 @@
       "src": "一般现在时 · 复数主语",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-25",
@@ -5528,7 +5844,8 @@
       "src": "一般现在时 · 第三人称单数",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-26",
@@ -5545,7 +5862,8 @@
       "src": "一般现在时 · 否定句",
       "kb": [
         "en-pres-simple"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-27",
@@ -5562,7 +5880,8 @@
       "src": "四年级上 Unit 2 · What 问句",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-28",
@@ -5579,7 +5898,8 @@
       "src": "四年级上 Unit 1 · 问人物",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-29",
@@ -5596,7 +5916,8 @@
       "src": "What + 名词",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-30",
@@ -5613,7 +5934,8 @@
       "src": "What 问物",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-31",
@@ -5630,7 +5952,8 @@
       "src": "What 问信息",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-32",
@@ -5647,7 +5970,8 @@
       "src": "四年级下 Unit 4 · 问蔬菜",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-33",
@@ -5664,7 +5988,8 @@
       "src": "What 疑问句结构",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-34",
@@ -5681,7 +6006,8 @@
       "src": "四年级上 Unit 2 · 学习用品",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-35",
@@ -5698,7 +6024,8 @@
       "src": "四年级下 Unit 2 · 课程",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-36",
@@ -5715,7 +6042,8 @@
       "src": "四年级上 Unit 5 · 三餐",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-37",
@@ -5732,7 +6060,8 @@
       "src": "四年级上 Unit 1 · 教室物品",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-38",
@@ -5749,7 +6078,8 @@
       "src": "四年级下 Unit 4 · 农场",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-39",
@@ -5766,7 +6096,8 @@
       "src": "四年级上 Unit 6 · 职业",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-40",
@@ -5783,7 +6114,8 @@
       "src": "What + 名词",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-41",
@@ -5800,7 +6132,8 @@
       "src": "What 作主语",
       "kb": [
         "en-wh-what"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-42",
@@ -5817,7 +6150,8 @@
       "src": "四年级下 Unit 1 · Where 问地点",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-43",
@@ -5834,7 +6168,8 @@
       "src": "四年级下 Unit 1 · 询问物品位置",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-44",
@@ -5851,7 +6186,8 @@
       "src": "Where 倒装 + be 动词",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-45",
@@ -5868,7 +6204,8 @@
       "src": "方位介词 in",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-46",
@@ -5885,7 +6222,8 @@
       "src": "四年级下 Unit 1 · next to",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-47",
@@ -5902,7 +6240,8 @@
       "src": "Where ... from",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-48",
@@ -5919,7 +6258,8 @@
       "src": "楼层介词 on",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-49",
@@ -5936,7 +6276,8 @@
       "src": "四年级上 Unit 2 · glasses",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-50",
@@ -5953,7 +6294,8 @@
       "src": "Where 疑问句结构",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-51",
@@ -5970,7 +6312,8 @@
       "src": "Where 问地点",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-52",
@@ -5987,7 +6330,8 @@
       "src": "Where 与复数主语",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-53",
@@ -6004,7 +6348,8 @@
       "src": "Where 问地点",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-54",
@@ -6021,7 +6366,8 @@
       "src": "四年级下 Unit 1 · 楼层",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-55",
@@ -6038,7 +6384,8 @@
       "src": "四年级上 Unit 2 · hat",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-56",
@@ -6055,7 +6402,8 @@
       "src": "Where + be 动词一致",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-57",
@@ -6072,7 +6420,8 @@
       "src": "Where 问地点",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-58",
@@ -6089,7 +6438,8 @@
       "src": "四年级下 Unit 1 · 问路",
       "kb": [
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-59",
@@ -6106,7 +6456,8 @@
       "src": "一般疑问句 · be 动词回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-60",
@@ -6123,7 +6474,8 @@
       "src": "一般疑问句 · 否定回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-61",
@@ -6140,7 +6492,8 @@
       "src": "一般疑问句 · do 回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-62",
@@ -6157,7 +6510,8 @@
       "src": "一般疑问句 · does 回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-63",
@@ -6174,7 +6528,8 @@
       "src": "一般疑问句 · be 提前",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-64",
@@ -6191,7 +6546,8 @@
       "src": "一般疑问句 · 助动词",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-65",
@@ -6209,7 +6565,8 @@
       "kb": [
         "en-yn-question",
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-66",
@@ -6226,7 +6583,8 @@
       "src": "一般疑问句 · There be",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-67",
@@ -6243,7 +6601,8 @@
       "src": "一般疑问句 · 回答一致性",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-68",
@@ -6260,7 +6619,8 @@
       "src": "一般疑问句 · be 复数回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-69",
@@ -6277,7 +6637,8 @@
       "src": "一般疑问句 · Does",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-70",
@@ -6294,7 +6655,8 @@
       "src": "一般疑问句 · be + doing",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-71",
@@ -6311,7 +6673,8 @@
       "src": "一般疑问句 · Do",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-72",
@@ -6328,7 +6691,8 @@
       "src": "一般疑问句 · does 回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-73",
@@ -6345,7 +6709,8 @@
       "src": "特殊疑问句与一般疑问句之别",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-74",
@@ -6362,7 +6727,8 @@
       "src": "一般疑问句 · 回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-75",
@@ -6380,7 +6746,8 @@
       "kb": [
         "en-yn-question",
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-76",
@@ -6397,7 +6764,8 @@
       "src": "一般疑问句 · do 回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-77",
@@ -6414,7 +6782,8 @@
       "src": "一般疑问句 · Does",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-78",
@@ -6431,7 +6800,8 @@
       "src": "一般疑问句 · 后续句",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-79",
@@ -6448,7 +6818,8 @@
       "src": "一般疑问句 · be 提前",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-80",
@@ -6465,7 +6836,8 @@
       "src": "一般疑问句 · 动词原形",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-81",
@@ -6482,7 +6854,8 @@
       "src": "一般疑问句 · be 复数回答",
       "kb": [
         "en-yn-question"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-82",
@@ -6500,7 +6873,8 @@
       "kb": [
         "en-yn-question",
         "en-wh-where"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-83",
@@ -6517,7 +6891,8 @@
       "src": "情态动词 can · 肯定句",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-84",
@@ -6534,7 +6909,8 @@
       "src": "情态动词 can · 无第三人称变化",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-85",
@@ -6551,7 +6927,8 @@
       "src": "情态动词 can · 肯定句",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-86",
@@ -6568,7 +6945,8 @@
       "src": "情态动词 can · 否定句",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-87",
@@ -6585,7 +6963,8 @@
       "src": "情态动词 can · 否定句",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-88",
@@ -6602,7 +6981,8 @@
       "src": "情态动词 can · 能力",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-89",
@@ -6619,7 +6999,8 @@
       "src": "情态动词 can · 反问",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-90",
@@ -6636,7 +7017,8 @@
       "src": "情态动词 can · 无 -s",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-91",
@@ -6653,7 +7035,8 @@
       "src": "情态动词 can · 疑问句",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-92",
@@ -6670,7 +7053,8 @@
       "src": "情态动词 can · 否定回答",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-93",
@@ -6687,7 +7071,8 @@
       "src": "情态动词 can · 动词原形",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-94",
@@ -6704,7 +7089,8 @@
       "src": "情态动词 can · 回答",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-95",
@@ -6721,7 +7107,8 @@
       "src": "情态动词 can · 能力",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-96",
@@ -6738,7 +7125,8 @@
       "src": "情态动词 can · 请求帮助",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-97",
@@ -6755,7 +7143,8 @@
       "src": "情态动词 can · 规则",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-98",
@@ -6772,7 +7161,8 @@
       "src": "情态动词 can · 主语",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "id": "english-99",
@@ -6789,7 +7179,8 @@
       "src": "情态动词 can · 许可",
       "kb": [
         "en-modal-can"
-      ]
+      ],
+      "level": "easy"
     }
   ]
 }

@@ -15234,6 +15234,12 @@ function toStringArray(v) {
   if (!Array.isArray(v)) return [];
   return v.filter((x) => typeof x === "string" && x.trim() !== "").map((x) => x.trim());
 }
+function toDifficulty(v) {
+  const s = typeof v === "string" ? v.trim().toLowerCase() : typeof v === "number" ? String(v) : "";
+  if (s === "hard" || s === "难" || s === "3") return "hard";
+  if (s === "mid" || s === "medium" || s === "中" || s === "2") return "mid";
+  return "easy";
+}
 const MIN_WORDS = 4;
 const TOPIC_PALETTE = ["#F05436", "#FFC53D", "#2E96C4", "#279A64", "#7B5BC4", "#FFDBD0"];
 function dedupeKey(w) {
@@ -15255,6 +15261,8 @@ function normalizeWord(raw) {
     exampleCn: str(raw, "exampleCn"),
     topic: str(raw, "topic"),
     level: num(raw, "level") || 1,
+    // 词条也能手填难度（词库 JSON 的 level 是「册内序号」，不是难度，别混用）
+    difficulty: toDifficulty(raw["difficulty"]),
     isPhrase: raw["isPhrase"] === true,
     book: str(raw, "book"),
     stage: str(raw, "stage") || "all",
@@ -15392,7 +15400,9 @@ function normalizeQuestion(raw) {
     a,
     tip: str(raw, "tip"),
     src: str(raw, "src"),
-    kb: toStringArray(raw["kb"])
+    kb: toStringArray(raw["kb"]),
+    // 数据源里手填的 level；没填就是 "easy"
+    difficulty: toDifficulty(raw["level"])
   };
 }
 function normalizeQuiz(raw) {
@@ -15518,7 +15528,9 @@ function makeQuestion(src, avoidSlot = -1, rng = Math.random) {
     qmode: src.qmode ?? "",
     kb: Array.isArray(src.kb) ? src.kb.slice() : [],
     options: order.map((x) => x.text),
-    answer: slot
+    answer: slot,
+    // 上游没给难度就按「易」——漏标不该让题目凭空变难
+    difficulty: src.difficulty ?? "easy"
   };
 }
 const TOTAL_QUESTIONS = 10;
@@ -15556,7 +15568,9 @@ function quizSources(data, category = "all") {
       a: q.a,
       kb: Array.isArray(q.kb) ? q.kb.slice() : [],
       // tip 是可信 HTML 片段：src 与 tip 文本都必须先转义
-      tip: "<b>" + esc(q.src || label) + "</b><br>" + esc(q.tip)
+      tip: "<b>" + esc(q.src || label) + "</b><br>" + esc(q.tip),
+      // 难度由数据源作者手填，归一化时已兜底成 easy
+      difficulty: q.difficulty
     };
   });
 }
@@ -15636,7 +15650,9 @@ function bankSources(bank) {
       o: q.o.slice(),
       a: q.a,
       tip: q.src ? "<b>" + esc(q.src) + "</b><br>" + esc(q.tip) : q.tip,
-      kb: Array.isArray(q.kb) ? q.kb.slice() : []
+      kb: Array.isArray(q.kb) ? q.kb.slice() : [],
+      // 内建学科题的 level 直接写在 bank.ts 里，没写就是 easy
+      difficulty: toDifficulty(q.level)
     };
   });
 }
@@ -15832,6 +15848,38 @@ function FeedbackLayer({
     }
   );
 }
+const META = {
+  easy: { label: "易", a11y: "难度：简单" },
+  mid: { label: "中", a11y: "难度：中等" },
+  hard: { label: "难", a11y: "难度：困难" }
+};
+const FALLBACK = "easy";
+function DifficultyBadge({
+  difficulty,
+  size = "md",
+  variant = "outline",
+  announce = true
+}) {
+  const key = difficulty && difficulty in META ? difficulty : FALLBACK;
+  const meta = META[key];
+  const cls = [
+    "diff",
+    `diff--${key}`,
+    size === "sm" ? "diff--sm" : "",
+    variant === "solid" ? "diff--solid" : ""
+  ].filter(Boolean).join(" ");
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "span",
+    {
+      className: cls,
+      "data-difficulty": key,
+      title: meta.a11y,
+      "aria-label": announce ? meta.a11y : void 0,
+      "aria-hidden": announce ? void 0 : true,
+      children: meta.label
+    }
+  );
+}
 const WORD_QMODE = "en2cn";
 const TOTAL = 10;
 function initialState() {
@@ -16005,6 +16053,7 @@ function PlayView({
                 TOTAL,
                 " 关"
               ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(DifficultyBadge, { difficulty: q?.difficulty }),
               fastWindowOver && !revealed ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "tag tag--fast chill", id: "qFast", children: "慢慢想，稳一点更重要～" }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "tag tag--fast", id: "qFast", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-bolt", solid: true, size: 13 }),
                 "8 秒内作答 +30"
