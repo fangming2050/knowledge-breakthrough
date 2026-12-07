@@ -1,6 +1,6 @@
 # 题库表格填写说明
 
-本目录的 `*-quiz.xlsx` 是题库的**编辑入口**，`quiz-data/*.json` 与 `src/data/bank.ts` 是编译用的真源。
+本目录的 `*.xlsx` 是题库与句库的**编辑入口**，`quiz-data/*.json` 与 `src/data/bank.ts` 是编译用的真源。
 两者的衔接方式因科目而异：
 
 ```
@@ -9,6 +9,7 @@
                                              │
 数学 / 科学 / 历史国学     math- / science- / history-quiz.xlsx  ─→ 只校验，真源仍是 src/data/bank.ts
 地理常识（只读快照）        geography-quiz.xlsx  ─→ 只校验，真源是 quiz-data/_geo-*.json → build-geo-bank.mjs → bank.ts
+英语句子跟读              english-sentences.xlsx ─→ node sentences-to-ts.mjs ─→ src/data/sentences.ts（编译期静态导入）
 ```
 
 ## 〇、当前收录
@@ -21,6 +22,7 @@
 | `science-quiz.xlsx` | 科学 | 14 | 无 | ⚠️ 同上 |
 | `history-quiz.xlsx` | 历史国学 | 11 | 无 | ⚠️ 同上 |
 | `geography-quiz.xlsx` | 地理常识 | 267 | `topic` 列区分 overview 108 / china 78 / world 81 | ⚠️ **只读快照**，见下 |
+| `english-sentences.xlsx` | 英语句子跟读 | 2 | 无 | ✅ 生成到 `src/data/sentences.ts` |
 
 **关于「只读快照」与 `bank.ts` 科目**：这些表用于阅读、校对、批量查找，改动后需手动同步回源文件。
 其中地理常识尤其要注意——它的 260/267 题由 `build-geo-bank.mjs` 从 `quiz-data/_geo-*.json`
@@ -33,6 +35,8 @@
 | --- | --- |
 | `npm run xlsx` | 表格 → `quiz-data/*.json`（语文/英语会写文件，其余只校验） |
 | `npm run xlsx:check` | 只校验不写文件，出错时列出具体行号（改表后先跑这个） |
+| `npm run sentences` | 句子表 → `src/data/sentences.ts`（只改文件里的标记块） |
+| `npm run sentences:check` | 只校验句子表，不写文件 |
 | `npm run quiz:xlsx` | 题库 → 表格（**已存在的表默认不覆盖**） |
 | `npm run quiz:xlsx:dry` | 只报告会写哪些表 |
 | `node quiz-to-xlsx.mjs --force --only chinese,math` | 强制重写指定的表 |
@@ -44,6 +48,27 @@
 
 ⚠️ `quiz-to-xlsx.mjs` 会**覆盖**已有表格，只在该表确实要按 JSON/bank.ts 重建时用 `--force`；
 日常编辑请直接改表格，别反向导出一遍把手工修改冲掉。
+
+### 句子跟读表（`english-sentences.xlsx`）
+
+这个表和题库不同，只有 4 列：
+
+| 列 | 名称 | 说明 |
+| --- | --- | --- |
+| A | `id` | 唯一编号，现有 `en-s001` / `en-s002`，新增顺延为 `en-s003` |
+| B | `en` | 要朗读的英文，**保留句末标点**（问号/句号/感叹号），语音引擎靠它判断语调 |
+| C | `cn` | 中文意思，界面上默认折叠 |
+| D | `note` | 用法提示，显示在句子卡片底部；可以为空 |
+
+它不参与题库编译，而是生成到 `src/data/sentences.ts` 的标记块内：
+
+```
+// >>> 句子库 BEGIN（由 sentences-to-ts.mjs 生成，请勿手改）
+// <<< 句子库 END
+```
+
+标记块**外面**的代码和注释不会被改动，可以放心在文件其他地方加逻辑。
+改完表格跑 `npm run sentences`（或 `npm run build:data`）即可生效。
 
 ## 一、列说明
 

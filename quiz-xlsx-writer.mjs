@@ -97,8 +97,11 @@ function colOf(i) {
  * @param {string} file        输出路径
  * @param {string[]} headers   表头
  * @param {string[][]} rows    数据行（长度必须与 headers 一致）
+ * @param {{widths?: Record<string, number>, rowHeight?: number}} [opts]
+ *        widths：按列名覆盖列宽（未给的列走默认表）；
+ *        rowHeight：数据行行高，默认 30，句子表这类单行内容可用小一点
  */
-export function writeSheet(file, headers, rows) {
+export function writeSheet(file, headers, rows, opts = {}) {
   // ---- sharedStrings：表头 + 所有单元格 ----
   const strings = [];
   const index = new Map();
@@ -133,11 +136,14 @@ export function writeSheet(file, headers, rows) {
   const bodyRows = rows.map((r, ri) => {
     const rn = ri + 2;
     const cells = r.map((v, ci) => cell(colOf(ci) + rn, 1, v)).join("");
-    return `<row r="${rn}" spans="1:${headers.length}" ht="30" customHeight="1" x14ac:dyDescent="0.2">${cells}</row>`;
+    const h = opts.rowHeight ?? 30;
+    return `<row r="${rn}" spans="1:${headers.length}" ht="${h}" customHeight="1" x14ac:dyDescent="0.2">${cells}</row>`;
   });
 
   // 列宽：与 english-quiz.xlsx 一致，topic 列插在 tags 后面
+  const override = opts.widths ?? {};
   const widthOf = (h) => {
+    if (override[h] != null) return override[h];
     switch (h) {
       case "id": return 10.5;
       case "type": return 14;
@@ -155,21 +161,35 @@ export function writeSheet(file, headers, rows) {
     .map((h, i) => `<col min="${i + 1}" max="${i + 1}" width="${widthOf(h)}" style="1" customWidth="1"/>`)
     .join("");
 
-  // 数据验证下标的计算（B 列题型、难度列）
-  const typeCol = colOf(headers.indexOf("type"));
-  const diffCol = colOf(headers.indexOf("difficulty"));
+  // 数据验证：只在表里确实有对应列时才加。
+  // 句子表这类非题库表没有 type / difficulty 列，indexOf 会返回 -1，
+  // 直接拿去算列字母会得到 undefined，生成出非法 XML。
   const lastRow = Math.max(rows.length + 1, 500);
-  const dvType =
-    `<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" ` +
-    `errorTitle="题型必须是 4 个代码之一" ` +
-    `error="SINGLE_CHOICE / MULTIPLE_CHOICE / TRUE_FALSE / FILL_BLANK" ` +
-    `sqref="${typeCol}2:${typeCol}${lastRow}">` +
-    `<formula1>"SINGLE_CHOICE,MULTIPLE_CHOICE,TRUE_FALSE,FILL_BLANK"</formula1></dataValidation>`;
-  const dvDiff =
-    `<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" ` +
-    `errorTitle="难度只能是三档" error="easy / mid / hard" ` +
-    `sqref="${diffCol}2:${diffCol}${lastRow}">` +
-    `<formula1>"easy,mid,hard"</formula1></dataValidation>`;
+  const validations = [];
+  const typeIdx = headers.indexOf("type");
+  if (typeIdx >= 0) {
+    const c = colOf(typeIdx);
+    validations.push(
+      `<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" ` +
+        `errorTitle="题型必须是 4 个代码之一" ` +
+        `error="SINGLE_CHOICE / MULTIPLE_CHOICE / TRUE_FALSE / FILL_BLANK" ` +
+        `sqref="${c}2:${c}${lastRow}">` +
+        `<formula1>"SINGLE_CHOICE,MULTIPLE_CHOICE,TRUE_FALSE,FILL_BLANK"</formula1></dataValidation>`,
+    );
+  }
+  const diffIdx = headers.indexOf("difficulty");
+  if (diffIdx >= 0) {
+    const c = colOf(diffIdx);
+    validations.push(
+      `<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" ` +
+        `errorTitle="难度只能是三档" error="easy / mid / hard" ` +
+        `sqref="${c}2:${c}${lastRow}">` +
+        `<formula1>"easy,mid,hard"</formula1></dataValidation>`,
+    );
+  }
+  const dvBlock = validations.length
+    ? `<dataValidations count="${validations.length}">${validations.join("")}</dataValidations>`
+    : "";
 
   const sheet =
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
@@ -189,7 +209,7 @@ export function writeSheet(file, headers, rows) {
     '<sheetFormatPr baseColWidth="10" defaultRowHeight="16" x14ac:dyDescent="0.2"/>' +
     `<cols>${cols}</cols>` +
     `<sheetData>${headRow.replace("%d", String(headers.length)).replace("%s", headCells)}${bodyRows.join("")}</sheetData>` +
-    `<dataValidations count="2">${dvType}${dvDiff}</dataValidations>` +
+    dvBlock +
     '<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>' +
     "</worksheet>";
 

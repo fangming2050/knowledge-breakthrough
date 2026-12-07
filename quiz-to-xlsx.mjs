@@ -23,6 +23,7 @@ import { readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeSheet, HEADERS, TOPIC_HEADERS, RAW_DIR } from "./quiz-xlsx-writer.mjs";
+import { readSentencesFromTs, SENTENCE_HEADERS } from "./sentences-io.mjs";
 import { readBank } from "./bank-io.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -134,6 +135,25 @@ if (want("english")) {
   }
 }
 
+// 句子跟读表：4 列，数据来自 src/data/sentences.ts（由句子自己的转换链维护）
+if (want("sentences")) {
+  try {
+    const ss = readSentencesFromTs();
+    if (ss.length) {
+      plan.push({
+        key: "sentences",
+        file: "english-sentences.xlsx",
+        headers: SENTENCE_HEADERS,
+        rows: ss.map((x) => [x.id, x.en, x.cn, x.note ?? ""]),
+        widths: { id: 12, en: 46, cn: 34, note: 44 },
+        rowHeight: 26,
+      });
+    }
+  } catch (e) {
+    console.warn("  跳过句子表：" + e.message);
+  }
+}
+
 const needBank = BANK_SHEETS.some((s) => want(s.key));
 const bySubject = needBank ? readBank() : new Map();
 for (const spec of BANK_SHEETS) {
@@ -157,16 +177,19 @@ for (const item of plan) {
   const detail = item.detail ? "（" + Object.entries(item.detail).map(([k, v]) => `${k} ${v}`).join(" / ") + "）" : "";
 
   if (exists && !force) {
-    console.log(`  跳过 ${item.file.padEnd(22)} 已存在（${item.rows.length} 题，${size} 字节），加 --force 才覆盖`);
+    console.log(`  跳过 ${item.file.padEnd(22)} 已存在（${item.rows.length} 行，${size} 字节），加 --force 才覆盖`);
     skipped++;
     continue;
   }
   if (dryRun) {
-    console.log(`  [dry] 将写入 ${item.file.padEnd(22)} ${item.rows.length} 题${detail}`);
+    console.log(`  [dry] 将写入 ${item.file.padEnd(22)} ${item.rows.length} 行${detail}`);
     continue;
   }
-  writeSheet(path, item.headers, item.rows);
-  console.log(`  写入 ${item.file.padEnd(22)} ${item.rows.length} 题${detail}`);
+  writeSheet(path, item.headers, item.rows, {
+    widths: item.widths,
+    rowHeight: item.rowHeight,
+  });
+  console.log(`  写入 ${item.file.padEnd(22)} ${item.rows.length} 行${detail}`);
   written++;
 }
 

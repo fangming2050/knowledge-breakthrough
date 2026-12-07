@@ -72,6 +72,12 @@ const CATEGORY_DEFAULTS = {
 /** 地理三个专题的合法取值（与 src/lib/bank-topics.ts 保持一致）。 */
 const VALID_TOPICS = ["overview", "china", "world"];
 
+/**
+ * 不是题库表的 xlsx（各有自己的转换脚本，本脚本负责跳过）。
+ * 目录扫描时排除，避免把「句子表」当成题库去校验 11 列。
+ */
+const NON_QUIZ_SHEETS = new Set(["english-sentences"]);
+
 /** legacy 表（数据真源在 src/data/bank.ts，表格只是编辑入口）。 */
 const LEGACY_SHEETS = new Set(["math", "science", "history", "geography"]);
 
@@ -101,6 +107,7 @@ function listInputs(argv) {
   if (files.length) return files.map((f) => resolve(f));
   return readdirSync(rawDir)
     .filter((f) => /\.xlsx$/i.test(f) && !f.startsWith("~$")) // ~$ 是 Excel 的锁文件
+    .filter((f) => !NON_QUIZ_SHEETS.has(f.replace(/\.xlsx$/i, "").replace(/-quiz$/i, "")))
     .sort()
     .map((f) => join(rawDir, f));
 }
