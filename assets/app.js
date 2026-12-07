@@ -14910,7 +14910,8 @@ function HomeView({
   onPickSubject,
   onStart,
   onPokeMascot,
-  onOpenKb
+  onOpenKb,
+  onPickDay
 }) {
   const showStages = state.mode === "words" && state.wordsReady;
   const showCategories = state.mode === "quiz" && (state.subject === "语文" || state.subject === "英语" || bankTopicTabs(BANK, state.subject).length > 0) && (state.subject === "语文" || state.subject === "英语" ? state.quizReady : true);
@@ -15152,14 +15153,17 @@ function HomeView({
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "最高连击" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-num", children: progress.maxCombo })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "week-wrap", "aria-label": "最近 7 天答题量", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "week-wrap", "aria-label": "最近 7 天答题量，点柱子看当天记录", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "stat-label", children: "最近 7 天" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "week-chart", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "week-bars", children: progress.week.map((d) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "span",
+            "button",
             {
+              type: "button",
               className: "week-bar" + (d.isToday ? " is-today" : "") + (d.answered ? "" : " is-empty"),
-              title: `${d.key}：${d.answered} 题`,
+              title: `${d.key}：${d.answered} 题（点击查看当天记录）`,
+              "aria-label": `${d.key}，答题 ${d.answered} 题，点击查看当天记录`,
+              onClick: () => onPickDay(d.key),
               style: { height: Math.max(12, Math.round(d.answered / weekMax * 34)) + "px" },
               children: /* @__PURE__ */ jsxRuntimeExports.jsxs("i", { className: "sr-only", children: [
                 d.answered,
@@ -15674,12 +15678,12 @@ function wordSources(data, options = {}) {
   return out;
 }
 function bankSources(bank) {
-  const topicLabel = /* @__PURE__ */ new Map();
+  const topicLabel2 = /* @__PURE__ */ new Map();
   for (const topics of Object.values(BANK_TOPICS)) {
-    for (const t of topics) topicLabel.set(t.id, t.label);
+    for (const t of topics) topicLabel2.set(t.id, t.label);
   }
   return bank.map((q) => {
-    const t = q.topic ? topicLabel.get(q.topic) : "";
+    const t = q.topic ? topicLabel2.get(q.topic) : "";
     return {
       key: q.q,
       s: t ? `${q.s} · ${t}` : q.s,
@@ -15816,7 +15820,8 @@ async function saveAnswer(input) {
     result: input.result,
     durationMs: Math.max(0, Math.round(input.durationMs)),
     score: Math.max(0, Math.round(input.score)),
-    timestamp: input.timestamp ?? Date.now()
+    timestamp: input.timestamp ?? Date.now(),
+    roundId: input.roundId
   };
   try {
     await new Promise((resolve) => {
@@ -15977,6 +15982,50 @@ function summarizeAnswers(records, now = /* @__PURE__ */ new Date()) {
 }
 function emptyAnswerStats(now = /* @__PURE__ */ new Date()) {
   return summarizeAnswers([], now);
+}
+function groupRounds(records) {
+  const valid = records.filter((r) => Number.isFinite(r.timestamp) && r.timestamp > 0).slice().sort((a, b) => a.timestamp - b.timestamp);
+  const byId = /* @__PURE__ */ new Map();
+  const legacy = [];
+  let currentLegacy = null;
+  for (const r of valid) {
+    const explicit = typeof r.roundId === "string" && r.roundId.length > 0 ? r.roundId : null;
+    if (explicit) {
+      const bucket = byId.get(explicit) ?? [];
+      bucket.push(r);
+      byId.set(explicit, bucket);
+      currentLegacy = null;
+      continue;
+    }
+    const last = currentLegacy?.rows[currentLegacy.rows.length - 1];
+    const close = last !== void 0 && last.subject === r.subject && last.topic === r.topic && r.timestamp - last.timestamp <= 30 * 60 * 1e3;
+    if (close && currentLegacy) {
+      currentLegacy.rows.push(r);
+    } else {
+      currentLegacy = { key: `legacy:${r.timestamp}`, rows: [r] };
+      legacy.push(currentLegacy);
+    }
+  }
+  const all = [
+    ...[...byId].map(([id, rows]) => ({ id, rows })),
+    ...legacy.map((g) => ({ id: g.key, rows: g.rows }))
+  ];
+  return all.map((g) => {
+    const first = g.rows[0];
+    const last = g.rows[g.rows.length - 1];
+    return {
+      roundId: g.id,
+      subject: first.subject,
+      topic: first.topic,
+      correct: g.rows.filter(isCorrect).length,
+      total: g.rows.length,
+      durationMs: g.rows.reduce((sum, r) => sum + Math.max(0, Number(r.durationMs) || 0), 0),
+      completedAt: last.timestamp
+    };
+  }).sort((a, b) => b.completedAt - a.completedAt);
+}
+function roundsForDay(records, day) {
+  return groupRounds(records).filter((r) => dayKey(new Date(r.completedAt)) === day);
 }
 function Lives({ lives, hit }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: ["lives", hit ? "hit" : ""].filter(Boolean).join(" "), id: "lives", "aria-label": "剩余爱心", children: Array.from({ length: INITIAL_LIVES }, (_, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "life" + (i >= lives ? " lost" : ""), children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-heart", solid: true, size: 23 }) }, i)) });
@@ -16170,6 +16219,7 @@ function initialState() {
     eliminated: [],
     qStart: 0,
     lastDurationMs: 0,
+    roundId: "",
     gameStart: 0,
     nodeStates: [],
     lastChosen: -1,
@@ -16804,6 +16854,118 @@ function SentenceView({ sentences, speak, onStop, speaking, onBack }) {
     ] })
   ] }) });
 }
+const PAGE_SIZE = 10;
+function topicLabel(topic) {
+  return !topic || topic === "all" ? "-" : topic;
+}
+function timeLabel(ts) {
+  const d = new Date(ts);
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+function DayRecordsModal({ day, rounds, onClose }) {
+  const closeRef = reactExports.useRef(null);
+  const [page, setPage] = reactExports.useState(0);
+  const totalPages = Math.max(1, Math.ceil(rounds.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages - 1);
+  const slice = reactExports.useMemo(
+    () => rounds.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE),
+    [rounds, safePage]
+  );
+  reactExports.useEffect(() => {
+    closeRef.current?.focus();
+  }, []);
+  reactExports.useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  const [y, m, d] = day.split("-");
+  const dayLabel = y && m && d ? `${Number(m)} 月 ${Number(d)} 日` : day;
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "div",
+    {
+      className: "day-modal",
+      onClick: (e) => {
+        if (e.target === e.currentTarget) onClose();
+      },
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "day-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "dayModalTitle", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { ref: closeRef, className: "day-close", "aria-label": "关闭当天记录", onClick: onClose, children: "×" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "day-head", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "day-kicker", children: "做题记录" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { id: "dayModalTitle", children: dayLabel }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "day-sub", children: [
+            "共 ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: rounds.length }),
+            " 局 · 每页 ",
+            PAGE_SIZE,
+            " 条"
+          ] })
+        ] }),
+        rounds.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "day-empty", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "这一天还没有答题记录" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "答完一局后，记录会自动出现在这里" })
+        ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "day-list", role: "list", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "day-row day-row--head", "aria-hidden": "true", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "学科" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "专题" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "正确/总题数" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "耗时" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "完成时间" })
+            ] }),
+            slice.map((r) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "day-row", role: "listitem", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "day-subject", children: r.subject }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "day-topic", children: topicLabel(r.topic) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "day-count", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: r.correct }),
+                "/",
+                r.total
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "day-time", children: formatElapsed(r.durationMs) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "day-finished", children: timeLabel(r.completedAt) })
+            ] }, r.roundId))
+          ] }),
+          totalPages > 1 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "day-pager", "aria-label": "记录分页", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                type: "button",
+                className: "day-page-btn",
+                disabled: safePage === 0,
+                onClick: () => setPage(safePage - 1),
+                "aria-label": "上一页",
+                children: "上一页"
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "day-page-num", "aria-live": "polite", children: [
+              safePage + 1,
+              " / ",
+              totalPages
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                type: "button",
+                className: "day-page-btn",
+                disabled: safePage >= totalPages - 1,
+                onClick: () => setPage(safePage + 1),
+                "aria-label": "下一页",
+                children: "下一页"
+              }
+            )
+          ] }) : null
+        ] })
+      ] })
+    }
+  );
+}
 const MOOD_OK = "happy";
 const MOOD_NO = "sad";
 function reducer(state, action) {
@@ -16859,6 +17021,7 @@ function reducer(state, action) {
         lastFast: false,
         qStart: action.now,
         lastDurationMs: 0,
+        roundId: action.roundId,
         gameStart: action.now,
         mood: "think"
       };
@@ -17409,6 +17572,8 @@ function App() {
   const [elapsedMs2, setElapsedMs] = reactExports.useState(0);
   const [progress, setProgress] = reactExports.useState(() => summarize());
   const [answerStats, setAnswerStats] = reactExports.useState(emptyAnswerStats);
+  const [answerRecords, setAnswerRecords] = reactExports.useState([]);
+  const [pickedDay, setPickedDay] = reactExports.useState(null);
   const [speechText, setSpeechText] = reactExports.useState(MODE_SPEECH.quiz);
   const [bubble, setBubble] = reactExports.useState("星仔在给你加油！<br><b>仔细读题哦～</b>");
   const [feedbackTitle, setFeedbackTitle] = reactExports.useState("");
@@ -17424,6 +17589,7 @@ function App() {
   const lastAnsweredForDb = reactExports.useRef(0);
   const refreshStats = reactExports.useCallback(async () => {
     const rows = await getAnswers();
+    setAnswerRecords(rows);
     setAnswerStats(summarizeAnswers(rows));
   }, []);
   reactExports.useEffect(() => {
@@ -17574,7 +17740,8 @@ function App() {
       topic: state.category,
       result: ok ? "correct" : "wrong",
       durationMs: state.lastDurationMs,
-      score: state.lastGain
+      score: state.lastGain,
+      roundId: state.roundId
     }).then(refreshStats);
   }, [
     state.answered,
@@ -17609,7 +17776,7 @@ function App() {
     setElapsedMs(0);
     setIsRecord(false);
     prevLocked.current = false;
-    dispatch({ type: "START", deck, now: performance.now() });
+    dispatch({ type: "START", deck, now: performance.now(), roundId: uuid() });
     setBubble("星仔在给你加油！<br><b>仔细读题哦～</b>");
   };
   const choose = (i) => {
@@ -17802,6 +17969,10 @@ function App() {
           onOpenKb: () => {
             sfx("click");
             setSpeechText("知识卡册还在<strong>赶路</strong>，<br>先去闯关收集它吧！");
+          },
+          onPickDay: (day) => {
+            sfx("click");
+            setPickedDay(day);
           }
         }
       ),
@@ -17908,6 +18079,14 @@ function App() {
           const n = findKbNode(state.kbData, id);
           if (n) setKbNode(n);
         }
+      }
+    ) : null,
+    pickedDay ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+      DayRecordsModal,
+      {
+        day: pickedDay,
+        rounds: roundsForDay(answerRecords, pickedDay),
+        onClose: () => setPickedDay(null)
       }
     ) : null
   ] });
