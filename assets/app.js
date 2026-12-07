@@ -15010,6 +15010,26 @@ function HomeView({
           ]
         }
       ),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          className: "mode-card mode-card--sentences",
+          type: "button",
+          role: "tab",
+          "aria-selected": state.mode === "sentences",
+          onClick: () => onSwitchMode("sentences"),
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-icon", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-volume", size: 26 }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-title", children: "句子跟读" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-sub", children: "英语整句朗读，慢速跟着说" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "mc-foot", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: totals.sentences }),
+              " 个句子"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-check", "aria-hidden": "true", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-check", size: 16 }) })
+          ]
+        }
+      ),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { className: "mode-card mode-card--kb", type: "button", onClick: onOpenKb, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-icon", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-bulb", size: 26 }) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-title", children: "知识卡册" }),
@@ -15172,7 +15192,9 @@ function HomeView({
   ] }) });
 }
 function modeHintFor(mode) {
-  return mode === "words" ? "按学级或主题挑一组词" : "五大板块任你挑";
+  if (mode === "words") return "按学级或主题挑一组词";
+  if (mode === "sentences") return "先听整句，再慢速跟读";
+  return "五大板块任你挑";
 }
 function ProgressNodes({ total, states, current }) {
   const nodes = [];
@@ -15413,6 +15435,7 @@ function normalizeQuiz(raw) {
   const seen = /* @__PURE__ */ new Set();
   const questions = [];
   for (const item of raw["questions"]) {
+    const missingId = !(isPlainObject(item) && str(item, "id"));
     const parsed = normalizeQuestion(item);
     if (!parsed) continue;
     let id = parsed.id;
@@ -15423,6 +15446,9 @@ function normalizeQuiz(raw) {
     }
     if (seen.has(id)) continue;
     seen.add(id);
+    if (missingId) {
+      throw new Error(`题库存在缺 id 的题目：「${parsed.q.slice(0, 24)}」`);
+    }
     questions.push({ ...parsed, id });
   }
   if (questions.length < MIN_QUESTIONS) {
@@ -16360,6 +16386,136 @@ function KbModal({ node, data, onClose, onNavigate }) {
     }
   );
 }
+const SPEAK_TIP = {
+  muted: "音效已静音，先打开右上角的小喇叭～",
+  "no-voice": "没找到英语语音，换 Chrome 试试～",
+  unsupported: "这个浏览器不支持朗读～"
+};
+function SentenceView({ sentences, speak, onStop, speaking, onBack }) {
+  const [index, setIndex] = reactExports.useState(0);
+  const [showCn, setShowCn] = reactExports.useState(false);
+  const [slow, setSlow] = reactExports.useState(false);
+  const [status, setStatus] = reactExports.useState("");
+  const current = sentences[index];
+  const hasPrev = index > 0;
+  const hasNext = index < sentences.length - 1;
+  const doSpeak = reactExports.useCallback(
+    (asSlow) => {
+      if (!current) return;
+      setSlow(asSlow);
+      const result = speak(current.en, asSlow);
+      setStatus(result === "ok" ? asSlow ? "慢速朗读中，跟着读一遍～" : "认真听，注意句尾的语调～" : SPEAK_TIP[result]);
+    },
+    [current, speak]
+  );
+  const goTo = reactExports.useCallback(
+    (next) => {
+      if (next < 0 || next >= sentences.length || next === index) return;
+      onStop();
+      setIndex(next);
+      setShowCn(false);
+      setStatus("");
+    },
+    [index, onStop, sentences.length]
+  );
+  reactExports.useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === "r") {
+        e.preventDefault();
+        doSpeak(slow);
+      } else if (e.key === "ArrowLeft" && hasPrev) {
+        e.preventDefault();
+        goTo(index - 1);
+      } else if (e.key === "ArrowRight" && hasNext) {
+        e.preventDefault();
+        goTo(index + 1);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [doSpeak, goTo, hasNext, hasPrev, index, slow]);
+  reactExports.useEffect(() => () => onStop(), [onStop]);
+  if (!current) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "view view-home sent-view", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "sent-empty", children: "句库还没准备好，请稍后再来～" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { className: "sent-back", type: "button", onClick: onBack, children: "返回玩法" })
+    ] }) });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "view view-home sent-view", "aria-labelledby": "sentTitle", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "wrap", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "sent-head", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eyebrow", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-volume", solid: true, style: { color: "var(--sky)" } }),
+          " 英语 · 句子跟读"
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "sent-title", id: "sentTitle", children: "听一句，跟读一句" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "先听完整句子，再点「慢速跟读」一句一句跟着说。" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("button", { className: "sent-back", type: "button", onClick: onBack, children: "返回玩法" })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "sent-card", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "tape", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "q-meta", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "tag tag--subject", children: "英语 · 句子跟读" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "tag tag--num", children: [
+          index + 1,
+          " / ",
+          sentences.length
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "tag tag--fast", children: "实验句库" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "sent-en", id: "sentEn", children: current.en }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "sent-actions", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            className: "sent-speak" + (speaking && !slow ? " speaking" : ""),
+            type: "button",
+            onClick: () => doSpeak(false),
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-volume", size: 17 }),
+              "听句子"
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            className: "sent-speak sent-speak--slow" + (speaking && slow ? " speaking" : ""),
+            type: "button",
+            onClick: () => doSpeak(true),
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-bolt", solid: true, size: 15 }),
+              "慢速跟读"
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { className: "sent-toggle", type: "button", onClick: () => setShowCn((v) => !v), children: showCn ? "隐藏中文" : "看中文" })
+      ] }),
+      showCn ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "sent-cn", id: "sentCn", children: current.cn }) : null,
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "sent-note", children: [
+        "小提示：",
+        current.note
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "sent-status", role: "status", "aria-live": "polite", children: status }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "sent-nav", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => goTo(index - 1), disabled: !hasPrev, children: "← 上一句" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => goTo(index + 1), disabled: !hasNext, children: "下一句 →" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "sent-keys", children: [
+        "按 ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "R" }),
+        " 重听 · ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "←" }),
+        " ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { children: "→" }),
+        " 换句"
+      ] })
+    ] })
+  ] }) });
+}
 const MOOD_OK = "happy";
 const MOOD_NO = "sad";
 function reducer(state, action) {
@@ -16496,6 +16652,20 @@ function reducer(state, action) {
       return state;
   }
 }
+const SENTENCES = [
+  {
+    id: "en-s001",
+    en: "What would you like to eat?",
+    cn: "你想吃什么？",
+    note: "点餐时常用的问句，句尾上扬"
+  },
+  {
+    id: "en-s002",
+    en: "I'd like a sandwich, please.",
+    cn: "我想要一个三明治，谢谢。",
+    note: "礼貌回答，逗号处稍作停顿"
+  }
+];
 const isFileProtocol = () => location.protocol === "file:";
 async function fetchJson(name) {
   const res = await fetch("./" + name, { cache: "no-store" });
@@ -16690,7 +16860,7 @@ function useSpeech() {
     setSpeaking(false);
   }, []);
   const speak = reactExports.useCallback(
-    (raw, muted) => {
+    (raw, muted, rate = 0.9) => {
       if (!raw) return "unsupported";
       if (muted) return "muted";
       if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
@@ -16710,7 +16880,7 @@ function useSpeech() {
         } else {
           u.lang = "en-US";
         }
-        u.rate = 0.9;
+        u.rate = Math.min(1.2, Math.max(0.4, rate));
         u.pitch = 1;
         u.volume = 1;
         const seq = ++seqRef.current;
@@ -16909,11 +17079,13 @@ const ENCOURAGE = [
 ];
 const MODE_HINT = {
   quiz: "五大板块混着来，答对收星星～",
-  words: "按学级 / 教材分册背单词，答完翻开释义与出处～"
+  words: "按学级 / 教材分册背单词，答完翻开释义与出处～",
+  sentences: "点小喇叭听整句，再切慢速跟着读～"
 };
 const MODE_SPEECH = {
   quiz: "嗨！我是星仔，<br>一起出发吧～",
-  words: "一起背单词吧！<br><b>点小喇叭能听发音～</b>"
+  words: "一起背单词吧！<br><b>点小喇叭能听发音～</b>",
+  sentences: "一起读句子吧！<br><b>慢速一点更好跟哦～</b>"
 };
 function App() {
   const [state, dispatch] = reactExports.useReducer(reducer, void 0, () => {
@@ -17146,6 +17318,7 @@ function App() {
       );
     }
   };
+  const speakSentence = (text, slow) => speak(text, state.muted, slow ? 0.68 : 0.92);
   const pokeMascot = () => {
     setSpeechText(pick(ENCOURAGE) ?? ENCOURAGE[0]);
     sfx("click");
@@ -17160,6 +17333,7 @@ function App() {
         return;
       }
       if (state.view === "home") {
+        if (state.mode === "sentences") return;
         if (k === "enter" && !(document.activeElement instanceof HTMLButtonElement)) {
           e.preventDefault();
           startGame();
@@ -17217,7 +17391,21 @@ function App() {
     /* @__PURE__ */ jsxRuntimeExports.jsx(IconSprite, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(TopBar, { best, muted: state.muted, onToggleMute: toggleMute }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
+      state.mode === "sentences" ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+        SentenceView,
+        {
+          sentences: SENTENCES,
+          speak: speakSentence,
+          onStop: stop,
+          speaking,
+          onBack: () => {
+            sfx("click");
+            stop();
+            dispatch({ type: "SET_MODE", mode: "quiz" });
+            setSpeechText(MODE_SPEECH.quiz);
+          }
+        }
+      ) : /* @__PURE__ */ jsxRuntimeExports.jsx(
         HomeView,
         {
           state,
@@ -17231,6 +17419,7 @@ function App() {
           totals: {
             quiz: state.quizData?.questions.length ?? 0,
             words: state.wordData?.words.length ?? 0,
+            sentences: SENTENCES.length,
             kb: state.kbData?.nodes.length ?? 0
           },
           onSwitchMode: (m) => {
