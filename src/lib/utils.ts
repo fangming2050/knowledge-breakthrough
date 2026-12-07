@@ -62,6 +62,26 @@ export function num(obj: Record<string, unknown>, key: string): number {
   return Number.isFinite(v) ? v : 0;
 }
 
+/** 时长统一收窄成非负整数毫秒：脏数据不进证书。 */
+function elapsedMs(ms: number): number {
+  return Number.isFinite(ms) ? Math.max(0, Math.round(ms)) : 0;
+}
+
+/**
+ * 证书上的闯关用时，保留到毫秒："12.345s"。
+ * 用 round 而不是截断：performance.now() 给出 999.6ms 时截断会显示成 0.999s。
+ */
+export function formatElapsed(ms: number): string {
+  const total = elapsedMs(ms);
+  return `${Math.floor(total / 1000)}.${String(total % 1000).padStart(3, "0")}s`;
+}
+
+/** 读屏用的读法："12 秒 345 毫秒"，避免把 "12.345s" 念成小数。 */
+export function spokenElapsed(ms: number): string {
+  const total = elapsedMs(ms);
+  return `${Math.floor(total / 1000)} 秒 ${total % 1000} 毫秒`;
+}
+
 /** 是否普通对象（排除 null 与数组）。 */
 export function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);

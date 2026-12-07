@@ -108,7 +108,7 @@ export default function App() {
 
   const [best, setBest] = useState(readBest);
   const [isRecord, setIsRecord] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
   /** 今日学习记录（工作台用）。结算时写入，返回首页时重读。 */
   const [progress, setProgress] = useState(() => summarize());
   const [speechText, setSpeechText] = useState(MODE_SPEECH.quiz);
@@ -290,7 +290,7 @@ export default function App() {
   useEffect(() => {
     if (state.view !== "result") return;
     stop();
-    setElapsed(Math.max(1, Math.round((performance.now() - state.gameStart) / 1000)));
+    setElapsedMs(Math.max(1, Math.round(performance.now() - state.gameStart)));
     const prev = readBest();
     const record = state.score > prev;
     setIsRecord(record);
@@ -311,7 +311,7 @@ export default function App() {
     if (!deck.length) return;
     unlock();
     sfx("click");
-    setElapsed(0);
+    setElapsedMs(0);
     setIsRecord(false);
     prevLocked.current = false;
     dispatch({ type: "START", deck, now: performance.now() });
@@ -560,7 +560,7 @@ export default function App() {
 
         <ResultView
           state={state}
-          elapsedSec={elapsed}
+          elapsedMs={elapsedMs}
           best={best}
           isRecord={isRecord}
           onAgain={startGame}

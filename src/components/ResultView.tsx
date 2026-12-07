@@ -5,20 +5,20 @@
  * 所以结算数字不会出现「页面算一套、测试算另一套」的情况。
  */
 import { Icon, type IconId } from "./Icon.js";
-import { accuracy, badgesFor, starsFor } from "../lib/index.js";
+import { accuracy, badgesFor, formatElapsed, spokenElapsed, starsFor } from "../lib/index.js";
 import type { GameState } from "../state/game-state.js";
 import { TOTAL } from "../state/game-state.js";
 
 interface ResultViewProps {
   state: GameState;
-  elapsedSec: number;
+  elapsedMs: number;
   best: number;
   isRecord: boolean;
   onAgain: () => void;
   onHome: () => void;
 }
 
-export function ResultView({ state, elapsedSec, best, isRecord, onAgain, onHome }: ResultViewProps) {
+export function ResultView({ state, elapsedMs, best, isRecord, onAgain, onHome }: ResultViewProps) {
   const stars = starsFor(state);
   const rate = accuracy(state);
   const badges = badgesFor(state, TOTAL);
@@ -70,7 +70,9 @@ export function ResultView({ state, elapsedSec, best, isRecord, onAgain, onHome 
                 <span>最高连击</span>
               </div>
               <div className="stat">
-                <b id="statTime">{elapsedSec}s</b>
+                <b id="statTime" aria-label={spokenElapsed(elapsedMs)} title={spokenElapsed(elapsedMs)}>
+                  {formatElapsed(elapsedMs)}
+                </b>
                 <span>闯关用时</span>
               </div>
               <div className="stat">
