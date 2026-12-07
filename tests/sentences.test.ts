@@ -3,10 +3,9 @@ import { SENTENCES, SENTENCE_TOPIC_LABEL } from "../src/data/sentences.js";
 import { initialState } from "../src/state/game-state.js";
 import { reducer } from "../src/state/reducer.js";
 
-describe("句子跟读实验句库", () => {
-  it("暂时只放 1~2 条，且每条都有英文、中文和提示", () => {
-    expect(SENTENCES.length).toBeGreaterThanOrEqual(1);
-    expect(SENTENCES.length).toBeLessThanOrEqual(2);
+describe("句子跟读句库", () => {
+  it("收录 PEP 三上、三下、四上重点句型，且每条都有英文、中文和提示", () => {
+    expect(SENTENCES.length).toBeGreaterThanOrEqual(100);
     for (const s of SENTENCES) {
       expect(s.id).toBeTruthy();
       expect(s.en.trim()).toBeTruthy();

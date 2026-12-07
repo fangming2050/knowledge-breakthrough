@@ -22,7 +22,7 @@
 | `science-quiz.xlsx` | 科学 | 14 | 无 | ⚠️ 同上 |
 | `history-quiz.xlsx` | 历史国学 | 11 | 无 | ⚠️ 同上 |
 | `geography-quiz.xlsx` | 地理常识 | 267 | `topic` 列区分 overview 108 / china 78 / world 81 | ⚠️ **只读快照**，见下 |
-| `english-sentences.xlsx` | 英语句子跟读 | 2 | 无 | ✅ 生成到 `src/data/sentences.ts` |
+| `english-sentences.xlsx` | 英语句子跟读 | 107 | 无 | ✅ 生成到 `src/data/sentences.ts` |
 
 **关于「只读快照」与 `bank.ts` 科目**：这些表用于阅读、校对、批量查找，改动后需手动同步回源文件。
 其中地理常识尤其要注意——它的 260/267 题由 `build-geo-bank.mjs` 从 `quiz-data/_geo-*.json`
@@ -55,7 +55,7 @@
 
 | 列 | 名称 | 说明 |
 | --- | --- | --- |
-| A | `id` | 唯一编号，现有 `en-s001` / `en-s002`，新增顺延为 `en-s003` |
+| A | `id` | 唯一编号，现有 `en-s001` ～ `en-s107`，新增顺延为 `en-s108` |
 | B | `en` | 要朗读的英文，**保留句末标点**（问号/句号/感叹号），语音引擎靠它判断语调 |
 | C | `cn` | 中文意思，界面上默认折叠 |
 | D | `note` | 用法提示，显示在句子卡片底部；可以为空 |
