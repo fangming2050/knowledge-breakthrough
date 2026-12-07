@@ -113,7 +113,8 @@
   },
   {
     "kb": [
-      "geo-natural"
+      "geo-natural",
+      "geo-china"
     ],
     "q": "秦岭—淮河一线被称为中国重要的南北分界，主要体现了自然要素中哪一项的作用？",
     "o": [
@@ -193,7 +194,8 @@
   },
   {
     "kb": [
-      "geo-geomorph"
+      "geo-geomorph",
+      "geo-loess"
     ],
     "q": "黄土高原千沟万壑的地表形态，主要是哪种外力作用造成的？",
     "o": [
@@ -209,7 +211,8 @@
   },
   {
     "kb": [
-      "geo-geomorph"
+      "geo-geomorph",
+      "geo-yellow-river"
     ],
     "q": "黄河三角洲属于哪种地貌类型？",
     "o": [
@@ -369,7 +372,8 @@
   },
   {
     "kb": [
-      "geo-hydrology"
+      "geo-hydrology",
+      "geo-tarim-river"
     ],
     "q": "塔里木河的水量主要依靠什么补给？",
     "o": [
@@ -401,7 +405,9 @@
   },
   {
     "kb": [
-      "geo-hydrology"
+      "geo-hydrology",
+      "geo-loess",
+      "geo-yellow-river"
     ],
     "q": "黄河含沙量极高、下游形成「地上河」，泥沙主要来自哪里？",
     "o": [
@@ -465,7 +471,8 @@
   },
   {
     "kb": [
-      "geo-soil"
+      "geo-soil",
+      "geo-northeast-plain"
     ],
     "q": "被称为「耕地中的大熊猫」、有机质含量高的黑土主要分布在我国哪里？",
     "o": [
@@ -1025,7 +1032,8 @@
   },
   {
     "kb": [
-      "geo-cultural"
+      "geo-cultural",
+      "geo-loess"
     ],
     "q": "黄土高原的窑洞利用了黄土的什么特性？",
     "o": [
@@ -1377,7 +1385,9 @@
   },
   {
     "kb": [
-      "geo-region"
+      "geo-region",
+      "geo-china-relief",
+      "geo-qinghai-tibet"
     ],
     "q": "我国地势三级阶梯中，海拔最高的一级是？",
     "o": [
@@ -1393,7 +1403,8 @@
   },
   {
     "kb": [
-      "geo-region"
+      "geo-region",
+      "geo-china"
     ],
     "q": "我国四大地理区域不包括下列哪一个？",
     "o": [
@@ -1425,7 +1436,8 @@
   },
   {
     "kb": [
-      "geo-regional"
+      "geo-regional",
+      "geo-tarim-basin"
     ],
     "q": "塔里木盆地的人口和农业主要分布在哪里？",
     "o": [
@@ -1441,7 +1453,9 @@
   },
   {
     "kb": [
-      "geo-regional"
+      "geo-regional",
+      "geo-tarim-basin",
+      "geo-yangtze-plain"
     ],
     "q": "长江三角洲与塔里木盆地对比，最主要的限制因素分别是？",
     "o": [
@@ -1537,7 +1551,8 @@
   },
   {
     "kb": [
-      "geo-gisci"
+      "geo-gisci",
+      "geo-cartography"
     ],
     "q": "关于公开使用地图，下列说法正确的是？",
     "o": [
@@ -2193,7 +2208,8 @@
   },
   {
     "kb": [
-      "geo-historical"
+      "geo-historical",
+      "geo-yellow-river"
     ],
     "q": "研究黄河下游历史改道，最主要依赖哪类材料？",
     "o": [
@@ -2289,7 +2305,8 @@
   },
   {
     "kb": [
-      "geo-paleo"
+      "geo-paleo",
+      "geo-qinghai-tibet"
     ],
     "q": "青藏高原上能找到海洋生物化石，这说明什么？",
     "o": [

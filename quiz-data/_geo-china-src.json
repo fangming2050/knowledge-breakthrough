@@ -1,6 +1,9 @@
 [
   {
-    "kb": "geo-region",
+    "kb": [
+      "geo-region",
+      "geo-china-admin"
+    ],
     "topic": "china",
     "q": "我国省级行政单位共有多少个？",
     "o": [
@@ -14,7 +17,10 @@
     "tip": "我国共有 34 个省级行政单位：23 个省、5 个自治区、4 个直辖市、2 个特别行政区。"
   },
   {
-    "kb": "geo-region",
+    "kb": [
+      "geo-region",
+      "geo-china-autonomous-regions"
+    ],
     "topic": "china",
     "q": "我国面积最大的省级行政区是？",
     "o": [
@@ -28,7 +34,11 @@
     "tip": "新疆面积约 166 万平方公里，居全国第一；西藏、内蒙古分列第二、第三。"
   },
   {
-    "kb": "geo-region",
+    "kb": [
+      "geo-region",
+      "geo-inner-mongolia",
+      "geo-china-autonomous-regions"
+    ],
     "topic": "china",
     "q": "我国跨经度最广的省级行政区是？",
     "o": [
@@ -42,7 +52,10 @@
     "tip": "内蒙古东西狭长，东起大兴安岭、西至阿拉善，跨经度最广。"
   },
   {
-    "kb": "geo-region",
+    "kb": [
+      "geo-region",
+      "geo-china-provinces"
+    ],
     "topic": "china",
     "q": "我国最大的岛屿是？",
     "o": [
@@ -56,7 +69,10 @@
     "tip": "台湾岛面积约 3.6 万平方公里，是我国第一大岛；海南岛第二。"
   },
   {
-    "kb": "geo-region",
+    "kb": [
+      "geo-region",
+      "geo-qinghai-tibet"
+    ],
     "topic": "china",
     "q": "我国地势第一级阶梯的主体是？",
     "o": [
@@ -70,7 +86,10 @@
     "tip": "青藏高原平均海拔 4000 米以上，构成第一级阶梯；第二级为三大高原与四川盆地等，第三级为东部平原丘陵。"
   },
   {
-    "kb": "geo-region",
+    "kb": [
+      "geo-region",
+      "geo-china-relief"
+    ],
     "topic": "china",
     "q": "我国地势总体特点是？",
     "o": [
@@ -84,7 +103,11 @@
     "tip": "西高东低、呈阶梯状下降，使大江大河多自西向东流，也利于海洋水汽深入内陆。"
   },
   {
-    "kb": "geo-geomorph",
+    "kb": [
+      "geo-geomorph",
+      "geo-tarim-basin",
+      "geo-china-basins"
+    ],
     "topic": "china",
     "q": "我国面积最大的盆地是？",
     "o": [
@@ -98,7 +121,11 @@
     "tip": "塔里木盆地位于新疆南部，面积约 53 万平方公里，是我国最大的内陆盆地，中心是塔克拉玛干沙漠。"
   },
   {
-    "kb": "geo-geomorph",
+    "kb": [
+      "geo-geomorph",
+      "geo-qaidam-basin",
+      "geo-china-basins"
+    ],
     "topic": "china",
     "q": "被称为「聚宝盆」、以盐湖和矿产著称的盆地是？",
     "o": [
@@ -112,7 +139,11 @@
     "tip": "柴达木盆地位于青海，盐湖与钾盐、石油等矿产丰富，被称为「聚宝盆」。"
   },
   {
-    "kb": "geo-geomorph",
+    "kb": [
+      "geo-geomorph",
+      "geo-qinghai-tibet",
+      "geo-china-plateaus"
+    ],
     "topic": "china",
     "q": "我国四大高原中，被称为「世界屋脊」的是？",
     "o": [
@@ -126,7 +157,11 @@
     "tip": "青藏高原平均海拔 4000 米以上，是世界上海拔最高的大高原，故称「世界屋脊」。"
   },
   {
-    "kb": "geo-geomorph",
+    "kb": [
+      "geo-geomorph",
+      "geo-yunnan-guizhou",
+      "geo-china-plateaus"
+    ],
     "topic": "china",
     "q": "地表崎岖、多喀斯特地貌（石林、溶洞）的高原是？",
     "o": [
@@ -140,7 +175,11 @@
     "tip": "云贵高原石灰岩广布，流水溶蚀形成峰林、溶洞、石林等喀斯特地貌，地表崎岖不平。"
   },
   {
-    "kb": "geo-geomorph",
+    "kb": [
+      "geo-geomorph",
+      "geo-northeast-plain",
+      "geo-china-plains"
+    ],
     "topic": "china",
     "q": "我国最大的平原是？",
     "o": [
@@ -154,7 +193,10 @@
     "tip": "东北平原面积约 35 万平方公里，是我国最大的平原，黑土肥沃，是重要商品粮基地。"
   },
   {
-    "kb": "geo-hydrology",
+    "kb": [
+      "geo-hydrology",
+      "geo-yellow-river"
+    ],
     "topic": "china",
     "q": "我国第二长河、被称为「母亲河」的是？",
     "o": [
@@ -168,7 +210,11 @@
     "tip": "黄河全长约 5464 公里，是我国第二长河，也是中华文明的重要发源地，被称为「母亲河」。"
   },
   {
-    "kb": "geo-hydrology",
+    "kb": [
+      "geo-hydrology",
+      "geo-yellow-river",
+      "geo-north-plain"
+    ],
     "topic": "china",
     "q": "黄河「地上河」现象主要出现在哪一段？",
     "o": [
@@ -182,7 +228,11 @@
     "tip": "下游流经平原、流速减慢，泥沙大量淤积抬高河床，人们不断加高堤坝，形成「地上河」。"
   },
   {
-    "kb": "geo-hydrology",
+    "kb": [
+      "geo-hydrology",
+      "geo-poyang-lake",
+      "geo-china-lakes"
+    ],
     "topic": "china",
     "q": "我国最大的淡水湖是？",
     "o": [
@@ -196,7 +246,11 @@
     "tip": "鄱阳湖位于江西，是我国最大的淡水湖；青海湖是我国最大的湖泊，但属咸水湖。"
   },
   {
-    "kb": "geo-hydrology",
+    "kb": [
+      "geo-hydrology",
+      "geo-qinghai-lake",
+      "geo-china-lakes"
+    ],
     "topic": "china",
     "q": "我国最大的湖泊是？",
     "o": [
@@ -210,7 +264,10 @@
     "tip": "青海湖位于青海，面积约 4500 平方公里，是我国最大的湖泊，也是最大的咸水湖。"
   },
   {
-    "kb": "geo-climate",
+    "kb": [
+      "geo-climate",
+      "geo-tarim-basin"
+    ],
     "topic": "china",
     "q": "我国面积最大的沙漠是？",
     "o": [
@@ -238,7 +295,10 @@
     "tip": "漠河纬度高、靠近冬季风源地，是我国冬季最冷的地区之一。"
   },
   {
-    "kb": "geo-climate",
+    "kb": [
+      "geo-climate",
+      "geo-china-rivers"
+    ],
     "topic": "china",
     "q": "我国降水空间分布的总趋势是？",
     "o": [
@@ -280,7 +340,10 @@
     "tip": "夏季风从海洋吹向陆地，以东南季风和西南季风为主，带来丰沛降水；冬季则相反。"
   },
   {
-    "kb": "geo-region",
+    "kb": [
+      "geo-region",
+      "geo-china-rivers"
+    ],
     "topic": "china",
     "q": "我国四大地理区域中，以干旱为主要特征的是？",
     "o": [
@@ -294,7 +357,10 @@
     "tip": "西北地区深居内陆、距海遥远，降水稀少，干旱是其最主要的自然特征。"
   },
   {
-    "kb": "geo-region",
+    "kb": [
+      "geo-region",
+      "geo-china"
+    ],
     "topic": "china",
     "q": "青藏地区最主要的自然特征是？",
     "o": [
@@ -308,7 +374,10 @@
     "tip": "青藏地区海拔高、气温低，「高寒」是其最主要的自然特征，农业以河谷农业和高寒牧业为主。"
   },
   {
-    "kb": "geo-regional",
+    "kb": [
+      "geo-regional",
+      "geo-northeast-plain"
+    ],
     "topic": "china",
     "q": "东北平原发展农业最突出的优势是？",
     "o": [
@@ -350,7 +419,10 @@
     "tip": "南水北调把长江流域的水调到缺水的华北、西北地区，缓解北方水资源短缺。"
   },
   {
-    "kb": "geo-economic",
+    "kb": [
+      "geo-economic",
+      "geo-tarim-basin"
+    ],
     "topic": "china",
     "q": "我国西气东输工程输送的起点主要在？",
     "o": [
@@ -378,7 +450,10 @@
     "tip": "长江三角洲是我国最大的综合性工业基地，工业门类齐全、技术水平高。"
   },
   {
-    "kb": "geo-population",
+    "kb": [
+      "geo-population",
+      "geo-china-provinces"
+    ],
     "topic": "china",
     "q": "我国人口最多的省级行政区是？",
     "o": [
@@ -392,7 +467,10 @@
     "tip": "广东常住人口长期居全国首位，是我国人口最多的省级行政区。"
   },
   {
-    "kb": "geo-population",
+    "kb": [
+      "geo-population",
+      "geo-china-provinces"
+    ],
     "topic": "china",
     "q": "我国人口地理分界线「黑河—腾冲线」中，黑河位于哪个省？",
     "o": [
@@ -406,7 +484,10 @@
     "tip": "黑河在黑龙江省，腾冲在云南省，两点连线即胡焕庸线，线东南人口稠密、西北稀疏。"
   },
   {
-    "kb": "geo-settlement",
+    "kb": [
+      "geo-settlement",
+      "geo-china-municipalities"
+    ],
     "topic": "china",
     "q": "我国四大直辖市是？",
     "o": [
@@ -420,7 +501,10 @@
     "tip": "四个直辖市为北京、天津、上海、重庆；广州、深圳是广东省的城市，不是直辖市。"
   },
   {
-    "kb": "geo-political",
+    "kb": [
+      "geo-political",
+      "geo-china-sar"
+    ],
     "topic": "china",
     "q": "我国的两个特别行政区是？",
     "o": [
@@ -448,7 +532,10 @@
     "tip": "西北地区降水少、植被稀疏，加上过度放牧与开垦，土地荒漠化问题突出。"
   },
   {
-    "kb": "geo-environmental",
+    "kb": [
+      "geo-environmental",
+      "geo-loess"
+    ],
     "topic": "china",
     "q": "黄土高原水土流失最有效的治理措施是？",
     "o": [
@@ -474,5 +561,101 @@
     "a": 0,
     "src": "中国地理 · 人文景观",
     "tip": "长城是我国古代规模最大的防御工程，秦始皇曾连接增修旧长城，今天所见多为明代砖石长城。"
+  },
+  {
+    "topic": "china",
+    "kb": [
+      "geo-junggar-basin"
+    ],
+    "q": "我国纬度最高的盆地是哪一个？",
+    "o": [
+      "准噶尔盆地",
+      "塔里木盆地",
+      "柴达木盆地",
+      "四川盆地"
+    ],
+    "a": 0,
+    "src": "中国地理 · 盆地",
+    "tip": "准噶尔盆地位于新疆北部，是我国纬度最高的盆地，也是第二大盆地；塔里木盆地在天山以南，面积最大但纬度较低。"
+  },
+  {
+    "topic": "china",
+    "kb": [
+      "geo-junggar-basin"
+    ],
+    "q": "我国唯一注入北冰洋的河流额尔齐斯河，主要流经哪个盆地？",
+    "o": [
+      "准噶尔盆地",
+      "四川盆地",
+      "柴达木盆地",
+      "塔里木盆地"
+    ],
+    "a": 0,
+    "src": "中国地理 · 盆地",
+    "tip": "额尔齐斯河发源于阿尔泰山，流经准噶尔盆地北部，是我国唯一注入北冰洋的河流。"
+  },
+  {
+    "topic": "china",
+    "kb": [
+      "geo-sichuan-basin"
+    ],
+    "q": "被称为「紫色盆地」、有「天府之国」美誉的是？",
+    "o": [
+      "四川盆地",
+      "塔里木盆地",
+      "柴达木盆地",
+      "准噶尔盆地"
+    ],
+    "a": 0,
+    "src": "中国地理 · 盆地",
+    "tip": "四川盆地的紫红色砂页岩风化后形成肥沃的紫色土，西部成都平原农业发达，自古称天府之国。"
+  },
+  {
+    "topic": "china",
+    "kb": [
+      "geo-sichuan-basin"
+    ],
+    "q": "四川盆地年日照时数在全国偏少，主要与什么有关？",
+    "o": [
+      "盆地地形使水汽不易散失，多云雾",
+      "纬度太高",
+      "海拔过低",
+      "距海太远"
+    ],
+    "a": 0,
+    "src": "中国地理 · 盆地",
+    "tip": "四川盆地四周山地环绕，水汽进入后不易扩散，空气湿度大、云雾多，年日照时数在全国属于最少之列。"
+  },
+  {
+    "topic": "china",
+    "kb": [
+      "geo-pearl-river"
+    ],
+    "q": "我国南方最大的水系、水量仅次于长江的是？",
+    "o": [
+      "珠江",
+      "黄河",
+      "淮河",
+      "松花江"
+    ],
+    "a": 0,
+    "src": "中国地理 · 河流",
+    "tip": "珠江由西江、北江、东江组成，流域位于华南湿润区，降水丰富、雨季长，水量在我国各大河中仅次于长江。"
+  },
+  {
+    "topic": "china",
+    "kb": [
+      "geo-pearl-river"
+    ],
+    "q": "香港和澳门位于哪条河流的入海口附近？",
+    "o": [
+      "珠江",
+      "长江",
+      "黄河",
+      "淮河"
+    ],
+    "a": 0,
+    "src": "中国地理 · 河流",
+    "tip": "香港在珠江口东侧，澳门在珠江口西侧，两地与珠三角共同构成粤港澳大湾区。"
   }
 ]

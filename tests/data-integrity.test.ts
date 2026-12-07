@@ -54,9 +54,9 @@ describe("真实数据规模", () => {
     expect(bad.map((q) => q.q)).toEqual([]);
   });
 
-  it("地理常识题库 261 题（总览 108 + 中国 72 + 世界 81），每题 4 个不重复选项", () => {
+  it("地理常识题库 267 题（总览 108 + 中国 78 + 世界 81），每题 4 个不重复选项", () => {
     const geoQs = BANK.filter((q) => q.s === "地理常识");
-    expect(geoQs.length).toBe(261);
+    expect(geoQs.length).toBe(267);
     for (const q of geoQs) {
       expect(q.o.length).toBe(4);
       expect(new Set(q.o.map((o) => o.toLowerCase())).size).toBe(4);
@@ -71,9 +71,9 @@ describe("真实数据规模", () => {
   it("地理三专题题量与页签一致，且每题都有合法的 topic", () => {
     const tabs = bankTopicTabs(BANK, "地理常识");
     expect(tabs.map((t) => [t.id, t.label, t.count])).toEqual([
-      ["all", "全部专题", 261],
+      ["all", "全部专题", 267],
       ["overview", "地理总览", 108],
-      ["china", "中国地理", 72],
+      ["china", "中国地理", 78],
       ["world", "世界地理", 81],
     ]);
     // 没有题落在三个专题之外，也不能漏标 topic（否则「全部专题」会多于三份之和）
@@ -92,8 +92,8 @@ describe("真实数据规模", () => {
 
   it("地理题的知识点关联全部有效，且答案下标分布不单一", () => {
     const branchQs = BANK.filter((q) => q.s === "地理常识" && Array.isArray(q.kb) && q.kb.length > 0);
-    // 261 道地理题全部挂了知识点
-    expect(branchQs.length).toBe(261);
+    // 267 道地理题全部挂了知识点
+    expect(branchQs.length).toBe(267);
     const missing = branchQs.flatMap((q) => (q.kb ?? []).filter((id) => !(id in kb.indexById)));
     expect(missing).toEqual([]);
     // 每个地理知识点都至少有一道题挂在上面
@@ -106,11 +106,11 @@ describe("真实数据规模", () => {
     expect(Math.min(...dist)).toBeGreaterThan(branchQs.length * 0.1);
   });
 
-  it("知识库 199 个节点（162 语文 + 9 英语 + 28 地理，含 2 个目录页），含 100 个成语", () => {
-    expect(kb.nodes.length).toBe(199);
+  it("知识库 228 个节点（162 语文 + 9 英语 + 57 地理，含 2 个目录页），含 100 个成语", () => {
+    expect(kb.nodes.length).toBe(228);
     expect(kb.nodes.filter((n) => n.type === "idiom").length).toBe(100);
     expect(kb.nodes.filter((n) => n.subject === "english").length).toBe(9);
-    expect(kb.nodes.filter((n) => n.subject === "geography").length).toBe(28);
+    expect(kb.nodes.filter((n) => n.subject === "geography").length).toBe(57);
   });
 
   it("地理知识库覆盖五大分支，且无孤立节点、无断链", () => {
@@ -130,6 +130,27 @@ describe("真实数据规模", () => {
     const broken: string[] = [];
     for (const n of geo) for (const t of n.outlinks) if (!(t in kb.indexById)) broken.push(`${n.id}→${t}`);
     expect(broken).toEqual([]);
+  });
+
+  it("中国地理 29 个节点齐全，且每个都有题可练", () => {
+    const ids = kb.nodes.filter((n) => n.subject === "geography").map((n) => n.id);
+    const chinaGeo = [
+      "geo-china", "geo-china-relief", "geo-china-plateaus", "geo-qinghai-tibet",
+      "geo-inner-mongolia", "geo-loess", "geo-yunnan-guizhou", "geo-china-basins",
+      "geo-tarim-basin", "geo-junggar-basin", "geo-qaidam-basin", "geo-sichuan-basin",
+      "geo-china-plains", "geo-northeast-plain", "geo-north-plain", "geo-yangtze-plain",
+      "geo-china-rivers", "geo-yangtze", "geo-yellow-river", "geo-pearl-river",
+      "geo-tarim-river", "geo-china-lakes", "geo-qinghai-lake", "geo-poyang-lake",
+      "geo-china-admin", "geo-china-provinces", "geo-china-municipalities",
+      "geo-china-autonomous-regions", "geo-china-sar",
+    ];
+    expect(chinaGeo).toHaveLength(29);
+    expect(chinaGeo.filter((id) => !ids.includes(id))).toEqual([]);
+    const noQuiz = chinaGeo.filter((id) => {
+      const node = kb.nodes.find((n) => n.id === id);
+      return node === undefined || node.usedBy.questions.length === 0;
+    });
+    expect(noQuiz).toEqual([]);
   });
 
   it("词库有词、学级与分册", () => {

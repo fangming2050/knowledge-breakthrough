@@ -6547,6 +6547,47 @@
       }
     },
     {
+      "id": "geo-qaidam-basin",
+      "title": "柴达木盆地",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "盆地",
+        "盐湖",
+        "第一级阶梯"
+      ],
+      "aliases": [
+        "柴达木",
+        "聚宝盆"
+      ],
+      "links": [],
+      "body": "柴达木盆地（「柴达木」读 chái dá mù）位于青海省西北部，是我国**海拔最高**的盆地，平均海拔约 **2600～3000 米**，也是唯一位于**第一级阶梯**上的大盆地。这里盐湖众多、矿产富集，被称为「**聚宝盆**」。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 青海省西北部，被昆仑山、祁连山等环绕 |\n| 海拔 | 约 2600～3000 米，四大盆地中最高 |\n| 地貌 | 戈壁、沙漠广布，湖盆众多 |\n| 气候 | 高原大陆性气候，干旱、寒冷、日照强 |\n| 资源 | 盐、石油、天然气、钾肥、有色金属 |\n\n## 为什么叫「聚宝盆」\n- **盐湖**：察尔汗盐湖是我国最大的盐湖，湖面上有著名的「万丈盐桥」——用盐铺成的公路。\n- **钾肥**：这里的钾盐资源支撑了我国的钾肥生产。\n- **油气与矿产**：石油、天然气、铅锌等储量丰富。\n- **风光资源**：海拔高、空气稀薄、日照强，风能太阳能开发条件好。\n\n## 和其他盆地的区别\n| 对比项 | 柴达木盆地 | 其他三大盆地 |\n|---|---|---|\n| 阶梯 | 第一级阶梯 | 第二级阶梯 |\n| 海拔 | 最高（2600 米以上） | 较低 |\n| 主要标签 | 盐湖、矿产 | 沙漠或紫色土 |\n| 称号 | 聚宝盆 | 最大 / 第二大 / 天府之国 |\n\n## 人和生态\n- 人口稀少，城镇沿交通线和绿洲分布，格尔木是重要节点城市。\n- 生态环境脆弱：干旱、高寒、植被稀疏，一旦破坏很难恢复。矿产开发必须和环境保护同步，见 [[geo-environmental|环境地理学]]。\n\n## 相关知识点\n- 四大盆地比较，见 [[geo-china-basins|中国四大盆地]]。\n- 它在第一级阶梯上，见 [[geo-china-relief|中国地势与地形总览]]。\n- 最大的湖泊也在青海，见 [[geo-qinghai-lake|青海湖]]。",
+      "outlinks": [
+        "geo-environmental",
+        "geo-china-basins",
+        "geo-china-relief",
+        "geo-qinghai-lake"
+      ],
+      "linkLabels": {
+        "geo-environmental": "环境地理学",
+        "geo-china-basins": "中国四大盆地",
+        "geo-china-relief": "中国地势与地形总览",
+        "geo-qinghai-lake": "青海湖"
+      },
+      "backlinks": [
+        "geo-china-basins",
+        "geo-qinghai-lake"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "geo-gisci",
       "title": "地理信息科学与技术",
       "subject": "geography",
@@ -6690,13 +6731,14 @@
         "地理总览"
       ],
       "links": [],
-      "body": "地理学是研究**地球表层**（也叫「地理环境」或「地壳表层」）的学科。它以人类赖以生存的地球表层为对象，研究这一层里**自然要素**与**人文要素**的组成、结构、分布、演变，以及它们之间的相互关系。\n\n一句话串起来：地理学既问「**这里是什么样子、为什么是这样**」（自然），也问「**人和地方怎么互相影响**」（人文），最后还要问「**怎么把空间信息量出来、画出来**」（技术）。\n\n## 两大部分、五个大板块\n- **自然地理学**——研究自然环境的组成、结构与空间分异，见 [[geo-natural|自然地理学]]。\n- **人文地理学**——研究人类活动与地理环境的关系，以及社会、经济、文化现象的空间分布，见 [[geo-human|人文地理学]]。\n- **区域地理学**——把自然与人文要素放回具体区域里综合考察与比较，见 [[geo-region|区域地理学]]。\n- **地理信息科学与技术**——用现代技术获取、存储、分析和可视化空间数据，见 [[geo-gisci|地理信息科学与技术]]。\n- **交叉与新兴分支**——与环境科学、历史学、地质学等交叉生长出来的方向，见 [[geo-cross|交叉与新兴分支]]。\n\n## 分支一览\n| 大板块 | 主要分支 | 一句话 |\n|---|---|---|\n| 自然地理学 | [[geo-geomorph|地貌学]] | 地表形态及成因 |\n| 自然地理学 | [[geo-climate|气候与气象学]] | 大气运动、天气与气候类型 |\n| 自然地理学 | [[geo-hydrology|水文地理学]] | 地表与地下水的分布和循环 |\n| 自然地理学 | [[geo-soil|土壤地理学]] | 土壤的形成与分布 |\n| 自然地理学 | [[geo-biogeo|生物地理学]] | 动植物与生态系统的空间格局 |\n| 自然地理学 | [[geo-synthesis|综合自然地理学]] | 从整体看自然地理环境与地域分异 |\n| 人文地理学 | [[geo-economic|经济地理学]] | 工农业布局、交通、商贸与区域经济 |\n| 人文地理学 | [[geo-population|人口地理学]] | 人口增长、迁移与分布 |\n| 人文地理学 | [[geo-settlement|聚落地理学]] | 城市与乡村的空间结构 |\n| 人文地理学 | [[geo-cultural|文化地理学]] | 语言、宗教、民俗的空间差异 |\n| 人文地理学 | [[geo-social|社会地理学]] | 社会群体的空间差异与空间公平 |\n| 人文地理学 | [[geo-political|政治地理学]] | 国家疆域与地缘政治 |\n| 人文地理学 | [[geo-tourism|旅游地理学]] | 旅游资源、客流与旅游开发 |\n| 区域地理学 | [[geo-regional|区域地理学]] | 按区域综合考察与比较 |\n| 技术 | [[geo-cartography|地图学]] | 地图投影、编绘与表达 |\n| 技术 | [[geo-gis|地理信息系统（GIS）]] | 空间数据的管理、分析与建模 |\n| 技术 | [[geo-rs|遥感（RS）]] | 不接触目标就能对地观测 |\n| 技术 | [[geo-gnss|全球导航卫星系统（GNSS）]] | 天上卫星给出精确位置 |\n| 技术 | [[geo-3s|3S 集成]] | 三种技术合起来解决一个问题 |\n| 交叉 | [[geo-environmental|环境地理学]] | 人地协调与可持续发展 |\n| 交叉 | [[geo-historical|历史地理学]] | 历史时期的地理面貌变迁 |\n| 交叉 | [[geo-paleo|古地理学]] | 地质历史时期的地理面貌 |\n\n## 两条主线\n> 地理学有两条看家本领：一条叫「**综合**」——把自然和人文放在一起看；一条叫「**区域**」——把问题放到具体地方去看。所有分支都长在这两条根上。\n\n- 「**空间分异**」是地理学最常用的词：同样的东西，在不同地方长得不一样。纬度不同→热量不同→气候不同→植被和土壤不同，就是一条最典型的分异链。\n- 「**格局—过程—机制**」是当代地理学的标准问法：先看清空间格局（在哪、什么样），再还原形成过程（怎么变成这样），最后解释驱动机制（为什么）。\n\n## 相关知识点\n- 地理与历史常常同框：[[cn-li-dao-yuan|郦道元]] 的《水经注》就是中国早期重要的水文与地理著作，被同时当作地理名著和山水散文集。历史进路的系统梳理见 [[geo-historical|历史地理学]]。\n- 学地理绕不开地图，从 [[geo-cartography|地图学]] 开始最顺手。",
+      "body": "地理学是研究**地球表层**（也叫「地理环境」或「地壳表层」）的学科。它以人类赖以生存的地球表层为对象，研究这一层里**自然要素**与**人文要素**的组成、结构、分布、演变，以及它们之间的相互关系。\n\n一句话串起来：地理学既问「**这里是什么样子、为什么是这样**」（自然），也问「**人和地方怎么互相影响**」（人文），最后还要问「**怎么把空间信息量出来、画出来**」（技术）。\n\n## 两大部分、五个大板块\n- **自然地理学**——研究自然环境的组成、结构与空间分异，见 [[geo-natural|自然地理学]]。\n- **人文地理学**——研究人类活动与地理环境的关系，以及社会、经济、文化现象的空间分布，见 [[geo-human|人文地理学]]。\n- **区域地理学**——把自然与人文要素放回具体区域里综合考察与比较，见 [[geo-region|区域地理学]]。\n- **地理信息科学与技术**——用现代技术获取、存储、分析和可视化空间数据，见 [[geo-gisci|地理信息科学与技术]]。\n- **交叉与新兴分支**——与环境科学、历史学、地质学等交叉生长出来的方向，见 [[geo-cross|交叉与新兴分支]]。\n- **中国地理**——把上面的方法用在具体国家上，逐片认识地形、河流、湖泊与行政区划，见 [[geo-china|中国地理]]。\n\n## 分支一览\n| 大板块 | 主要分支 | 一句话 |\n|---|---|---|\n| 自然地理学 | [[geo-geomorph|地貌学]] | 地表形态及成因 |\n| 自然地理学 | [[geo-climate|气候与气象学]] | 大气运动、天气与气候类型 |\n| 自然地理学 | [[geo-hydrology|水文地理学]] | 地表与地下水的分布和循环 |\n| 自然地理学 | [[geo-soil|土壤地理学]] | 土壤的形成与分布 |\n| 自然地理学 | [[geo-biogeo|生物地理学]] | 动植物与生态系统的空间格局 |\n| 自然地理学 | [[geo-synthesis|综合自然地理学]] | 从整体看自然地理环境与地域分异 |\n| 人文地理学 | [[geo-economic|经济地理学]] | 工农业布局、交通、商贸与区域经济 |\n| 人文地理学 | [[geo-population|人口地理学]] | 人口增长、迁移与分布 |\n| 人文地理学 | [[geo-settlement|聚落地理学]] | 城市与乡村的空间结构 |\n| 人文地理学 | [[geo-cultural|文化地理学]] | 语言、宗教、民俗的空间差异 |\n| 人文地理学 | [[geo-social|社会地理学]] | 社会群体的空间差异与空间公平 |\n| 人文地理学 | [[geo-political|政治地理学]] | 国家疆域与地缘政治 |\n| 人文地理学 | [[geo-tourism|旅游地理学]] | 旅游资源、客流与旅游开发 |\n| 区域地理学 | [[geo-regional|区域地理学]] | 按区域综合考察与比较 |\n| 技术 | [[geo-cartography|地图学]] | 地图投影、编绘与表达 |\n| 技术 | [[geo-gis|地理信息系统（GIS）]] | 空间数据的管理、分析与建模 |\n| 技术 | [[geo-rs|遥感（RS）]] | 不接触目标就能对地观测 |\n| 技术 | [[geo-gnss|全球导航卫星系统（GNSS）]] | 天上卫星给出精确位置 |\n| 技术 | [[geo-3s|3S 集成]] | 三种技术合起来解决一个问题 |\n| 交叉 | [[geo-environmental|环境地理学]] | 人地协调与可持续发展 |\n| 交叉 | [[geo-historical|历史地理学]] | 历史时期的地理面貌变迁 |\n| 交叉 | [[geo-paleo|古地理学]] | 地质历史时期的地理面貌 |\n| 中国地理 | [[geo-china|中国地理]] | 地势、地形区、河流湖泊、行政区划 |\n| 中国地理 | [[geo-china-relief|地势与地形]] | 三级阶梯与地形构成 |\n| 中国地理 | [[geo-china-plateaus|四大高原]] | 青藏、内蒙古、黄土、云贵 |\n| 中国地理 | [[geo-china-basins|四大盆地]] | 塔里木、准噶尔、柴达木、四川 |\n| 中国地理 | [[geo-china-plains|三大平原]] | 东北、华北、长江中下游 |\n| 中国地理 | [[geo-china-rivers|中国河流]] | 内外流河、长江黄河珠江塔里木河 |\n| 中国地理 | [[geo-china-lakes|中国湖泊]] | 青海湖、鄱阳湖与咸淡水湖 |\n| 中国地理 | [[geo-china-admin|行政区划]] | 23 省 5 自治区 4 直辖市 2 特别行政区 |\n\n## 两条主线\n> 地理学有两条看家本领：一条叫「**综合**」——把自然和人文放在一起看；一条叫「**区域**」——把问题放到具体地方去看。所有分支都长在这两条根上。\n\n- 「**空间分异**」是地理学最常用的词：同样的东西，在不同地方长得不一样。纬度不同→热量不同→气候不同→植被和土壤不同，就是一条最典型的分异链。\n- 「**格局—过程—机制**」是当代地理学的标准问法：先看清空间格局（在哪、什么样），再还原形成过程（怎么变成这样），最后解释驱动机制（为什么）。\n\n## 相关知识点\n- 地理与历史常常同框：[[cn-li-dao-yuan|郦道元]] 的《水经注》就是中国早期重要的水文与地理著作，被同时当作地理名著和山水散文集。历史进路的系统梳理见 [[geo-historical|历史地理学]]。\n- 学地理绕不开地图，从 [[geo-cartography|地图学]] 开始最顺手。",
       "outlinks": [
         "geo-natural",
         "geo-human",
         "geo-region",
         "geo-gisci",
         "geo-cross",
+        "geo-china",
         "geo-geomorph",
         "geo-climate",
         "geo-hydrology",
@@ -6719,6 +6761,13 @@
         "geo-environmental",
         "geo-historical",
         "geo-paleo",
+        "geo-china-relief",
+        "geo-china-plateaus",
+        "geo-china-basins",
+        "geo-china-plains",
+        "geo-china-rivers",
+        "geo-china-lakes",
+        "geo-china-admin",
         "cn-li-dao-yuan"
       ],
       "linkLabels": {
@@ -6727,6 +6776,7 @@
         "geo-region": "区域地理学",
         "geo-gisci": "地理信息科学与技术",
         "geo-cross": "交叉与新兴分支",
+        "geo-china": "中国地理",
         "geo-geomorph": "地貌学",
         "geo-climate": "气候与气象学",
         "geo-hydrology": "水文地理学",
@@ -6749,6 +6799,13 @@
         "geo-environmental": "环境地理学",
         "geo-historical": "历史地理学",
         "geo-paleo": "古地理学",
+        "geo-china-relief": "地势与地形",
+        "geo-china-plateaus": "四大高原",
+        "geo-china-basins": "四大盆地",
+        "geo-china-plains": "三大平原",
+        "geo-china-rivers": "中国河流",
+        "geo-china-lakes": "中国湖泊",
+        "geo-china-admin": "行政区划",
         "cn-li-dao-yuan": "郦道元"
       },
       "backlinks": [],
@@ -6804,15 +6861,23 @@
       "backlinks": [
         "geo-biogeo",
         "geo-cartography",
+        "geo-china-basins",
+        "geo-china-plains",
+        "geo-china-plateaus",
+        "geo-china-relief",
+        "geo-china",
         "geo-climate",
         "geo-economic",
         "geo-hydrology",
         "geo-index",
+        "geo-inner-mongolia",
         "geo-natural",
         "geo-paleo",
         "geo-population",
+        "geo-qinghai-tibet",
         "geo-soil",
-        "geo-tourism"
+        "geo-tourism",
+        "geo-yunnan-guizhou"
       ],
       "usedBy": {
         "questions": [
@@ -6867,6 +6932,8 @@
       },
       "backlinks": [
         "geo-3s",
+        "geo-china-admin",
+        "geo-china-sar",
         "geo-gis",
         "geo-gisci",
         "geo-gnss",
@@ -6885,6 +6952,53 @@
           "地理常识",
           "地理常识",
           "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-northeast-plain",
+      "title": "东北平原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "平原",
+        "黑土地"
+      ],
+      "aliases": [
+        "东北平原",
+        "黑土地",
+        "松嫩平原"
+      ],
+      "links": [],
+      "body": "东北平原位于黑龙江、吉林、辽宁三省，是我国**面积最大的平原**，由松嫩平原、辽河平原和三江平原三部分组成。这里以肥沃的**黑土地**闻名，是我国重要的商品粮基地。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 东北三省中部，大兴安岭、小兴安岭与长白山之间 |\n| 面积 | 约 35 万平方千米，中国第一大平原 |\n| 组成 | 松嫩平原、辽河平原、三江平原 |\n| 土壤 | 黑土、黑钙土，有机质含量高，非常肥沃 |\n| 气候 | 温带季风气候，夏季温暖多雨，冬季寒冷漫长 |\n| 熟制 | 一年一熟 |\n\n## 黑土地从哪来\n东北草原植被茂盛，冬季寒冷漫长，植物残体分解得慢，一年年积累下来，形成厚厚的黑色腐殖质层。黑土有机质含量高、保水保肥能力强，是难得的优质耕地。土壤形成过程见 [[geo-soil|土壤地理学]]。\n\n> 黑土层每年只增加很薄一点，却被称为「耕地中的大熊猫」——因为一旦被水土流失剥走，要几百年才能重新形成。\n\n## 农业特点\n- **规模大、机械化程度高**：地广人稀，适合大型机械作业。\n- **主要作物**：玉米、大豆、水稻、春小麦。\n- **商品率高**：生产的粮食大量外调，是国家粮食安全的重要支撑。\n\n## 需要注意的问题\n- 长期高强度耕作导致黑土层变薄、肥力下降，需要**秸秆还田、免耕少耕、轮作休耕**。\n- 三江平原曾有大片湿地，过度开垦使湿地面积减少，现在已停止开垦并推进**退耕还湿**，见 [[geo-environmental|环境地理学]]。\n\n## 相关知识点\n- 三大平原比较，见 [[geo-china-plains|中国三大平原]]。\n- 行政区划上的东北三省，见 [[geo-china-provinces|省]]。\n- 人口迁移与城市发展，见 [[geo-population|人口地理学]]。",
+      "outlinks": [
+        "geo-soil",
+        "geo-environmental",
+        "geo-china-plains",
+        "geo-china-provinces",
+        "geo-population"
+      ],
+      "linkLabels": {
+        "geo-soil": "土壤地理学",
+        "geo-environmental": "环境地理学",
+        "geo-china-plains": "中国三大平原",
+        "geo-china-provinces": "省",
+        "geo-population": "人口地理学"
+      },
+      "backlinks": [
+        "geo-china-plains",
+        "geo-china-provinces",
+        "geo-china-relief"
+      ],
+      "usedBy": {
+        "questions": [
           "地理常识",
           "地理常识",
           "地理常识"
@@ -6946,6 +7060,52 @@
       }
     },
     {
+      "id": "geo-north-plain",
+      "title": "华北平原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "平原",
+        "黄淮海"
+      ],
+      "aliases": [
+        "华北平原",
+        "黄淮海平原"
+      ],
+      "links": [],
+      "body": "华北平原位于我国东部偏北，是我国**第二大平原**，主要由黄河、海河、淮河等河流冲积而成，所以又叫「**黄淮海平原**」。这里人口稠密、城市众多，北京、天津、济南、郑州都在这片平原上。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 燕山以南、太行山以东，直到淮河一带 |\n| 面积 | 约 30 万平方千米，中国第二大平原 |\n| 形成 | 黄河、海河、淮河、滦河等冲积 |\n| 土壤 | 棕壤、潮土，黄河故道一带多沙土 |\n| 气候 | 温带季风气候，夏季高温多雨，冬季寒冷干燥 |\n| 熟制 | 两年三熟或一年两熟 |\n\n## 黄河塑造的平原\n黄河从中游 [[geo-loess|黄土高原]] 带走大量泥沙，进入下游后地势变平、流速减慢，泥沙沉积下来，一年年把平原向东推进。黄河河床也因泥沙淤积不断抬高，形成著名的「**地上河**」，见 [[geo-yellow-river|黄河]]。\n\n## 三个老问题\n| 问题 | 原因 | 治理方向 |\n|---|---|---|\n| **春旱** | 春季气温回升快、蒸发强，但雨季未到，冬小麦返青需水多 | 节水灌溉、跨流域调水（南水北调） |\n| **盐碱化** | 地势低平、地下水位高，蒸发强使盐分在地表积聚 | 排灌结合、改良土壤 |\n| **洪涝** | 降水集中夏季，河道排洪能力不足 | 修堤、疏浚河道、水库调蓄 |\n\n## 人口与城市\n华北平原地形平坦、交通便利，历史上就是政治和文化中心区。北京是我国首都，天津是重要港口城市，四个直辖市中有两个在这里，见 [[geo-china-municipalities|直辖市]]。\n\n## 相关知识点\n- 三大平原比较，见 [[geo-china-plains|中国三大平原]]。\n- 春旱与水资源调配，见 [[geo-hydrology|水文地理学]]。\n- 人地协调与生态治理，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-loess",
+        "geo-yellow-river",
+        "geo-china-municipalities",
+        "geo-china-plains",
+        "geo-hydrology",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-loess": "黄土高原",
+        "geo-yellow-river": "黄河",
+        "geo-china-municipalities": "直辖市",
+        "geo-china-plains": "中国三大平原",
+        "geo-hydrology": "水文地理学",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-china-municipalities",
+        "geo-china-plains",
+        "geo-china-relief",
+        "geo-yellow-river"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "geo-environmental",
       "title": "环境地理学",
       "subject": "geography",
@@ -6982,18 +7142,29 @@
       "backlinks": [
         "geo-3s",
         "geo-biogeo",
+        "geo-china-lakes",
+        "geo-china-plains",
         "geo-climate",
         "geo-cross",
         "geo-gisci",
         "geo-hydrology",
         "geo-index",
+        "geo-inner-mongolia",
+        "geo-loess",
         "geo-natural",
+        "geo-north-plain",
+        "geo-northeast-plain",
         "geo-paleo",
+        "geo-pearl-river",
         "geo-political",
+        "geo-poyang-lake",
+        "geo-qaidam-basin",
+        "geo-qinghai-lake",
         "geo-rs",
         "geo-settlement",
         "geo-soil",
-        "geo-synthesis"
+        "geo-synthesis",
+        "geo-yangtze-plain"
       ],
       "usedBy": {
         "questions": [
@@ -7003,6 +7174,103 @@
           "地理常识",
           "地理常识",
           "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-yellow-river",
+      "title": "黄河",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "河流",
+        "地上河"
+      ],
+      "aliases": [
+        "黄河",
+        "母亲河"
+      ],
+      "links": [],
+      "body": "黄河全长约 **5464 千米**，是我国**第二长河**。它发源于青藏高原的巴颜喀拉山脉，流经 9 个省级行政区，注入**渤海**。黄河是中华文明的重要发源地，被称为「**母亲河**」。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 长度 | 约 5464 千米，中国第二长河 |\n| 源头 | 青藏高原巴颜喀拉山脉 |\n| 注入 | 渤海 |\n| 流经省区 | 青海、四川、甘肃、宁夏、内蒙古、山西、陕西、河南、山东 |\n| 上中下游分界 | 河口（内蒙古）、桃花峪（河南） |\n| 主要支流 | 渭河、汾河、洮河、湟水 |\n\n## 世界之最：含沙量最大\n黄河中游流经 [[geo-loess|黄土高原]]，那里土质疏松、植被稀少，夏季暴雨把大量泥沙冲进河里。黄河因此成为**世界上含沙量最大的河流**，河水呈黄色，也由此得名。\n\n## 下游为什么成了「地上河」\n1. 黄河携带大量泥沙进入下游 [[geo-north-plain|华北平原]]。\n2. 地势变平、流速减慢，泥沙大量沉积在河床。\n3. 河床一年年抬高，两岸不断加高堤坝。\n4. 最后河床高出两岸地面，形成「**地上河**」（悬河）。\n\n> 地上河一旦决口，洪水会直接俯冲下游平原，危害极大。所以黄河治理的关键在**中游水土保持**——把泥沙拦在黄土高原，而不是只靠下游加堤。\n\n## 治理与开发\n| 河段 | 主要措施 |\n|---|---|\n| 上游 | 保护源头生态，合理用水，建设水电站 |\n| 中游 | 植树种草、修梯田、打坝淤地，减少泥沙 |\n| 下游 | 加固堤防、疏浚河道、建设分洪蓄洪工程 |\n\n**小浪底水利枢纽**是黄河上最大的水利工程，防洪、防凌、减淤、供水、灌溉、发电兼备。同时实行**全流域水量统一调度**，避免下游断流。水量调度与水循环见 [[geo-hydrology|水文地理学]]。\n\n## 相关知识点\n- 黄土高原的水土流失，见 [[geo-loess|黄土高原]]。\n- 含沙量与水文特征，见 [[geo-china-rivers|中国河流]]。\n- 与长江的对比，见 [[geo-yangtze|长江]]。\n- 与历史地理的关联，见 [[geo-historical|历史地理学]]。",
+      "outlinks": [
+        "geo-loess",
+        "geo-north-plain",
+        "geo-hydrology",
+        "geo-china-rivers",
+        "geo-yangtze",
+        "geo-historical"
+      ],
+      "linkLabels": {
+        "geo-loess": "黄土高原",
+        "geo-north-plain": "华北平原",
+        "geo-hydrology": "水文地理学",
+        "geo-china-rivers": "中国河流",
+        "geo-yangtze": "长江",
+        "geo-historical": "历史地理学"
+      },
+      "backlinks": [
+        "geo-china-rivers",
+        "geo-loess",
+        "geo-north-plain",
+        "geo-qinghai-tibet",
+        "geo-tarim-river"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-loess",
+      "title": "黄土高原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "高原",
+        "水土流失"
+      ],
+      "aliases": [
+        "黄土",
+        "千沟万壑"
+      ],
+      "links": [],
+      "body": "黄土高原位于我国中部偏北，平均海拔 **1000～2000 米**，是世界上**黄土分布最广、厚度最大**的地区。它的标志性外貌是「**千沟万壑、支离破碎**」。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 范围 | 山西、陕西大部，甘肃、宁夏、河南、内蒙古部分地区 |\n| 海拔 | 平均 1000～2000 米 |\n| 地貌 | 黄土塬、黄土梁、黄土峁；沟壑密布 |\n| 气候 | 温带季风气候向温带大陆性气候过渡，降水集中夏季且多暴雨 |\n| 河流 | 黄河中游流经这里，携带大量泥沙 |\n\n## 黄土从哪来\n主流观点是「**风成说**」：中亚、蒙古高原一带的荒漠戈壁，吹起细小的粉尘，向东搬运时遇到太行山、秦岭阻挡，逐渐堆积，形成厚厚的黄土层。黄土土质疏松、垂直节理发育，一遇暴雨就容易被冲走。\n\n## 为什么千沟万壑\n把原因分成两类，最好记：\n\n| 类型 | 具体原因 |\n|---|---|\n| 自然原因 | 土质疏松；降水集中且多暴雨；地表缺少植被保护；坡度较大 |\n| 人为原因 | 历史上过度开垦、过度放牧、乱砍滥伐、采矿修路破坏地表 |\n\n结果就是**水土流失**：每年大量泥沙被冲进黄河，使黄河成为世界上含沙量最大的河流，见 [[geo-yellow-river|黄河]]。\n\n## 塬、梁、峁怎么分\n| 名称 | 样子 | 记忆 |\n|---|---|---|\n| 黄土塬 | 顶面平坦的黄土高地 | 「塬」像原，平 |\n| 黄土梁 | 长条状的高地 | 「梁」像房梁，长 |\n| 黄土峁 | 孤立的馒头状土丘 | 「峁」像帽，圆 |\n\n## 治理办法\n- **生物措施**：植树种草，恢复植被。\n- **工程措施**：修梯田、打坝淤地、修建小型水库。\n- **合理安排生产**：陡坡退耕还林还草，控制放牧数量。\n- 治理的核心是先**保住水土**，再谈增产。这类人地协调问题见 [[geo-environmental|环境地理学]]。\n\n## 相关知识点\n- 四大高原的整体比较，见 [[geo-china-plateaus|中国四大高原]]。\n- 土壤形成与侵蚀，见 [[geo-soil|土壤地理学]]。\n- 窑洞这种民居怎样适应黄土，见 [[geo-settlement|聚落地理学]]。",
+      "outlinks": [
+        "geo-yellow-river",
+        "geo-environmental",
+        "geo-china-plateaus",
+        "geo-soil",
+        "geo-settlement"
+      ],
+      "linkLabels": {
+        "geo-yellow-river": "黄河",
+        "geo-environmental": "环境地理学",
+        "geo-china-plateaus": "中国四大高原",
+        "geo-soil": "土壤地理学",
+        "geo-settlement": "聚落地理学"
+      },
+      "backlinks": [
+        "geo-china-plateaus",
+        "geo-north-plain",
+        "geo-yellow-river"
+      ],
+      "usedBy": {
+        "questions": [
           "地理常识",
           "地理常识",
           "地理常识",
@@ -7093,6 +7361,7 @@
         "geo-gis": "地理信息系统（GIS）"
       },
       "backlinks": [
+        "geo-china-sar",
         "geo-gis",
         "geo-human",
         "geo-index",
@@ -7151,13 +7420,23 @@
         "geo-environmental": "环境地理学"
       },
       "backlinks": [
+        "geo-china-admin",
+        "geo-china-municipalities",
+        "geo-china-plains",
+        "geo-china-sar",
         "geo-economic",
         "geo-gis",
         "geo-human",
         "geo-index",
+        "geo-loess",
+        "geo-pearl-river",
         "geo-population",
         "geo-regional",
-        "geo-social"
+        "geo-sichuan-basin",
+        "geo-social",
+        "geo-yangtze-plain",
+        "geo-yangtze",
+        "geo-yunnan-guizhou"
       ],
       "usedBy": {
         "questions": [
@@ -7215,7 +7494,8 @@
         "geo-environmental",
         "geo-index",
         "geo-paleo",
-        "geo-region"
+        "geo-region",
+        "geo-yellow-river"
       ],
       "usedBy": {
         "questions": [
@@ -7260,9 +7540,11 @@
         "geo-gis": "地理信息系统（GIS）"
       },
       "backlinks": [
+        "geo-china-autonomous-regions",
         "geo-cultural",
         "geo-human",
-        "geo-index"
+        "geo-index",
+        "geo-yunnan-guizhou"
       ],
       "usedBy": {
         "questions": [
@@ -7272,6 +7554,92 @@
           "地理常识",
           "地理常识",
           "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-inner-mongolia",
+      "title": "内蒙古高原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "高原",
+        "草原"
+      ],
+      "aliases": [
+        "内蒙古",
+        "第二大高原"
+      ],
+      "links": [],
+      "body": "内蒙古高原位于我国北部，平均海拔 **1000～1500 米**，是我国**第二大高原**。它最大的特点是「**平**」——地面平坦开阔，一望无际，许多地方看不到明显的山峰。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 范围 | 主要在内蒙古自治区，延伸到甘肃、宁夏、河北北部 |\n| 海拔 | 平均 1000～1500 米，地势由东向西缓缓降低 |\n| 地貌 | 地面平坦，东部多草原，西部多荒漠、戈壁 |\n| 气候 | 温带大陆性气候，降水自东向西减少 |\n| 产业 | 畜牧业为主，东部有农田，矿产丰富 |\n\n## 为什么这么平\n内蒙古高原形成年代久远，长期受**风力侵蚀**和流水搬运，地表被一点点削平、磨低。它不像青藏高原那样年轻、还在隆升，所以顶面平缓。外力作用如何塑造地表，见 [[geo-geomorph|地貌学]]。\n\n## 从东到西的变化\n- **东部**：离海较近，降水较多，是典型的温带草原，「天苍苍，野茫茫，风吹草低见牛羊」写的就是这里。\n- **中部**：降水减少，草原变稀疏。\n- **西部**：深居内陆，降水极少，出现戈壁和沙漠。\n\n这种「同一片高原、东西不一样」的现象，本质是**水分条件的地域分异**，见 [[geo-synthesis|综合自然地理学]]。\n\n## 人和草原\n- 传统生产方式是**游牧**：随季节和草场情况迁移放牧。\n- 过度放牧会造成草场退化、土地荒漠化，所以现在实行**草场承包、轮牧休牧、退牧还草**。\n- 辽阔平坦的地形也便于交通和城市建设。荒漠化的机制与治理，见 [[geo-environmental|环境地理学]]。\n\n## 相关知识点\n- 四大高原的整体比较，见 [[geo-china-plateaus|中国四大高原]]。\n- 行政区划上属于自治区，见 [[geo-china-autonomous-regions|自治区]]。\n- 地势阶梯位置，见 [[geo-china-relief|中国地势与地形总览]]。",
+      "outlinks": [
+        "geo-geomorph",
+        "geo-synthesis",
+        "geo-environmental",
+        "geo-china-plateaus",
+        "geo-china-autonomous-regions",
+        "geo-china-relief"
+      ],
+      "linkLabels": {
+        "geo-geomorph": "地貌学",
+        "geo-synthesis": "综合自然地理学",
+        "geo-environmental": "环境地理学",
+        "geo-china-plateaus": "中国四大高原",
+        "geo-china-autonomous-regions": "自治区",
+        "geo-china-relief": "中国地势与地形总览"
+      },
+      "backlinks": [
+        "geo-china-autonomous-regions",
+        "geo-china-plateaus",
+        "geo-china-relief"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-poyang-lake",
+      "title": "鄱阳湖",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "湖泊",
+        "淡水湖"
+      ],
+      "aliases": [
+        "鄱阳湖",
+        "第一大淡水湖"
+      ],
+      "links": [],
+      "body": "鄱阳湖（「鄱」读 pó）位于江西省北部、长江中下游南岸，是我国**面积最大的淡水湖**，也是长江流域重要的吞吐型湖泊。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 江西省北部，长江中游南岸 |\n| 面积 | 丰水期约 3000 多平方千米，中国第一大淡水湖 |\n| 类型 | 淡水湖、吞吐型湖泊 |\n| 水系 | 接纳赣江、抚河、信江、饶河、修水五大河流 |\n\n## 「高水是湖，低水是河」\n鄱阳湖的水位季节变化极大：\n- **汛期（夏季）**：长江水位上涨，湖水受顶托甚至倒灌，湖面开阔，一片汪洋。\n- **枯水期（冬季）**：水位下降，湖面缩小，水道纵横，呈现出「低水似河」的景观，大片滩涂和草洲露出水面。\n\n这种随季节「变身」的现象，叫做**吞吐型湖泊**的典型特征，与长江的水位变化直接相关，见 [[geo-yangtze|长江]]。\n\n## 生态价值\n- **候鸟天堂**：每年冬季，大批白鹤、天鹅等候鸟来此越冬，鄱阳湖是重要的国际湿地保护区。\n- **鱼类资源**：淡水渔业发达。\n- **调蓄洪水**：在长江汛期分洪蓄洪，减轻下游防洪压力。\n\n## 需要关注的问题\n- 湖区围垦、过度捕捞曾破坏湿地生态，现已实施**退田还湖、禁渔**等措施。\n- 极端干旱年份湖面大幅缩小，影响生态与供水，需加强水资源调度。湿地保护见 [[geo-environmental|环境地理学]]。\n\n## 相关知识点\n- 淡水湖与咸水湖的区别，见 [[geo-china-lakes|中国湖泊]]。\n- 所在的平原，见 [[geo-yangtze-plain|长江中下游平原]]。\n- 行政区划上属于江西省，见 [[geo-china-provinces|省]]。",
+      "outlinks": [
+        "geo-yangtze",
+        "geo-environmental",
+        "geo-china-lakes",
+        "geo-yangtze-plain",
+        "geo-china-provinces"
+      ],
+      "linkLabels": {
+        "geo-yangtze": "长江",
+        "geo-environmental": "环境地理学",
+        "geo-china-lakes": "中国湖泊",
+        "geo-yangtze-plain": "长江中下游平原",
+        "geo-china-provinces": "省"
+      },
+      "backlinks": [
+        "geo-china-lakes"
+      ],
+      "usedBy": {
+        "questions": [
           "地理常识"
         ],
         "words": []
@@ -7313,12 +7681,18 @@
       },
       "backlinks": [
         "geo-biogeo",
+        "geo-china-basins",
+        "geo-china-relief",
+        "geo-china-rivers",
+        "geo-china",
         "geo-economic",
         "geo-geomorph",
         "geo-hydrology",
         "geo-index",
         "geo-natural",
+        "geo-pearl-river",
         "geo-population",
+        "geo-sichuan-basin",
         "geo-soil",
         "geo-tourism"
       ],
@@ -7345,6 +7719,101 @@
           "地理常识",
           "地理常识",
           "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-qinghai-tibet",
+      "title": "青藏高原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "高原",
+        "第一级阶梯"
+      ],
+      "aliases": [
+        "世界屋脊",
+        "青藏"
+      ],
+      "links": [],
+      "body": "青藏高原（「藏」读 zàng）位于我国西南部，平均海拔 **4000 米以上**，是世界上**最高**的高原，被称为「**世界屋脊**」「**第三极**」。它是我国地势第一级阶梯的主体。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 范围 | 主要包括西藏自治区、青海省全部及四川、云南、甘肃、新疆部分地区 |\n| 海拔 | 平均 4000 米以上，许多山峰超过 7000 米 |\n| 地貌 | 雪山连绵、冰川广布，高原内部相对平缓，边缘被河流切成深谷 |\n| 气候 | 高寒，空气稀薄，日照强、昼夜温差大 |\n| 河流 | 长江、黄河、雅鲁藏布江等大河的发源地 |\n\n## 为什么这么高\n青藏高原是印度洋板块向北挤压亚欧板块、地壳不断隆升形成的，至今仍在缓慢抬升。它年轻、抬升快，所以保留着完整的高原面和大片冰川。板块运动的基本原理见 [[geo-geomorph|地貌学]]。\n\n## 高寒带来的连锁反应\n1. **气温低**：海拔每升高 1000 米，气温大约下降 6℃。所以高原上雪山、冰川多，很多地方终年积雪。\n2. **空气稀薄**：氧气少，人容易高原反应；但大气对太阳辐射的削弱少，日照特别强，西藏许多城市因此有「日光城」之称。\n3. **农业特殊**：农耕主要分布在海拔较低、热量较好的**河谷地带**（如雅鲁藏布江谷地），作物以青稞、小麦为主；广大牧区放养牦牛、藏绵羊。这种「随时间与高度变化的垂直带」属于 [[geo-synthesis|综合自然地理学]] 里的地域分异。\n4. **人口稀少**：高寒缺氧、交通不便，人口密度远低于东部平原，见 [[geo-population|人口地理学]]。\n\n## 相关知识点\n- 四大高原的整体比较，见 [[geo-china-plateaus|中国四大高原]]。\n- 长江、黄河的源头都在这一带，见 [[geo-yangtze|长江]]、[[geo-yellow-river|黄河]]。\n- 我国面积最大的湖泊也在高原上，见 [[geo-qinghai-lake|青海湖]]。\n- 高原与周边区域的差异，见 [[geo-regional|区域地理学（案例与方法）]]。",
+      "outlinks": [
+        "geo-geomorph",
+        "geo-synthesis",
+        "geo-population",
+        "geo-china-plateaus",
+        "geo-yangtze",
+        "geo-yellow-river",
+        "geo-qinghai-lake",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-geomorph": "地貌学",
+        "geo-synthesis": "综合自然地理学",
+        "geo-population": "人口地理学",
+        "geo-china-plateaus": "中国四大高原",
+        "geo-yangtze": "长江",
+        "geo-yellow-river": "黄河",
+        "geo-qinghai-lake": "青海湖",
+        "geo-regional": "区域地理学（案例与方法）"
+      },
+      "backlinks": [
+        "geo-china-autonomous-regions",
+        "geo-china-plateaus",
+        "geo-china-relief",
+        "geo-qinghai-lake",
+        "geo-yangtze"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-qinghai-lake",
+      "title": "青海湖",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "湖泊",
+        "咸水湖"
+      ],
+      "aliases": [
+        "青海湖",
+        "最大湖泊"
+      ],
+      "links": [],
+      "body": "青海湖位于青海省东北部，面积约 **4600 多平方千米**，是我国**面积最大的湖泊**，也是**最大的咸水湖**和**最大的内陆湖**。它坐落在青藏高原上，湖水湛蓝，四周是草原和雪山。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 青海省东北部，青藏高原上 |\n| 面积 | 约 4600 多平方千米，中国第一大湖 |\n| 类型 | 咸水湖、内陆湖 |\n| 海拔 | 约 3200 米 |\n| 补给 | 周围高山冰雪融水和河流 |\n\n## 为什么是咸水湖\n青海湖四周有几十条河流注入，但**没有外流河口**——湖水只进不出。水分不断蒸发，盐分留在湖里，日积月累就变成了咸水湖。湖水不能饮用，也不适合灌溉。咸淡水湖的判据见 [[geo-china-lakes|中国湖泊]]。\n\n## 高原上的湖\n青海湖地处 [[geo-qinghai-tibet|青藏高原]] 东北缘，海拔约 3200 米，夏季气候凉爽，是著名的避暑和旅游地。湖中的鸟岛是候鸟聚集地，每年春夏有大批斑头雁、棕头鸥在此繁殖，是重要的湿地生态系统。\n\n## 面积在变化\n青海湖面积受气候和人类活动影响，曾一度缩小。随着生态保护力度加大——退牧还草、封湖育鱼、节水灌溉——湖面近年来持续扩大。这提醒我们：内陆湖面积是区域生态环境变化的**指示器**。人地协调见 [[geo-environmental|环境地理学]]。\n\n## 相关知识点\n- 中国湖泊的分类，见 [[geo-china-lakes|中国湖泊]]。\n- 所在的高原，见 [[geo-qinghai-tibet|青藏高原]]。\n- 同一省份的柴达木盆地，见 [[geo-qaidam-basin|柴达木盆地]]。",
+      "outlinks": [
+        "geo-china-lakes",
+        "geo-qinghai-tibet",
+        "geo-environmental",
+        "geo-qaidam-basin"
+      ],
+      "linkLabels": {
+        "geo-china-lakes": "中国湖泊",
+        "geo-qinghai-tibet": "青藏高原",
+        "geo-environmental": "环境地理学",
+        "geo-qaidam-basin": "柴达木盆地"
+      },
+      "backlinks": [
+        "geo-china-lakes",
+        "geo-qaidam-basin",
+        "geo-qinghai-tibet"
+      ],
+      "usedBy": {
+        "questions": [
           "地理常识"
         ],
         "words": []
@@ -7383,6 +7852,8 @@
         "geo-cartography": "地图学"
       },
       "backlinks": [
+        "geo-china-admin",
+        "geo-china",
         "geo-cross",
         "geo-environmental",
         "geo-gisci",
@@ -7444,13 +7915,24 @@
         "geo-gis": "地理信息系统（GIS）"
       },
       "backlinks": [
+        "geo-china-basins",
+        "geo-china-municipalities",
+        "geo-china-relief",
+        "geo-china-sar",
+        "geo-china",
         "geo-cultural",
         "geo-geomorph",
         "geo-human",
         "geo-hydrology",
         "geo-index",
         "geo-political",
-        "geo-synthesis"
+        "geo-qinghai-tibet",
+        "geo-synthesis",
+        "geo-tarim-basin",
+        "geo-tarim-river",
+        "geo-yangtze-plain",
+        "geo-yangtze",
+        "geo-yunnan-guizhou"
       ],
       "usedBy": {
         "questions": [
@@ -7565,11 +8047,15 @@
         "geo-social": "社会地理学"
       },
       "backlinks": [
+        "geo-china-plains",
         "geo-economic",
         "geo-gis",
         "geo-human",
         "geo-index",
+        "geo-northeast-plain",
+        "geo-qinghai-tibet",
         "geo-settlement",
+        "geo-sichuan-basin",
         "geo-social"
       ],
       "usedBy": {
@@ -7774,13 +8260,26 @@
         "geo-regional": "区域地理学"
       },
       "backlinks": [
+        "geo-china-basins",
+        "geo-china-lakes",
+        "geo-china-rivers",
+        "geo-china",
         "geo-climate",
         "geo-geomorph",
         "geo-historical",
         "geo-index",
+        "geo-junggar-basin",
         "geo-natural",
+        "geo-north-plain",
+        "geo-pearl-river",
         "geo-regional",
-        "geo-soil"
+        "geo-sichuan-basin",
+        "geo-soil",
+        "geo-tarim-basin",
+        "geo-tarim-river",
+        "geo-yangtze-plain",
+        "geo-yangtze",
+        "geo-yellow-river"
       ],
       "usedBy": {
         "questions": [
@@ -7800,6 +8299,146 @@
           "地理常识",
           "地理常识",
           "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-sichuan-basin",
+      "title": "四川盆地",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "盆地",
+        "紫色土"
+      ],
+      "aliases": [
+        "四川盆地",
+        "紫色盆地",
+        "天府之国"
+      ],
+      "links": [],
+      "body": "四川盆地位于四川东部和重庆，是我国四大盆地中**最湿润**的一个。这里的岩石和土壤多呈紫色，所以有「**紫色盆地**」之称；盆地西部的成都平原农业发达，自古有「**天府之国**」的美誉。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 四川东部、重庆大部 |\n| 面积 | 约 26 万平方千米 |\n| 海拔 | 盆地底部约 200～700 米 |\n| 气候 | 亚热带季风气候，温暖湿润，多云雾，日照少 |\n| 土壤 | 紫色土，富含养分，比较肥沃 |\n| 河流 | 长江及其支流岷江、嘉陵江、乌江等 |\n\n## 为什么湿润又少日照\n盆地四周被山地和高原包围，北面的秦岭、大巴山挡住冬季冷空气，所以**冬天比同纬度地区温暖**；同时水汽进入后不容易散出去，空气湿度大、云雾多，**年日照时数在全国属于最少之列**。民谚「蜀犬吠日」说的就是狗看到太阳都要叫——因为太阳少见。降水与气候类型见 [[geo-climate|气候与气象学]]。\n\n## 紫色土和天府之国\n- 盆地内广泛分布紫红色砂岩、页岩，风化后形成的**紫色土**富含磷、钾等养分，比较肥沃。\n- 西部**成都平原**由岷江等河流冲积而成，地势平坦、水源充足，加上古老的**都江堰**水利工程，旱涝保收，故称「天府之国」。\n\n## 人口与城市\n- 盆地内部人口稠密、城市密集，成都和重庆是两大核心城市。\n- 人口与城市的分布规律，见 [[geo-population|人口地理学]]、[[geo-settlement|聚落地理学]]。\n\n## 相关知识点\n- 四大盆地比较，见 [[geo-china-basins|中国四大盆地]]。\n- 都江堰这类水利工程，见 [[geo-hydrology|水文地理学]]。\n- 与长江上游的关系，见 [[geo-yangtze|长江]]。",
+      "outlinks": [
+        "geo-climate",
+        "geo-population",
+        "geo-settlement",
+        "geo-china-basins",
+        "geo-hydrology",
+        "geo-yangtze"
+      ],
+      "linkLabels": {
+        "geo-climate": "气候与气象学",
+        "geo-population": "人口地理学",
+        "geo-settlement": "聚落地理学",
+        "geo-china-basins": "中国四大盆地",
+        "geo-hydrology": "水文地理学",
+        "geo-yangtze": "长江"
+      },
+      "backlinks": [
+        "geo-china-basins",
+        "geo-china-municipalities",
+        "geo-china-relief"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-tarim-river",
+      "title": "塔里木河",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "河流",
+        "内流河"
+      ],
+      "aliases": [
+        "塔里木河",
+        "最长内流河"
+      ],
+      "links": [],
+      "body": "塔里木河位于新疆塔里木盆地北部，全长约 **2100 千米**，是我国**最长的内流河**。它不流入海洋，而是消失在沙漠之中——这正是内流河最典型的特征。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 长度 | 约 2100 千米，中国最长内流河 |\n| 位置 | 新疆塔里木盆地北部 |\n| 水源 | 天山、昆仑山等高山冰雪融水 |\n| 终点 | 台特玛湖一带（下游曾长期断流） |\n| 类型 | 内流河 |\n\n## 和长江黄河有什么不同\n| 对比项 | 塔里木河 | [[geo-yangtze|长江]]、[[geo-yellow-river|黄河]] |\n|---|---|---|\n| 是否入海 | 否，内流河 | 是，外流河 |\n| 主要补给 | 高山冰雪融水 | 雨水 |\n| 水量变化 | 夏季最大，冬季常断流 | 夏季汛期，冬季枯水 |\n| 决定水量的因素 | 气温高低（影响融雪） | 降水量多少 |\n\n> 记住这条差别：内流河的水量跟着**气温**走——天越热、雪化得越多、河水越涨；外流河的水量跟着**下雨**走。\n\n## 为什么说它是「生命之河」\n塔里木盆地极端干旱，年降水极少。塔里木河及其支流滋养了沿岸的绿洲，胡杨林依水而生，人口、城镇和农田沿河分布。没有这条河，盆地边缘的绿洲就无法存在。绿洲生态见 [[geo-tarim-basin|塔里木盆地]]。\n\n## 存在的问题\n- **下游断流**：上中游大量引水灌溉，导致下游河道长期断流、胡杨林枯萎、地下水位下降。\n- **生态输水**：从 2000 年起实施下游生态输水工程，让干涸的河道重新有水，下游植被逐步恢复。\n- **节水**：推广滴灌等节水技术，控制灌溉规模，才能兼顾生产与生态。\n\n## 相关知识点\n- 内外流河的划分，见 [[geo-china-rivers|中国河流]]。\n- 冰雪融水补给与水循环，见 [[geo-hydrology|水文地理学]]。\n- 干旱区的绿洲与荒漠化，见 [[geo-regional|区域地理学（案例与方法）]]。",
+      "outlinks": [
+        "geo-yangtze",
+        "geo-yellow-river",
+        "geo-tarim-basin",
+        "geo-china-rivers",
+        "geo-hydrology",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-yangtze": "长江",
+        "geo-yellow-river": "黄河",
+        "geo-tarim-basin": "塔里木盆地",
+        "geo-china-rivers": "中国河流",
+        "geo-hydrology": "水文地理学",
+        "geo-regional": "区域地理学（案例与方法）"
+      },
+      "backlinks": [
+        "geo-china-rivers",
+        "geo-tarim-basin"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-tarim-basin",
+      "title": "塔里木盆地",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "盆地",
+        "干旱区"
+      ],
+      "aliases": [
+        "塔里木",
+        "塔克拉玛干"
+      ],
+      "links": [],
+      "body": "塔里木盆地（「塔里木」读 tǎ lǐ mù）位于新疆南部，是我国**面积最大的盆地**。它深居内陆、极端干旱，盆地中心是**塔克拉玛干沙漠**——中国最大的沙漠，边缘则靠高山冰雪融水形成一串绿洲。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 新疆南部，天山山脉与昆仑山脉之间 |\n| 面积 | 约 53 万平方千米，中国第一大盆地 |\n| 地貌 | 环状分布：高山 → 山麓冲积扇 → 绿洲 → 沙漠 |\n| 气候 | 温带大陆性干旱气候，降水极少，蒸发极强 |\n| 河流 | 塔里木河，中国最长的内流河 |\n\n## 环状结构：从山到沙漠\n从盆地边缘往中心走，会依次看到：\n1. **高山**：天山、昆仑山，山顶有冰川和积雪。\n2. **山麓冲积扇**：河流出山口后流速变慢，泥沙堆积成扇形地带。\n3. **绿洲**：有冰雪融水灌溉，是人口、城镇和农田集中的地方。\n4. **沙漠**：塔克拉玛干沙漠，流动沙丘广布，被称为「死亡之海」。\n\n> 这个「同心圆」是干旱区最典型的景观格局：水在哪里，人和城市就在哪里。\n\n## 水从哪来\n盆地本身几乎不下雨，水源主要靠周围高山的**冰雪融水**。夏季气温高、融水多，河流水量最大；冬季气温低，许多河流断流。这种以冰雪融水补给为主的河流，见 [[geo-hydrology|水文地理学]]。\n\n## 人和资源\n- **绿洲农业**：棉花、瓜果（葡萄、哈密瓜）品质好，因为日照强、昼夜温差大，利于糖分积累。\n- **能源**：石油、天然气储量丰富，「西气东输」工程把这里的天然气输送到东部。\n- **生态约束**：水资源极其有限，过度开垦会导致河流下游断流、绿洲萎缩、荒漠化加剧。治理思路是「以水定地、节水灌溉、生态输水」。\n\n## 相关知识点\n- 四大盆地比较，见 [[geo-china-basins|中国四大盆地]]。\n- 绿洲与荒漠化的完整案例，见 [[geo-regional|区域地理学（案例与方法）]]。\n- 最长内流河，见 [[geo-tarim-river|塔里木河]]。\n- 干旱区的行政归属，见 [[geo-china-autonomous-regions|自治区]]。",
+      "outlinks": [
+        "geo-hydrology",
+        "geo-china-basins",
+        "geo-regional",
+        "geo-tarim-river",
+        "geo-china-autonomous-regions"
+      ],
+      "linkLabels": {
+        "geo-hydrology": "水文地理学",
+        "geo-china-basins": "中国四大盆地",
+        "geo-regional": "区域地理学（案例与方法）",
+        "geo-tarim-river": "塔里木河",
+        "geo-china-autonomous-regions": "自治区"
+      },
+      "backlinks": [
+        "geo-china-autonomous-regions",
+        "geo-china-basins",
+        "geo-china-relief",
+        "geo-junggar-basin",
+        "geo-tarim-river"
+      ],
+      "usedBy": {
+        "questions": [
           "地理常识",
           "地理常识",
           "地理常识",
@@ -7843,9 +8482,12 @@
       },
       "backlinks": [
         "geo-biogeo",
+        "geo-china-plateaus",
         "geo-climate",
         "geo-index",
+        "geo-loess",
         "geo-natural",
+        "geo-northeast-plain",
         "geo-paleo",
         "geo-regional"
       ],
@@ -7894,6 +8536,7 @@
         "geo-tourism": "旅游地理学"
       },
       "backlinks": [
+        "geo-china-autonomous-regions",
         "geo-human",
         "geo-index",
         "geo-social",
@@ -7974,6 +8617,146 @@
       }
     },
     {
+      "id": "geo-yunnan-guizhou",
+      "title": "云贵高原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "高原",
+        "喀斯特"
+      ],
+      "aliases": [
+        "云贵",
+        "岩溶高原"
+      ],
+      "links": [],
+      "body": "云贵高原位于我国西南部，平均海拔 **1000～2000 米**，地势**崎岖不平**。这里石灰岩广布，被雨水溶蚀出溶洞、石林、天坑等奇特地貌，是著名的**喀斯特（岩溶）地貌**区。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 范围 | 云南东部、贵州大部，扩展到广西、四川、湖南西部 |\n| 海拔 | 平均 1000～2000 米，地势西北高、东南低 |\n| 地貌 | 石灰岩广布，地面崎岖，多溶洞、石林、峰林、天坑 |\n| 气候 | 亚热带季风气候，温暖湿润，降水丰富 |\n| 农业 | 平地少，耕地集中在山间小盆地——「坝子」 |\n\n## 石灰岩为什么长出奇怪的山\n石灰岩的主要成分是碳酸钙，遇到含二氧化碳的水会被**溶解**带走。雨水沿着岩石裂缝不断溶蚀，裂缝变宽变深，就形成石林、峰林；地下被溶空就形成溶洞，洞顶塌落还会形成天坑。这种作用叫**岩溶作用**，属于流水侵蚀地貌的一种，见 [[geo-geomorph|地貌学]]。\n\n> 喀斯特地区地表水容易漏进地下暗河，所以地面常常缺水；但地下水丰富，溶洞里发育着石钟乳、石笋、石柱。\n\n## 崎岖带来的影响\n| 方面 | 表现 |\n|---|---|\n| 交通 | 山高谷深，修路架桥难度大、成本高，过去有「地无三里平」的说法 |\n| 耕地 | 平地少且零碎，主要分布在「坝子」里 |\n| 水能 | 河流落差大，水量足，水能资源丰富 |\n| 旅游 | 石林、溶洞、瀑布、少数民族村寨，旅游资源独特 |\n\n## 「坝子」是什么\n山间相对平坦的小盆地叫**坝子**，是云贵高原人口、城镇和农田最集中的地方。昆明、贵阳等城市就建在较大的坝子里。这体现了聚落选址对地形的适应，见 [[geo-settlement|聚落地理学]]。\n\n## 相关知识点\n- 四大高原的整体比较，见 [[geo-china-plateaus|中国四大高原]]。\n- 旅游资源的分布与开发，见 [[geo-tourism|旅游地理学]]。\n- 区域案例里提到的河谷与地形约束，见 [[geo-regional|区域地理学（案例与方法）]]。",
+      "outlinks": [
+        "geo-geomorph",
+        "geo-settlement",
+        "geo-china-plateaus",
+        "geo-tourism",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-geomorph": "地貌学",
+        "geo-settlement": "聚落地理学",
+        "geo-china-plateaus": "中国四大高原",
+        "geo-tourism": "旅游地理学",
+        "geo-regional": "区域地理学（案例与方法）"
+      },
+      "backlinks": [
+        "geo-china-autonomous-regions",
+        "geo-china-plateaus"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-yangtze",
+      "title": "长江",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "河流",
+        "黄金水道"
+      ],
+      "aliases": [
+        "长江",
+        "扬子江"
+      ],
+      "links": [],
+      "body": "长江全长约 **6300 千米**，是我国**第一长河**，也是亚洲第一长河、世界第三长河。它发源于青藏高原的唐古拉山脉，流经 11 个省级行政区，最后注入**东海**。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 长度 | 约 6300 千米，中国第一长河 |\n| 源头 | 青藏高原唐古拉山脉 |\n| 注入 | 东海 |\n| 流经省区 | 青海、西藏、四川、云南、重庆、湖北、湖南、江西、安徽、江苏、上海 |\n| 上中下游分界 | 宜昌（湖北）、湖口（江西） |\n| 主要支流 | 雅砻江、岷江、嘉陵江、乌江、湘江、汉江、赣江 |\n\n## 三段各不同\n| 河段 | 范围 | 特点 | 关键词 |\n|---|---|---|---|\n| 上游 | 源头—宜昌 | 穿行高山峡谷，落差大，水流急 | 水能丰富 |\n| 中游 | 宜昌—湖口 | 河道弯曲，多湖泊支流，水流变缓 | 荆江九曲回肠 |\n| 下游 | 湖口—入海口 | 江面宽阔，水流平缓，地势低平 | 航运发达 |\n\n## 为什么叫「黄金水道」\n- 干支流通航里程长，终年不结冰，四季可通航。\n- 沿岸连接重庆、武汉、南京、上海等重要城市，经济发达、运输需求大。\n- 与铁路、公路联运，是我国内河航运的大动脉。\n\n## 水能与三峡\n上游落差集中，水能蕴藏量极大。**三峡水利枢纽**位于湖北宜昌附近，是世界最大的水利工程之一，具有防洪、发电、航运、供水等综合效益。它的防洪功能对保护下游 [[geo-yangtze-plain|长江中下游平原]] 尤为关键。\n\n## 需要面对的问题\n- **洪涝**：中游河道弯曲、地势低平，汛期泄洪不畅；历史上洪灾频繁。\n- **水污染**：沿江工业和城市密集，污水排放压力大。\n- **生态**：长江十年禁渔，是为了恢复水生生物资源。\n\n## 相关知识点\n- 河流的水文特征与补给，见 [[geo-hydrology|水文地理学]]。\n- 源头所在的高原，见 [[geo-qinghai-tibet|青藏高原]]。\n- 沿岸城市带，见 [[geo-yangtze-plain|长江中下游平原]]、[[geo-settlement|聚落地理学]]。\n- 区域一体化案例，见 [[geo-regional|区域地理学（案例与方法）]]。",
+      "outlinks": [
+        "geo-yangtze-plain",
+        "geo-hydrology",
+        "geo-qinghai-tibet",
+        "geo-settlement",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-yangtze-plain": "长江中下游平原",
+        "geo-hydrology": "水文地理学",
+        "geo-qinghai-tibet": "青藏高原",
+        "geo-settlement": "聚落地理学",
+        "geo-regional": "区域地理学（案例与方法）"
+      },
+      "backlinks": [
+        "geo-china-lakes",
+        "geo-china-rivers",
+        "geo-poyang-lake",
+        "geo-qinghai-tibet",
+        "geo-sichuan-basin",
+        "geo-tarim-river",
+        "geo-yangtze-plain",
+        "geo-yellow-river"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-yangtze-plain",
+      "title": "长江中下游平原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "平原",
+        "水乡"
+      ],
+      "aliases": [
+        "长江中下游平原",
+        "鱼米之乡"
+      ],
+      "links": [],
+      "body": "长江中下游平原沿长江两岸分布，西起巫山以东，东到海边，是我国**第三大平原**。这里地势低平、河湖密布、土壤肥沃，自古就有「**鱼米之乡**」之称，是我国人口和城市最密集的地区之一。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 湖北、湖南、江西、安徽、江苏、浙江、上海沿江地区 |\n| 组成 | 江汉平原、洞庭湖平原、鄱阳湖平原、长江三角洲等 |\n| 面积 | 约 20 万平方千米，中国第三大平原 |\n| 气候 | 亚热带季风气候，雨热同期 |\n| 熟制 | 一年两熟到三熟 |\n| 水系 | 长江干流、太湖、鄱阳湖、洞庭湖等 |\n\n## 为什么叫「鱼米之乡」\n- **米**：水热条件好，以水稻种植为主，产量高。\n- **鱼**：江河湖泊众多，淡水渔业发达，我国主要淡水湖大多在这里，见 [[geo-china-lakes|中国湖泊]]。\n- **水运**：长江被称为「黄金水道」，干支流通航里程长，见 [[geo-yangtze|长江]]。\n\n## 需要注意的问题\n- **洪涝**：地势低平、降水集中、上游来水量大，历史上洪灾频繁。治理靠三峡等水利工程、退田还湖、加固堤防。\n- **水污染**：人口和工业密集，污水排放压力大，需要重点治理，见 [[geo-environmental|环境地理学]]。\n- **土地资源紧张**：城市化占用耕地，需要守住耕地红线。\n\n## 城市与区域\n[[geo-regional|区域地理案例]] 里的长江三角洲就在这片平原上，是我国城镇化率最高、经济最发达的地区之一。上海、南京、杭州、武汉、长沙、南昌等城市沿江分布，形成绵延的城市带。\n\n## 相关知识点\n- 三大平原比较，见 [[geo-china-plains|中国三大平原]]。\n- 长江的水文特征，见 [[geo-yangtze|长江]]、[[geo-hydrology|水文地理学]]。\n- 城市密集区的空间结构，见 [[geo-settlement|聚落地理学]]。",
+      "outlinks": [
+        "geo-china-lakes",
+        "geo-yangtze",
+        "geo-environmental",
+        "geo-regional",
+        "geo-china-plains",
+        "geo-hydrology",
+        "geo-settlement"
+      ],
+      "linkLabels": {
+        "geo-china-lakes": "中国湖泊",
+        "geo-yangtze": "长江",
+        "geo-environmental": "环境地理学",
+        "geo-regional": "区域地理案例",
+        "geo-china-plains": "中国三大平原",
+        "geo-hydrology": "水文地理学",
+        "geo-settlement": "聚落地理学"
+      },
+      "backlinks": [
+        "geo-china-lakes",
+        "geo-china-municipalities",
+        "geo-china-plains",
+        "geo-poyang-lake",
+        "geo-yangtze"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
       "id": "geo-political",
       "title": "政治地理学",
       "subject": "geography",
@@ -8006,6 +8789,10 @@
       },
       "backlinks": [
         "geo-cartography",
+        "geo-china-admin",
+        "geo-china-autonomous-regions",
+        "geo-china-municipalities",
+        "geo-china-sar",
         "geo-human",
         "geo-index"
       ],
@@ -8023,6 +8810,720 @@
           "地理常识",
           "地理常识",
           "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china",
+      "title": "中国地理",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "目录",
+        "章节"
+      ],
+      "aliases": [
+        "中国地理",
+        "中国区域地理"
+      ],
+      "links": [],
+      "body": "这一章把 [[geo-region|区域地理学]] 的方法用在**我们自己的国家**上：先看地势地形，再看江河湖泊，最后看人怎样在这片土地上划分行政区域、安家落户。\n\n一句话记住中国的底子：**西高东低，呈三级阶梯；地形复杂多样，山区面积广大；河流大多自西向东流。**\n\n## 本章学什么\n| 线索 | 核心内容 | 卡片 |\n|---|---|---|\n| 地势地形 | 三级阶梯、四大高原、四大盆地、三大平原 | [[geo-china-relief|中国地势与地形]] |\n| 高原 | 青藏高原、内蒙古高原、黄土高原、云贵高原 | [[geo-china-plateaus|四大高原]] |\n| 盆地 | 塔里木、准噶尔、柴达木、四川 | [[geo-china-basins|四大盆地]] |\n| 平原 | 东北、华北、长江中下游 | [[geo-china-plains|三大平原]] |\n| 河流 | 外流河与内流河、长江、黄河、珠江、塔里木河 | [[geo-china-rivers|中国河流]] |\n| 湖泊 | 青海湖、鄱阳湖与咸水湖/淡水湖之分 | [[geo-china-lakes|中国湖泊]] |\n| 行政区划 | 23 个省、5 个自治区、4 个直辖市、2 个特别行政区 | [[geo-china-admin|中国行政区划]] |\n\n## 三条学习主线\n1. **地形决定走向**：地势西高东低，所以大河大多向东流，沟通了内地与海洋；阶梯交界处落差大，水能资源丰富。\n2. **气候影响人文**：东部季风区雨热同期，适合农耕、人口稠密；西北内陆干旱，绿洲农业和牧业为主，人口稀少。这条分界在 [[geo-regional|区域地理案例]] 里也出现过。\n3. **区划服务治理**：省、自治区、直辖市、特别行政区设置不同，是为了适应不同的历史、民族与治理需要，见 [[geo-china-admin|中国行政区划]]。\n\n## 相关知识点\n- 地形分类与成因的基本原理，见 [[geo-geomorph|地貌学]]。\n- 季风、降水量分布与干湿区，见 [[geo-climate|气候与气象学]]。\n- 内外流河、水循环与补给类型，见 [[geo-hydrology|水文地理学]]。\n- 怎样综合读一个区域的五步法，见 [[geo-regional|区域地理学（案例与方法）]]。",
+      "outlinks": [
+        "geo-region",
+        "geo-china-relief",
+        "geo-china-plateaus",
+        "geo-china-basins",
+        "geo-china-plains",
+        "geo-china-rivers",
+        "geo-china-lakes",
+        "geo-china-admin",
+        "geo-regional",
+        "geo-geomorph",
+        "geo-climate",
+        "geo-hydrology"
+      ],
+      "linkLabels": {
+        "geo-region": "区域地理学",
+        "geo-china-relief": "中国地势与地形",
+        "geo-china-plateaus": "四大高原",
+        "geo-china-basins": "四大盆地",
+        "geo-china-plains": "三大平原",
+        "geo-china-rivers": "中国河流",
+        "geo-china-lakes": "中国湖泊",
+        "geo-china-admin": "中国行政区划",
+        "geo-regional": "区域地理学（案例与方法）",
+        "geo-geomorph": "地貌学",
+        "geo-climate": "气候与气象学",
+        "geo-hydrology": "水文地理学"
+      },
+      "backlinks": [
+        "geo-index"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-relief",
+      "title": "中国地势与地形总览",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "地势",
+        "三级阶梯"
+      ],
+      "aliases": [
+        "三级阶梯",
+        "中国地形"
+      ],
+      "links": [],
+      "body": "中国地形有两个最要紧的特点：**地势西高东低，呈三级阶梯状下降**；**地形复杂多样，山区面积广大**。这两句话解释了我国大河的流向、水能的分布，也解释了人口和城市为什么集中在东部。\n\n## 三级阶梯\n| 阶梯 | 平均海拔 | 主要地形 | 大致范围 |\n|---|---|---|---|\n| 第一级 | 4000 米以上 | 高原、山地 | 青藏高原、柴达木盆地 |\n| 第二级 | 1000～2000 米 | 高原、盆地 | 内蒙古高原、黄土高原、云贵高原、塔里木盆地、准噶尔盆地、四川盆地 |\n| 第三级 | 500 米以下 | 平原、丘陵 | 东北平原、华北平原、长江中下游平原、东南丘陵 |\n\n一、二级阶梯的分界：**昆仑山脉—祁连山脉—横断山脉**。\n二、三级阶梯的分界：**大兴安岭—太行山脉—巫山—雪峰山**。\n\n> 记法：阶梯交界处落差大，河水从高处跌下来，水能最丰富——所以大型水电站常建在这些地方，比如长江上的三峡。\n\n## 地形构成\n| 地形类型 | 占陆地面积 | 代表 |\n|---|---|---|\n| 山地 | 约 33% | 喜马拉雅山脉、天山山脉、秦岭 |\n| 高原 | 约 26% | [[geo-qinghai-tibet|青藏高原]]、[[geo-inner-mongolia|内蒙古高原]] |\n| 盆地 | 约 19% | [[geo-tarim-basin|塔里木盆地]]、[[geo-sichuan-basin|四川盆地]] |\n| 平原 | 约 12% | [[geo-northeast-plain|东北平原]]、[[geo-north-plain|华北平原]] |\n| 丘陵 | 约 10% | 东南丘陵、山东丘陵 |\n\n把山地、丘陵和比较崎岖的高原合起来称作「**山区**」，约占全国陆地面积的三分之二。山区多的好处是矿产、森林、旅游和水能资源丰富；难处是交通不便、耕地少、容易发生滑坡泥石流。\n\n## 地势带来的三个结果\n1. **河流向东流**：大多数河流自西向东注入太平洋，沟通了内陆与海洋，见 [[geo-china-rivers|中国河流]]。\n2. **水能集中在阶梯交界**：落差大的峡谷地段适合建水电站。\n3. **海洋水汽能深入内陆**：东低西高便于海上湿润气流向西推进，在东部形成降水；但走到西北内陆时水汽已经消耗殆尽，所以那里干旱，见 [[geo-climate|气候与气象学]]。\n\n## 相关知识点\n- 五种基本地形的判定标准，见 [[geo-geomorph|地貌学]]。\n- 四大高原逐张看，见 [[geo-china-plateaus|四大高原]]；四大盆地见 [[geo-china-basins|四大盆地]]；三大平原见 [[geo-china-plains|三大平原]]。\n- 区域比较的方法，见 [[geo-regional|区域地理学（案例与方法）]]。",
+      "outlinks": [
+        "geo-qinghai-tibet",
+        "geo-inner-mongolia",
+        "geo-tarim-basin",
+        "geo-sichuan-basin",
+        "geo-northeast-plain",
+        "geo-north-plain",
+        "geo-china-rivers",
+        "geo-climate",
+        "geo-geomorph",
+        "geo-china-plateaus",
+        "geo-china-basins",
+        "geo-china-plains",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-qinghai-tibet": "青藏高原",
+        "geo-inner-mongolia": "内蒙古高原",
+        "geo-tarim-basin": "塔里木盆地",
+        "geo-sichuan-basin": "四川盆地",
+        "geo-northeast-plain": "东北平原",
+        "geo-north-plain": "华北平原",
+        "geo-china-rivers": "中国河流",
+        "geo-climate": "气候与气象学",
+        "geo-geomorph": "地貌学",
+        "geo-china-plateaus": "四大高原",
+        "geo-china-basins": "四大盆地",
+        "geo-china-plains": "三大平原",
+        "geo-regional": "区域地理学（案例与方法）"
+      },
+      "backlinks": [
+        "geo-china-autonomous-regions",
+        "geo-china-basins",
+        "geo-china-plains",
+        "geo-china-plateaus",
+        "geo-china-provinces",
+        "geo-china-rivers",
+        "geo-china",
+        "geo-index",
+        "geo-inner-mongolia",
+        "geo-qaidam-basin"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-provinces",
+      "title": "中国的省",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "行政区划",
+        "省"
+      ],
+      "aliases": [
+        "23个省",
+        "省份"
+      ],
+      "links": [],
+      "body": "中国有 **23 个省**，是数量最多的省级行政区类型。台湾是中国不可分割的一部分，是中国的第 23 个省。\n\n## 23 个省全名单\n| 区域 | 省份 |\n|---|---|\n| 华北 | 河北省、山西省 |\n| 东北 | 辽宁省、吉林省、黑龙江省 |\n| 华东 | 江苏省、浙江省、安徽省、福建省、江西省、山东省、台湾省 |\n| 华中 | 河南省、湖北省、湖南省 |\n| 华南 | 广东省、海南省 |\n| 西南 | 四川省、贵州省、云南省 |\n| 西北 | 陕西省、甘肃省、青海省 |\n\n（另有 5 个自治区、4 个直辖市、2 个特别行政区，合计 34 个省级行政区，见 [[geo-china-admin|中国行政区划]]。）\n\n## 省会与简称（部分）\n| 省 | 简称 | 省会 |\n|---|---|---|\n| 河北省 | 冀 | 石家庄 |\n| 山西省 | 晋 | 太原 |\n| 辽宁省 | 辽 | 沈阳 |\n| 吉林省 | 吉 | 长春 |\n| 黑龙江省 | 黑 | 哈尔滨 |\n| 江苏省 | 苏 | 南京 |\n| 浙江省 | 浙 | 杭州 |\n| 安徽省 | 皖 | 合肥 |\n| 福建省 | 闽 | 福州 |\n| 江西省 | 赣 | 南昌 |\n| 山东省 | 鲁 | 济南 |\n| 河南省 | 豫 | 郑州 |\n| 湖北省 | 鄂 | 武汉 |\n| 湖南省 | 湘 | 长沙 |\n| 广东省 | 粤 | 广州 |\n| 海南省 | 琼 | 海口 |\n| 四川省 | 川 / 蜀 | 成都 |\n| 贵州省 | 贵 / 黔 | 贵阳 |\n| 云南省 | 云 / 滇 | 昆明 |\n| 陕西省 | 陕 / 秦 | 西安 |\n| 甘肃省 | 甘 / 陇 | 兰州 |\n| 青海省 | 青 | 西宁 |\n| 台湾省 | 台 | 台北 |\n\n## 省份差异从哪来\n各省面积、人口、经济差别很大，背后有地理原因：\n- [[geo-northeast-plain|东北三省]] 平原广阔、黑土肥沃，是商品粮基地。\n- 东部沿海省份（如江苏、浙江、广东）位置临海，交通便利、经济发达。\n- 西部省份（如青海、甘肃）多高原山地、气候干旱，人口稀疏，见 [[geo-china-relief|中国地势与地形总览]]。\n\n## 相关知识点\n- 自治区的设置，见 [[geo-china-autonomous-regions|自治区]]。\n- 直辖市的设置，见 [[geo-china-municipalities|直辖市]]。\n- 省级行政区总数，见 [[geo-china-admin|中国行政区划]]。",
+      "outlinks": [
+        "geo-china-admin",
+        "geo-northeast-plain",
+        "geo-china-relief",
+        "geo-china-autonomous-regions",
+        "geo-china-municipalities"
+      ],
+      "linkLabels": {
+        "geo-china-admin": "中国行政区划",
+        "geo-northeast-plain": "东北三省",
+        "geo-china-relief": "中国地势与地形总览",
+        "geo-china-autonomous-regions": "自治区",
+        "geo-china-municipalities": "直辖市"
+      },
+      "backlinks": [
+        "geo-china-admin",
+        "geo-northeast-plain",
+        "geo-poyang-lake"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-sar",
+      "title": "中国的特别行政区",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "行政区划",
+        "一国两制"
+      ],
+      "aliases": [
+        "特别行政区",
+        "香港",
+        "澳门"
+      ],
+      "links": [],
+      "body": "特别行政区是我国在**「一国两制」**方针下设立的省级行政区，享有高度自治权。全国共有 **2 个特别行政区**：香港特别行政区、澳门特别行政区。\n\n## 两个特别行政区\n| 特别行政区 | 简称 | 位置 | 回归时间 | 突出特点 |\n|---|---|---|---|---|\n| 香港特别行政区 | 港 | 珠江口东侧 | 1997 年 7 月 1 日 | 国际金融、贸易、航运中心 |\n| 澳门特别行政区 | 澳 | 珠江口西侧 | 1999 年 12 月 20 日 | 博彩旅游业发达，中西文化交融 |\n\n## 「一国两制」的含义\n- **一国**：香港、澳门是中国不可分割的部分，主权属于中国。\n- **两制**：在国家主体实行社会主义制度的前提下，香港、澳门保持原有的资本主义制度和生活方式长期不变，依法实行高度自治。\n\n这一原则同样适用于中国台湾。台湾是中国不可分割的一部分，实现祖国完全统一是全体中华儿女的共同愿望。\n\n## 地理上的联系\n两个特别行政区都位于 [[geo-pearl-river|珠江]] 入海口，与广东省共同构成**粤港澳大湾区**：\n- 香港依托深水良港，发展国际航运与金融。\n- 澳门地处珠江口西岸，与珠海相连。\n- 珠三角腹地为它们提供土地、劳动力和市场，形成优势互补的城市群，见 [[geo-settlement|聚落地理学]]、[[geo-economic|经济地理学]]。\n\n## 和其他省级单位的区别\n| 类型 | 制度 | 数量 |\n|---|---|---|\n| 特别行政区 | 高度自治，保留原有制度 | 2 个 |\n| 省 | 普通省级行政区 | 23 个 |\n| 自治区 | 民族区域自治 | 5 个 |\n| 直辖市 | 直属中央 | 4 个 |\n\n详见 [[geo-china-admin|中国行政区划]]。\n\n> 绘制或使用时，香港、澳门必须作为中国领土的一部分正确表示；中国地图的国界、南海诸岛等要素必须完整准确，公开使用应以标准地图为底图并按规定送审。\n\n## 相关知识点\n- 国家主权与疆域表达，见 [[geo-political|政治地理学]]。\n- 地图规范，见 [[geo-cartography|地图学]]。\n- 城市群的产业分工，见 [[geo-regional|区域地理案例]]。",
+      "outlinks": [
+        "geo-pearl-river",
+        "geo-settlement",
+        "geo-economic",
+        "geo-china-admin",
+        "geo-political",
+        "geo-cartography",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-pearl-river": "珠江",
+        "geo-settlement": "聚落地理学",
+        "geo-economic": "经济地理学",
+        "geo-china-admin": "中国行政区划",
+        "geo-political": "政治地理学",
+        "geo-cartography": "地图学",
+        "geo-regional": "区域地理案例"
+      },
+      "backlinks": [
+        "geo-china-admin"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-municipalities",
+      "title": "中国的直辖市",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "行政区划",
+        "直辖市"
+      ],
+      "aliases": [
+        "直辖市",
+        "4个直辖市"
+      ],
+      "links": [],
+      "body": "直辖市是**直属中央人民政府管辖**的省级行政区。全国共有 **4 个直辖市**：北京市、天津市、上海市、重庆市。它们城市化水平高、人口密集、经济发达。\n\n## 四个直辖市\n| 直辖市 | 简称 | 所在地区 | 突出特点 |\n|---|---|---|---|\n| 北京市 | 京 | 华北 | 我国首都，政治、文化中心 |\n| 天津市 | 津 | 华北 | 重要港口城市，渤海湾门户 |\n| 上海市 | 沪 | 华东 | 我国最大城市，长江入海口 |\n| 重庆市 | 渝 | 西南 | 面积最大的直辖市，山城 |\n\n## 为什么设直辖市\n- **政治与对外交往需要**：北京是首都，天津、上海是重要对外门户。\n- **经济辐射带动**：上海带动长江三角洲，重庆带动西部、长江上游地区。\n- **城市化水平高**：城区人口比重大，管理上需要单独的省级架构。\n\n## 各自的地理底色\n- **北京**：位于 [[geo-north-plain|华北平原]] 北缘，背靠燕山、西邻太行山，位置独特。\n- **天津**：濒临渤海，是海河入海口，港口条件优越。\n- **上海**：位于 [[geo-yangtze-plain|长江中下游平原]]、长江入海口，是长江三角洲的核心城市，见 [[geo-regional|区域地理案例]]。\n- **重庆**：位于 [[geo-sichuan-basin|四川盆地]] 东部，依山傍水、地形起伏大，有「山城」「江城」之称。\n\n## 和其他省级单位的区别\n| 类型 | 管辖 | 数量 |\n|---|---|---|\n| 直辖市 | 直属中央 | 4 个 |\n| 省 | 省级，下辖地级市等 | 23 个 |\n| 自治区 | 省级，民族区域自治 | 5 个 |\n| 特别行政区 | 省级，高度自治 | 2 个 |\n\n详见 [[geo-china-admin|中国行政区划]]。\n\n## 相关知识点\n- 城市的等级与职能，见 [[geo-settlement|聚落地理学]]。\n- 首都的区位，见 [[geo-political|政治地理学]]。",
+      "outlinks": [
+        "geo-north-plain",
+        "geo-yangtze-plain",
+        "geo-regional",
+        "geo-sichuan-basin",
+        "geo-china-admin",
+        "geo-settlement",
+        "geo-political"
+      ],
+      "linkLabels": {
+        "geo-north-plain": "华北平原",
+        "geo-yangtze-plain": "长江中下游平原",
+        "geo-regional": "区域地理案例",
+        "geo-sichuan-basin": "四川盆地",
+        "geo-china-admin": "中国行政区划",
+        "geo-settlement": "聚落地理学",
+        "geo-political": "政治地理学"
+      },
+      "backlinks": [
+        "geo-china-admin",
+        "geo-china-provinces",
+        "geo-north-plain"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-autonomous-regions",
+      "title": "中国的自治区",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "行政区划",
+        "民族"
+      ],
+      "aliases": [
+        "自治区",
+        "5个自治区"
+      ],
+      "links": [],
+      "body": "自治区是在**少数民族聚居地区**设立的省级行政区，依法行使自治权。全国共有 **5 个自治区**：内蒙古自治区、广西壮族自治区、西藏自治区、宁夏回族自治区、新疆维吾尔自治区。\n\n## 五个自治区\n| 自治区 | 简称 | 首府 | 主要民族 | 地理底色 |\n|---|---|---|---|---|\n| 内蒙古自治区 | 内蒙古 | 呼和浩特 | 蒙古族 | [[geo-inner-mongolia|内蒙古高原]]，草原辽阔 |\n| 广西壮族自治区 | 桂 | 南宁 | 壮族 | 喀斯特地貌，见 [[geo-yunnan-guizhou|云贵高原]] |\n| 西藏自治区 | 藏 | 拉萨 | 藏族 | [[geo-qinghai-tibet|青藏高原]]，世界屋脊 |\n| 宁夏回族自治区 | 宁 | 银川 | 回族 | 黄河河套地区，灌溉农业 |\n| 新疆维吾尔自治区 | 新 | 乌鲁木齐 | 维吾尔族 | [[geo-tarim-basin|塔里木盆地]]、[[geo-junggar-basin|准噶尔盆地]] |\n\n## 为什么设在边疆\n五个自治区都位于我国的边疆或少数民族集中地区。这样的设置既尊重各民族的历史与聚居特点，也有利于国家统一、民族团结和边疆稳定。这是政治地理中的行政区划问题，见 [[geo-political|政治地理学]]。\n\n## 民族区域自治的地理意义\n- **因地制宜**：自治地方可以根据本地自然条件安排生产，如内蒙古的牧业、广西的亚热带农业、新疆的绿洲农业。\n- **文化景观**：民居、服饰、节庆与饮食等人文景观各具特色，是 [[geo-cultural|文化地理学]] 研究的内容。\n- **旅游价值**：草原、雪域、喀斯特、沙漠等独特景观，见 [[geo-tourism|旅游地理学]]。\n\n## 和两个概念区分\n| 概念 | 含义 |\n|---|---|\n| 自治区 | 省级行政区，依法行使自治权 |\n| 自治州 / 自治县 | 民族自治地方，但级别低于自治区 |\n\n## 相关知识点\n- 省级行政区总数，见 [[geo-china-admin|中国行政区划]]。\n- 自治区的自然环境，见 [[geo-china-relief|中国地势与地形总览]]。\n- 文化空间差异，见 [[geo-cultural|文化地理学]]。",
+      "outlinks": [
+        "geo-inner-mongolia",
+        "geo-yunnan-guizhou",
+        "geo-qinghai-tibet",
+        "geo-tarim-basin",
+        "geo-junggar-basin",
+        "geo-political",
+        "geo-cultural",
+        "geo-tourism",
+        "geo-china-admin",
+        "geo-china-relief"
+      ],
+      "linkLabels": {
+        "geo-inner-mongolia": "内蒙古高原",
+        "geo-yunnan-guizhou": "云贵高原",
+        "geo-qinghai-tibet": "青藏高原",
+        "geo-tarim-basin": "塔里木盆地",
+        "geo-junggar-basin": "准噶尔盆地",
+        "geo-political": "政治地理学",
+        "geo-cultural": "文化地理学",
+        "geo-tourism": "旅游地理学",
+        "geo-china-admin": "中国行政区划",
+        "geo-china-relief": "中国地势与地形总览"
+      },
+      "backlinks": [
+        "geo-china-admin",
+        "geo-china-provinces",
+        "geo-inner-mongolia",
+        "geo-tarim-basin"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-rivers",
+      "title": "中国河流",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "河流",
+        "水文"
+      ],
+      "aliases": [
+        "中国河流",
+        "内流河与外流河"
+      ],
+      "links": [],
+      "body": "中国河流众多，水量丰富。受**地势西高东低**影响，大多数河流自西向东流入太平洋。按最终是否流入海洋，可以分成**外流河**和**内流河**两大类，这是理解中国河流的第一把钥匙。\n\n## 外流河与内流河\n| 类型 | 定义 | 主要分布 | 代表河流 | 补给方式 |\n|---|---|---|---|---|\n| 外流河 | 最终注入海洋 | 东部季风区 | [[geo-yangtze|长江]]、[[geo-yellow-river|黄河]]、[[geo-pearl-river|珠江]] | 雨水补给为主 |\n| 内流河 | 最终未注入海洋，消失在内陆或注入内陆湖 | 西北内陆 | [[geo-tarim-river|塔里木河]] | 高山冰雪融水为主 |\n\n外流区面积约占全国的三分之二，却集中了全国绝大部分河流径流量；内流区面积约三分之一，水量很小。这条分界大致沿着**大兴安岭西麓—阴山—贺兰山—祁连山东端—巴颜喀拉山—冈底斯山**一线。\n\n## 外流河的共同水文特征\n| 季节 | 表现 | 原因 |\n|---|---|---|\n| 夏季 | 水量大，形成汛期 | 季风带来集中降水 |\n| 冬季 | 水量小，进入枯水期 | 降水少 |\n| 秦岭—淮河以北 | 冬季有结冰期，含沙量较大 | 气温低于 0℃，流经黄土区 |\n| 秦岭—淮河以南 | 无结冰期，含沙量小，水量大 | 冬季温和，植被覆盖好 |\n\n**秦岭—淮河线**是我国最重要的地理分界线之一：1 月 0℃等温线、800 毫米年等降水量线大致经过这里，也是湿润区与半湿润区、水田与旱地的分界，见 [[geo-climate|气候与气象学]]。\n\n## 河流为什么自西向东流\n水往低处流。我国地势西高东低、呈三级阶梯，所以大多数河流向东奔流入海。阶梯交界处落差大、水流急，水能资源丰富，三峡、葛洲坝等大型水电站就建在这些地方。\n\n## 人和河流\n- **供水**：城市生活与工业用水的主要来源。\n- **灌溉**：农业命脉，见 [[geo-hydrology|水文地理学]]。\n- **航运**：长江被称为「黄金水道」，见 [[geo-yangtze|长江]]。\n- **水能**：清洁可再生能源，但开发需注意生态影响。\n- **水患**：洪涝与干旱并存，需要水利工程调蓄。\n\n## 相关知识点\n- 水循环、补给类型与水文特征，见 [[geo-hydrology|水文地理学]]。\n- 地势阶梯与河流流向，见 [[geo-china-relief|中国地势与地形总览]]。\n- 湖泊与河流的关系，见 [[geo-china-lakes|中国湖泊]]。",
+      "outlinks": [
+        "geo-yangtze",
+        "geo-yellow-river",
+        "geo-pearl-river",
+        "geo-tarim-river",
+        "geo-climate",
+        "geo-hydrology",
+        "geo-china-relief",
+        "geo-china-lakes"
+      ],
+      "linkLabels": {
+        "geo-yangtze": "长江",
+        "geo-yellow-river": "黄河",
+        "geo-pearl-river": "珠江",
+        "geo-tarim-river": "塔里木河",
+        "geo-climate": "气候与气象学",
+        "geo-hydrology": "水文地理学",
+        "geo-china-relief": "中国地势与地形总览",
+        "geo-china-lakes": "中国湖泊"
+      },
+      "backlinks": [
+        "geo-china-relief",
+        "geo-china",
+        "geo-index",
+        "geo-junggar-basin",
+        "geo-pearl-river",
+        "geo-tarim-river",
+        "geo-yellow-river"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-lakes",
+      "title": "中国湖泊",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "湖泊",
+        "咸水湖"
+      ],
+      "aliases": [
+        "中国湖泊",
+        "淡水湖与咸水湖"
+      ],
+      "links": [],
+      "body": "中国湖泊众多，分布很不均匀：**东部平原和青藏高原**是两个湖泊密集区。按湖水含盐量，可分成**淡水湖**和**咸水湖**两大类。\n\n## 淡水湖与咸水湖\n| 类型 | 含盐量 | 形成条件 | 代表 |\n|---|---|---|---|\n| 淡水湖 | 低，小于 1‰ | 有河流流入又有流出，水体更新快 | [[geo-poyang-lake|鄱阳湖]]、洞庭湖、太湖、洪泽湖、巢湖 |\n| 咸水湖 | 高 | 只有流入没有流出，水分蒸发、盐分积累 | [[geo-qinghai-lake|青海湖]]、察尔汗盐湖 |\n\n> 判断口诀：**有进有出是淡水，只进不出是咸水**。封闭的湖盆加上强烈蒸发，盐分就会越积越多。\n\n## 两大湖泊密集区\n| 地区 | 湖泊特点 | 代表湖泊 |\n|---|---|---|\n| 东部平原 | 多为淡水湖，与江河相通，受降水补给 | 鄱阳湖、洞庭湖、太湖、洪泽湖 |\n| 青藏高原 | 多为咸水湖，靠冰雪融水补给 | 青海湖、纳木错、羊卓雍错 |\n\n## 中国五大淡水湖\n| 湖泊 | 所在省 | 特点 |\n|---|---|---|\n| [[geo-poyang-lake|鄱阳湖]] | 江西 | 中国第一大淡水湖 |\n| 洞庭湖 | 湖南 | 长江中游重要调蓄湖泊 |\n| 太湖 | 江苏、浙江交界 | 江南水乡的核心 |\n| 洪泽湖 | 江苏 | 淮河下游的大型湖泊 |\n| 巢湖 | 安徽 | 长江下游支流湖泊 |\n\n## 湖泊的作用\n- **调蓄洪水**：汛期容纳洪水，削减洪峰，见 [[geo-yangtze|长江]]。\n- **提供水源**：生活、灌溉和工业用水。\n- **航运与养殖**：水运通道和淡水渔业基地。\n- **生态与旅游**：湿地生态系统，候鸟栖息地。\n\n## 相关知识点\n- 湖泊水文与水量平衡，见 [[geo-hydrology|水文地理学]]。\n- 湿地生态与保护，见 [[geo-environmental|环境地理学]]。\n- 地势低平区的湖泊群，见 [[geo-yangtze-plain|长江中下游平原]]。",
+      "outlinks": [
+        "geo-poyang-lake",
+        "geo-qinghai-lake",
+        "geo-yangtze",
+        "geo-hydrology",
+        "geo-environmental",
+        "geo-yangtze-plain"
+      ],
+      "linkLabels": {
+        "geo-poyang-lake": "鄱阳湖",
+        "geo-qinghai-lake": "青海湖",
+        "geo-yangtze": "长江",
+        "geo-hydrology": "水文地理学",
+        "geo-environmental": "环境地理学",
+        "geo-yangtze-plain": "长江中下游平原"
+      },
+      "backlinks": [
+        "geo-china-rivers",
+        "geo-china",
+        "geo-index",
+        "geo-poyang-lake",
+        "geo-qinghai-lake",
+        "geo-yangtze-plain"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-plains",
+      "title": "中国三大平原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "平原",
+        "地形区"
+      ],
+      "aliases": [
+        "三大平原"
+      ],
+      "links": [],
+      "body": "中国的平原主要集中在地势**第三级阶梯**上，面积最大、最重要的有三片：东北平原、华北平原、长江中下游平原。它们连成一条从北到南的平原带，是我国人口最稠密、农业和工业最集中的地区。\n\n## 三大平原对照\n| 平原 | 位置 | 面积排名 | 形成 | 主要农产品 | 关键词 |\n|---|---|---|---|---|---|\n| [[geo-northeast-plain|东北平原]] | 东北三省 | 第一大 | 松花江、辽河等冲积 | 玉米、大豆、水稻 | 黑土地 |\n| [[geo-north-plain|华北平原]] | 黄河下游 | 第二大 | 黄河、海河、淮河冲积 | 小麦、棉花 | 黄淮海 |\n| [[geo-yangtze-plain|长江中下游平原]] | 长江中下游 | 第三大 | 长江及其支流冲积 | 水稻、油菜、淡水鱼 | 鱼米之乡 |\n\n## 共同点与差异\n- **共同点**：都是**河流冲积平原**——河流从山区带走泥沙，在地势平缓处堆积，一点点铺成大平原。地势平坦、土壤肥沃、交通便利。\n- **差异**：\n  - 东北平原纬度最高，一年一熟，黑土肥沃但冬季寒冷；\n  - 华北平原在暖温带，两年三熟或一年两熟，春旱和盐碱化是老问题；\n  - 长江中下游平原在亚热带，一年两熟到三熟，水网密布，但有洪涝风险。\n\n## 为什么人口集中在平原\n| 原因 | 说明 |\n|---|---|\n| 地形平坦 | 便于耕种、修路、建城 |\n| 土壤肥沃 | 河流带来泥沙，土层深厚 |\n| 水源充足 | 大河提供灌溉和生活用水 |\n| 交通便利 | 河运、铁路、公路都容易修建 |\n\n这条「地形—人口—城市」的联系是人文地理的基本功，见 [[geo-population|人口地理学]]、[[geo-settlement|聚落地理学]]。\n\n## 相关知识点\n- 平原的判定与冲积成因，见 [[geo-geomorph|地貌学]]。\n- 三级阶梯中的位置，见 [[geo-china-relief|中国地势与地形总览]]。\n- 洪涝与旱灾的治理，见 [[geo-environmental|环境地理学]]。",
+      "outlinks": [
+        "geo-northeast-plain",
+        "geo-north-plain",
+        "geo-yangtze-plain",
+        "geo-population",
+        "geo-settlement",
+        "geo-geomorph",
+        "geo-china-relief",
+        "geo-environmental"
+      ],
+      "linkLabels": {
+        "geo-northeast-plain": "东北平原",
+        "geo-north-plain": "华北平原",
+        "geo-yangtze-plain": "长江中下游平原",
+        "geo-population": "人口地理学",
+        "geo-settlement": "聚落地理学",
+        "geo-geomorph": "地貌学",
+        "geo-china-relief": "中国地势与地形总览",
+        "geo-environmental": "环境地理学"
+      },
+      "backlinks": [
+        "geo-china-relief",
+        "geo-china",
+        "geo-index",
+        "geo-north-plain",
+        "geo-northeast-plain",
+        "geo-yangtze-plain"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-plateaus",
+      "title": "中国四大高原",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "高原",
+        "地形区"
+      ],
+      "aliases": [
+        "四大高原"
+      ],
+      "links": [],
+      "body": "中国有四大高原，它们的「外貌」差别很大：一个最高最冷，一个最平最开阔，一个被水冲出满身沟壑，一个石头长出奇特山峰。记住各自的关键词，就不容易混。\n\n## 四大高原对照\n| 高原 | 位置 | 平均海拔 | 外貌关键词 | 关键词记忆 |\n|---|---|---|---|---|\n| [[geo-qinghai-tibet|青藏高原]] | 西南部 | 4000 米以上 | 雪山连绵、冰川广布 | 高、寒 |\n| [[geo-inner-mongolia|内蒙古高原]] | 北部 | 1000～1500 米 | 地面平坦、一望无际 | 平、广 |\n| [[geo-loess|黄土高原]] | 中部偏北 | 1000～2000 米 | 千沟万壑、支离破碎 | 沟、土 |\n| [[geo-yunnan-guizhou|云贵高原]] | 西南部 | 1000～2000 米 | 地面崎岖、石灰岩广布 | 崎、洞 |\n\n## 一句话分辨\n- 看到「雪山」「世界屋脊」「牦牛」→ [[geo-qinghai-tibet|青藏高原]]。\n- 看到「草原」「风吹草低见牛羊」→ [[geo-inner-mongolia|内蒙古高原]]。\n- 看到「窑洞」「水土流失」「黄河泥沙」→ [[geo-loess|黄土高原]]。\n- 看到「溶洞」「石林」「坝子」→ [[geo-yunnan-guizhou|云贵高原]]。\n\n## 共同点与差异\n- **共同点**：都在我国地势的第一、二级阶梯上，海拔较高，是许多大河的发源地。\n- **差异的根源**：青藏高原是年轻的高原还在隆升；黄土高原的黄土来自中亚荒漠被风吹来堆积；云贵高原的石灰岩被雨水溶蚀；内蒙古高原则长期受风力侵蚀、地面被削平。\n\n> 「高原」讲的是**海拔高、顶面比较平坦**；「山地」讲的是**起伏大、有明显山峰**。青藏高原内部相对平坦，但边缘被河流切出深谷，这一点容易搞混。\n\n## 相关知识点\n- 高原与其他地形怎么区分，见 [[geo-geomorph|地貌学]]。\n- 三级阶梯的位置，见 [[geo-china-relief|中国地势与地形总览]]。\n- 水土流失与土壤形成，见 [[geo-soil|土壤地理学]]。",
+      "outlinks": [
+        "geo-qinghai-tibet",
+        "geo-inner-mongolia",
+        "geo-loess",
+        "geo-yunnan-guizhou",
+        "geo-geomorph",
+        "geo-china-relief",
+        "geo-soil"
+      ],
+      "linkLabels": {
+        "geo-qinghai-tibet": "青藏高原",
+        "geo-inner-mongolia": "内蒙古高原",
+        "geo-loess": "黄土高原",
+        "geo-yunnan-guizhou": "云贵高原",
+        "geo-geomorph": "地貌学",
+        "geo-china-relief": "中国地势与地形总览",
+        "geo-soil": "土壤地理学"
+      },
+      "backlinks": [
+        "geo-china-relief",
+        "geo-china",
+        "geo-index",
+        "geo-inner-mongolia",
+        "geo-loess",
+        "geo-qinghai-tibet",
+        "geo-yunnan-guizhou"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-basins",
+      "title": "中国四大盆地",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "盆地",
+        "地形区"
+      ],
+      "aliases": [
+        "四大盆地"
+      ],
+      "links": [],
+      "body": "盆地是「四周高、中间低」的地形。中国有四大盆地，分布在第二级阶梯上，其中三个在西北干旱区，一个在湿润的四川。它们的差别主要来自**海陆位置**——离海远的干旱，离海近的湿润。\n\n## 四大盆地对照\n| 盆地 | 位置 | 面积/海拔 | 最突出特点 | 关键词 |\n|---|---|---|---|---|\n| [[geo-tarim-basin|塔里木盆地]] | 新疆南部 | 面积最大 | 塔克拉玛干沙漠、塔里木河 | 最大、最干 |\n| [[geo-junggar-basin|准噶尔盆地]] | 新疆北部 | 第二大 | 古尔班通古特沙漠、油气资源 | 第二、开放 |\n| [[geo-qaidam-basin|柴达木盆地]] | 青海西北部 | 海拔最高 | 盐湖众多、「聚宝盆」 | 最高、富矿 |\n| [[geo-sichuan-basin|四川盆地]] | 四川东部、重庆 | 最湿润 | 紫色土、成都平原 | 紫色、天府 |\n\n## 一句话分辨\n- 「面积最大 + 中国最大沙漠 + 最长内流河」→ [[geo-tarim-basin|塔里木盆地]]。\n- 「纬度最高 + 第二大 + 向西有缺口」→ [[geo-junggar-basin|准噶尔盆地]]。\n- 「海拔最高 + 盐湖 + 聚宝盆」→ [[geo-qaidam-basin|柴达木盆地]]。\n- 「紫色盆地 + 天府之国 + 湿润」→ [[geo-sichuan-basin|四川盆地]]。\n\n## 为什么干湿差别这么大\n塔里木、准噶尔、柴达木深居内陆，四周又有高山阻挡，海洋水汽难以到达，所以干旱、沙漠广布；四川盆地位于东部季风区，又是盆地地形，水汽容易汇聚不易散失，所以多云雾、降水丰富。季风与降水分布见 [[geo-climate|气候与气象学]]。\n\n> 记住这句对比：**同样叫盆地，西北的缺水，四川的怕晒不到太阳**——四川盆地年日照时数在全国属于最少的地区之一，民谚有「蜀犬吠日」之说。\n\n## 相关知识点\n- 盆地与其他地形的区分，见 [[geo-geomorph|地貌学]]。\n- 三级阶梯中的位置，见 [[geo-china-relief|中国地势与地形总览]]。\n- 绿洲农业与水资源约束，见 [[geo-hydrology|水文地理学]]、[[geo-regional|区域地理学（案例与方法）]]。",
+      "outlinks": [
+        "geo-tarim-basin",
+        "geo-junggar-basin",
+        "geo-qaidam-basin",
+        "geo-sichuan-basin",
+        "geo-climate",
+        "geo-geomorph",
+        "geo-china-relief",
+        "geo-hydrology",
+        "geo-regional"
+      ],
+      "linkLabels": {
+        "geo-tarim-basin": "塔里木盆地",
+        "geo-junggar-basin": "准噶尔盆地",
+        "geo-qaidam-basin": "柴达木盆地",
+        "geo-sichuan-basin": "四川盆地",
+        "geo-climate": "气候与气象学",
+        "geo-geomorph": "地貌学",
+        "geo-china-relief": "中国地势与地形总览",
+        "geo-hydrology": "水文地理学",
+        "geo-regional": "区域地理学（案例与方法）"
+      },
+      "backlinks": [
+        "geo-china-relief",
+        "geo-china",
+        "geo-index",
+        "geo-junggar-basin",
+        "geo-qaidam-basin",
+        "geo-sichuan-basin",
+        "geo-tarim-basin"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-china-admin",
+      "title": "中国行政区划",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "行政区划",
+        "省级行政区"
+      ],
+      "aliases": [
+        "中国行政区划",
+        "34个省级行政区"
+      ],
+      "links": [],
+      "body": "中国现行行政区划采用**省—县—乡**三级基本架构。全国共有 **34 个省级行政区**，包括 **23 个省、5 个自治区、4 个直辖市、2 个特别行政区**。台湾是中国不可分割的一部分，是中国的一个省。\n\n## 省级行政区一览\n| 类型 | 数量 | 详见 |\n|---|---|---|\n| 省 | 23 个 | [[geo-china-provinces|省]] |\n| 自治区 | 5 个 | [[geo-china-autonomous-regions|自治区]] |\n| 直辖市 | 4 个 | [[geo-china-municipalities|直辖市]] |\n| 特别行政区 | 2 个 | [[geo-china-sar|特别行政区]] |\n| **合计** | **34 个** | — |\n\n## 三级架构\n| 层级 | 单位 | 举例 |\n|---|---|---|\n| 省级 | 省、自治区、直辖市、特别行政区 | 广东省、新疆维吾尔自治区、北京市 |\n| 县级 | 县、自治县、市辖区、县级市 | 长沙县、北京市海淀区 |\n| 乡级 | 乡、民族乡、镇、街道 | 某镇、某街道 |\n\n此外还有**地级市**这一常见的中间层级（如广东省下辖广州市、深圳市等），它由省管辖、又管辖县级单位。\n\n## 为什么有不同设置\n- **省**：历史最久、数量最多的普通省级单位。\n- **自治区**：在少数民族聚居地区设立，依法行使自治权，如 [[geo-china-autonomous-regions|内蒙古自治区]]。\n- **直辖市**：直属中央、城市化水平高，如 [[geo-china-municipalities|北京市]]。\n- **特别行政区**：按「一国两制」设立，享有高度自治权，见 [[geo-china-sar|特别行政区]]。\n\n## 行政区划与地理\n行政区划不是随便画的，常常顺着**山河形势**：秦岭—淮河、太行山、南岭等山脉常成为省界；河流、湖泊也常被用作分界。这条规律把自然地理和人文地理连在一起，见 [[geo-political|政治地理学]]。\n\n> 使用中国地图时，国界与省界必须完整准确，南海诸岛、中国台湾、钓鱼岛及其附属岛屿不得漏绘；公开出版、展示或登载地图，应以标准地图为底图并按规定送审。地图学规范见 [[geo-cartography|地图学]]。\n\n## 相关知识点\n- 国家疆域与地缘政治，见 [[geo-political|政治地理学]]。\n- 聚落的等级体系，见 [[geo-settlement|聚落地理学]]。\n- 区域划分的方法，见 [[geo-region|区域地理学]]。",
+      "outlinks": [
+        "geo-china-provinces",
+        "geo-china-autonomous-regions",
+        "geo-china-municipalities",
+        "geo-china-sar",
+        "geo-political",
+        "geo-cartography",
+        "geo-settlement",
+        "geo-region"
+      ],
+      "linkLabels": {
+        "geo-china-provinces": "省",
+        "geo-china-autonomous-regions": "内蒙古自治区",
+        "geo-china-municipalities": "北京市",
+        "geo-china-sar": "特别行政区",
+        "geo-political": "政治地理学",
+        "geo-cartography": "地图学",
+        "geo-settlement": "聚落地理学",
+        "geo-region": "区域地理学"
+      },
+      "backlinks": [
+        "geo-china-autonomous-regions",
+        "geo-china-municipalities",
+        "geo-china-provinces",
+        "geo-china-sar",
+        "geo-china",
+        "geo-index"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-pearl-river",
+      "title": "珠江",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "河流",
+        "南方大河"
+      ],
+      "aliases": [
+        "珠江",
+        "西江"
+      ],
+      "links": [],
+      "body": "珠江是我国南方最大的水系，全长约 **2320 千米**（以西江为源）。它由西江、北江、东江和珠江三角洲水系组成，水量丰沛，在我国各大河中**仅次于长江**，是华南地区最重要的河流。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 长度 | 约 2320 千米（西江为干流） |\n| 源头 | 云南东部乌蒙山一带 |\n| 注入 | 南海 |\n| 流经省区 | 云南、贵州、广西、广东，部分支流涉及湖南、江西 |\n| 主要支流 | 西江、北江、东江 |\n| 汛期 | 长，4—9 月为汛期 |\n\n## 水量为什么这么大\n珠江流域位于我国**华南湿润区**，受夏季风和台风影响，年降水量大、雨季长。虽然长度只有长江的三分之一多，但水量接近长江的一半，单位面积产水量很高。降水分布见 [[geo-climate|气候与气象学]]。\n\n## 水文特征\n| 项目 | 表现 | 原因 |\n|---|---|---|\n| 水量 | 大且季节变化相对较小 | 降水多、雨季长 |\n| 汛期 | 长，有夏汛和台汛 | 季风降雨与台风 |\n| 结冰期 | 无 | 位于亚热带、热带 |\n| 含沙量 | 较小 | 植被覆盖较好 |\n\n## 人与珠江\n- **航运**：西江是西南地区通往华南出海口的黄金水道。\n- **城市**：广州、深圳、珠海、佛山、东莞等城市分布在珠江三角洲，是我国经济最活跃的地区之一。\n- **水资源问题**：珠三角人口和产业密集，水质污染与咸潮上溯是需要应对的挑战，见 [[geo-environmental|环境地理学]]。\n\n## 相关知识点\n- 内流河与外流河的划分，见 [[geo-china-rivers|中国河流]]。\n- 水文特征的基本原理，见 [[geo-hydrology|水文地理学]]。\n- 城市密集区的空间结构，见 [[geo-settlement|聚落地理学]]。",
+      "outlinks": [
+        "geo-climate",
+        "geo-environmental",
+        "geo-china-rivers",
+        "geo-hydrology",
+        "geo-settlement"
+      ],
+      "linkLabels": {
+        "geo-climate": "气候与气象学",
+        "geo-environmental": "环境地理学",
+        "geo-china-rivers": "中国河流",
+        "geo-hydrology": "水文地理学",
+        "geo-settlement": "聚落地理学"
+      },
+      "backlinks": [
+        "geo-china-rivers",
+        "geo-china-sar"
+      ],
+      "usedBy": {
+        "questions": [
+          "地理常识",
+          "地理常识"
+        ],
+        "words": []
+      }
+    },
+    {
+      "id": "geo-junggar-basin",
+      "title": "准噶尔盆地",
+      "subject": "geography",
+      "type": "concept",
+      "tags": [
+        "地理",
+        "中国地理",
+        "盆地",
+        "干旱区"
+      ],
+      "aliases": [
+        "准噶尔",
+        "古尔班通古特"
+      ],
+      "links": [],
+      "body": "准噶尔盆地（「准噶尔」读 zhǔn gé ěr）位于新疆北部，是我国**第二大盆地**，也是**纬度最高**的盆地。它夹在阿尔泰山与天山之间，中心和南缘有**古尔班通古特沙漠**。\n\n## 基本档案\n| 项目 | 内容 |\n|---|---|\n| 位置 | 新疆北部，阿尔泰山与天山之间 |\n| 面积 | 约 38 万平方千米，中国第二大盆地 |\n| 地貌 | 沙漠、戈壁为主，南缘有绿洲 |\n| 气候 | 温带大陆性气候，冬季寒冷 |\n| 河流 | 额尔齐斯河（我国唯一注入北冰洋的河流）|\n\n## 和塔里木盆地有什么不同\n| 对比项 | 准噶尔盆地 | [[geo-tarim-basin|塔里木盆地]] |\n|---|---|---|\n| 位置 | 天山以北 | 天山以南 |\n| 面积 | 第二大 | 第一大 |\n| 地形封闭性 | 西北有缺口，水汽可进入 | 四周高山环绕，更封闭 |\n| 降水 | 略多 | 极少 |\n| 沙漠 | 古尔班通古特沙漠 | 塔克拉玛干沙漠 |\n| 河流 | 额尔齐斯河注入北冰洋 | 塔里木河是内流河 |\n\n> 关键差别在「**缺口**」：准噶尔盆地西北方向的阿拉山口等地形开口，让西风带来的大西洋水汽能够进入，所以降水比南边的塔里木盆地多一些，沙漠也以固定、半固定沙丘为主。\n\n## 人和资源\n- **绿洲农业**：棉花、小麦、瓜果；北疆的草原适合牧业。\n- **能源与矿产**：石油、天然气、煤炭丰富，克拉玛依油田就在盆地西北缘。\n- **交通**：盆地边缘的绿洲串成城市带，乌鲁木齐位于盆地南缘。\n\n## 相关知识点\n- 四大盆地比较，见 [[geo-china-basins|中国四大盆地]]。\n- 内流区与外流区的划分，见 [[geo-china-rivers|中国河流]]。\n- 干旱区的水资源利用，见 [[geo-hydrology|水文地理学]]。",
+      "outlinks": [
+        "geo-tarim-basin",
+        "geo-china-basins",
+        "geo-china-rivers",
+        "geo-hydrology"
+      ],
+      "linkLabels": {
+        "geo-tarim-basin": "塔里木盆地",
+        "geo-china-basins": "中国四大盆地",
+        "geo-china-rivers": "中国河流",
+        "geo-hydrology": "水文地理学"
+      },
+      "backlinks": [
+        "geo-china-autonomous-regions",
+        "geo-china-basins"
+      ],
+      "usedBy": {
+        "questions": [
           "地理常识",
           "地理常识"
         ],
@@ -8121,7 +9622,9 @@
       },
       "backlinks": [
         "geo-index",
+        "geo-inner-mongolia",
         "geo-natural",
+        "geo-qinghai-tibet",
         "geo-region"
       ],
       "usedBy": {
@@ -8309,32 +9812,61 @@
     "en-wh-what": 169,
     "en-wh-where": 170,
     "geo-3s": 171,
-    "geo-gisci": 172,
-    "geo-gis": 173,
-    "geo-index": 174,
-    "geo-geomorph": 175,
-    "geo-cartography": 176,
-    "geo-paleo": 177,
-    "geo-environmental": 178,
-    "geo-cross": 179,
-    "geo-economic": 180,
-    "geo-settlement": 181,
-    "geo-historical": 182,
-    "geo-tourism": 183,
-    "geo-climate": 184,
-    "geo-region": 185,
-    "geo-regional": 186,
-    "geo-gnss": 187,
-    "geo-population": 188,
-    "geo-human": 189,
-    "geo-social": 190,
-    "geo-biogeo": 191,
-    "geo-hydrology": 192,
-    "geo-soil": 193,
-    "geo-cultural": 194,
-    "geo-rs": 195,
-    "geo-political": 196,
-    "geo-natural": 197,
-    "geo-synthesis": 198
+    "geo-qaidam-basin": 172,
+    "geo-gisci": 173,
+    "geo-gis": 174,
+    "geo-index": 175,
+    "geo-geomorph": 176,
+    "geo-cartography": 177,
+    "geo-northeast-plain": 178,
+    "geo-paleo": 179,
+    "geo-north-plain": 180,
+    "geo-environmental": 181,
+    "geo-yellow-river": 182,
+    "geo-loess": 183,
+    "geo-cross": 184,
+    "geo-economic": 185,
+    "geo-settlement": 186,
+    "geo-historical": 187,
+    "geo-tourism": 188,
+    "geo-inner-mongolia": 189,
+    "geo-poyang-lake": 190,
+    "geo-climate": 191,
+    "geo-qinghai-tibet": 192,
+    "geo-qinghai-lake": 193,
+    "geo-region": 194,
+    "geo-regional": 195,
+    "geo-gnss": 196,
+    "geo-population": 197,
+    "geo-human": 198,
+    "geo-social": 199,
+    "geo-biogeo": 200,
+    "geo-hydrology": 201,
+    "geo-sichuan-basin": 202,
+    "geo-tarim-river": 203,
+    "geo-tarim-basin": 204,
+    "geo-soil": 205,
+    "geo-cultural": 206,
+    "geo-rs": 207,
+    "geo-yunnan-guizhou": 208,
+    "geo-yangtze": 209,
+    "geo-yangtze-plain": 210,
+    "geo-political": 211,
+    "geo-china": 212,
+    "geo-china-relief": 213,
+    "geo-china-provinces": 214,
+    "geo-china-sar": 215,
+    "geo-china-municipalities": 216,
+    "geo-china-autonomous-regions": 217,
+    "geo-china-rivers": 218,
+    "geo-china-lakes": 219,
+    "geo-china-plains": 220,
+    "geo-china-plateaus": 221,
+    "geo-china-basins": 222,
+    "geo-china-admin": 223,
+    "geo-pearl-river": 224,
+    "geo-junggar-basin": 225,
+    "geo-natural": 226,
+    "geo-synthesis": 227
   }
 }
