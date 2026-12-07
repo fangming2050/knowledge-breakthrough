@@ -70,7 +70,8 @@ export function PlayView({
   const en2cn = q?.qmode !== "cn2en";
   const isLast = state.index >= TOTAL - 1 || state.lives <= 0;
 
-  // 浮层是 absolute 铺在选项上：用实测高度保证它盖满，且选项区跟着长高
+  // 浮层是 absolute 铺在选项上：用实测高度保证它盖满，且选项区跟着长高。
+  // 额外多留 16px，让浮层下沿与最后一排选项错开，避免两条边贴成一条线。
   useLayoutEffect(() => {
     if (!revealed) {
       setOptionHeight(0);
@@ -80,7 +81,10 @@ export function PlayView({
     const h = optionsRef.current?.offsetHeight ?? 0;
     setOptionHeight(h);
     requestAnimationFrame(() => {
-      setStageMin(fbRef.current?.getBoundingClientRect().height ?? 0);
+      // fbRef 只是包裹层，里面的 .feedback 是 absolute，包裹层高度永远是 0；
+      // 必须量浮层本身，题卡才会跟着长高、底部留白不被吃掉。
+      const fb = fbRef.current?.querySelector(".feedback");
+      setStageMin(fb?.getBoundingClientRect().height ?? 0);
     });
   }, [revealed, state.index]);
 
@@ -211,7 +215,7 @@ export function PlayView({
                     onOpenKb={onOpenKb}
                     onNext={onNext}
                     isLast={isLast}
-                    minHeight={optionHeight}
+                    minHeight={optionHeight ? optionHeight + 16 : 0}
                   />
                 ) : null}
               </div>
