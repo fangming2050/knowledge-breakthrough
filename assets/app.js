@@ -14318,7 +14318,19 @@ function IconSprite() {
           /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "3", y: "5.5", width: "12", height: "14.5", rx: "2" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M8 5.5V3.5h10.5A2.5 2.5 0 0 1 21 6v12.5" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M6.8 11h4.4M9 8.6v4.8" })
-        ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("symbol", { id: "i-search", viewBox: "0 0 24 24", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "10.5", cy: "10.5", r: "6.5" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M15.5 15.5L21 21" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("symbol", { id: "i-grid", viewBox: "0 0 24 24", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "3.5", y: "3.5", width: "7", height: "7", rx: "1.5" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "13.5", y: "3.5", width: "7", height: "7", rx: "1.5" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "3.5", y: "13.5", width: "7", height: "7", rx: "1.5" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "13.5", y: "13.5", width: "7", height: "7", rx: "1.5" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("symbol", { id: "i-list", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("symbol", { id: "i-link", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M9 15l6-6M10.5 6.5l1.5-1.5a4 4 0 0 1 5.7 5.7L16 12M13.5 17.5L12 19a4 4 0 0 1-5.7-5.7L8 12" }) })
       ] })
     }
   );
@@ -15039,7 +15051,7 @@ function HomeView({
           /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: totals.kb }),
           " 个知识点"
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-soon", children: "即将开放" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mc-check", "aria-hidden": "true", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-arrow", size: 16 }) })
       ] })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "deck-panel", "data-mode": state.mode, children: [
@@ -16599,7 +16611,7 @@ function renderKbBody(bodyEscaped) {
   }
   return out.join("");
 }
-const KB_TYPE_LABEL = {
+const KB_TYPE_LABEL$1 = {
   person: "人物",
   work: "作品",
   book: "典籍",
@@ -16669,7 +16681,7 @@ function KbModal({ node, data, onClose, onNavigate }) {
       children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "kb-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "kbTitle", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("button", { ref: closeRef, className: "kb-close", id: "kbClose", "aria-label": "关闭知识点卡片", onClick: onClose, children: "×" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "kb-head", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kb-kind", id: "kbKind", children: KB_TYPE_LABEL[node.type] ?? node.type }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kb-kind", id: "kbKind", children: KB_TYPE_LABEL$1[node.type] ?? node.type }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "kb-title", id: "kbTitle", children: node.title }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "kb-meta", id: "kbMeta", children: meta.map((t) => /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kb-tag", children: t }, t)) })
         ] }),
@@ -16966,6 +16978,425 @@ function DayRecordsModal({ day, rounds, onClose }) {
     }
   );
 }
+const ATLAS_SUBJECTS = [
+  { id: "chinese", label: "语文", color: "var(--coral)", soft: "var(--coral-soft)", glyph: "文", desc: "成语 · 人物 · 作品 · 典籍" },
+  { id: "geography", label: "地理", color: "var(--sun-dot, #e0a018)", soft: "var(--sun-soft)", glyph: "地", desc: "中国地理 · 自然 · 人文 · 技术" },
+  { id: "english", label: "英语", color: "var(--grape)", soft: "#e7defb", glyph: "A", desc: "时态 · 疑问句 · 情态动词" }
+];
+const ATLAS_TOPICS = {
+  chinese: ["成语", "人物", "作品", "典籍"],
+  geography: ["中国地理", "自然地理", "人文地理", "地理技术", "地理总论"],
+  english: ["时态", "疑问句", "情态动词", "语法总览"]
+};
+const KB_TYPE_LABEL = {
+  person: "人物",
+  work: "作品",
+  book: "典籍",
+  idiom: "成语",
+  concept: "概念",
+  event: "事件",
+  place: "地点",
+  word: "词语"
+};
+const KB_TYPE_STYLE = {
+  person: { bg: "var(--sky-soft)", fg: "#165e7d" },
+  work: { bg: "var(--sun-soft)", fg: "#8a5c07" },
+  idiom: { bg: "var(--coral-soft)", fg: "#a32e18" },
+  book: { bg: "#e7defb", fg: "#5b3d9b" },
+  concept: { bg: "var(--mint-soft)", fg: "#1b6b46" }
+};
+function topicOf(node) {
+  if (node.subject === "chinese") {
+    const label = KB_TYPE_LABEL[node.type];
+    return label && ATLAS_TOPICS.chinese?.includes(label) ? label : "作品";
+  }
+  if (node.subject === "geography") {
+    const tags = node.tags;
+    const title = node.title;
+    if (tags.includes("中国地理") || /中国|省|市|高原|平原|盆地|山脉|黄河|长江|珠江|青藏|黄土|云贵|内蒙古|塔里木|四川|台湾|海南/.test(title))
+      return "中国地理";
+    if (tags.includes("人文地理学") || tags.includes("人口") || tags.includes("城市地理")) return "人文地理";
+    if (tags.includes("地理信息技术") || tags.includes("3S") || tags.includes("GIS") || tags.includes("地图学") || tags.includes("遥感"))
+      return "地理技术";
+    if (tags.includes("自然地理学") || tags.includes("地貌学") || tags.includes("气候") || tags.includes("河流") || tags.includes("湖泊") || tags.includes("水文") || tags.includes("地形"))
+      return "自然地理";
+    return "地理总论";
+  }
+  if (node.subject === "english") {
+    const tags = node.tags;
+    if (tags.includes("情态动词") || tags.includes("can")) return "情态动词";
+    if (tags.includes("时态") || tags.includes("将来时") || tags.includes("一般现在时") || tags.includes("be动词"))
+      return "时态";
+    if (tags.includes("疑问句") || tags.includes("疑问词") || tags.includes("what") || tags.includes("where"))
+      return "疑问句";
+    return "语法总览";
+  }
+  return "其他";
+}
+const NOISE_TAGS = /* @__PURE__ */ new Set(["英语", "地理", "语文", "语法", "索引", "四年级", "七年级", "八年级", "九年级"]);
+function briefOf(body) {
+  const plain = body.replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, "$2").replace(/^\s*#{1,6}[^\n]*/gm, "").replace(/^\s*[-*>]\s?/gm, "").replace(/\n+/g, " ").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+  const first = plain.match(/^.{0,52}?[。！？]/);
+  return (first ? first[0] : plain.slice(0, 52)).slice(0, 60);
+}
+function buildAtlasCards(data) {
+  return data.nodes.map((node) => ({
+    id: node.id,
+    title: node.title,
+    subject: node.subject,
+    type: node.type,
+    topic: topicOf(node),
+    tags: node.tags.filter((t) => !NOISE_TAGS.has(t)).slice(0, 5),
+    brief: briefOf(node.body),
+    links: node.outlinks.length + node.backlinks.length,
+    used: node.usedBy.questions.length + node.usedBy.words.length,
+    node
+  }));
+}
+function cardNo(index) {
+  return "No." + String(index + 1).padStart(3, "0");
+}
+const STORE_KEY = "kb-collected";
+const PAGE = 12;
+function readCollected() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr.filter((x) => typeof x === "string") : []);
+  } catch {
+    return /* @__PURE__ */ new Set();
+  }
+}
+function writeCollected(ids) {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify([...ids]));
+  } catch {
+  }
+}
+function AtlasView({ data, onBack, onNavigate }) {
+  const cards = reactExports.useMemo(() => buildAtlasCards(data), [data]);
+  const [subject, setSubject] = reactExports.useState("chinese");
+  const [topic, setTopic] = reactExports.useState("all");
+  const [filter, setFilter] = reactExports.useState("all");
+  const [sort, setSort] = reactExports.useState("default");
+  const [query, setQuery] = reactExports.useState("");
+  const [viewMode, setViewMode] = reactExports.useState("grid");
+  const [limit, setLimit] = reactExports.useState(PAGE);
+  const [collected, setCollected] = reactExports.useState(readCollected);
+  const [selected, setSelected] = reactExports.useState(null);
+  const searchRef = reactExports.useRef(null);
+  reactExports.useEffect(() => {
+    writeCollected(collected);
+  }, [collected]);
+  const openerRef = reactExports.useRef(null);
+  reactExports.useEffect(() => {
+    if (selected) openerRef.current = document.activeElement;
+  }, [selected]);
+  const subjectMeta = ATLAS_SUBJECTS.find((s) => s.id === subject) ?? ATLAS_SUBJECTS[0];
+  const subjectCards = reactExports.useMemo(() => cards.filter((c) => c.subject === subject), [cards, subject]);
+  const topicTabs = reactExports.useMemo(() => {
+    const topics = ATLAS_TOPICS[subject] ?? [];
+    return [
+      { id: "all", label: "全部专题", count: subjectCards.length },
+      ...topics.map((t) => ({
+        id: t,
+        label: t,
+        count: subjectCards.filter((c) => c.topic === t).length
+      }))
+    ];
+  }, [subject, subjectCards]);
+  const visible = reactExports.useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list = subjectCards.filter((c) => {
+      if (topic !== "all" && c.topic !== topic) return false;
+      if (filter === "got" && !collected.has(c.id)) return false;
+      if (filter === "new" && collected.has(c.id)) return false;
+      if (q) {
+        const hay = (c.title + " " + c.tags.join(" ") + " " + c.brief).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (sort === "name") list = [...list].sort((a, b) => a.title.localeCompare(b.title, "zh-CN"));
+    else if (sort === "link") list = [...list].sort((a, b) => b.links - a.links);
+    else if (sort === "used") list = [...list].sort((a, b) => b.used - a.used);
+    return list;
+  }, [subjectCards, topic, filter, query, sort, collected]);
+  const shown = visible.slice(0, limit);
+  const gotoSubject = (id) => {
+    setSubject(id);
+    setTopic("all");
+    setLimit(PAGE);
+  };
+  const gotoTopic = (id) => {
+    setTopic(id);
+    setLimit(PAGE);
+  };
+  const toggleCollect = (id) => {
+    setCollected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+  const open = (card, trigger) => {
+    openerRef.current = trigger;
+    setSelected(card.node);
+  };
+  const close = () => {
+    setSelected(null);
+    openerRef.current?.focus();
+  };
+  reactExports.useEffect(() => {
+    if (!selected) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [selected]);
+  const onPickFilter = (m) => {
+    setFilter(m);
+    setLimit(PAGE);
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "view view-atlas", "aria-labelledby": "atlasTitle", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-wrap", style: { "--atlas-color": subjectMeta.color, "--atlas-soft": subjectMeta.soft }, children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-head", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "atlas-head-art", "aria-hidden": "true", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "atlas-craft", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 100 100", role: "img", "aria-hidden": "true", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M16 30L8 10l22 12a42 42 0 0 1 40 0L92 10l-8 20a40 40 0 0 1 6 22c0 22-18 34-44 34S2 74 2 52a40 40 0 0 1 14-22z", fill: "#f05436", stroke: "#3a2a22", strokeWidth: "4" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M22 34l-6-14 16 9zM78 34l6-14-16 9z", fill: "#ffc53d", stroke: "#3a2a22", strokeWidth: "3" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M50 88c14 0 24-8 28-18-8 6-18 9-28 9s-20-3-28-9c4 10 14 18 28 18z", fill: "#fffcf5", stroke: "#3a2a22", strokeWidth: "3.5" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "35", cy: "54", r: "5", fill: "#3a2a22" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "65", cy: "54", r: "5", fill: "#3a2a22" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M43 66q7 7 14 0", fill: "none", stroke: "#3a2a22", strokeWidth: "3.5", strokeLinecap: "round" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "50", cy: "64", r: "3.5", fill: "#3a2a22" })
+        ] }) }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-head-copy", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-eyebrow", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-cards", size: 13 }),
+            " 我的收藏册"
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "atlas-title", id: "atlasTitle", children: [
+            "知识",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: "卡册" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "atlas-desc", children: "见过的知识，一张张收进自己的册子。挑一本科目，翻开属于它的专题。" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "div",
+            {
+              className: "atlas-progress",
+              role: "progressbar",
+              "aria-valuemin": 0,
+              "aria-valuemax": cards.length,
+              "aria-valuenow": collected.size,
+              "aria-label": "知识收集进度",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "atlas-bar", children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { width: `${cards.length ? collected.size / cards.length * 100 : 0}%` } }) }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "atlas-pnum", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: collected.size }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("i", { children: [
+                    " / ",
+                    cards.length,
+                    " 已收"
+                  ] })
+                ] })
+              ]
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { className: "atlas-back btn btn--sm", type: "button", onClick: onBack, children: "← 回工作台" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-label", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "选一本册子" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "点书脊切换学科" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "atlas-shelf", role: "group", "aria-label": "选择学科", children: ATLAS_SUBJECTS.map((s) => {
+        const all = cards.filter((c) => c.subject === s.id);
+        const got = all.filter((c) => collected.has(c.id)).length;
+        const on = subject === s.id;
+        const colorVar = s.color.startsWith("var(") ? s.color : s.color;
+        return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            type: "button",
+            className: "binder",
+            style: { "--spine": colorVar, "--spine-soft": s.soft },
+            "aria-pressed": on,
+            onClick: () => gotoSubject(s.id),
+            children: [
+              on ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "b-tick", "aria-hidden": "true", children: "✓" }) : null,
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "b-ico", "aria-hidden": "true", children: s.glyph }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "b-txt", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "b-name", children: s.label }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "b-meta", children: [
+                  "已收 ",
+                  got,
+                  " / ",
+                  all.length
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "b-count", children: all.length })
+            ]
+          },
+          s.id
+        );
+      }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-topic-row", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "atlas-lbl", children: "专题" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "atlas-pills", role: "group", "aria-label": `选择${subjectMeta.label}专题`, children: topicTabs.map((t) => {
+          const empty = t.count === 0 && t.id !== "all";
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              type: "button",
+              className: "atlas-pill",
+              "aria-pressed": topic === t.id,
+              disabled: empty,
+              title: empty ? "这个专题还没有卡片" : void 0,
+              onClick: () => gotoTopic(t.id),
+              children: [
+                t.label,
+                /* @__PURE__ */ jsxRuntimeExports.jsx("i", { children: t.count })
+              ]
+            },
+            t.id
+          );
+        }) })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-tools", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "atlas-search", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-search" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "input",
+            {
+              ref: searchRef,
+              type: "search",
+              value: query,
+              onChange: (e) => {
+                setQuery(e.target.value);
+                setLimit(PAGE);
+              },
+              placeholder: "搜卡片标题、标签…",
+              "aria-label": "搜索知识卡"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "atlas-seg", role: "group", "aria-label": "按收集状态筛选", children: [["all", "全部"], ["got", "已收集"], ["new", "未收集"]].map(([m, label]) => /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", "aria-pressed": filter === m, onClick: () => onPickFilter(m), children: label }, m)) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "select",
+          {
+            className: "atlas-sel",
+            value: sort,
+            onChange: (e) => setSort(e.target.value),
+            "aria-label": "排序方式",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "default", children: "默认顺序" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "name", children: "按名称" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "link", children: "关联最多" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "used", children: "练习最多" })
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-view-switch", role: "group", "aria-label": "切换视图", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", "aria-pressed": viewMode === "grid", "aria-label": "网格视图", onClick: () => setViewMode("grid"), children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-grid", size: 16 }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", "aria-pressed": viewMode === "list", "aria-label": "列表视图", onClick: () => setViewMode("list"), children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-list", size: 16 }) })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-result-line", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "atlas-crumb", children: [
+          "现在翻到 ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: subjectMeta.label }),
+          " ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: topic === "all" ? "全部专题" : topic })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+          "共 ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: visible.length }),
+          " 张卡"
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: `atlas-wall${viewMode === "list" ? " is-list" : ""}`, children: shown.length ? shown.map((c) => {
+        const st = KB_TYPE_STYLE[c.type] ?? KB_TYPE_STYLE.concept;
+        const isGot = collected.has(c.id);
+        const idx = cards.indexOf(c);
+        return /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { className: "kcard", children: [
+          isGot ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kc-stamp", "aria-hidden": "true", children: "已收" }) : null,
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              type: "button",
+              className: "kc-main",
+              onClick: (e) => open(c, e.currentTarget),
+              "aria-label": `查看 ${c.title} 的详情`,
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "kc-top", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "kbadge", style: { "--bg": st.bg, "--fg": st.fg }, children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("i", { "aria-hidden": "true" }),
+                    KB_TYPE_LABEL[c.type] ?? c.type
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kc-no", children: cardNo(idx) })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kc-title", children: c.title }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kc-brief", children: c.brief }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "kc-tags", children: c.tags.slice(0, 3).map((t) => /* @__PURE__ */ jsxRuntimeExports.jsx("em", { children: t }, t)) })
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "kc-foot", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "kc-links", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Icon, { id: "i-link", size: 13 }),
+              " ",
+              c.links,
+              " 关联 · ",
+              c.used,
+              " 题"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                type: "button",
+                className: `kc-star${isGot ? " is-on" : ""}`,
+                "aria-pressed": isGot,
+                "aria-label": `${isGot ? "取消收藏" : "收藏"} ${c.title}`,
+                onClick: () => toggleCollect(c.id),
+                children: "★"
+              }
+            )
+          ] })
+        ] }, c.id);
+      }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "atlas-empty", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "这个角落还没有卡片" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "换个专题，或把筛选切回「全部」试试" })
+      ] }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "atlas-more-wrap", children: visible.length > shown.length ? /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { className: "btn btn--sun", type: "button", onClick: () => setLimit((n) => n + PAGE), children: [
+        "再看几张 · 还剩 ",
+        visible.length - shown.length,
+        " ↓"
+      ] }) : null }),
+      onNavigate ? /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "atlas-foot-hint", children: [
+        "想换点别的？",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => onNavigate("home"), children: "回工作台" }),
+        " 挑个玩法继续。"
+      ] }) : null
+    ] }),
+    selected && data ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+      KbModal,
+      {
+        node: selected,
+        data,
+        onClose: close,
+        onNavigate: (id) => {
+          const n = findKbNode(data, id);
+          if (n) setSelected(n);
+        }
+      }
+    ) : null
+  ] });
+}
 const MOOD_OK = "happy";
 const MOOD_NO = "sad";
 function reducer(state, action) {
@@ -17100,6 +17531,9 @@ function reducer(state, action) {
       return { ...state, skips: state.skips - 1 };
     case "GO_HOME":
       return { ...state, view: "home", mood: "idle" };
+    case "OPEN_ATLAS":
+      if (!state.kbReady) return state;
+      return { ...state, view: "atlas", mood: "idle" };
     case "FINISH":
       return { ...state, view: "result" };
     default:
@@ -17916,7 +18350,18 @@ function App() {
     /* @__PURE__ */ jsxRuntimeExports.jsx(IconSprite, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(TopBar, { best, muted: state.muted, onToggleMute: toggleMute }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { children: [
-      state.mode === "sentences" ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+      state.view === "atlas" && state.kbData ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+        AtlasView,
+        {
+          data: state.kbData,
+          onBack: () => {
+            sfx("click");
+            dispatch({ type: "GO_HOME" });
+            setSpeechText(MODE_SPEECH[state.mode]);
+            setProgress(summarize());
+          }
+        }
+      ) : state.mode === "sentences" ? /* @__PURE__ */ jsxRuntimeExports.jsx(
         SentenceView,
         {
           sentences: SENTENCES,
@@ -17968,7 +18413,11 @@ function App() {
           onPokeMascot: pokeMascot,
           onOpenKb: () => {
             sfx("click");
-            setSpeechText("知识卡册还在<strong>赶路</strong>，<br>先去闯关收集它吧！");
+            if (!state.kbReady) {
+              setSpeechText("知识卡册还在<strong>加载</strong>，<br>稍等一下下～");
+              return;
+            }
+            dispatch({ type: "OPEN_ATLAS" });
           },
           onPickDay: (day) => {
             sfx("click");
