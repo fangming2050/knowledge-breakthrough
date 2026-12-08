@@ -27,6 +27,18 @@ const TS_PATH = join(root, "src/data/sentences.ts");
 /** 句子表的列（顺序即表格列顺序）。 */
 export const SENTENCE_HEADERS = ["id", "en", "cn", "note"];
 
+const CN_NUMBER = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+
+/**
+ * 从 note 推导年级与册别。表格只有 4 列，年级信息写在提示文本开头，
+ * 形如「三上 Unit 1 Hello：见面自我介绍」。没有教材标记的通用句返回 null。
+ */
+export function levelFromNote(note) {
+  const m = String(note ?? "").match(/^([一二三四五六七八九])([上下])/);
+  if (!m) return { grade: null, term: null };
+  return { grade: CN_NUMBER[m[1]], term: m[2] };
+}
+
 /** 生成块在 sentences.ts 里的边界标记。 */
 const BEGIN = "// >>> 句子库 BEGIN（由 sentences-to-ts.mjs 生成，请勿手改）";
 const END = "// <<< 句子库 END";
@@ -40,8 +52,8 @@ const END = "// <<< 句子库 END";
 export function readSentencesFromTs(file = TS_PATH) {
   const src = readFileSync(file, "utf8");
   const out = [];
-  // 匹配每个对象字面量；字段顺序不敏感，但必须四个键齐全
-  const re = /\{\s*id:\s*"((?:[^"\\]|\\.)*)"\s*,\s*en:\s*"((?:[^"\\]|\\.)*)"\s*,\s*cn:\s*"((?:[^"\\]|\\.)*)"\s*,\s*note:\s*"((?:[^"\\]|\\.)*)"\s*,?\s*\}/g;
+  // 匹配每个对象字面量；四个文本键必填，grade/term 为生成时追加的可选字段
+  const re = /\{\s*id:\s*"((?:[^"\\]|\\.)*)"\s*,\s*en:\s*"((?:[^"\\]|\\.)*)"\s*,\s*cn:\s*"((?:[^"\\]|\\.)*)"\s*,\s*note:\s*"((?:[^"\\]|\\.)*)"(?:\s*,\s*grade:\s*(\d+|null))?(?:\s*,\s*term:\s*("(?:上|下)"|null))?\s*,?\s*\}/g;
   let m;
   while ((m = re.exec(src)) !== null) {
     out.push({
@@ -49,6 +61,8 @@ export function readSentencesFromTs(file = TS_PATH) {
       en: unescapeTs(m[2]),
       cn: unescapeTs(m[3]),
       note: unescapeTs(m[4]),
+      grade: m[5] && m[5] !== "null" ? Number(m[5]) : null,
+      term: m[6] && m[6] !== "null" ? m[6].replace(/"/g, "") : null,
     });
   }
   // 注：字段顺序变了或多出字段会漏读；那时应改为以表格为准。
@@ -77,7 +91,7 @@ function parseRow(row, cols, lineNo) {
   if (!en) throw new Error(`id「${id}」的 en 为空`);
   if (!cn) throw new Error(`id「${id}」的 cn 为空`);
   // note 允许为空（不是每句都需要提示），但 id/en/cn 必填
-  return { id, en, cn, note, lineNo };
+  return { id, en, cn, note, ...levelFromNote(note), lineNo };
 }
 
 /** 一句话 → sentences.ts 里的一行字面量 */
@@ -86,6 +100,8 @@ function toTsLine(s) {
   const parts = [`id: ${q(s.id)}`, `en: ${q(s.en)}`, `cn: ${q(s.cn)}`];
   if (s.note) parts.push(`note: ${q(s.note)}`);
   else parts.push('note: ""');
+  parts.push(`grade: ${s.grade ?? "null"}`);
+  parts.push(`term: ${s.term ? q(s.term) : "null"}`);
   return `  { ${parts.join(", ")} },`;
 }
 
@@ -165,7 +181,7 @@ export function readSentencesFromXlsx(file) {
     }
     seenId.set(s.id, lineNo);
     seenEn.set(s.en, lineNo);
-    out.push({ id: s.id, en: s.en, cn: s.cn, note: s.note });
+    out.push({ id: s.id, en: s.en, cn: s.cn, note: s.note, grade: s.grade, term: s.term });
   }
   if (problems.length) {
     const err = new Error(problems.join("\n"));

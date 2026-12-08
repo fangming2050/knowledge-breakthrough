@@ -50,6 +50,77 @@
   box-shadow: var(--sh-press);
 }
 
+/* 年级 + 册别筛选：和卡片同一套贴纸描边，选中态用天空软色 */
+.sent-filter {
+  display: grid;
+  gap: 10px;
+  background: var(--card);
+  border: var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.sent-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sent-filter-label {
+  flex: none;
+  width: 42px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink-2);
+}
+.sent-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sent-pill {
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--paper-2);
+  box-shadow: var(--sh-sm);
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform var(--d1) var(--e-quart), box-shadow var(--d1), background var(--d1);
+}
+.sent-pill:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.sent-pill:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--sh-press);
+}
+.sent-pill[aria-pressed="true"] {
+  background: var(--sky-soft);
+}
+.sent-pill:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.sent-pill i {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun-soft);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 900;
+}
+
 .sent-card {
   position: relative;
   overflow: hidden;
@@ -209,5 +280,13 @@
   .sent-actions > button {
     flex: 1 1 42%;
     justify-content: center;
+  }
+  .sent-filter-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sent-filter-label {
+    width: auto;
   }
 }

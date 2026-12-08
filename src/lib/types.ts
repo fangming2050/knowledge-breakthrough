@@ -106,6 +106,10 @@ export interface Sentence {
   cn: string;
   /** 用法提示，显示在句子卡片底部 */
   note: string;
+  /** 年级（3、4…），从 note 的教材标记推导；通用句为 null */
+  grade: number | null;
+  /** 册别（上 / 下），通用句为 null */
+  term: "上" | "下" | null;
 }
 
 /* ============================ 语文题库 ============================ */
