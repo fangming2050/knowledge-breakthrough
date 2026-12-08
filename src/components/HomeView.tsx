@@ -35,7 +35,7 @@ interface HomeViewProps {
   onPickSubject: (id: string) => void;
   onStart: () => void;
   onPokeMascot: () => void;
-  /** 知识卡册（暂未开放，点击给提示） */
+  /** 知识卡册（打开独立浏览视图） */
   onOpenKb: () => void;
   /** 点最近 7 天的某一天，查看当天做题记录 */
   onPickDay: (day: string) => void;
@@ -202,7 +202,9 @@ export function HomeView({
             <span className="mc-foot">
               <b>{totals.kb}</b> 个知识点
             </span>
-            <span className="mc-soon">即将开放</span>
+            <span className="mc-check" aria-hidden="true">
+              <Icon id="i-arrow" size={16} />
+            </span>
           </button>
         </div>
 

@@ -8,7 +8,8 @@ import type { KbData, QuizData, RunQuestion, WordData } from "../lib/types.js";
 import type { Mood } from "../components/Mascot.js";
 import { INITIAL_HINTS, INITIAL_LIVES, INITIAL_SKIPS } from "../lib/scoring.js";
 
-export type View = "home" | "play" | "result";
+/** atlas 是独立浏览视图，不进答题 Mode，互不干扰 */
+export type View = "home" | "play" | "result" | "atlas";
 /** 句子跟读不进答题流程，只是首页的一个英语练习专题 */
 export type Mode = "quiz" | "words" | "sentences";
 export type NodeState = "ok" | "no";

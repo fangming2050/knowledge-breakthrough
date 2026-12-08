@@ -17,6 +17,7 @@ import { ResultView } from "./components/ResultView.js";
 import { KbModal } from "./components/KbModal.js";
 import { SentenceView } from "./components/SentenceView.js";
 import { DayRecordsModal } from "./components/DayRecordsModal.js";
+import { AtlasView } from "./components/AtlasView.js";
 import { reducer } from "./state/reducer.js";
 import { initialState, TOTAL, WORD_QMODE } from "./state/game-state.js";
 import type { Mode } from "./state/game-state.js";
@@ -547,7 +548,17 @@ export default function App() {
       <TopBar best={best} muted={state.muted} onToggleMute={toggleMute} />
 
       <main>
-        {state.mode === "sentences" ? (
+        {state.view === "atlas" && state.kbData ? (
+          <AtlasView
+            data={state.kbData}
+            onBack={() => {
+              sfx("click");
+              dispatch({ type: "GO_HOME" });
+              setSpeechText(MODE_SPEECH[state.mode]);
+              setProgress(summarize());
+            }}
+          />
+        ) : state.mode === "sentences" ? (
           <SentenceView
             sentences={SENTENCES}
             speak={speakSentence}
@@ -597,7 +608,11 @@ export default function App() {
           onPokeMascot={pokeMascot}
           onOpenKb={() => {
             sfx("click");
-            setSpeechText("知识卡册还在<strong>赶路</strong>，<br>先去闯关收集它吧！");
+            if (!state.kbReady) {
+              setSpeechText("知识卡册还在<strong>加载</strong>，<br>稍等一下下～");
+              return;
+            }
+            dispatch({ type: "OPEN_ATLAS" });
           }}
           onPickDay={(day) => {
             sfx("click");

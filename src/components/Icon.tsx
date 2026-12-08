@@ -23,7 +23,11 @@ export type IconId =
   | "i-shuffle"
   | "i-eye"
   | "i-book"
-  | "i-cards";
+  | "i-cards"
+  | "i-search"
+  | "i-grid"
+  | "i-list"
+  | "i-link";
 
 /** 图标定义表：一次挂到页面里，供 <Icon> 引用 */
 export function IconSprite() {
@@ -102,6 +106,22 @@ export function IconSprite() {
           <rect x="3" y="5.5" width="12" height="14.5" rx="2" />
           <path d="M8 5.5V3.5h10.5A2.5 2.5 0 0 1 21 6v12.5" />
           <path d="M6.8 11h4.4M9 8.6v4.8" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5L21 21" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+        </symbol>
+        <symbol id="i-list" viewBox="0 0 24 24">
+          <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+          <path d="M9 15l6-6M10.5 6.5l1.5-1.5a4 4 0 0 1 5.7 5.7L16 12M13.5 17.5L12 19a4 4 0 0 1-5.7-5.7L8 12" />
         </symbol>
       </defs>
     </svg>

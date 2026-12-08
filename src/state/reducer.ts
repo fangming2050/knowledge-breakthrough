@@ -41,6 +41,7 @@ export type Action =
   | { type: "USE_HINT"; slot: number }
   | { type: "CONSUME_SKIP" }
   | { type: "GO_HOME" }
+  | { type: "OPEN_ATLAS" }
   | { type: "FINISH" };
 
 /** 猫头鹰（星仔）的表情：随对错变化 */
@@ -201,6 +202,11 @@ export function reducer(state: GameState, action: Action): GameState {
 
     case "GO_HOME":
       return { ...state, view: "home", mood: "idle" };
+
+    case "OPEN_ATLAS":
+      // 知识库没加载好就不放行，避免出现空卡册
+      if (!state.kbReady) return state;
+      return { ...state, view: "atlas", mood: "idle" };
 
     case "FINISH":
       return { ...state, view: "result" };

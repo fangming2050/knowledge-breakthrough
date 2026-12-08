@@ -334,27 +334,20 @@
   display: grid;
 }
 
-/* 即将开放 */
+/* 知识卡册是跳转入口，不是 selected 玩法：右上角常显一个箭头 */
 .mode-card--kb {
   position: relative;
 }
 
-.mc-soon {
-  position: absolute;
-  top: 12px;
-  right: -6px;
-  padding: 3px 9px;
-  font-size: 11px;
-  font-weight: 900;
-  color: var(--card);
+.mode-card--kb .mc-check {
+  display: grid;
   background: var(--grape);
-  border: 2px solid var(--ink);
-  border-radius: var(--r-pill);
-  transform: rotate(6deg);
+  color: #fff;
+  transform: rotate(-6deg);
 }
 
-.mode-card--kb:hover {
-  border-color: var(--grape);
+.mode-card--kb:hover .mc-check {
+  transform: rotate(-6deg) translateX(2px);
 }
 
 /* ---------- 展开区 ---------- */
