@@ -3093,6 +3093,85 @@ kbd {
   transform: translate(2px, 2px);
 }
 
+.sent-filter {
+  background: var(--card);
+  border: var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  display: grid;
+}
+
+.sent-filter-row {
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.sent-filter-label {
+  width: 42px;
+  color: var(--ink-2);
+  flex: none;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.sent-filter-pills {
+  flex-wrap: wrap;
+  gap: 8px;
+  display: flex;
+}
+
+.sent-pill {
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--paper-2);
+  box-shadow: var(--sh-sm);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform var(--d1) var(--e-quart), box-shadow var(--d1), background var(--d1);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.sent-pill:hover:not(:disabled) {
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.sent-pill:active:not(:disabled) {
+  box-shadow: var(--sh-press);
+  transform: translate(2px, 2px);
+}
+
+.sent-pill[aria-pressed="true"] {
+  background: var(--sky-soft);
+}
+
+.sent-pill:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+.sent-pill i {
+  border: 2px solid var(--ink);
+  background: var(--sun-soft);
+  border-radius: 999px;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 900;
+  display: inline-grid;
+}
+
 .sent-card {
   background: var(--card);
   border: var(--line);
@@ -3257,6 +3336,16 @@ kbd {
   .sent-actions > button {
     flex: 42%;
     justify-content: center;
+  }
+
+  .sent-filter-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .sent-filter-label {
+    width: auto;
   }
 }
 
