@@ -7,6 +7,7 @@
  *   - 卡片正文里的 [[id|文字]] 变成可继续点击的按钮
  */
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import type { KbNode } from "../lib/types.js";
 import type { KbData } from "../lib/types.js";
 import { renderKbBody } from "../lib/render-kb.js";
@@ -39,6 +40,29 @@ export function KbModal({ node, data, onClose, onNavigate }: KbModalProps) {
   useEffect(() => {
     closeRef.current?.focus();
   }, [node.id]);
+
+  // 打开期间锁住背景（含 html/body）的滚动，关闭后恢复原样；
+  // 用 Portal 挂到 body，保证弹窗始终相对视口居中，不受卡册页面滚动影响。
+  useEffect(() => {
+    const body = document.body;
+    const html = document.documentElement;
+    const prev = {
+      bodyOverflow: body.style.overflow,
+      htmlOverflow: html.style.overflow,
+      bodyPaddingRight: body.style.paddingRight,
+    };
+    const scrollbarGap = window.innerWidth - html.clientWidth;
+    body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+    if (scrollbarGap > 0) {
+      body.style.paddingRight = `${(parseFloat(prev.bodyPaddingRight) || 0) + scrollbarGap}px`;
+    }
+    return () => {
+      body.style.overflow = prev.bodyOverflow;
+      html.style.overflow = prev.htmlOverflow;
+      body.style.paddingRight = prev.bodyPaddingRight;
+    };
+  }, []);
 
   // Esc 关闭 + 正文里的 kb-link 委托
   useEffect(() => {
@@ -100,7 +124,7 @@ export function KbModal({ node, data, onClose, onNavigate }: KbModalProps) {
   if (node.source === "k12" && typeof node.confidence === "number" && node.confidence < 0.7)
     meta.unshift("低置信度 · 请对照课本");
 
-  return (
+  return createPortal(
     <div
       className="kb-modal"
       id="kbModal"
@@ -192,6 +216,7 @@ export function KbModal({ node, data, onClose, onNavigate }: KbModalProps) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
