@@ -205,6 +205,16 @@ describe("normalizeKb", () => {
     expect(data.nodes[0]?.outlinks).toEqual(["x"]);
   });
 
+  it("保留 K12 教材知识点字段，供卡册按年级归档", () => {
+    const data = normalizeKb({
+      nodes: [node({ source: "k12", grade: "八年级", gradeBand: "初中", confidence: 0.42 })],
+    });
+    expect(data.nodes[0]?.source).toBe("k12");
+    expect(data.nodes[0]?.grade).toBe("八年级");
+    expect(data.nodes[0]?.gradeBand).toBe("初中");
+    expect(data.nodes[0]?.confidence).toBe(0.42);
+  });
+
   it("links 缺失时补空数组（渲染层据此显示「暂无知识链接」）", () => {
     const data = normalizeKb({ nodes: [node()] });
     expect(data.nodes[0]?.links).toEqual([]);

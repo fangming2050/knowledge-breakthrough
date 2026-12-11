@@ -11,6 +11,8 @@ declare global {
     WORD_BUNDLE?: unknown;
     QUIZ_BUNDLE?: unknown;
     KB_BUNDLE?: unknown;
+    /** K12 教材知识点副本，卡册打开时才按需注入（file:// 下没有 fetch） */
+    K12_BUNDLE?: unknown;
   }
 }
 

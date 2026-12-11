@@ -62,6 +62,12 @@ function normalizeNode(raw: unknown): KbNode | null {
     backlinks: toStringArray(raw["backlinks"]),
     linkLabels: normalizeLinkLabels(raw["linkLabels"]),
     usedBy: normalizeUsedBy(raw["usedBy"]),
+    ...(raw["source"] === "k12" ? { source: "k12" as const } : {}),
+    ...(typeof raw["gradeBand"] === "string" && raw["gradeBand"].trim()
+      ? { gradeBand: raw["gradeBand"].trim() }
+      : {}),
+    ...(typeof raw["grade"] === "string" && raw["grade"].trim() ? { grade: raw["grade"].trim() } : {}),
+    ...(typeof raw["confidence"] === "number" ? { confidence: raw["confidence"] } : {}),
   };
 }
 

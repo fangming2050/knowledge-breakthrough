@@ -34,9 +34,11 @@ function postBuild() {
         "words.bundle.js",
         "quiz.bundle.js",
         "knowledge.bundle.js",
+        "k12-knowledge.bundle.js",
         "words.json",
         "quiz.json",
         "knowledge.json",
+        "k12-knowledge.json",
       ]) {
         const src = resolve(__dirname, f);
         if (existsSync(src)) copyFileSync(src, resolve(dist, f));

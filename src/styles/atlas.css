@@ -66,6 +66,13 @@ body[data-view="atlas"] .view-atlas { display: block; animation: viewIn var(--d3
 .atlas-pnum i { font-style: normal; font-size: 11px; color: var(--ink-3); }
 .atlas-back { white-space: nowrap; align-self: start; }
 
+.atlas-notice {
+  margin: 0 3px 14px; padding: 9px 14px;
+  background: var(--sun-soft); border: 2px solid var(--ink); border-radius: var(--r-sm);
+  font-size: 12px; font-weight: 800; box-shadow: var(--sh-sm);
+}
+.atlas-notice.is-error { background: var(--coral-soft); }
+
 /* ---------- 学科书架 ---------- */
 .atlas-label { display: flex; align-items: baseline; gap: 10px; margin: 0 3px 10px; }
 .atlas-label b { font-size: 14px; font-weight: 900; letter-spacing: 1.5px; }
@@ -191,6 +198,11 @@ body[data-view="atlas"] .view-atlas { display: block; animation: viewIn var(--d3
   font-size: 10.5px; font-weight: 900; background: var(--bg); color: var(--fg);
 }
 .kbadge i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); display: inline-block; }
+.kc-grade {
+  font-size: 10px; font-weight: 900; color: var(--ink-2);
+  background: var(--paper); border: 1.5px dashed var(--ink-3);
+  border-radius: var(--r-pill); padding: 2px 7px; white-space: nowrap;
+}
 .kc-no { font-family: var(--font-num); font-size: 10.5px; font-weight: 900; color: var(--ink-3); letter-spacing: .5px; }
 .kc-title { display: block; font-size: 16px; font-weight: 900; line-height: 1.35; margin-bottom: 7px; word-break: break-word; }
 .kc-brief {

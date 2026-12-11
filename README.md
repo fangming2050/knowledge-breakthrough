@@ -115,6 +115,13 @@ git add knowledge-bank/ quiz-data/ knowledge.json knowledge.bundle.js quiz.json 
 若新增题目，务必给它挂 `kb`，并确认 `quizSources()` 会把 `kb` 传进抽题池（曾因漏传导致本地看不到标签）。
 `knowledge.bundle.js` 是 `knowledge.json` 的同步副本，供 `file://` 双击预览；线上 http(s) 优先 `fetch` JSON。
 
+## K12 教材知识点（卡册增量）
+
+除人工精写卡外，知识卡册还接入了 K12 教材知识点数据集（18,123 条，覆盖语文、数学、英语、物理、化学、生物、历史、地理、思政、通用）。数据放在同级目录 `../k12-knowledge-points/`，由 `node build-k12-kb.mjs` 转成 `k12-knowledge.json` / `k12-knowledge.bundle.js`；卡册打开时才按需加载，不拖慢首屏答题。卡片按「学科册子 → 年级专题」浏览，正文含学习目标、易错提醒、教材章节出处，底部可顺着前置/相关关系继续漫游；低置信度条目会显式提示对照课本。
+
+数据来源：云一工作室猫叔的 [k12-knowledge-points](https://github.com/mmlong818/k12-knowledge-points)，许可证 PolyForm Noncommercial 1.0.0（仅可个人使用/学习/修改与非商业分发）。
+Required Notice: Copyright © 2026 猫叔 (https://github.com/mmlong818/k12-knowledge-points)
+
 ## 题库：分类管理
 
 语文题与英语语法题都已从 `index.html` 里抽离，改为和英语词库同构的 JSON 题库，**按专题分类**：

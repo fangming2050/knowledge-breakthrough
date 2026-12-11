@@ -23,7 +23,7 @@ import { initialState, TOTAL, WORD_QMODE } from "./state/game-state.js";
 import type { Mode } from "./state/game-state.js";
 import { BANK, SUBJECTS } from "./data/bank.js";
 import { SENTENCES } from "./data/sentences.js";
-import { loadKnowledge, loadQuiz, loadWords } from "./data/load.js";
+import { loadK12Knowledge, loadKnowledge, loadQuiz, loadWords } from "./data/load.js";
 import { useSfx } from "./hooks/useSfx.js";
 import { useSpeech } from "./hooks/useSpeech.js";
 import { useFx } from "./hooks/useFx.js";
@@ -41,7 +41,7 @@ import {
   sliceQuizBySubject,
   wordSources,
 } from "./lib/index.js";
-import type { KbNode, RunQuestion, SourceQuestion, Word } from "./lib/types.js";
+import type { KbData, KbNode, RunQuestion, SourceQuestion, Word } from "./lib/types.js";
 import { recordRound, summarize } from "./lib/progress.js";
 import type { Summary } from "./lib/progress.js";
 import { getAnswers, saveAnswer, uuid } from "./lib/answer-db.js";
@@ -129,6 +129,9 @@ export default function App() {
   const [feedbackTitle, setFeedbackTitle] = useState("");
   const [fastOver, setFastOver] = useState(false);
   const [kbNode, setKbNode] = useState<KbNode | null>(null);
+  /** K12 教材知识点很大，只有真正打开卡册时才加载一次 */
+  const [k12Data, setK12Data] = useState<KbData | null>(null);
+  const [k12Status, setK12Status] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [scorePulse, setScorePulse] = useState(0);
   const [livesHit, setLivesHit] = useState(false);
 
@@ -165,6 +168,20 @@ export default function App() {
       alive = false;
     };
   }, []);
+
+  /* 打开卡册才拉 K12 教材知识点；失败也不影响精写知识库和答题。
+   * 用 ref 而不是 k12Status 做门槛：setStatus("loading") 会让依赖变化并触发 cleanup，
+   * 那样第一次加载的回调会被取消，卡册永远停在「正在翻开」。 */
+  const k12Started = useRef(false);
+  useEffect(() => {
+    if (state.view !== "atlas" || k12Started.current) return;
+    k12Started.current = true;
+    setK12Status("loading");
+    void loadK12Knowledge().then(({ data }) => {
+      setK12Data(data);
+      setK12Status(data ? "ready" : "error");
+    });
+  }, [state.view]);
 
   /* ---------- 8 秒闪电窗口 ---------- */
   useEffect(() => {
@@ -551,6 +568,8 @@ export default function App() {
         {state.view === "atlas" && state.kbData ? (
           <AtlasView
             data={state.kbData}
+            k12Data={k12Data}
+            k12Status={k12Status}
             onBack={() => {
               sfx("click");
               dispatch({ type: "GO_HOME" });

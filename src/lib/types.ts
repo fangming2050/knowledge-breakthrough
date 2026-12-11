@@ -172,6 +172,13 @@ export interface KbNode {
   /** 手工指定的链接显示文字：{ 目标id: 显示文字 } */
   linkLabels: Record<string, string>;
   usedBy: KbUsedBy;
+  /** 来源：人工精写卡（缺省）或 K12 教材知识点 */
+  source?: "manual" | "k12";
+  /** K12 教材知识点：学段与年级，用于卡册的年级专题 */
+  gradeBand?: string;
+  grade?: string;
+  /** 数据集抽取置信度（0–1），低置信度卡片会给出提示 */
+  confidence?: number;
 }
 
 export interface KbData {

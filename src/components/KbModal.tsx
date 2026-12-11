@@ -92,8 +92,13 @@ export function KbModal({ node, data, onClose, onNavigate }: KbModalProps) {
   const usedQuestions = countBy(node.usedBy.questions);
   const links = node.links ?? [];
   const usedWords = countBy(node.usedBy.words);
-  const meta = [...node.tags];
+  const meta = [...node.tags].filter(
+    (t) => node.source !== "k12" || (t !== "教材" && t !== node.gradeBand),
+  );
   for (const a of node.aliases) if (!meta.includes(a)) meta.push(a);
+  if (node.source === "k12") meta.unshift("K12 教材");
+  if (node.source === "k12" && typeof node.confidence === "number" && node.confidence < 0.7)
+    meta.unshift("低置信度 · 请对照课本");
 
   return (
     <div
@@ -116,7 +121,7 @@ export function KbModal({ node, data, onClose, onNavigate }: KbModalProps) {
           </h3>
           <div className="kb-meta" id="kbMeta">
             {meta.map((t) => (
-              <span key={t} className="kb-tag">
+              <span key={t} className={`kb-tag${t.startsWith("低置信度") ? " is-warn" : ""}`}>
                 {t}
               </span>
             ))}

@@ -21,6 +21,7 @@ import {
   KB_TYPE_STYLE,
   buildAtlasCards,
   cardNo,
+  mergeKbData,
 } from "../lib/kb-taxonomy.js";
 import type { AtlasCard } from "../lib/kb-taxonomy.js";
 import { findKbNode } from "../lib/index.js";
@@ -51,13 +52,18 @@ function writeCollected(ids: Set<string>): void {
 }
 
 interface AtlasViewProps {
+  /** 人工精写的知识库（228 张），首屏已加载 */
   data: KbData;
+  /** 按需加载的 K12 教材知识点（18,123 条） */
+  k12Data?: KbData | null;
+  k12Status?: "idle" | "loading" | "ready" | "error";
   onBack: () => void;
   onNavigate?: (view: string) => void;
 }
 
-export function AtlasView({ data, onBack, onNavigate }: AtlasViewProps) {
-  const cards = useMemo(() => buildAtlasCards(data), [data]);
+export function AtlasView({ data, k12Data, k12Status = "idle", onBack, onNavigate }: AtlasViewProps) {
+  const allData = useMemo(() => mergeKbData(data, k12Data), [data, k12Data]);
+  const cards = useMemo(() => buildAtlasCards(allData), [allData]);
   const [subject, setSubject] = useState("chinese");
   const [topic, setTopic] = useState("all");
   const [filter, setFilter] = useState<FilterMode>("all");
@@ -103,7 +109,7 @@ export function AtlasView({ data, onBack, onNavigate }: AtlasViewProps) {
       if (filter === "got" && !collected.has(c.id)) return false;
       if (filter === "new" && collected.has(c.id)) return false;
       if (q) {
-        const hay = (c.title + " " + c.tags.join(" ") + " " + c.brief).toLowerCase();
+        const hay = (c.title + " " + (c.grade ?? "") + " " + c.tags.join(" ") + " " + c.brief).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -209,6 +215,12 @@ export function AtlasView({ data, onBack, onNavigate }: AtlasViewProps) {
             ← 回工作台
           </button>
         </div>
+
+        {k12Status === "loading" ? (
+          <p className="atlas-notice" role="status">正在翻开 K12 教材知识点册子，稍等一下…</p>
+        ) : k12Status === "error" ? (
+          <p className="atlas-notice is-error" role="alert">K12 教材知识点没能加载，现在只显示精写卡；刷新页面可以再试一次。</p>
+        ) : null}
 
         {/* ---------- 学科书架 ---------- */}
         <div className="atlas-label">
@@ -336,6 +348,7 @@ export function AtlasView({ data, onBack, onNavigate }: AtlasViewProps) {
                       <span className="kbadge" style={{ "--bg": st.bg, "--fg": st.fg } as React.CSSProperties}>
                         <i aria-hidden="true" />{KB_TYPE_LABEL[c.type] ?? c.type}
                       </span>
+                      {c.source === "k12" && c.grade ? <span className="kc-grade">{c.grade}</span> : null}
                       <span className="kc-no">{cardNo(idx)}</span>
                     </span>
                     <span className="kc-title">{c.title}</span>
@@ -385,13 +398,13 @@ export function AtlasView({ data, onBack, onNavigate }: AtlasViewProps) {
       </div>
 
       {/* 详情弹窗：复用 KbModal，双链继续可点 */}
-      {selected && data ? (
+      {selected ? (
         <KbModal
           node={selected}
-          data={data}
+          data={allData}
           onClose={close}
           onNavigate={(id) => {
-            const n = findKbNode(data, id);
+            const n = findKbNode(allData, id);
             if (n) setSelected(n);
           }}
         />

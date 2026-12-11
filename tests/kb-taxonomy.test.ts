@@ -6,6 +6,7 @@ import {
   briefOf,
   buildAtlasCards,
   cardNo,
+  mergeKbData,
   topicOf,
 } from "../src/lib/kb-taxonomy.js";
 import type { KbData, KbNode } from "../src/lib/types.js";
@@ -57,6 +58,15 @@ describe("topicOf", () => {
     expect(topicOf(node({ id: "e4", title: "语法地图", subject: "english", type: "concept", tags: ["语法"] }))).toBe("语法总览");
   });
 
+  it("K12 教材卡按年级归档，不受精写卡的学科规则干扰", () => {
+    expect(
+      topicOf(node({ id: "k12-1", title: "勾股定理", subject: "math", type: "concept", source: "k12", grade: "八年级" })),
+    ).toBe("八年级");
+    expect(
+      topicOf(node({ id: "k12-2", title: "李白", subject: "chinese", type: "fact", source: "k12", gradeBand: "小学" })),
+    ).toBe("小学");
+  });
+
   it("每个专题都落在登记过的清单里", () => {
     for (const s of ATLAS_SUBJECTS) {
       const topics = ATLAS_TOPICS[s.id] ?? [];
@@ -105,4 +115,49 @@ describe("buildAtlasCards", () => {
     expect(cardNo(99)).toBe("No.100");
     expect(cardNo(227)).toBe("No.228");
   });
+
+  it("K12 卡保留年级标签，但去掉「教材」这类噪声标签", () => {
+    const n = node({
+      id: "k12-3",
+      title: "分数的加减法",
+      subject: "math",
+      type: "method",
+      source: "k12",
+      grade: "五年级",
+      gradeBand: "小学",
+      tags: ["五年级", "小学", "教材"],
+      body: "## 学习目标\n- 掌握同分母分数加减法",
+    });
+    const [card] = buildAtlasCards({ version: 1, nodes: [n], indexById: { "k12-3": 0 } });
+    expect(card?.topic).toBe("五年级");
+    expect(card?.grade).toBe("五年级");
+    expect(card?.tags).toEqual(["五年级"]);
+    expect(card?.brief).toContain("掌握同分母分数加减法");
+  });
 });
+
+describe("mergeKbData", () => {
+  it("先精写卡后教材卡，同 id 后者覆盖且索引仍正确", () => {
+    const a: KbData = {
+      version: 1,
+      nodes: [node({ id: "a", title: "精写", subject: "chinese", type: "work" })],
+      indexById: { a: 0 },
+    };
+    const b: KbData = {
+      version: 1,
+      nodes: [
+        node({ id: "b", title: "教材", subject: "math", type: "concept", source: "k12", grade: "一年级" }),
+        node({ id: "a", title: "覆盖", subject: "math", type: "concept", source: "k12", grade: "一年级" }),
+      ],
+      indexById: { b: 0, a: 1 },
+    };
+    const merged = mergeKbData(a, b);
+    expect(merged.nodes.map((n) => n.id)).toEqual(["a", "b"]);
+    expect(merged.nodes[0]?.title).toBe("覆盖");
+    expect(findIndex(merged, "b")).toBe(1);
+  });
+});
+
+function findIndex(data: KbData, id: string): number | undefined {
+  return data.indexById[id];
+}

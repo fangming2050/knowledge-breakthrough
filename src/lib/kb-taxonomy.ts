@@ -26,16 +26,35 @@ export interface AtlasSubject {
 }
 
 export const ATLAS_SUBJECTS: readonly AtlasSubject[] = [
-  { id: "chinese", label: "语文", color: "var(--coral)", soft: "var(--coral-soft)", glyph: "文", desc: "成语 · 人物 · 作品 · 典籍" },
-  { id: "geography", label: "地理", color: "var(--sun-dot, #e0a018)", soft: "var(--sun-soft)", glyph: "地", desc: "中国地理 · 自然 · 人文 · 技术" },
-  { id: "english", label: "英语", color: "var(--grape)", soft: "#e7defb", glyph: "A", desc: "时态 · 疑问句 · 情态动词" },
+  { id: "chinese", label: "语文", color: "var(--coral)", soft: "var(--coral-soft)", glyph: "文", desc: "成语 · 人物 · 典籍 · 教材知识点" },
+  { id: "math", label: "数学", color: "var(--sky)", soft: "var(--sky-soft)", glyph: "数", desc: "小学 · 初中教材知识点" },
+  { id: "english", label: "英语", color: "var(--grape)", soft: "#e7defb", glyph: "A", desc: "语法 · 句型 · 教材知识点" },
+  { id: "geography", label: "地理", color: "var(--sun-dot, #e0a018)", soft: "var(--sun-soft)", glyph: "地", desc: "中国地理 · 自然 · 人文 · 教材知识点" },
+  { id: "history", label: "历史", color: "var(--coral-deep)", soft: "var(--coral-soft)", glyph: "史", desc: "七年级 · 八年级 · 九年级" },
+  { id: "physics", label: "物理", color: "var(--sky)", soft: "var(--sky-soft)", glyph: "理", desc: "八年级 · 九年级教材知识点" },
+  { id: "chemistry", label: "化学", color: "var(--mint)", soft: "var(--mint-soft)", glyph: "化", desc: "九年级教材知识点" },
+  { id: "biology", label: "生物", color: "#e0a018", soft: "var(--sun-soft)", glyph: "生", desc: "七年级 · 八年级教材知识点" },
+  { id: "civics", label: "思政", color: "var(--grape)", soft: "#e7defb", glyph: "思", desc: "道德与法治 · 七至九年级" },
+  { id: "general", label: "通用", color: "var(--ink-3)", soft: "var(--paper-2)", glyph: "通", desc: "跨教材的通用知识点" },
 ];
 
-/** 每个学科下的专题（顺序 = 界面顺序）。 */
+const PRIMARY_GRADES = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
+const JUNIOR_GRADES = ["七年级", "八年级", "九年级"];
+const ENGLISH_GRADES = PRIMARY_GRADES.slice(2).concat(JUNIOR_GRADES);
+const GENERAL_GRADES = ["四年级", "五年级", "六年级", "九年级"];
+
+/** 每个学科下的专题（顺序 = 界面顺序）。K12 卡按年级分页，精写卡沿用原专题。 */
 export const ATLAS_TOPICS: Record<string, readonly string[]> = {
-  chinese: ["成语", "人物", "作品", "典籍"],
-  geography: ["中国地理", "自然地理", "人文地理", "地理技术", "地理总论"],
-  english: ["时态", "疑问句", "情态动词", "语法总览"],
+  chinese: ["成语", "人物", "作品", "典籍", ...PRIMARY_GRADES, ...JUNIOR_GRADES],
+  math: [...PRIMARY_GRADES, ...JUNIOR_GRADES],
+  english: ["时态", "疑问句", "情态动词", "语法总览", ...ENGLISH_GRADES],
+  geography: ["中国地理", "自然地理", "人文地理", "地理技术", "地理总论", ...JUNIOR_GRADES],
+  history: JUNIOR_GRADES,
+  physics: ["八年级", "九年级"],
+  chemistry: ["九年级"],
+  biology: ["七年级", "八年级"],
+  civics: JUNIOR_GRADES,
+  general: GENERAL_GRADES,
 };
 
 /** 知识点类型 → 中文标签（与 KbModal 的 KB_TYPE_LABEL 保持一致）。 */
@@ -48,6 +67,9 @@ export const KB_TYPE_LABEL: Record<string, string> = {
   event: "事件",
   place: "地点",
   word: "词语",
+  fact: "常识",
+  method: "方法",
+  thinking: "思维",
 };
 
 /** 类型徽章配色：fill + ink 双通道，复用难度徽章的三件套约定。 */
@@ -57,6 +79,9 @@ export const KB_TYPE_STYLE: Record<string, { bg: string; fg: string }> = {
   idiom: { bg: "var(--coral-soft)", fg: "#a32e18" },
   book: { bg: "#e7defb", fg: "#5b3d9b" },
   concept: { bg: "var(--mint-soft)", fg: "#1b6b46" },
+  fact: { bg: "var(--paper-2)", fg: "#795a45" },
+  method: { bg: "var(--sky-soft)", fg: "#165e7d" },
+  thinking: { bg: "#e7defb", fg: "#5b3d9b" },
 };
 
 /** 归一化后的知识点，带卡册所需的派生字段。 */
@@ -73,7 +98,29 @@ export interface AtlasCard {
   links: number;
   /** 出现在多少道题/词卡里 */
   used: number;
+  /** K12 教材卡带年级标签，精写卡没有 */
+  source: "manual" | "k12";
+  grade?: string;
+  gradeBand?: string;
   node: KbNode;
+}
+
+/** 把精写知识库与 K12 教材知识库合成一份，id 冲突时以后者为准。 */
+export function mergeKbData(...sets: (KbData | null | undefined)[]): KbData {
+  const nodes: KbNode[] = [];
+  const indexById: Record<string, number> = {};
+  for (const set of sets) {
+    if (!set) continue;
+    for (const node of set.nodes) {
+      const prev = indexById[node.id];
+      if (typeof prev === "number") nodes[prev] = node;
+      else {
+        indexById[node.id] = nodes.length;
+        nodes.push(node);
+      }
+    }
+  }
+  return { version: 1, nodes, indexById };
 }
 
 /**
@@ -84,6 +131,8 @@ export interface AtlasCard {
  * 英语：按 tags 里的语法点，顺序保证「疑问句」不被「时态」抢走。
  */
 export function topicOf(node: KbNode): string {
+  // K12 教材知识点按年级分页；年级专题在 ATLAS_TOPICS 里按学科登记
+  if (node.source === "k12") return node.grade || node.gradeBand || "教材知识点";
   if (node.subject === "chinese") {
     const label = KB_TYPE_LABEL[node.type];
     return label && ATLAS_TOPICS.chinese?.includes(label) ? label : "作品";
@@ -159,10 +208,15 @@ export function buildAtlasCards(data: KbData): AtlasCard[] {
     subject: node.subject,
     type: node.type,
     topic: topicOf(node),
-    tags: node.tags.filter((t) => !NOISE_TAGS.has(t)).slice(0, 5),
+    tags: node.tags
+      .filter((t) => (node.source === "k12" ? t !== "教材" && t !== node.gradeBand : !NOISE_TAGS.has(t)))
+      .slice(0, 5),
     brief: briefOf(node.body),
     links: node.outlinks.length + node.backlinks.length,
     used: node.usedBy.questions.length + node.usedBy.words.length,
+    source: node.source === "k12" ? "k12" : "manual",
+    grade: node.grade,
+    gradeBand: node.gradeBand,
     node,
   }));
 }

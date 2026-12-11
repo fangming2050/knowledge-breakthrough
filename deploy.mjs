@@ -66,10 +66,14 @@ for (const ref of refs) {
 ok(`index.html 的 ${refs.length} 个资源引用全部存在`);
 
 // 数据副本必须齐：file:// 与 http(s) 两种通道都要能取到数据
-for (const f of ["words.bundle.js", "quiz.bundle.js", "knowledge.bundle.js"]) {
+for (const f of ["words.bundle.js", "quiz.bundle.js", "knowledge.bundle.js", "k12-knowledge.bundle.js"]) {
   if (!existsSync(join(DIST, f))) fail(`缺少数据副本 ${f}`);
 }
-ok("三个数据副本齐全");
+ok("四个数据副本齐全");
+for (const f of ["words.json", "quiz.json", "knowledge.json", "k12-knowledge.json"]) {
+  if (!existsSync(join(DIST, f))) fail(`缺少数据 JSON ${f}`);
+}
+ok("四份数据 JSON 齐全");
 
 // 产物里若残留 ESM 语法，file:// 与老浏览器会挂
 const appJs = readFileSync(join(DIST, "assets", "app.js"), "utf8");
